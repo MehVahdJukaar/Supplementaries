@@ -1,4 +1,4 @@
-build/
+../build/
 *.ipr
 run/
 *.iws
@@ -8,8 +8,6 @@ out/
 output/
 bin/
 libs/
-logs/
-.architectury-transformer/
 
 .classpath
 .project
@@ -19,3 +17,9 @@ classes/
 .vscode
 .settings
 *.launch
+/unique_lines.txt
+/common/build/
+/fabric/build/
+/neoforge/build/
+/forge/build/
+/build/reports/problems/problems-report.html
