@@ -10,7 +10,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
@@ -25,12 +25,12 @@ public class VariableSizePreviewRenderer implements PreviewRenderer {
     private static final PreviewRenderer DELEGATE = PreviewRenderer.getModRendererInstance();
 
     private final Supplier<Integer> unlockedSlots;
-    private final ResourceLocation texture;
+    private final Identifier texture;
     private List<ItemStack> items;
     private PreviewType previewType;
     private int[] dims;
 
-    public VariableSizePreviewRenderer(Supplier<Integer> unlockedSlots, ResourceLocation texture) {
+    public VariableSizePreviewRenderer(Supplier<Integer> unlockedSlots, Identifier texture) {
         this.unlockedSlots = unlockedSlots;
         this.items = List.of();
         this.initDims();

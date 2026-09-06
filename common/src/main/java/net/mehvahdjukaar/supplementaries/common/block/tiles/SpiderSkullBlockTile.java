@@ -4,7 +4,7 @@ import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModSounds;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -28,7 +28,7 @@ public class SpiderSkullBlockTile extends SkullBlockEntity {
     }
 
     @Override
-    public @Nullable ResourceLocation getNoteBlockSound() {
+    public @Nullable Identifier getNoteBlockSound() {
         return ModSounds.IMITATE_SPIDER.getId();
     }
 }

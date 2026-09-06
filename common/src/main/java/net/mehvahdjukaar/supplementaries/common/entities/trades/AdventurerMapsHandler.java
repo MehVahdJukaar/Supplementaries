@@ -14,7 +14,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MapItem;
@@ -27,7 +27,7 @@ public class AdventurerMapsHandler {
 
     public static ItemStack createMapOrQuill(ServerLevel serverLevel, BlockPos pos, @Nullable HolderSet<Structure> targets,
                                              int radius, boolean skipKnown,
-                                             int zoom, @Nullable ResourceLocation mapMarker,
+                                             int zoom, @Nullable Identifier mapMarker,
                                              @Nullable String name, int color, boolean useQuill) {
 
         if (!serverLevel.getServer().getWorldData().worldGenOptions().generateStructures())
@@ -63,7 +63,7 @@ public class AdventurerMapsHandler {
 
     @NotNull
     public static ItemStack createStructureMap(ServerLevel level, BlockPos pos, Holder<Structure> structure, int zoom,
-                                               @Nullable ResourceLocation decoration, @Nullable String name,
+                                               @Nullable Identifier decoration, @Nullable String name,
                                                int color) {
         ItemStack stack = MapItem.create(level, pos.getX(), pos.getZ(), (byte) zoom, true, true);
         MapItem.renderBiomePreviewMap(level, stack);
@@ -87,7 +87,7 @@ public class AdventurerMapsHandler {
 
 
     public static ItemStack createCustomMapForTrade(Level level, BlockPos pos, HolderSet<Structure> destinations,
-                                                    @Nullable String mapName, int mapColor, @Nullable ResourceLocation mapMarker) {
+                                                    @Nullable String mapName, int mapColor, @Nullable Identifier mapMarker) {
         if (level instanceof ServerLevel serverLevel) {
             return createMapOrQuill(serverLevel, pos, destinations,
                     CommonConfigs.Tweaks.RANDOM_ADVENTURER_MAX_SEARCH_RADIUS.get(),

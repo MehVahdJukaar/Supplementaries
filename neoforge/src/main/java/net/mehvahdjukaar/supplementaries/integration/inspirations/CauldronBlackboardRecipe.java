@@ -22,7 +22,7 @@ package net.mehvahdjukaar.supplementaries.integration.inspirations;//package net
 // * Recipe to clear a dyeable
 // */
 //public class CauldronBlackboardRecipe extends DyeableCauldronRecipe {
-//    public CauldronBlackboardRecipe(ResourceLocation id, Ingredient ingredient) {
+//    public CauldronBlackboardRecipe(Identifier id, Ingredient ingredient) {
 //        super(id, ingredient);
 //    }
 //

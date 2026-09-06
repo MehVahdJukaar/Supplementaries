@@ -12,7 +12,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.model.SkullModelBase;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.SkullBlock;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -37,7 +37,7 @@ public abstract class SkullBlockRendererMixin {
     }
 
     @Inject(method = "method_3580(Ljava/util/HashMap;)V", at = @At("TAIL"))
-    private static void supp$addExtraTextures(HashMap<SkullBlock.Type, ResourceLocation> hashMap, CallbackInfo ci) {
+    private static void supp$addExtraTextures(HashMap<SkullBlock.Type, Identifier> hashMap, CallbackInfo ci) {
         hashMap.put(EndermanSkullBlock.TYPE, Supplementaries.res("textures/entity/enderman_head.png"));
         hashMap.put(SpiderSkullBlock.TYPE, Supplementaries.res("textures/entity/spider_head.png"));
     }

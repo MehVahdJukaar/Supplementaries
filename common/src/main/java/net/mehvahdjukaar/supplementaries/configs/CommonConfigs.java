@@ -19,7 +19,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
@@ -82,7 +82,7 @@ public class CommonConfigs {
         String xp = Tweaks.BOTTLING_TARGET.get();
         if (xp.isEmpty()) xpBottlingOverride = EnchantingTableBlock.class::isInstance;
         else xpBottlingOverride = b -> b == Suppliers.memoize(() ->
-                BuiltInRegistries.BLOCK.get(ResourceLocation.parse(xp)));
+                BuiltInRegistries.BLOCK.get(Identifier.parse(xp)));
 
         stasisEnabled = Tools.STASIS_ENABLED.get() && (Tools.SLINGSHOT_ENABLED.get() || Tools.BUBBLE_BLOWER_ENABLED.get());
     }
@@ -691,9 +691,9 @@ public class CommonConfigs {
         public static final Supplier<Boolean> SOAP_ENABLED;
         public static final Supplier<Boolean> SOAP_BLOCK_CLEANING_ENABLED;
         public static final Supplier<List<String>> SOAP_DYE_CLEAN_BLACKLIST;
-        public static final Supplier<Map<BlockPredicate, ResourceLocation>> SOAP_SPECIAL;
+        public static final Supplier<Map<BlockPredicate, Identifier>> SOAP_SPECIAL;
         public static final Supplier<Boolean> ROPE_ENABLED;
-        public static final Supplier<ResourceLocation> ROPE_OVERRIDE;
+        public static final Supplier<Identifier> ROPE_OVERRIDE;
         public static final Supplier<Boolean> ROPE_UNRESTRICTED;
         public static final Supplier<Boolean> ROPE_HORIZONTAL;
         public static final Supplier<ReplaceTableMode> ROPE_REPLACE_LOOT_TABLES;
@@ -838,11 +838,11 @@ public class CommonConfigs {
                             "xycraft_world:glowing_rgb_viewer", "xycraft_world:glowing_matte_rgb_block", "xycraft_world:rgb_lamp_pole"));
             SOAP_SPECIAL = builder.comment("This is a map of special blocks that can be cleaned with soap. For items you will also need to add a recipe")
                     .defineObject("special_blocks", () -> Map.of(
-                                    BlockPredicate.create("quark:dirty_glass"), ResourceLocation.withDefaultNamespace("glass"),
-                                    BlockPredicate.create("quark:dirty_glass_pane"), ResourceLocation.withDefaultNamespace("glass_pane"),
-                                    BlockPredicate.create("#alexscaves:cave_paintings"), ResourceLocation.parse("alexscaves:smooth_limestone")
+                                    BlockPredicate.create("quark:dirty_glass"), Identifier.withDefaultNamespace("glass"),
+                                    BlockPredicate.create("quark:dirty_glass_pane"), Identifier.withDefaultNamespace("glass_pane"),
+                                    BlockPredicate.create("#alexscaves:cave_paintings"), Identifier.parse("alexscaves:smooth_limestone")
                             ),
-                            Codec.unboundedMap(BlockPredicate.CODEC, ResourceLocation.CODEC));
+                            Codec.unboundedMap(BlockPredicate.CODEC, Identifier.CODEC));
             builder.pop();
 
             builder.push("cannon");

@@ -15,7 +15,7 @@ import net.minecraft.client.renderer.entity.layers.ArrowLayer;
 import net.minecraft.client.renderer.entity.layers.BeeStingerLayer;
 import net.minecraft.client.renderer.entity.layers.PlayerItemInHandLayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
@@ -84,7 +84,7 @@ public class JarredRenderer extends LivingEntityRenderer<AbstractClientPlayer, J
     }
 
     @Override
-    public ResourceLocation getTextureLocation(AbstractClientPlayer player) {
+    public Identifier getTextureLocation(AbstractClientPlayer player) {
         return ModTextures.JAR_MAN;
     }
 

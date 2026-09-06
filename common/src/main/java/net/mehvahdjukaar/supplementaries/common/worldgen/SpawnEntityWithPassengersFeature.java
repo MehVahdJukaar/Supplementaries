@@ -9,7 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
@@ -134,11 +134,11 @@ public class SpawnEntityWithPassengersFeature extends Feature<SpawnEntityWithPas
     }
 
 
-    record ExtraData(Optional<WoodType> boatType, Optional<ResourceLocation> lootTable) {
+    record ExtraData(Optional<WoodType> boatType, Optional<Identifier> lootTable) {
         public static final ExtraData EMPTY = new ExtraData(Optional.empty(), Optional.empty());
         private static final Codec<ExtraData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 WoodType.CODEC.optionalFieldOf("boat_type").forGetter(ExtraData::boatType),
-                ResourceLocation.CODEC.optionalFieldOf("loot_table").forGetter(ExtraData::lootTable)
+                Identifier.CODEC.optionalFieldOf("loot_table").forGetter(ExtraData::lootTable)
         ).apply(instance, ExtraData::new));
     }
 

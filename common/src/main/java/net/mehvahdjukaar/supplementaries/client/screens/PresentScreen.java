@@ -17,7 +17,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerListener;
@@ -153,7 +153,7 @@ public class PresentScreen extends AbstractContainerScreen<PresentContainerMenu>
 
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTicks, int x, int y) {
-        ResourceLocation presentGuiTexture = this.menu.getSlot(0).getItem().isEmpty() ?
+        Identifier presentGuiTexture = this.menu.getSlot(0).getItem().isEmpty() ?
                 ModTextures.PRESENT_EMPTY_GUI_TEXTURE :
                 ModTextures.PRESENT_GUI_TEXTURE;
         graphics.blit(presentGuiTexture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
@@ -222,7 +222,7 @@ public class PresentScreen extends AbstractContainerScreen<PresentContainerMenu>
 
         @Override
         public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-            ResourceLocation texture;
+            Identifier texture;
             if (!this.active) {
                 texture = ModTextures.PRESENT_BUTTON_SELECTED_SPRITE;
             } else if (this.packed) {

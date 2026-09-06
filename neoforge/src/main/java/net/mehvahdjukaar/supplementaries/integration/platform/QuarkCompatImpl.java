@@ -17,7 +17,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
@@ -171,7 +171,7 @@ public class QuarkCompatImpl {
         BlockEntity tile = eb.newBlockEntity(pos, state);
         if (tile == null) return null;
         CompoundTag tileTag = PistonsMoveTileEntitiesModule.getMovingBlockEntityData(level, pos);
-        if (tileTag != null && tile.getType() == BuiltInRegistries.BLOCK_ENTITY_TYPE.get(ResourceLocation.tryParse(tileTag.getString("id"))))
+        if (tileTag != null && tile.getType() == BuiltInRegistries.BLOCK_ENTITY_TYPE.get(Identifier.tryParse(tileTag.getString("id"))))
             tile.loadWithComponents(tileTag, level.registryAccess());
         return tile;
     }
@@ -233,7 +233,7 @@ public class QuarkCompatImpl {
 
     public static ItemStack makeAdventurerQuill(ServerLevel serverLevel, @Nullable TagKey<Structure> destination,
                                                 int radius, boolean skipKnown, int zoom,
-                                                ResourceLocation destinationType, @Nullable String name, int color) {
+                                                Identifier destinationType, @Nullable String name, int color) {
         HolderSet<Structure> targets = null;
         if (destination != null) {
             var v = serverLevel.registryAccess().registryOrThrow(Registries.STRUCTURE).getTag(destination);
@@ -246,7 +246,7 @@ public class QuarkCompatImpl {
 
     public static ItemStack makeAdventurerQuill(ServerLevel serverLevel, HolderSet<Structure> targets,
                                                 int radius, boolean skipKnown, int zoom,
-                                                ResourceLocation destinationType, @Nullable String name, int color) {
+                                                Identifier destinationType, @Nullable String name, int color) {
         if (CARTOGRAPHERS_QUILL == null) return ItemStack.EMPTY;
         return CartographersQuillItem.forStructure(serverLevel, targets, radius, skipKnown, zoom,
                 destinationType, name, color);

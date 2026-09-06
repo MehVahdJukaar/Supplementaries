@@ -33,7 +33,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.network.Filterable;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.FormattedCharSequence;
@@ -78,7 +78,7 @@ public class NoticeBoardBlockTileRenderer implements BlockEntityRenderer<NoticeB
             return;
         }
         if (CompatHandler.EXPOSURE) {
-            ResourceLocation text = ExposureCompatClient.getPictureTextureForRenderer(stack, tile.getPageIndex());
+            Identifier text = ExposureCompatClient.getPictureTextureForRenderer(stack, tile.getPageIndex());
             if (text != null) {
                 renderPicture(poseStack, buffer, frontLight, text);
                 return;
@@ -111,7 +111,7 @@ public class NoticeBoardBlockTileRenderer implements BlockEntityRenderer<NoticeB
         itemRenderer.render(stack, ItemDisplayContext.FIXED, true, poseStack, buffer, frontLight, overlay, model);
     }
 
-    private static void renderPicture(PoseStack poseStack, MultiBufferSource buffer, int frontLight, ResourceLocation text) {
+    private static void renderPicture(PoseStack poseStack, MultiBufferSource buffer, int frontLight, Identifier text) {
         VertexConsumer builder = buffer.getBuffer(RenderType.text(text));
         int lu = VertexUtil.lightU(frontLight);
         int lv = VertexUtil.lightV(frontLight);

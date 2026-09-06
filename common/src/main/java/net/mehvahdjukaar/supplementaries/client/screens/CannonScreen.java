@@ -18,7 +18,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerListener;
@@ -202,7 +202,7 @@ public class CannonScreen extends AbstractContainerScreen<CannonContainerMenu> i
                 int selectedH = levelH * p;
 
                 int y = this.height - selectedH;
-                ResourceLocation texture;
+                Identifier texture;
                 boolean hovered = p == hoveredLevel;
                 if (p > power) {
                     texture = hovered ? ModTextures.CANNON_EMPTY_HOVERED_SPRITE : ModTextures.CANNON_EMPTY_SPRITE;

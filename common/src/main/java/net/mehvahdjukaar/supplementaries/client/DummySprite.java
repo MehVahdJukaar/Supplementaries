@@ -5,11 +5,11 @@ import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceMetadata;
 
 public class DummySprite extends TextureAtlasSprite {
-    protected static final ResourceLocation LOCATION = Supplementaries.res("dummy");
+    protected static final Identifier LOCATION = Supplementaries.res("dummy");
     public static final DummySprite INSTANCE = new DummySprite();
 
     private DummySprite() {

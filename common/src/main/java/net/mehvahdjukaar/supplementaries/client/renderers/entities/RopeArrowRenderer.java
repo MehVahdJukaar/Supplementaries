@@ -6,7 +6,7 @@ import net.mehvahdjukaar.supplementaries.common.entities.RopeArrowEntity;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.renderer.entity.ArrowRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class RopeArrowRenderer extends ArrowRenderer<RopeArrowEntity> {
 
@@ -18,7 +18,7 @@ public class RopeArrowRenderer extends ArrowRenderer<RopeArrowEntity> {
     }
 
     @Override
-    public ResourceLocation getTextureLocation(RopeArrowEntity entity) {
+    public Identifier getTextureLocation(RopeArrowEntity entity) {
         return ModTextures.ROPE_ARROW;
     }
 

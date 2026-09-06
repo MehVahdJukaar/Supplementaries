@@ -12,7 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.HoneycombItem;
 import net.minecraft.world.item.Item;
@@ -134,7 +134,7 @@ public class SoapWashableHelper {
 
 
     private static BlockState tryParseWax(BlockState oldState) {
-        ResourceLocation r = Utils.getID(oldState.getBlock());
+        Identifier r = Utils.getID(oldState.getBlock());
         //hardcoding goes brr. This is needed, and I can't just use forge event since I only want to react to axe scrape, not stripping
         String name = r.getPath();
         String[] keywords = new String[]{"waxed_", "_waxed"};
@@ -144,7 +144,7 @@ public class SoapWashableHelper {
                 var bb = BuiltInRegistries.BLOCK.getOptional(r.withPath(newName));
                 if (bb.isEmpty()) {
                     //tries minecraft namespace
-                    bb = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(newName));
+                    bb = BuiltInRegistries.BLOCK.getOptional(Identifier.parse(newName));
                 }
                 if (bb.isPresent()) {
                     BlockState newState = bb.get().withPropertiesOf(oldState);

@@ -31,7 +31,7 @@ public class GlowRenderType extends RenderType {
 
 
 
-    static final BiFunction<ResourceLocation, CullStateShard, RenderType> OUTLINE = Util.memoize((texture, cull) ->
+    static final BiFunction<Identifier, CullStateShard, RenderType> OUTLINE = Util.memoize((texture, cull) ->
             RenderType.create("outline_depth",
                     DefaultVertexFormat.POSITION_COLOR_TEX, VertexFormat.Mode.QUADS, 256,
                     false, false,
@@ -43,11 +43,11 @@ public class GlowRenderType extends RenderType {
                             .setOutputState(OUTLINE_TARGET)
                             .createCompositeState(true)));
 
-    public static RenderType outline(ResourceLocation pLocation) {
+    public static RenderType outline(Identifier pLocation) {
         return OUTLINE.apply(pLocation, NO_CULL);
     }
 
-    public static RenderType getRenderType(ResourceLocation resourceLocation, boolean a, boolean b, boolean c) {
+    public static RenderType getRenderType(Identifier resourceLocation, boolean a, boolean b, boolean c) {
 
         return GlowRenderType.outline(resourceLocation);
     }*/

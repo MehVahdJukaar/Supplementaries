@@ -12,7 +12,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.npc.VillagerData;
 import net.minecraft.world.entity.player.Inventory;
@@ -25,7 +25,7 @@ import java.util.Iterator;
 
 public class RedMerchantScreen extends AbstractContainerScreen<RedMerchantMenu> {
 
-    private static final ResourceLocation TEXTURE = ModTextures.RED_MERCHANT_GUI_TEXTURE;
+    private static final Identifier TEXTURE = ModTextures.RED_MERCHANT_GUI_TEXTURE;
     private static final MutableComponent TRADE_OFFER = Component.translatable("gui.supplementaries.orange_trader.trade");
     private static final MutableComponent I_RECEIVE = Component.translatable("gui.supplementaries.orange_trader.get");
     private static final MutableComponent YOU_RECEIVE = Component.translatable("gui.supplementaries.orange_trader.receive");

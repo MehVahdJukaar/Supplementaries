@@ -5,7 +5,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.PageButton;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -37,8 +37,8 @@ public abstract class PageButtonMixin extends Button implements IAntiquable {
     }
 
     @ModifyArg(method = "renderWidget", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Lnet/minecraft/resources/ResourceLocation;IIII)V"))
-    ResourceLocation supp$setTatteredBookTexture(ResourceLocation res) {
+            target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Lnet/minecraft/resources/Identifier;IIII)V"))
+    Identifier supp$setTatteredBookTexture(Identifier res) {
         if (supplementaries$antiqueInk) {
             if (this.isForward) {
                 return this.isHoveredOrFocused() ? ModTextures.TATTERED_PAGE_FORWARD_HIGHLIGHTED_SPRITE : ModTextures.TATTERED_PAGE_FORWARD_SPRITE;

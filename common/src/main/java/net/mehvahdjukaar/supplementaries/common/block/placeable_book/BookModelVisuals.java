@@ -13,7 +13,7 @@ import net.mehvahdjukaar.supplementaries.client.renderers.color.ColorHelper;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.TypedDataComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
 
@@ -25,7 +25,7 @@ public record BookModelVisuals(ModelResourceLocation model, HSVColor color, floa
 
     public static final Codec<Either<Integer, DyeColor>> COLOR_CODEC = Codec.either(ColorUtils.CODEC, DyeColor.CODEC);
     public static final Codec<BookModelVisuals> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            ResourceLocation.CODEC.xmap(RenderUtil::getStandaloneModelLocation, ModelResourceLocation::id)
+            Identifier.CODEC.xmap(RenderUtil::getStandaloneModelLocation, ModelResourceLocation::id)
                     .fieldOf("model").forGetter(BookModelVisuals::model),
             COLOR_CODEC.optionalFieldOf("color", Either.left(-1)).forGetter(b -> Either.left(b.color.asRGB().toInt())),
             Codec.FLOAT.optionalFieldOf("neighbor_hue_shift", 1f).forGetter(b -> b.hueShift),

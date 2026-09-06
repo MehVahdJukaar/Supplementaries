@@ -7,12 +7,12 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class SkullWithEyesModel extends SkullModel {
-    private final ResourceLocation eyesTexture;
+    private final Identifier eyesTexture;
 
-    public SkullWithEyesModel(ModelPart root, ResourceLocation eyesTexture) {
+    public SkullWithEyesModel(ModelPart root, Identifier eyesTexture) {
         super(root);
         this.eyesTexture = eyesTexture;
     }

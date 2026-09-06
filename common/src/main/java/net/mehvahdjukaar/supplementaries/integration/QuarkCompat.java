@@ -5,7 +5,7 @@ import net.mehvahdjukaar.supplementaries.common.items.JarItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderSet;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
@@ -111,7 +111,7 @@ public class QuarkCompat {
     @PlatformImpl
     public static ItemStack makeAdventurerQuill(ServerLevel serverLevel, @Nullable TagKey<Structure> destination,
                                                 int radius, boolean skipKnown, int zoom,
-                                                ResourceLocation destinationType, @Nullable String name, int color) {
+                                                Identifier destinationType, @Nullable String name, int color) {
         throw new AssertionError();
     }
 
@@ -119,7 +119,7 @@ public class QuarkCompat {
     @PlatformImpl
     public static ItemStack makeAdventurerQuill(ServerLevel serverLevel, HolderSet<Structure> targets,
                                                 int radius, boolean skipKnown, int zoom,
-                                                ResourceLocation destinationType, @Nullable String name, int color) {
+                                                Identifier destinationType, @Nullable String name, int color) {
         throw new AssertionError();
     }
 

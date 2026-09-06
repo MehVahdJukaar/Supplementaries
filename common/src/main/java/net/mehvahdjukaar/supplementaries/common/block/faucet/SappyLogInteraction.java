@@ -7,7 +7,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModSoftFluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,7 +29,7 @@ class SappyLogInteraction implements FaucetSource.BlState {
 
     @Override
     public void drain(Level level, BlockPos pos, Direction dir, BlockState state, int amount) {
-        Optional<Block> log = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.tryParse(Utils.getID(state.getBlock())
+        Optional<Block> log = BuiltInRegistries.BLOCK.getOptional(Identifier.tryParse(Utils.getID(state.getBlock())
                 .toString().replace("sappy", "stripped")));
         log.ifPresent(block -> level.setBlock(pos, block.withPropertiesOf(state), 3));
     }

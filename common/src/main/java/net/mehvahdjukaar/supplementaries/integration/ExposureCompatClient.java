@@ -13,7 +13,7 @@ import io.github.mortuusars.exposure.world.item.component.StackedPhotographs;
 import io.github.mortuusars.exposure.world.item.component.album.AlbumPage;
 import net.mehvahdjukaar.moonlight.api.misc.TField;
 import net.mehvahdjukaar.moonlight.api.misc.TMethod;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -26,18 +26,18 @@ public class ExposureCompatClient {
             TMethod.of(ImageRenderer.class, "getOrCreateInstance", RenderableImage.class);
     private static final TField<RenderedImageInstance, Boolean> REQUIRES_UPLOAD =
             TField.of(RenderedImageInstance.class, "requiresUpload");
-    private static final TField<RenderedImageInstance, ResourceLocation> TEXTURE_LOCATION =
+    private static final TField<RenderedImageInstance, Identifier> TEXTURE_LOCATION =
             TField.of(RenderedImageInstance.class, "textureLocation");
     private static final TMethod<RenderedImageInstance, Void> UPDATE_TEXTURE =
             TMethod.of(RenderedImageInstance.class, "updateTexture");
 
-    private static ResourceLocation getFrameTexture(ItemStack stack, Frame frame) {
+    private static Identifier getFrameTexture(ItemStack stack, Frame frame) {
         PhotographStyle style = PhotographStyle.of(stack);
         RenderableImage image = style.process(ExposureClient.renderedExposures().getOrCreate(frame));
 
         ImageRenderer imageRenderer = ExposureClient.imageRenderer();
         RenderedImageInstance texture = GET_OR_CREATE_INSTANCE.invoke(imageRenderer, image);
-        ResourceLocation textureLocation = TEXTURE_LOCATION.get(texture);
+        Identifier textureLocation = TEXTURE_LOCATION.get(texture);
 
         //same that happens when it renders
         if (REQUIRES_UPLOAD.get(texture)) {
@@ -48,7 +48,7 @@ public class ExposureCompatClient {
         return textureLocation;
     }
 
-    public static ResourceLocation getPictureTextureForRenderer(ItemStack stack, int page) {
+    public static Identifier getPictureTextureForRenderer(ItemStack stack, int page) {
 
 
         Item item = stack.getItem();

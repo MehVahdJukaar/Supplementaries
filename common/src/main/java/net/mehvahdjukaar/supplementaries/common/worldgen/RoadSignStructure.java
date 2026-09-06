@@ -14,7 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
@@ -40,7 +40,7 @@ public class RoadSignStructure extends Structure {
     public static final MapCodec<RoadSignStructure> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(RoadSignStructure.settingsCodec(instance),
                     StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(structure -> structure.startPool),
-                    ResourceLocation.CODEC.optionalFieldOf("start_jigsaw_name").forGetter(structure -> structure.startJigsawName),
+                    Identifier.CODEC.optionalFieldOf("start_jigsaw_name").forGetter(structure -> structure.startJigsawName),
                     Codec.INT.fieldOf("min_y").forGetter(structure -> structure.minY),
                     Codec.INT.fieldOf("max_y").forGetter(structure -> structure.maxY),
                     DimensionPadding.CODEC.optionalFieldOf("dimension_padding", JigsawStructure.DEFAULT_DIMENSION_PADDING).forGetter(structure -> structure.dimensionPadding),
@@ -48,7 +48,7 @@ public class RoadSignStructure extends Structure {
             ).apply(instance, RoadSignStructure::new));
     private static final Set<Holder<Biome>> VALID_BIOMES = new WeakHashSet<>();
     private final Holder<StructureTemplatePool> startPool;
-    private final Optional<ResourceLocation> startJigsawName;
+    private final Optional<Identifier> startJigsawName;
     private final int minY;
     private final int maxY;
     private final DimensionPadding dimensionPadding;
@@ -56,7 +56,7 @@ public class RoadSignStructure extends Structure {
 
     public RoadSignStructure(Structure.StructureSettings config,
                              Holder<StructureTemplatePool> startPool,
-                             Optional<ResourceLocation> startJigsawName,
+                             Optional<Identifier> startJigsawName,
                              int minY, int maxY, DimensionPadding dimensionPadding,
                              LiquidSettings liquidSettings) {
         super(config);

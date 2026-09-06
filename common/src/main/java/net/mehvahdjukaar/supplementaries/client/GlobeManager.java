@@ -14,7 +14,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
@@ -26,11 +26,11 @@ import static net.mehvahdjukaar.supplementaries.reg.ModTextures.*;
 
 public class GlobeManager {
 
-    public static final List<ResourceLocation> TEXTURES = new ArrayList<>();
+    public static final List<Identifier> TEXTURES = new ArrayList<>();
     private static final Map<String, TextureInstance> TEXTURE_CACHE = Maps.newHashMap();
     private static final Map<String, TextureInstance> SEED_TEXTURE_CACHE = Maps.newHashMap();
-    private static final ResourceLocation OVERWORLD_PALETTE = ResourceLocation.withDefaultNamespace("overworld");
-    private static final HashMap<ResourceLocation, IntList> DIMENSION_COLORS = new HashMap<>();
+    private static final Identifier OVERWORLD_PALETTE = Identifier.withDefaultNamespace("overworld");
+    private static final HashMap<Identifier, IntList> DIMENSION_COLORS = new HashMap<>();
     private static final IntList SEPIA_COLORS = new IntArrayList();
     private static final Map<String, GlobeRenderData> NAME_CACHE = new HashMap<>();
     private static final Map<String, Float> MODEL_ID_MAP = new HashMap<>();
@@ -103,7 +103,7 @@ public class GlobeManager {
                 SEPIA_COLORS.clear();
                 SEPIA_COLORS.addAll(l);
             } else {
-                DIMENSION_COLORS.put(ResourceLocation.tryParse(name.replace(".", ":")), new IntArrayList(l));
+                DIMENSION_COLORS.put(Identifier.tryParse(name.replace(".", ":")), new IntArrayList(l));
             }
         }
         if (DIMENSION_COLORS.isEmpty()) {
@@ -143,17 +143,17 @@ public class GlobeManager {
             NAME_CACHE.put(g.getKey(), SimpleData.of(model, path));
         }
         TEXTURES.clear();
-        Set<ResourceLocation> allTextures = new HashSet<>();
+        Set<Identifier> allTextures = new HashSet<>();
         NAME_CACHE.values().forEach(o -> {
             if (o == DEFAULT_DATA || o == SpecialGlobe.ROUND) return; //skip default data
-            ResourceLocation t1 = o.getTexture(false);
+            Identifier t1 = o.getTexture(false);
             allTextures.add(t1);
-            ResourceLocation t2 = o.getTexture(true);
+            Identifier t2 = o.getTexture(true);
             if (t1 != t2) allTextures.add(t2);
         });
         TEXTURES.addAll(allTextures);
         //DISABLED for now. requires too much maintenance
-        //  TEXTURES.sort(Comparator.comparing(ResourceLocation::toString));
+        //  TEXTURES.sort(Comparator.comparing(Identifier::toString));
         // NAME_CACHE.forEach((key, value) -> MODEL_ID_MAP.put(key, (float) TEXTURES.indexOf(value.texture)));
     }
 
@@ -175,14 +175,14 @@ public class GlobeManager {
 
         private final String[] keyWords;
         private final Component transKeyWord;
-        private final ResourceLocation texture;
-        private final ResourceLocation textureSepia;
+        private final Identifier texture;
+        private final Identifier textureSepia;
         private final Model model;
-        SpecialGlobe(Component tr, ResourceLocation texture, ResourceLocation textureSepia, String... key) {
+        SpecialGlobe(Component tr, Identifier texture, Identifier textureSepia, String... key) {
             this(tr, texture, textureSepia, Model.GLOBE, key);
         }
-        SpecialGlobe(Component tr, ResourceLocation texture,
-                     ResourceLocation textureSepia, Model model, String... keywords) {
+        SpecialGlobe(Component tr, Identifier texture,
+                     Identifier textureSepia, Model model, String... keywords) {
             this.keyWords = keywords;
             this.transKeyWord = tr;
             this.texture = texture;
@@ -190,7 +190,7 @@ public class GlobeManager {
             this.model = model;
         }
 
-        public @NotNull ResourceLocation getTexture(boolean sepia) {
+        public @NotNull Identifier getTexture(boolean sepia) {
             if (this == ROUND) {
                 return DEFAULT_DATA.getTexture(sepia);
             }
@@ -208,9 +208,9 @@ public class GlobeManager {
     }
 
     private static class TextureInstance implements AutoCloseable {
-        private final ResourceLocation textureLocation;
+        private final Identifier textureLocation;
         private final DynamicTexture texture;
-        private final ResourceLocation dimensionId;
+        private final Identifier dimensionId;
         private final boolean sepiaColored;
 
         private TextureInstance(Level world, boolean sepia) {
@@ -218,7 +218,7 @@ public class GlobeManager {
                     "globe/" + world.dimension().location().toString().replace(":", "_"));
         }
 
-        private TextureInstance(ResourceLocation palette, @Nullable GlobeData data, boolean sepia, String name) {
+        private TextureInstance(Identifier palette, @Nullable GlobeData data, boolean sepia, String name) {
             this.sepiaColored = sepia;
             this.dimensionId = palette;
             RenderUtil.setDynamicTexturesToUseMipmap(true);
@@ -228,9 +228,9 @@ public class GlobeManager {
             this.textureLocation = Minecraft.getInstance().getTextureManager().register(name, this.texture);
         }
 
-        private static int getRGBA(byte b, ResourceLocation dimension, boolean sepia) {
+        private static int getRGBA(byte b, Identifier dimension, boolean sepia) {
             if (sepia) return SEPIA_COLORS.getInt(b);
-            IntList l = DIMENSION_COLORS.getOrDefault(dimension, DIMENSION_COLORS.get(ResourceLocation.withDefaultNamespace("overworld")));
+            IntList l = DIMENSION_COLORS.getOrDefault(dimension, DIMENSION_COLORS.get(Identifier.withDefaultNamespace("overworld")));
             if (l != null) {
                 return l.getInt(b);
             }
@@ -273,16 +273,16 @@ public class GlobeManager {
         }
 
         @Override
-        public @NotNull ResourceLocation getTexture(boolean sepia) {
+        public @NotNull Identifier getTexture(boolean sepia) {
             String id = (sepia ? "sepia_" : "") + Long.toHexString(this.seed);
             return SEED_TEXTURE_CACHE.computeIfAbsent(id, i -> new TextureInstance(OVERWORLD_PALETTE,
                     GlobeData.createFromSeed(this.seed), sepia, "globe/seed_" + i)).textureLocation;
         }
     }
 
-    private record SimpleData(Model model, @NotNull ResourceLocation texture) implements GlobeRenderData {
+    private record SimpleData(Model model, @NotNull Identifier texture) implements GlobeRenderData {
 
-        public static SimpleData of(Model model, @NotNull ResourceLocation texture) {
+        public static SimpleData of(Model model, @NotNull Identifier texture) {
             return new SimpleData(model, texture);
         }
 
@@ -292,7 +292,7 @@ public class GlobeManager {
         }
 
         @Override
-        public @NotNull ResourceLocation getTexture(boolean sepia) {
+        public @NotNull Identifier getTexture(boolean sepia) {
             return texture;
         }
     }
@@ -305,7 +305,7 @@ public class GlobeManager {
         }
 
         @Override
-        public @NotNull ResourceLocation getTexture(boolean sepia) {
+        public @NotNull Identifier getTexture(boolean sepia) {
             if (!ClientConfigs.Blocks.GLOBE_RANDOM.get()) {
                 return SpecialGlobe.EARTH.getTexture(sepia);
             }

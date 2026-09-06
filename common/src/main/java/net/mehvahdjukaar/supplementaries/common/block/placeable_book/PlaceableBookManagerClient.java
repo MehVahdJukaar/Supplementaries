@@ -9,7 +9,7 @@ import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.misc.MapRegistry;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
@@ -22,7 +22,7 @@ public class PlaceableBookManagerClient extends SimpleJsonResourceReloadListener
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     public static final PlaceableBookManagerClient INSTANCE = new PlaceableBookManagerClient();
     private static final MapRegistry<List<BookModelVisuals.VariantModelList>> bookVisuals = new MapRegistry<>("placeable_books_visuals");
-    private static final ResourceLocation FALLBACK_VISUALS = Supplementaries.res("normal_book");
+    private static final Identifier FALLBACK_VISUALS = Supplementaries.res("normal_book");
     private static final BookModelVisuals missingModel = new BookModelVisuals(
             RenderUtil.getStandaloneModelLocation(Supplementaries.res("special_models/block/books/book_brown")),
             -1, 0, false);
@@ -32,7 +32,7 @@ public class PlaceableBookManagerClient extends SimpleJsonResourceReloadListener
     }
 
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> js, ResourceManager resourceManager, ProfilerFiller profiler) {
+    protected void apply(Map<Identifier, JsonElement> js, ResourceManager resourceManager, ProfilerFiller profiler) {
         bookVisuals.clear();
         DynamicOps<JsonElement> ops = JsonOps.INSTANCE;
         for (var entry : js.entrySet()) {

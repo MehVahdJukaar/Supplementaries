@@ -3,7 +3,7 @@ package net.mehvahdjukaar.supplementaries.reg;
 import net.mehvahdjukaar.moonlight.api.block.ILightable;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
@@ -136,7 +136,7 @@ public class ModTags {
     public static final TagKey<Biome> HAS_BASALT_ASH = biomeTag("has_basalt_ash");
 
     private static TagKey<Structure> MCstructureTag(String name) {
-        return TagKey.create(Registries.STRUCTURE, ResourceLocation.withDefaultNamespace(name));
+        return TagKey.create(Registries.STRUCTURE, Identifier.withDefaultNamespace(name));
     }
 
     private static TagKey<Structure> structureTag(String name) {
@@ -152,7 +152,7 @@ public class ModTags {
     }
 
     private static TagKey<Item> cItemTag(String name) {
-        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", name));
+        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", name));
     }
 
     private static TagKey<Block> blockTag(String name) {
@@ -160,11 +160,11 @@ public class ModTags {
     }
 
     private static TagKey<Block> cBlockTag(String name) {
-        return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", name));
+        return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", name));
     }
 
     private static TagKey<EntityType<?>> cEntityTag(String name) {
-        return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("c", name));
+        return TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("c", name));
     }
 
     private static TagKey<EntityType<?>> entityTag(String name) {

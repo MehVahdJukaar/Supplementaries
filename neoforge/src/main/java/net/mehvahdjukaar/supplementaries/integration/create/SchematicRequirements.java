@@ -7,7 +7,7 @@ import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -30,7 +30,7 @@ public class SchematicRequirements {
         while (holders.hasNext()) {
             Holder<Block> holder = holders.next();
             Block block = holder.value();
-            ResourceLocation key = holder.unwrapKey().orElseThrow().location();
+            Identifier key = holder.unwrapKey().orElseThrow().location();
             if (!key.getNamespace().equals(Supplementaries.MOD_ID)) continue;
             //create defaultOf already returns the right thing when the block has an item form
             if (block.asItem() != Items.AIR) continue;

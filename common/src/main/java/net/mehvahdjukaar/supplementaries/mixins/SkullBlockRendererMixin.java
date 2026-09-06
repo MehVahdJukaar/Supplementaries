@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.SkullBlock;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -33,7 +33,7 @@ public class SkullBlockRendererMixin {
 
     @ModifyReturnValue(method = "getRenderType", at = @At("RETURN"))
     private static RenderType supplementaries$modifyDragonHeadRenderType(RenderType original,
-                                                                         @Local ResourceLocation texture,
+                                                                         @Local Identifier texture,
                                                                          @Local(argsOnly = true) SkullBlock.Type type) {
         if (type == SpiderSkullBlock.TYPE || type == EndermanSkullBlock.TYPE) {
             return RenderType.entityCutoutNoCull(texture);

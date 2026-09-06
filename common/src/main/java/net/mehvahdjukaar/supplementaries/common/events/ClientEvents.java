@@ -34,7 +34,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
@@ -118,7 +118,7 @@ public class ClientEvents {
         return false;
     }
 
-    public static RenderableDynamicTexture requestFlatItemTexture(ResourceLocation id, Item item, int size, @Nullable Consumer<NativeImage> postProcessing, boolean updateEachFrame) {
+    public static RenderableDynamicTexture requestFlatItemTexture(Identifier id, Item item, int size, @Nullable Consumer<NativeImage> postProcessing, boolean updateEachFrame) {
         return DynamicTextureRenderer.requestTexture(id, size, (t) -> {
             DynamicTextureRenderer.drawAsInGUI(t, (g) -> {
                 g.pose().translate(8, 8, 0);

@@ -8,7 +8,7 @@ import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.mehvahdjukaar.supplementaries.integration.QuarkCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -56,7 +56,7 @@ public class BucketHelper {
                 mobId = itemName.replace("bucket_", "");
             }
             if (mobId != null) {
-                ResourceLocation res = ResourceLocation.parse(mobId);
+                Identifier res = Identifier.parse(mobId);
                 var opt = BuiltInRegistries.ENTITY_TYPE.getOptional(res);
                 if (opt.isPresent()) {
                     EntityType<?> en = opt.get();

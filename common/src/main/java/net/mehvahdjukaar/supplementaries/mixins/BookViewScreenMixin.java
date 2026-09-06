@@ -4,7 +4,7 @@ import net.mehvahdjukaar.supplementaries.common.block.IAntiquable;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
 import net.minecraft.client.gui.screens.inventory.PageButton;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -24,8 +24,8 @@ public abstract class BookViewScreenMixin {
     protected abstract void init();
 
     @ModifyArg(method = "renderBackground", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Lnet/minecraft/resources/ResourceLocation;IIIIII)V"))
-    public ResourceLocation supp$setTatteredBookTexture(ResourceLocation resourceLocation) {
+            target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Lnet/minecraft/resources/Identifier;IIIIII)V"))
+    public Identifier supp$setTatteredBookTexture(Identifier resourceLocation) {
         IAntiquable antiquable = ((IAntiquable) (Object) this.bookAccess);
         if (antiquable.supplementaries$isAntique()) {
             ((IAntiquable) this.forwardButton).supplementaries$setAntique(true);

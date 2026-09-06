@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.supplementaries.integration;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
@@ -21,9 +21,9 @@ public class CaveEnhancementsCompat {
 //        SpectacleCandleBlockEntity.tick(level, pos, state);
 //    }
 
-    public static void registerCandle(ResourceLocation id, Function<BlockState, List<Vec3>> offsets) {
+    public static void registerCandle(Identifier id, Function<BlockState, List<Vec3>> offsets) {
 //        var name = id.getPath() + "_spectacle";
-//        ResourceLocation res = id.withPath(name);
+//        Identifier res = id.withPath(name);
 //        var b = RegHelper.registerBlockWithItem(res, () -> new SpectacleCandleHolder(null,
 //                BlockBehaviour.Properties.ofFullCopy(ModRegistry.SCONCE.get()), () -> ParticleTypes.SMALL_FLAME,
 //                offsets));

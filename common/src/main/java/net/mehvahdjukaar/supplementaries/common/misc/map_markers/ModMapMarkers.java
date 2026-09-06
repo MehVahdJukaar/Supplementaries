@@ -16,7 +16,7 @@ import net.mehvahdjukaar.supplementaries.integration.WaystonesCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.Nameable;
 import net.minecraft.world.entity.player.Player;
@@ -47,13 +47,13 @@ public class ModMapMarkers {
     public static final HolderRef<MLMapDecorationType<?, ?>> DEATH_MARKER =
             HolderRef.of(Supplementaries.res("death_marker"), MapDataRegistry.MAP_DECORATION_REGISTRY_KEY);
 
-    public static final ResourceLocation WAY_SIGN_FACTORY_ID = Supplementaries.res("way_sign");
-    public static final ResourceLocation SIGN_FACTORY_ID = Supplementaries.res("sign");
-    public static final ResourceLocation HANGING_SIGN_FACTORY_ID = Supplementaries.res("hanging_sign");
-    public static final ResourceLocation WAYSTONE_FACTORY_ID = Supplementaries.res("waystone");
-    public static final ResourceLocation BANNER_FACTORY_ID = Supplementaries.res("banner");
-    public static final ResourceLocation BED_FACTORY_ID = Supplementaries.res("bed");
-    public static final ResourceLocation FLAG_FACTORY_ID = Supplementaries.res("flag");
+    public static final Identifier WAY_SIGN_FACTORY_ID = Supplementaries.res("way_sign");
+    public static final Identifier SIGN_FACTORY_ID = Supplementaries.res("sign");
+    public static final Identifier HANGING_SIGN_FACTORY_ID = Supplementaries.res("hanging_sign");
+    public static final Identifier WAYSTONE_FACTORY_ID = Supplementaries.res("waystone");
+    public static final Identifier BANNER_FACTORY_ID = Supplementaries.res("banner");
+    public static final Identifier BED_FACTORY_ID = Supplementaries.res("bed");
+    public static final Identifier FLAG_FACTORY_ID = Supplementaries.res("flag");
 
     public static void init() {
         MapDataRegistry.registerSpecialMapDecorationTypeFactory(WAY_SIGN_FACTORY_ID, () ->

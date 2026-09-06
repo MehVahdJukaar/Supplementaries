@@ -80,7 +80,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
@@ -98,12 +98,12 @@ import java.util.stream.Collectors;
 public class ClientRegistry {
 
     // post shaders
-    public static final ResourceLocation RAGE_SHADER = Supplementaries.res("shaders/post/rage.json");
-    public static final ResourceLocation BARBARIC_RAGE_SHADER = Supplementaries.res("shaders/post/barbaric_rage.json");
-    public static final ResourceLocation FLARE_SHADER = Supplementaries.res("shaders/post/flare.json");
-    public static final ResourceLocation GLITTER_SHADER = Supplementaries.res("shaders/post/glitter.json");
-    public static final ResourceLocation BLACK_AND_WHITE_SHADER = Supplementaries.res("shaders/post/black_and_white.json");
-    public static final ResourceLocation DESATURATE_SHADER = Supplementaries.res("shaders/post/desaturate.json");
+    public static final Identifier RAGE_SHADER = Supplementaries.res("shaders/post/rage.json");
+    public static final Identifier BARBARIC_RAGE_SHADER = Supplementaries.res("shaders/post/barbaric_rage.json");
+    public static final Identifier FLARE_SHADER = Supplementaries.res("shaders/post/flare.json");
+    public static final Identifier GLITTER_SHADER = Supplementaries.res("shaders/post/glitter.json");
+    public static final Identifier BLACK_AND_WHITE_SHADER = Supplementaries.res("shaders/post/black_and_white.json");
+    public static final Identifier DESATURATE_SHADER = Supplementaries.res("shaders/post/desaturate.json");
     // core shaders
     public static final CoreShaderContainer ENTITY_OFFSET_SHADER = new CoreShaderContainer(GameRenderer::getRendertypeEntityCutoutShader);
     public static final CoreShaderContainer NOISE_SHADER = new CoreShaderContainer(GameRenderer::getRendertypeEntitySolidShader);
@@ -300,7 +300,7 @@ public class ClientRegistry {
         ItemProperties.register(ModRegistry.GLOBE_ITEM.get(), Supplementaries.res("type"),
                 new GlobeProperty());
 
-        //ItemModelsProperties.register(ModRegistry.SPEEDOMETER_ITEM.get(), new ResourceLocation("speed"),
+        //ItemModelsProperties.register(ModRegistry.SPEEDOMETER_ITEM.get(), new Identifier("speed"),
         //       new SpeedometerItem.SpeedometerItemProperty());
     }
 

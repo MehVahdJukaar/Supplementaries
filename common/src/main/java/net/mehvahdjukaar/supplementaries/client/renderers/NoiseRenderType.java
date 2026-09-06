@@ -6,13 +6,13 @@ import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
 import net.minecraft.Util;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.function.Function;
 
 public abstract class NoiseRenderType extends RenderType {
 
-    public static final Function<ResourceLocation, RenderType> RENDER_TYPE = Util.memoize((resourceLocation) -> {
+    public static final Function<Identifier, RenderType> RENDER_TYPE = Util.memoize((resourceLocation) -> {
         CompositeState compositeState = RenderType.CompositeState.builder()
                 .setShaderState(new ShaderStateShard(ClientRegistry.NOISE_SHADER))
                 .setTextureState(new RenderStateShard.TextureStateShard(resourceLocation, false, false))

@@ -1,11 +1,11 @@
 package net.mehvahdjukaar.supplementaries.integration;
 
 import net.mehvahdjukaar.supplementaries.Supplementaries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 
 public class SoulFiredCompat {
-    public static final ResourceLocation LUMISENE_FIRE_TYPE = Supplementaries.res("lumisene");
+    public static final Identifier LUMISENE_FIRE_TYPE = Supplementaries.res("lumisene");
 
     public static void setup() {
 /*

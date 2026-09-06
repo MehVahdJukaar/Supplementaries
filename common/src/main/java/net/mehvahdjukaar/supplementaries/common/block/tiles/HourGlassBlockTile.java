@@ -9,7 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -26,7 +26,7 @@ public class HourGlassBlockTile extends ItemDisplayTile {
     private float prevProgress = 0;
     private int power = 0;
     //client
-    private ResourceLocation cachedTexture = null;
+    private Identifier cachedTexture = null;
 
     public HourGlassBlockTile(BlockPos pos, BlockState state) {
         super(ModRegistry.HOURGLASS_TILE.get(), pos, state);
@@ -94,7 +94,7 @@ public class HourGlassBlockTile extends ItemDisplayTile {
         return Mth.lerp(partialTicks, this.prevProgress, this.progress);
     }
 
-    public ResourceLocation getTexture() {
+    public Identifier getTexture() {
         if (this.cachedTexture == null) {
             this.cachedTexture = this.getSandData().computeTexture(this.getDisplayedItem(), this.level);
         }

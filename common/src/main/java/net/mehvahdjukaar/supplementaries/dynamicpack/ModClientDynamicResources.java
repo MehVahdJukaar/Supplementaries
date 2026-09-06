@@ -31,7 +31,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.client.renderer.block.model.ItemOverride;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.alchemy.Potion;
@@ -90,7 +90,7 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
     private static void generateTagTranslations() {
         JsonObject jo = new JsonObject();
         for (var e : ModServerDynamicResources.TAG_TRANSLATION_HACK.entrySet()) {
-            ResourceLocation id = e.getKey();
+            Identifier id = e.getKey();
             if (id.getNamespace().equals("supplementaries")) {
                 String path = id.getPath();
                 path = path.replace("tags/", "").replace(".json", "");
@@ -107,8 +107,8 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
     @Nullable
     private static TextureImage recolorFromVanilla(ResourceManager manager,
                                                    TextureImage vanillaTexture,
-                                                   ResourceLocation vanillaMask,
-                                                   ResourceLocation templateTexture) {
+                                                   Identifier vanillaMask,
+                                                   Identifier templateTexture) {
         try (TextureImage scribbleMask = TextureImage.open(manager, vanillaMask);
              TextureImage template = TextureImage.open(manager, templateTexture)) {
             Respriter respriter = Respriter.of(template);
@@ -191,11 +191,11 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
                 .to(6, 2, 12, 12)
                 .bilinearScaling()
                 .build();
-        for (ResourceLocation id : textures.keySet()) {
+        for (Identifier id : textures.keySet()) {
             String namespace = id.getNamespace();
             if (namespace.equals("minecraft")) continue;
             String name = id.getPath().replace("textures/entity/banner/", "");
-            ResourceLocation newPath = Supplementaries.res("entity/banner/flags/"
+            Identifier newPath = Supplementaries.res("entity/banner/flags/"
                     + id.getNamespace() + "/" + name.substring(0, name.length() - 4));
             sink.addTextureUnlessPresent(manager, newPath, () -> {
                 try (TextureImage oldText = TextureImage.open(manager, id.withPath(p -> p.replace("textures/", "")))) {
@@ -239,7 +239,7 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
 
             ModRegistry.WAY_SIGN_ITEMS.forEach((wood, sign) -> {
                 if (wood == VanillaWoodTypes.OAK) return;
-                ResourceLocation textureRes = Supplementaries.res("item/way_signs/" + Utils.getID(sign).getPath());
+                Identifier textureRes = Supplementaries.res("item/way_signs/" + Utils.getID(sign).getPath());
                 sink.addTextureUnlessPresent(manager, textureRes, () ->
                         createWaySignItemTexture(manager, wood, respriter));
             });
@@ -273,12 +273,12 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
 
     private void addTatteredBook(ResourceManager manager, ResourceSink sink) {
         if (CommonConfigs.Tools.ANTIQUE_INK_ENABLED.get()) {
-            sink.appendModelOverride(manager, ResourceLocation.withDefaultNamespace("written_book"), e -> {
-                e.add(new ItemOverride(ResourceLocation.withDefaultNamespace("item/written_book_tattered"),
+            sink.appendModelOverride(manager, Identifier.withDefaultNamespace("written_book"), e -> {
+                e.add(new ItemOverride(Identifier.withDefaultNamespace("item/written_book_tattered"),
                         List.of(new ItemOverride.Predicate(Supplementaries.res("antique_ink"), 1))));
             });
-            sink.appendModelOverride(manager, ResourceLocation.withDefaultNamespace("filled_map"), e -> {
-                e.add(new ItemOverride(ResourceLocation.withDefaultNamespace("item/antique_map"),
+            sink.appendModelOverride(manager, Identifier.withDefaultNamespace("filled_map"), e -> {
+                e.add(new ItemOverride(Identifier.withDefaultNamespace("item/antique_map"),
                         List.of(new ItemOverride.Predicate(Supplementaries.res("antique_ink"), 1))));
             });
         }
@@ -286,9 +286,9 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
 
     private void addRopeArrowModel(ResourceManager manager, ResourceSink sink) {
         if (CommonConfigs.Tools.ROPE_ARROW_ENABLED.get()) {
-            sink.appendModelOverride(manager, ResourceLocation.withDefaultNamespace("crossbow"), e -> {
-                e.add(new ItemOverride(ResourceLocation.withDefaultNamespace("item/crossbow_rope_arrow"),
-                        List.of(new ItemOverride.Predicate(ResourceLocation.withDefaultNamespace("charged"), 1f),
+            sink.appendModelOverride(manager, Identifier.withDefaultNamespace("crossbow"), e -> {
+                e.add(new ItemOverride(Identifier.withDefaultNamespace("item/crossbow_rope_arrow"),
+                        List.of(new ItemOverride.Predicate(Identifier.withDefaultNamespace("charged"), 1f),
                                 new ItemOverride.Predicate(Supplementaries.res("rope_arrow"), 1f))));
             });
         }
@@ -296,16 +296,16 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
 
     private void addHeads(ResourceManager manager, ResourceSink sink) {
         if (CommonConfigs.Redstone.ENDERMAN_HEAD_ENABLED.get() && ClientConfigs.Tweaks.HEAD_VANILLA.get()) {
-            try (TextureImage text = TextureImage.open(manager, ResourceLocation.withDefaultNamespace("entity/enderman/enderman"));
-                 TextureImage eyeText = TextureImage.open(manager, ResourceLocation.withDefaultNamespace("entity/enderman/enderman_eyes"))) {
+            try (TextureImage text = TextureImage.open(manager, Identifier.withDefaultNamespace("entity/enderman/enderman"));
+                 TextureImage eyeText = TextureImage.open(manager, Identifier.withDefaultNamespace("entity/enderman/enderman_eyes"))) {
                 sink.addTexture(Supplementaries.res("entity/enderman_head"), text);
                 sink.addTexture(Supplementaries.res("entity/enderman_head_eyes"), eyeText);
             } catch (Exception ignored) {
             }
         }
         if (CommonConfigs.Building.SPIDER_HEAD_ENABLED.get() && ClientConfigs.Tweaks.HEAD_VANILLA.get()) {
-            try (TextureImage text = TextureImage.open(manager, ResourceLocation.withDefaultNamespace("entity/spider/spider"));
-                 TextureImage eyeText = TextureImage.open(manager, ResourceLocation.withDefaultNamespace("entity/spider_eyes"))) {
+            try (TextureImage text = TextureImage.open(manager, Identifier.withDefaultNamespace("entity/spider/spider"));
+                 TextureImage eyeText = TextureImage.open(manager, Identifier.withDefaultNamespace("entity/spider_eyes"))) {
                 sink.addTexture(Supplementaries.res("entity/spider_head"), text);
                 sink.addTexture(Supplementaries.res("entity/spider_head_eyes"), eyeText);
             } catch (Exception ignored) {
@@ -327,8 +327,8 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
         });
 
         //entity textures
-        try (TextureImage template = TextureImage.open(manager, ResourceLocation.withDefaultNamespace("entity/boat/oak"));
-             TextureImage bambooTemplate = TextureImage.open(manager, ResourceLocation.withDefaultNamespace("entity/boat/bamboo"))) {
+        try (TextureImage template = TextureImage.open(manager, Identifier.withDefaultNamespace("entity/boat/oak"));
+             TextureImage bambooTemplate = TextureImage.open(manager, Identifier.withDefaultNamespace("entity/boat/bamboo"))) {
 
             Respriter respriter = Respriter.of(template);
             Respriter respriter2 = Respriter.of(bambooTemplate);
@@ -336,7 +336,7 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
             //unfortunately theres no programmatic way to get all boat textures of a given boat. also because entities might be for multiple wod types. we can only generate them from scratc
             ModRegistry.CANNON_BOAT_ITEMS.forEach((wood, sled) -> {
                 if (wood == VanillaWoodTypes.OAK) return;
-                ResourceLocation textureRes = Supplementaries.res("entity/cannon_boat/" + wood.getTexturePath());
+                Identifier textureRes = Supplementaries.res("entity/cannon_boat/" + wood.getTexturePath());
 
                 sink.addTextureUnlessPresent(manager, textureRes, () -> {
                     try (TextureImage plankTexture = TextureImage.open(manager,
@@ -366,7 +366,7 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
 
             ModRegistry.CANNON_BOAT_ITEMS.forEach((wood, boat) -> {
                 if (wood == VanillaWoodTypes.OAK) return;
-                ResourceLocation textureRes = Supplementaries.res("item/cannon_boat/" + Utils.getID(boat).getPath());
+                Identifier textureRes = Supplementaries.res("item/cannon_boat/" + Utils.getID(boat).getPath());
                 sink.addTextureUnlessPresent(manager, textureRes, () ->
                         createBoatItemTexture(manager, wood, respriter));
             });

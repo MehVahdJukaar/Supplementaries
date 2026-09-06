@@ -10,7 +10,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.IllagerRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class PlundererRenderer extends IllagerRenderer<PlundererEntity> {
 
@@ -31,7 +31,7 @@ public class PlundererRenderer extends IllagerRenderer<PlundererEntity> {
      * Returns the location of an entity's texture.
      */
     @Override
-    public ResourceLocation getTextureLocation(PlundererEntity entity) {
+    public Identifier getTextureLocation(PlundererEntity entity) {
         return ModTextures.PLUNDERER;
     }
 

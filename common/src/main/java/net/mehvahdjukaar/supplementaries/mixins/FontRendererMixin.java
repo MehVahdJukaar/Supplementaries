@@ -4,7 +4,7 @@ import net.mehvahdjukaar.supplementaries.common.block.IAntiquable;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.font.FontSet;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -23,7 +23,7 @@ public abstract class FontRendererMixin implements IAntiquable {
     private boolean supplementaries$antique = false;
     @Final
     @Shadow
-    private Function<ResourceLocation, FontSet> fonts;
+    private Function<Identifier, FontSet> fonts;
 
     @Override
     public boolean supplementaries$isAntique() {
@@ -36,7 +36,7 @@ public abstract class FontRendererMixin implements IAntiquable {
     }
 
     @Inject(method = "getFontSet", at = @At("HEAD"), cancellable = true)
-    private void supp$setAntiqueFont(ResourceLocation resourceLocation, CallbackInfoReturnable<FontSet> cir) {
+    private void supp$setAntiqueFont(Identifier resourceLocation, CallbackInfoReturnable<FontSet> cir) {
         if (supplementaries$antique) {
             cir.setReturnValue(this.fonts.apply(ModTextures.ANTIQUABLE_FONT));
         }

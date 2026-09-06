@@ -11,7 +11,7 @@ import net.minecraft.client.resources.model.Material;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BannerPatternItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
@@ -29,8 +29,8 @@ import java.util.stream.Collectors;
 import static net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS;
 
 public class ModMaterials {
-    public static final ResourceLocation SIGN_SHEET = ResourceLocation.withDefaultNamespace("textures/atlas/signs.png");
-    public static final ResourceLocation BANNER_SHEET = ResourceLocation.withDefaultNamespace("textures/atlas/banner_patterns.png");
+    public static final Identifier SIGN_SHEET = Identifier.withDefaultNamespace("textures/atlas/signs.png");
+    public static final Identifier BANNER_SHEET = Identifier.withDefaultNamespace("textures/atlas/banner_patterns.png");
 
     //materials
     public static final Material CLOCK_HAND = new Material(TextureAtlas.LOCATION_BLOCKS, ModTextures.CLOCK_HAND_TEXTURE);
@@ -58,13 +58,13 @@ public class ModMaterials {
                     .toShortLanguageKey().replace(":", "/").replace(".", "/"))
             ));
     public static final Material FLAG_BASE_MATERIAL = new Material(BANNER_SHEET, Supplementaries.res("entity/banner/flags/base"));
-    public static final Function<ResourceLocation, ModelResourceLocation> TO_STANDALONE_MODEL = Util.memoize(
+    public static final Function<Identifier, ModelResourceLocation> TO_STANDALONE_MODEL = Util.memoize(
             RenderUtil::getStandaloneModelLocation
     );
     private static final Map<BannerPatternItem, BannerPattern> ITEM_TO_PATTERNS = new IdentityHashMap<>();
 
 
-    private static final Cache<ResourceLocation, Material> CACHED_MATERIALS = CacheBuilder.newBuilder()
+    private static final Cache<Identifier, Material> CACHED_MATERIALS = CacheBuilder.newBuilder()
             .expireAfterAccess(2, TimeUnit.MINUTES)
             .build();
 
@@ -82,7 +82,7 @@ public class ModMaterials {
     }
 
     //cached materials
-    public static Material get(ResourceLocation bockTexture) {
+    public static Material get(Identifier bockTexture) {
         try {
             return CACHED_MATERIALS.get(bockTexture, () -> new Material(TextureAtlas.LOCATION_BLOCKS, bockTexture));
         } catch (ExecutionException e) {

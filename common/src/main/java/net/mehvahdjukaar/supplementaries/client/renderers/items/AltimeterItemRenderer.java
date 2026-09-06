@@ -24,7 +24,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -46,7 +46,7 @@ public class AltimeterItemRenderer extends ItemStackRenderer {
 
     public static Map<ResourceKey<Level>, Pair<TextureAtlasSprite, Int2ObjectMap<BakedModel>>> getModelCache() {
         if (MODEL_CACHE.isEmpty()) {
-            List<ResourceLocation> resourceLocations = new ArrayList<>(ClientConfigs.Items.DEPTH_METER_DIMENSIONS.get());
+            List<Identifier> resourceLocations = new ArrayList<>(ClientConfigs.Items.DEPTH_METER_DIMENSIONS.get());
             resourceLocations.add(Level.OVERWORLD.location());
             for (var d : resourceLocations) {
                 ResourceKey<Level> res = ResourceKey.create(Registries.DIMENSION, d);

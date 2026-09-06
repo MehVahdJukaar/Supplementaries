@@ -10,7 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -143,7 +143,7 @@ public class EndermanSkullBlockTile extends SkullBlockEntity {
     }
 
     @Nullable
-    public ResourceLocation getNoteBlockSound() {
+    public Identifier getNoteBlockSound() {
         return ModSounds.IMITATE_ENDERMAN.getId();
     }
 }

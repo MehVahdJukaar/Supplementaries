@@ -4,7 +4,7 @@ import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.AbstractPresentBlockTile;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.SafeBlockTile;
 import net.mehvahdjukaar.supplementaries.common.entities.HatStandEntity;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
@@ -35,11 +35,11 @@ public class JadeCompat implements IWailaPlugin {
         registration.registerEntityComponent(new HatStandProvider(Supplementaries.res("hat_stand")), HatStandEntity.class);
     }
 
-    public record HideItemsProvider<T extends BaseContainerBlockEntity>(ResourceLocation id) implements
+    public record HideItemsProvider<T extends BaseContainerBlockEntity>(Identifier id) implements
             IServerExtensionProvider<ItemStack>, IClientExtensionProvider<ItemStack, ItemView> {
 
         @Override
-        public ResourceLocation getUid() {
+        public Identifier getUid() {
             return id;
         }
 
@@ -64,10 +64,10 @@ public class JadeCompat implements IWailaPlugin {
 
     }
 
-    public record HatStandProvider(ResourceLocation id) implements IEntityComponentProvider {
+    public record HatStandProvider(Identifier id) implements IEntityComponentProvider {
 
         @Override
-        public ResourceLocation getUid() {
+        public Identifier getUid() {
             return id;
         }
 

@@ -17,7 +17,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
@@ -57,7 +57,7 @@ public class CartographersQuillItem extends PathfindersQuillItem {
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> components, TooltipFlag flags) {
-        ResourceLocation structure = getTarget(stack);
+        Identifier structure = getTarget(stack);
         if (structure == null) {
             components.add(Component.translatable("message.supplementaries.cartographers_quill").withStyle(ChatFormatting.GRAY));
             return;
@@ -103,7 +103,7 @@ public class CartographersQuillItem extends PathfindersQuillItem {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (level instanceof ServerLevel serverLevel && stack.get(ModComponents.QUILL_STRUCTURE.get()) == null) {
-            ResourceLocation random = selectRandomTarget(serverLevel, ModTags.ADVENTURE_MAP_DESTINATIONS);
+            Identifier random = selectRandomTarget(serverLevel, ModTags.ADVENTURE_MAP_DESTINATIONS);
             if (random != null) stack.set(ModComponents.QUILL_STRUCTURE.get(), random);
         }
         return super.use(level, player, hand);
@@ -111,18 +111,18 @@ public class CartographersQuillItem extends PathfindersQuillItem {
 
     @Nullable
     @Override
-    public ResourceLocation getTarget(ItemStack stack) {
+    public Identifier getTarget(ItemStack stack) {
         return stack.get(ModComponents.QUILL_STRUCTURE.get());
     }
 
     @Nullable
-    private static Holder<Structure> getStructureHolder(ServerLevel level, ResourceLocation key) {
+    private static Holder<Structure> getStructureHolder(ServerLevel level, Identifier key) {
         Registry<Structure> reg = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         return reg.getHolder(ResourceKey.create(reg.key(), key)).orElse(null);
     }
 
     @Override
-    public ItemStack createMap(ServerLevel level, BlockPos targetPos, ResourceLocation structure, ItemStack original) {
+    public ItemStack createMap(ServerLevel level, BlockPos targetPos, Identifier structure, ItemStack original) {
         Holder<Structure> holder = getStructureHolder(level, structure);
         if (holder == null) return ItemStack.EMPTY;
 
@@ -137,7 +137,7 @@ public class CartographersQuillItem extends PathfindersQuillItem {
     }
 
     @Override
-    protected InteractionResultHolder<BlockPos> searchConcurrent(ResourceLocation target, ItemStack stack,
+    protected InteractionResultHolder<BlockPos> searchConcurrent(Identifier target, ItemStack stack,
                                                                  ServerLevel level, Player player) {
         BlockPos center = getStartPos(stack, player);
         int radius = getSearchRadius(stack);
@@ -163,13 +163,13 @@ public class CartographersQuillItem extends PathfindersQuillItem {
     }
 
     @Override
-    protected InteractionResultHolder<BlockPos> searchIterative(ResourceLocation target, ItemStack stack,
+    protected InteractionResultHolder<BlockPos> searchIterative(Identifier target, ItemStack stack,
                                                                 ServerLevel level, Player player, int maxIter) {
         // Synchronous fallback; not used when isMultiThreaded() == true but keep it sane.
         return doSearch(target, level, getStartPos(stack, player), getSearchRadius(stack), getSkipKnown(stack));
     }
 
-    private static InteractionResultHolder<BlockPos> doSearch(ResourceLocation target, ServerLevel level,
+    private static InteractionResultHolder<BlockPos> doSearch(Identifier target, ServerLevel level,
                                                               BlockPos center, int radius, boolean skipKnown) {
         Holder<Structure> holder = getStructureHolder(level, target);
         if (holder == null) return InteractionResultHolder.fail(BlockPos.ZERO);
@@ -203,7 +203,7 @@ public class CartographersQuillItem extends PathfindersQuillItem {
     }
 
     @Nullable
-    private static ResourceLocation getDecoration(ItemStack stack) {
+    private static Identifier getDecoration(ItemStack stack) {
         return stack.get(ModComponents.QUILL_DECORATION.get());
     }
 
@@ -218,11 +218,11 @@ public class CartographersQuillItem extends PathfindersQuillItem {
 
     public static ItemStack forStructure(ServerLevel level, @Nullable HolderSet<Structure> targets,
                                          int searchRadius, boolean skipKnown, int zoom,
-                                         @Nullable ResourceLocation decoration,
+                                         @Nullable Identifier decoration,
                                          @Nullable String name, int color) {
         ItemStack stack = QuarkCompatImpl.CARTOGRAPHERS_QUILL.get().getDefaultInstance();
         if (targets != null) {
-            ResourceLocation target = selectRandomTarget(level, targets);
+            Identifier target = selectRandomTarget(level, targets);
             if (target == null) return ItemStack.EMPTY;
             stack.set(ModComponents.QUILL_STRUCTURE.get(), target);
         }
@@ -249,13 +249,13 @@ public class CartographersQuillItem extends PathfindersQuillItem {
     }
 
     @Nullable
-    private static ResourceLocation selectRandomTarget(ServerLevel level, TagKey<Structure> tag) {
+    private static Identifier selectRandomTarget(ServerLevel level, TagKey<Structure> tag) {
         var targets = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getTag(tag);
         return targets.map(holders -> selectRandomTarget(level, holders)).orElse(null);
     }
 
     @Nullable
-    private static ResourceLocation selectRandomTarget(ServerLevel level, HolderSet<Structure> taggedStructures) {
+    private static Identifier selectRandomTarget(ServerLevel level, HolderSet<Structure> taggedStructures) {
         var generatorState = level.getChunkSource().getGeneratorState();
         List<Holder<Structure>> reachable = new ArrayList<>();
         for (var s : taggedStructures) {
@@ -268,6 +268,6 @@ public class CartographersQuillItem extends PathfindersQuillItem {
         return selected.unwrapKey().map(ResourceKey::location).orElse(null);
     }
 
-    private record Key(GlobalPos pos, ResourceLocation structure, int radius, boolean skipKnown) {
+    private record Key(GlobalPos pos, Identifier structure, int radius, boolean skipKnown) {
     }
 }

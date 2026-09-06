@@ -15,7 +15,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.joml.Quaternionf;
 
 
@@ -25,7 +25,7 @@ public class HourGlassBlockTileRenderer implements BlockEntityRenderer<HourGlass
     }
 
     public static void renderSand(PoseStack poseStack, MultiBufferSource bufferIn, int combinedLightIn,
-                                  ResourceLocation texture, float height, Direction dir) {
+                                  Identifier texture, float height, Direction dir) {
 
         int color = 0xffffff;
         if (MiscUtils.getFestivity().isAprilsFool()) {

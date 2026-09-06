@@ -22,7 +22,7 @@ import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.sounds.SoundSource;
@@ -287,7 +287,7 @@ public class SongsManager extends SimpleJsonResourceReloadListener {
     }
 
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> jsons, ResourceManager manager, ProfilerFiller profile) {
+    protected void apply(Map<Identifier, JsonElement> jsons, ResourceManager manager, ProfilerFiller profile) {
         SONGS.clear();
         SONG_WEIGHTED_LIST.clear();
         List<Song> temp = new ArrayList<>();

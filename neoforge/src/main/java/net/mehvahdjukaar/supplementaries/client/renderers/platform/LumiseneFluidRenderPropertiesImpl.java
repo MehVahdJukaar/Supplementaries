@@ -7,24 +7,24 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.FogRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import org.joml.Vector3f;
 
 public class LumiseneFluidRenderPropertiesImpl extends LumiseneFluidRenderProperties implements IClientFluidTypeExtensions {
 
     @Override
-    public ResourceLocation getFlowingTexture() {
+    public Identifier getFlowingTexture() {
         return SINGLE_FLOWING_TEXTURE;
     }
 
     @Override
-    public ResourceLocation getStillTexture() {
+    public Identifier getStillTexture() {
         return SINGLE_STILL_TEXTURE;
     }
 
     @Override
-    public ResourceLocation getRenderOverlayTexture(Minecraft mc) {
+    public Identifier getRenderOverlayTexture(Minecraft mc) {
         return UNDERWATER_TEXTURE;
     }
 

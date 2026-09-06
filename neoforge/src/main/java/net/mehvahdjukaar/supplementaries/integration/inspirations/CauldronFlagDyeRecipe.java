@@ -23,7 +23,7 @@ package net.mehvahdjukaar.supplementaries.integration.inspirations;//package net
 //import java.util.stream.Stream;
 //
 //public class CauldronFlagDyeRecipe extends DyeableCauldronRecipe {
-//    public CauldronFlagDyeRecipe(ResourceLocation id, Ingredient ingredient) {
+//    public CauldronFlagDyeRecipe(Identifier id, Ingredient ingredient) {
 //        super(id, ingredient);
 //    }
 //

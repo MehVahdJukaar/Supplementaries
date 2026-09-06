@@ -6,7 +6,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -73,11 +73,11 @@ public class CompatObjects {
     //public static final RegistryObject<Block> ENDER_CHANDELIER2 = getCompatObject()
 
     private static <T> OptRegSupplier<@Nullable T> builtin(String name, ResourceKey<Registry<T>> registry) {
-        return OptRegSupplier.of(ResourceLocation.tryParse(name), registry);
+        return OptRegSupplier.of(Identifier.tryParse(name), registry);
     }
 
     private static <T> OptHolderRef<@Nullable T> datapack(String name, ResourceKey<Registry<T>> registry) {
-        return OptHolderRef.of(ResourceLocation.tryParse(name), registry);
+        return OptHolderRef.of(Identifier.tryParse(name), registry);
     }
 
 }

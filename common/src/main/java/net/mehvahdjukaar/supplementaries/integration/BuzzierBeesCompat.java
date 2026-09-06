@@ -6,7 +6,7 @@ import net.mehvahdjukaar.supplementaries.common.block.blocks.CandleHolderBlock;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.particles.ParticleType;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,7 +23,7 @@ public class BuzzierBeesCompat {
     public static final List<Supplier<? extends Block>> BB_CANDLES = new ArrayList<>();
 
 
-    public static void registerCandle(ResourceLocation id, Function<BlockState, List<Vec3>> particleOffsets) {
+    public static void registerCandle(Identifier id, Function<BlockState, List<Vec3>> particleOffsets) {
         registerCandle(id, "_soul", CompatObjects.SMALL_SOUL_FLAME, particleOffsets);
 
         if (CompatHandler.ENDERGETIC) {
@@ -34,7 +34,7 @@ public class BuzzierBeesCompat {
         }
     }
 
-    private static void registerCandle(ResourceLocation id, String _end, Supplier<ParticleType<?>> flame,
+    private static void registerCandle(Identifier id, String _end, Supplier<ParticleType<?>> flame,
                                        Function<BlockState, List<Vec3>> offsets) {
         var name = id.getPath() + _end;
         var b = RegHelper.registerBlockWithItem(id.withPath(name),

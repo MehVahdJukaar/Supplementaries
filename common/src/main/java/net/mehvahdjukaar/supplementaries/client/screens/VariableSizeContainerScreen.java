@@ -5,16 +5,16 @@ import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 
 
 public class VariableSizeContainerScreen extends AbstractContainerScreen<VariableSizeContainerMenu> {
 
-    private final ResourceLocation backgroundTexture;
+    private final Identifier backgroundTexture;
 
     public VariableSizeContainerScreen(VariableSizeContainerMenu container, Inventory inventory, Component text,
-                                       ResourceLocation backgroundTexture) {
+                                       Identifier backgroundTexture) {
         super(container, inventory, text);
         this.imageWidth = 176;
         this.imageHeight = 166;

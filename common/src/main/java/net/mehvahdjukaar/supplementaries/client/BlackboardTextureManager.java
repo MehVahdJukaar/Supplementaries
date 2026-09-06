@@ -16,7 +16,7 @@ import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FastColor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -70,7 +70,7 @@ public class BlackboardTextureManager {
         @Nullable
         private RenderType renderType;
         @Nullable
-        private ResourceLocation textureLocation;
+        private Identifier textureLocation;
 
         private BlackboardVisuals(byte[][] pixels, boolean glow) {
             this.pixels = pixels;
@@ -133,7 +133,7 @@ public class BlackboardTextureManager {
         }
 
         @NotNull
-        public ResourceLocation getTextureLocation() {
+        public Identifier getTextureLocation() {
             if (textureLocation == null) {
                 //I can only initialize it here since this is guaranteed to be on render thread
                 this.initializeTexture();

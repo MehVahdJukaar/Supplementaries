@@ -3,7 +3,7 @@ package net.mehvahdjukaar.supplementaries.mixins;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.mehvahdjukaar.supplementaries.common.entities.CannonBoatEntity;
 import net.minecraft.client.renderer.entity.BoatRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.vehicle.Boat;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -14,7 +14,7 @@ public abstract class BoatRendererMixin {
 
     @Shadow
     @Deprecated
-    public abstract ResourceLocation getTextureLocation(Boat entity);
+    public abstract Identifier getTextureLocation(Boat entity);
 
     // here so we use the vanilla render code with another texture for best compatibility. alternative was copy pasting that
     @ModifyExpressionValue(method = "render(Lnet/minecraft/world/entity/vehicle/Boat;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",

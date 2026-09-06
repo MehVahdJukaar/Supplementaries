@@ -11,7 +11,7 @@ import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 
 
@@ -20,13 +20,13 @@ public abstract class BlackboardButton implements GuiEventListener, Renderable, 
     public final int x;
     public final int y;
     protected final BlackBoardScreen parent;
-    private final ResourceLocation outlineTexture;
+    private final Identifier outlineTexture;
     protected boolean shouldDrawOverlay;
     protected byte color;
     protected boolean focused;
 
     public BlackboardButton(BlackBoardScreen screen, int x, int y, byte color, int size,
-                            ResourceLocation outlineTexture) {
+                            Identifier outlineTexture) {
         this.x = x;
         this.y = y;
         this.parent = screen;

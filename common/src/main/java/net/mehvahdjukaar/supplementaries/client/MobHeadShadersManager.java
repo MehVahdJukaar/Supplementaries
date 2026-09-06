@@ -15,7 +15,7 @@ import net.mehvahdjukaar.supplementaries.integration.QuarkCompat;
 import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
@@ -44,15 +44,15 @@ public class MobHeadShadersManager extends SimpleJsonResourceReloadListener {
 
     public static final MobHeadShadersManager INSTANCE = new MobHeadShadersManager();
 
-    private final Map<Item, ResourceLocation> effects = new HashMap<>();
-    private final Map<EntityType<?>, ResourceLocation> entityEffects = new HashMap<>();
+    private final Map<Item, Identifier> effects = new HashMap<>();
+    private final Map<EntityType<?>, Identifier> entityEffects = new HashMap<>();
 
     public MobHeadShadersManager() {
         super(new Gson(), "mob_head_effects");
     }
 
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> object, ResourceManager resourceManager, ProfilerFiller profiler) {
+    protected void apply(Map<Identifier, JsonElement> object, ResourceManager resourceManager, ProfilerFiller profiler) {
         effects.clear();
         entityEffects.clear();
         for (var entry : object.entrySet()) {
@@ -60,7 +60,7 @@ public class MobHeadShadersManager extends SimpleJsonResourceReloadListener {
 
             var effect = MobHeadEffect.CODEC.parse(JsonOps.INSTANCE, entry.getValue()).getOrThrow();
 
-            ResourceLocation shaderPath = effect.getShaderPath();
+            Identifier shaderPath = effect.getShaderPath();
             for (Item item : effect.items) {
                 if (item == Items.AIR)
                     throw new IllegalArgumentException("Mob head effect cannot have AIR item: " + effect.shader);
@@ -75,31 +75,31 @@ public class MobHeadShadersManager extends SimpleJsonResourceReloadListener {
     @Deprecated(forRemoval = true)
     @Nullable
     public String getShaderForItem(Item item) {
-        ResourceLocation shaderPathForItem = getShaderPathForItem(item);
+        Identifier shaderPathForItem = getShaderPathForItem(item);
         return shaderPathForItem == null ? null : shaderPathForItem.getPath();
     }
 
     @Nullable
-    public ResourceLocation getShaderPathForItem(Item item) {
+    public Identifier getShaderPathForItem(Item item) {
         return effects.get(item);
     }
 
     @Deprecated(forRemoval = true)
     @Nullable
     public String getShaderForEntity(EntityType<?> entityType) {
-        ResourceLocation shaderPathForEntity = getShaderPathForEntity(entityType);
+        Identifier shaderPathForEntity = getShaderPathForEntity(entityType);
         return shaderPathForEntity == null ? null : shaderPathForEntity.getPath();
     }
 
     @Nullable
-    public ResourceLocation getShaderPathForEntity(EntityType<?> entityType) {
+    public Identifier getShaderPathForEntity(EntityType<?> entityType) {
         return entityEffects.get(entityType);
     }
 
 
     public void applyMobHeadShaders(Player p, Minecraft mc) {
         if (!ClientConfigs.Tweaks.MOB_HEAD_EFFECTS.get()) return;
-        ResourceLocation newShader = null;
+        Identifier newShader = null;
 
         //no shaders in spectator
         if (!p.isSpectator()) {
@@ -125,10 +125,10 @@ public class MobHeadShadersManager extends SimpleJsonResourceReloadListener {
     }
 
     @Nullable
-    public ResourceLocation getSpectatorShaders(Entity entity) {
+    public Identifier getSpectatorShaders(Entity entity) {
         if (entity == null) return null;
 
-        ResourceLocation shader = getShaderPathForEntity(entity.getType());
+        Identifier shader = getShaderPathForEntity(entity.getType());
         if (shader != null) {
             return shader;
         }
@@ -144,7 +144,7 @@ public class MobHeadShadersManager extends SimpleJsonResourceReloadListener {
     }
 
     //no holders since it loads on boot. lets keep it simple for once
-    public record MobHeadEffect(List<Item> items, List<EntityType<?>> entityTypes, ResourceLocation shader) {
+    public record MobHeadEffect(List<Item> items, List<EntityType<?>> entityTypes, Identifier shader) {
 
         public static final Codec<MobHeadEffect> CODEC = RecordCodecBuilder.create(
                 instance -> instance.group(
@@ -152,11 +152,11 @@ public class MobHeadShadersManager extends SimpleJsonResourceReloadListener {
                                 forGetter(MobHeadEffect::items),
                         MiscUtils.LENIENT_ENTITY_OR_ITEM_LIST.lenientOptionalFieldOf("entity_types", List.of()).
                                 forGetter(MobHeadEffect::entityTypes),
-                        ResourceLocation.CODEC.fieldOf("shader").forGetter(MobHeadEffect::shader)
+                        Identifier.CODEC.fieldOf("shader").forGetter(MobHeadEffect::shader)
                 ).apply(instance, MobHeadEffect::new)
         );
 
-        public ResourceLocation getShaderPath() {
+        public Identifier getShaderPath() {
             return shader.withPath(p -> "shaders/post/" + p + ".json");
         }
 

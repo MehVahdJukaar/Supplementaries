@@ -13,7 +13,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -23,7 +23,7 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 
-public record HourglassTimeData(HolderSet<Item> dusts, int duration, int light, Optional<ResourceLocation> texture,
+public record HourglassTimeData(HolderSet<Item> dusts, int duration, int light, Optional<Identifier> texture,
                                 int ordering) {
 
     public static final HourglassTimeData EMPTY = new HourglassTimeData(HolderSet.direct(), 0, 0, Optional.empty(), 99);
@@ -32,7 +32,7 @@ public record HourglassTimeData(HolderSet<Item> dusts, int duration, int light, 
             RegistryCodecs.homogeneousList(Registries.ITEM).fieldOf("items").forGetter(HourglassTimeData::dusts),
             ExtraCodecs.POSITIVE_INT.fieldOf("duration").forGetter(HourglassTimeData::duration),
             Codec.intRange(0, 15).optionalFieldOf("light_level", 0).forGetter(HourglassTimeData::light),
-            ResourceLocation.CODEC.optionalFieldOf("texture").forGetter(HourglassTimeData::texture),
+            Identifier.CODEC.optionalFieldOf("texture").forGetter(HourglassTimeData::texture),
             ExtraCodecs.POSITIVE_INT.optionalFieldOf("ordering", 0).forGetter(HourglassTimeData::ordering)
     ).apply(instance, HourglassTimeData::new));
 
@@ -40,14 +40,14 @@ public record HourglassTimeData(HolderSet<Item> dusts, int duration, int light, 
             ByteBufCodecs.holderSet(Registries.ITEM), h -> h.dusts,
             ByteBufCodecs.INT, HourglassTimeData::duration,
             ByteBufCodecs.INT, HourglassTimeData::light,
-            ByteBufCodecs.optional(ResourceLocation.STREAM_CODEC), HourglassTimeData::texture,
+            ByteBufCodecs.optional(Identifier.STREAM_CODEC), HourglassTimeData::texture,
             ByteBufCodecs.INT, HourglassTimeData::ordering,
             HourglassTimeData::new
     );
 
 
     @ClientOnly
-    public ResourceLocation computeTexture(ItemStack i, Level world) {
+    public Identifier computeTexture(ItemStack i, Level world) {
         if (this.texture.isEmpty()) {
             Minecraft mc = Minecraft.getInstance();
             ItemRenderer itemRenderer = mc.getItemRenderer();

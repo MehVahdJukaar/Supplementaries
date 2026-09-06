@@ -14,7 +14,7 @@ import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.common.items.crafting.RecipeSpecialDisplayOutput;
 import net.mehvahdjukaar.supplementaries.common.items.crafting.SpecialRecipeDisplays;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.Item;
@@ -58,7 +58,7 @@ public class EMICompat implements EmiPlugin {
                         .id(Supplementaries.res("ash_burn"))
                         .leftInput(EmiIngredient.of(ItemTags.LOGS_THAT_BURN))
                         .rightInput(EmiStack.EMPTY, false, slotWidget ->
-                                slotWidget.customBackground(ResourceLocation.parse("textures/block/stone.png"),
+                                slotWidget.customBackground(Identifier.parse("textures/block/stone.png"),
                                         0, 0, 256, 1))
                         .output(EmiStack.of(ModRegistry.ASH_BLOCK.get()))
                         .build()
@@ -69,12 +69,12 @@ public class EMICompat implements EmiPlugin {
     }
 
     public static class Grind implements EmiRecipe {
-        private static final ResourceLocation BACKGROUND = ResourceLocation.withDefaultNamespace("textures/gui/container/grindstone.png");
-        private final ResourceLocation id;
+        private static final Identifier BACKGROUND = Identifier.withDefaultNamespace("textures/gui/container/grindstone.png");
+        private final Identifier id;
         private final EmiStack to;
         private final EmiStack from;
 
-        public Grind(Item from, Item to, ResourceLocation id) {
+        public Grind(Item from, Item to, Identifier id) {
             this.id = id;
             this.from = EmiStack.of(from);
             this.to = EmiStack.of(to);
@@ -84,7 +84,7 @@ public class EMICompat implements EmiPlugin {
             return VanillaEmiRecipeCategories.GRINDING;
         }
 
-        public ResourceLocation getId() {
+        public Identifier getId() {
             return this.id;
         }
 

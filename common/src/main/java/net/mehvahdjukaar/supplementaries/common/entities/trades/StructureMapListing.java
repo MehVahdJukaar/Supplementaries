@@ -10,7 +10,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -28,7 +28,7 @@ public record StructureMapListing(Item cost, int minPrice, int maxPrice, Optiona
                                   HolderSet<Structure> structure,
                                   int maxTrades, float priceMult, int level,
                                   String mapName, int mapColor,
-                                  ResourceLocation mapMarker) implements ModItemListing {
+                                  Identifier mapMarker) implements ModItemListing {
 
     // tag single or list
     private static final Codec<HolderSet<Structure>> TARGET_CODEC = Codec.either(
@@ -47,7 +47,7 @@ public record StructureMapListing(Item cost, int minPrice, int maxPrice, Optiona
                     Codec.intRange(1, 5).optionalFieldOf("level", 1).forGetter(StructureMapListing::level),
                     Codec.STRING.optionalFieldOf("map_name", "").forGetter(p -> p.mapName),
                     ColorUtils.CODEC.optionalFieldOf("map_color", 0xffffff).forGetter(p -> p.mapColor),
-                    ResourceLocation.CODEC.optionalFieldOf("map_marker", ResourceLocation.parse("")).forGetter(p -> p.mapMarker))
+                    Identifier.CODEC.optionalFieldOf("map_marker", Identifier.parse("")).forGetter(p -> p.mapMarker))
             .apply(i, StructureMapListing::new));
 
 

@@ -16,7 +16,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.Entity;
@@ -37,7 +37,7 @@ import java.util.Optional;
 public final class DataDefinedCatchableMob implements ICatchableMob {
 
     public static final Codec<DataDefinedCatchableMob> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            ResourceLocation.CODEC.listOf().fieldOf("owners").forGetter(p -> p.owners),
+            Identifier.CODEC.listOf().fieldOf("owners").forGetter(p -> p.owners),
             Codec.FLOAT.fieldOf("width_increment").forGetter(p -> p.widthIncrement),
             Codec.FLOAT.fieldOf("height_increment").forGetter(p -> p.heightIncrement),
             Codec.intRange(0, 15).optionalFieldOf("light_level", 0).forGetter(p -> p.lightLevel),
@@ -52,7 +52,7 @@ public final class DataDefinedCatchableMob implements ICatchableMob {
 
     public static final StreamCodec<RegistryFriendlyByteBuf, DataDefinedCatchableMob> STREAM_CODEC = BiggerStreamCodecs
             .composite(
-                    ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list()), p -> p.owners,
+                    Identifier.STREAM_CODEC.apply(ByteBufCodecs.list()), p -> p.owners,
                     ByteBufCodecs.FLOAT, p -> p.widthIncrement,
                     ByteBufCodecs.FLOAT, p -> p.heightIncrement,
                     ByteBufCodecs.INT, p -> p.lightLevel,
@@ -72,9 +72,9 @@ public final class DataDefinedCatchableMob implements ICatchableMob {
     final TickMode tickMode;
     final Optional<LootParam> loot;
     final Optional<Holder<SoftFluid>> renderFluid;
-    private final List<ResourceLocation> owners;
+    private final List<Identifier> owners;
 
-    private DataDefinedCatchableMob(List<ResourceLocation> owners, float widthIncrement, float heightIncrement, int lightLevel,
+    private DataDefinedCatchableMob(List<Identifier> owners, float widthIncrement, float heightIncrement, int lightLevel,
                                     Optional<CaptureSettings> captureSettings,
                                     int fishIndex, BuiltinAnimation.Type builtinAnimation, TickMode tickMode,
                                     Optional<Holder<SoftFluid>> forceFluidID, Optional<LootParam> loot) {
@@ -90,7 +90,7 @@ public final class DataDefinedCatchableMob implements ICatchableMob {
         this.owners = owners;
     }
 
-    List<ResourceLocation> getOwners() {
+    List<Identifier> getOwners() {
         return owners;
     }
 
@@ -198,7 +198,7 @@ public final class DataDefinedCatchableMob implements ICatchableMob {
 
     protected record LootParam(ResourceKey<LootTable> tableId, float chance) {
         private static final Codec<LootParam> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                ResourceLocation.CODEC
+                Identifier.CODEC
                         .xmap(i -> ResourceKey.create(Registries.LOOT_TABLE, i), ResourceKey::location)
                         .fieldOf("loot_table").forGetter(LootParam::tableId),
                 Codec.floatRange(0, 1).fieldOf("chance").forGetter(LootParam::chance)

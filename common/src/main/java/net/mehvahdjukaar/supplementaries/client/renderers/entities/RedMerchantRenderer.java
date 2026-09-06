@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.CrossedArmsItemLayer;
 import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.Locale;
 
@@ -46,7 +46,7 @@ public class RedMerchantRenderer extends MobRenderer<RedMerchantEntity, Villager
     }
 
     @Override
-    public ResourceLocation getTextureLocation(RedMerchantEntity entity) {
+    public Identifier getTextureLocation(RedMerchantEntity entity) {
         return entity.getDisplayName().getString().toLowerCase(Locale.ROOT).equals("morshu") ?
                 ModTextures.ORANGE_MERCHANT :
                 MiscUtils.getFestivity().isChristmas() ? ModTextures.RED_MERCHANT_CHRISTMAS : ModTextures.RED_MERCHANT;

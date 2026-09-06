@@ -27,7 +27,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Containers;
@@ -143,7 +143,7 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
     protected void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         String woodTypeId = compound.getString("WoodType");
-        WoodType type = WoodTypeRegistry.INSTANCE.get(ResourceLocation.parse(woodTypeId));
+        WoodType type = WoodTypeRegistry.INSTANCE.get(Identifier.parse(woodTypeId));
         if (type != null) this.setWoodType(type);
         if (compound.contains("Cannon")) {
             var cannonTag = compound.getCompound("Cannon");

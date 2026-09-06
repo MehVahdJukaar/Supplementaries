@@ -9,7 +9,7 @@ import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.minecraft.core.UUIDUtil;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.*;
@@ -41,7 +41,7 @@ public class Credits implements Serializable {
 
     private final transient List<UUID> devs = new ArrayList<>();
     private final transient Map<String, Pair<UUID, String>> statues = new HashMap<>();
-    private final transient Map<String, ResourceLocation> globes = new HashMap<>();
+    private final transient Map<String, Identifier> globes = new HashMap<>();
 
     private final transient Map<String, Supporter> supporters;
     private final List<String> otherArtists;
@@ -120,7 +120,7 @@ public class Credits implements Serializable {
 
         }
         if (hasGlobe) {
-            ResourceLocation texture = Supplementaries.res("textures/entity/globes/globe_" + name + ".png");
+            Identifier texture = Supplementaries.res("textures/entity/globes/globe_" + name + ".png");
             globes.put(name, texture);
             for (String n : alias) {
                 if (n != null) globes.put(n.toLowerCase(Locale.ROOT), texture);
@@ -135,7 +135,7 @@ public class Credits implements Serializable {
         }
     }
 
-    public Map<String, ResourceLocation> globes() {
+    public Map<String, Identifier> globes() {
         return globes;
     }
 

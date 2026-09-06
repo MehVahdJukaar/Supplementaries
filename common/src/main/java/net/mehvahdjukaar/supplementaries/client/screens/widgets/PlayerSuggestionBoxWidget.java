@@ -8,7 +8,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
@@ -200,7 +200,7 @@ public class PlayerSuggestionBoxWidget extends MultiLineEditBoxWidget {
             float c = this.isOnline ? 1 : 0.5f;
             RenderSystem.setShaderColor(1, c, c, 1);
             PlayerSkin skin = Minecraft.getInstance().getSkinManager().getInsecureSkin(this.profile);
-            ResourceLocation resourceLocation = skin.texture();
+            Identifier resourceLocation = skin.texture();
             //face and overlay
             graphics.blit(resourceLocation, i, y, SKIN_SIZE, SKIN_SIZE, 8.0F, 8.0F, 8, 8, 64, 64);
             RenderSystem.enableBlend();

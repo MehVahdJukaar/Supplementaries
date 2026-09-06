@@ -26,7 +26,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -80,8 +80,8 @@ public class StatueBlockTileRenderer implements BlockEntityRenderer<StatueBlockT
                 PedestalBlockTileRenderer.renderName(Component.literal(name), 0.875f, poseStack, bufferIn, combinedLightIn);
             }
         }
-        ResourceLocation skinTexture;
-        ResourceLocation capeTexture;
+        Identifier skinTexture;
+        Identifier capeTexture;
         boolean slim;
         if (gameProfile == null) {
             skinTexture = ModTextures.STATUE;

@@ -10,7 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -87,7 +87,7 @@ public class BlockMovementHelper {
         String id = nbt.getString("id");
         //old data has no id saved
         if (id.isEmpty()) return true;
-        ResourceLocation type = ResourceLocation.tryParse(id);
+        Identifier type = Identifier.tryParse(id);
         return type != null && be.getType() == BuiltInRegistries.BLOCK_ENTITY_TYPE.get(type);
     }
 }

@@ -25,7 +25,7 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -308,7 +308,7 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
             this.active = compound.getBoolean("Active");
             this.left = compound.getBoolean("Left");
             this.setYaw(compound.getFloat("Yaw"));
-            this.woodType = WoodTypeRegistry.INSTANCE.get(ResourceLocation.parse(compound.getString("WoodType")));
+            this.woodType = WoodTypeRegistry.INSTANCE.get(Identifier.parse(compound.getString("WoodType")));
             this.text.load(compound, registries, pos);
 
         }

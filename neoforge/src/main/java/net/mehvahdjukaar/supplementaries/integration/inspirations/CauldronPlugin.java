@@ -60,7 +60,7 @@ public class CauldronPlugin {
 //
 //            SoftFluid s = faucetFluidHolder.getFluid();
 //            CompoundNBT com = faucetFluidHolder.getNbt();
-//            ResourceLocation name = s.getRegistryName();
+//            Identifier name = s.getRegistryName();
 //
 //            int level = te.getLevel();
 //            ICauldronContents contents = te.getContents();

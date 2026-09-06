@@ -1,12 +1,12 @@
 package net.mehvahdjukaar.supplementaries.client;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 
 public interface GlobeRenderData {
     GlobeManager.Model getModel(boolean sepia);
 
     @NotNull
-    ResourceLocation getTexture(boolean sepia);
+    Identifier getTexture(boolean sepia);
 
 }

@@ -27,7 +27,7 @@ import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.mehvahdjukaar.supplementaries.dynamicpack.ModClientDynamicResources;
 import net.mehvahdjukaar.supplementaries.dynamicpack.ModServerDynamicResources;
 import net.mehvahdjukaar.supplementaries.reg.*;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -38,8 +38,8 @@ public class Supplementaries {
 
     public static final Logger LOGGER = LogManager.getLogger("Supplementaries");
 
-    public static ResourceLocation res(String n) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, n);
+    public static Identifier res(String n) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, n);
     }
 
     public static String str(String n) {

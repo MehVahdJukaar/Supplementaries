@@ -12,7 +12,7 @@ import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.StructureTags;
 import net.minecraft.tags.TagKey;
@@ -109,13 +109,13 @@ public abstract class ExplorationMapFunctionMixin extends LootItemConditionalFun
             var targets = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
                     .getTag(destination).orElse(null);
 
-            ResourceLocation marker;
+            Identifier marker;
             if (supplementaries$customDecoration != null) {
-                marker = ResourceLocation.parse(supplementaries$customDecoration.getRegisteredName());
+                marker = Identifier.parse(supplementaries$customDecoration.getRegisteredName());
             } else if (mapDecoration == DEFAULT_DECORATION && !destination.equals(StructureTags.ON_WOODLAND_EXPLORER_MAPS)) {
                 marker = null; //auto assign a custom marker for structure
             } else {
-                marker = ResourceLocation.parse(mapDecoration.getRegisteredName());
+                marker = Identifier.parse(mapDecoration.getRegisteredName());
             }
             // Async quill search can afford a larger radius without lagging the server,
             // so widen the vanilla radius (50 for buried treasures, 100 for mansions) when we'll redirect.

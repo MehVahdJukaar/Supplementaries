@@ -9,7 +9,7 @@ import net.mehvahdjukaar.moonlight.api.resources.textures.TextureImage;
 import net.mehvahdjukaar.moonlight.api.util.math.colors.RGBColor;
 import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -43,7 +43,7 @@ public class MojangNeedsToAddMoreCopper {
 
             var res = manager.listResources("textures/block", t -> t.getPath().endsWith(".png"));
             for (var r : res.entrySet()) {
-                ResourceLocation relPat = r.getKey().withPath(p -> p.replace("textures/", "").replace(".png", ""));
+                Identifier relPat = r.getKey().withPath(p -> p.replace("textures/", "").replace(".png", ""));
                 try (TextureImage toRecolor = TextureImage.open(manager, relPat)) {
                     Respriter resp = Respriter.of(toRecolor);
                     try (TextureImage recolored = resp.recolor(textures.get(random.nextInt(textures.size())))) {
@@ -56,7 +56,7 @@ public class MojangNeedsToAddMoreCopper {
 
             var res3 = manager.listResources("textures/entity", t -> t.getPath().endsWith(".png"));
             for (var r : res3.entrySet()) {
-                ResourceLocation relPat = r.getKey().withPath(p -> p.replace("textures/", "").replace(".png", ""));
+                Identifier relPat = r.getKey().withPath(p -> p.replace("textures/", "").replace(".png", ""));
                 try (TextureImage toRecolor = TextureImage.open(manager, relPat)) {
                     Respriter resp = Respriter.of(toRecolor);
                     var recolored = resp.recolor(textures.get(random.nextInt(textures.size())));
@@ -69,7 +69,7 @@ public class MojangNeedsToAddMoreCopper {
 
             var res4 = manager.listResources("textures/models", t -> t.getPath().endsWith(".png"));
             for (var r : res4.entrySet()) {
-                ResourceLocation relPat = r.getKey().withPath(p -> p.replace("textures/", "").replace(".png", ""));
+                Identifier relPat = r.getKey().withPath(p -> p.replace("textures/", "").replace(".png", ""));
                 try (TextureImage toRecolor = TextureImage.open(manager, relPat)) {
                     Respriter resp = Respriter.of(toRecolor);
                     try (TextureImage recolored = resp.recolor(textures.get(random.nextInt(textures.size())))) {
@@ -83,7 +83,7 @@ public class MojangNeedsToAddMoreCopper {
             var white = Palette.fromArc(new RGBColor(-1), new RGBColor(-1).asHCL().withLuminance(0.99f).asRGB(), 4);
             var res2 = manager.listResources("textures/colormap", t -> t.getPath().endsWith(".png"));
             for (var r : res2.entrySet()) {
-                ResourceLocation relPat = r.getKey().withPath(p -> p.replace("textures/", "").replace(".png", ""));
+                Identifier relPat = r.getKey().withPath(p -> p.replace("textures/", "").replace(".png", ""));
                 try (TextureImage toRecolor = TextureImage.open(manager, relPat)) {
                     toRecolor.forEachFramePixel((frameIndex, globalX, globalY) -> {
                         toRecolor.setFramePixel(frameIndex, globalX, globalY, -1);
@@ -105,7 +105,7 @@ public class MojangNeedsToAddMoreCopper {
 
             var res = manager.listResources("textures/item", t -> t.getPath().endsWith(".png"));
             for (var r : res.entrySet()) {
-                ResourceLocation relPath = r.getKey().withPath(p -> p.replace("textures/", "").replace(".png", ""));
+                Identifier relPath = r.getKey().withPath(p -> p.replace("textures/", "").replace(".png", ""));
                 try (TextureImage toRecolor = TextureImage.open(manager, relPath)) {
                     Respriter resp = Respriter.of(toRecolor);
                     try (TextureImage recolored = resp.recolor(textures)) {

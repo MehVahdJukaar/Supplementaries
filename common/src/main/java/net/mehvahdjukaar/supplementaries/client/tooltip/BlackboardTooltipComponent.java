@@ -7,12 +7,12 @@ import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class BlackboardTooltipComponent implements ClientTooltipComponent {
 
     private final int size = ClientConfigs.Tweaks.TOOLTIP_IMAGE_SIZE.get();
-    private final ResourceLocation texture;
+    private final Identifier texture;
 
     public BlackboardTooltipComponent(BlackboardData key) {
         this.texture = BlackboardTextureManager.getInstance(key).getTextureLocation();

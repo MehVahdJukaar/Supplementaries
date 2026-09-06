@@ -10,7 +10,7 @@ import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.client.renderers.entities.layers.QuiverLayer;
 import net.mehvahdjukaar.supplementaries.dynamicpack.GenMode;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 
 import java.lang.ref.WeakReference;
@@ -98,7 +98,7 @@ public class ClientConfigs {
         public static final Supplier<Boolean> DEPTH_METER_CLICK;
         public static final Supplier<Integer> DEPTH_METER_STEP_MULT;
         public static final Supplier<Boolean> CANNONBALL_3D;
-        public static final Supplier<List<ResourceLocation>> DEPTH_METER_DIMENSIONS;
+        public static final Supplier<List<Identifier>> DEPTH_METER_DIMENSIONS;
 
         static {
             ConfigBuilder builder = builderReference.get();
@@ -125,7 +125,7 @@ public class ClientConfigs {
             DEPTH_METER_CLICK = builder.comment("Click action for depth meter which displays current depth")
                     .define("click_action", true);
             DEPTH_METER_DIMENSIONS = builder.comment("Allows depth meter to have unique textures per each dimension. Add more dimensions IDs and a matching texture in the correct path replacing ':' with '_'")
-                    .defineObjectList("extra_dimension_textures", () -> List.of(Level.NETHER.location(), Level.END.location()), ResourceLocation.CODEC);
+                    .defineObjectList("extra_dimension_textures", () -> List.of(Level.NETHER.location(), Level.END.location()), Identifier.CODEC);
             DEPTH_METER_STEP_MULT = builder.comment("Increasing this to be more than 1 will result in delth meter display image to be shown in float amounts instead of pixel perfect ones")
                     .define("texture_precision_multiplier", 1, 1, 10);
             builder.pop();

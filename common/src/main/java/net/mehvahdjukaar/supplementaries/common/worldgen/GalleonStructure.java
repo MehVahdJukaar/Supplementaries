@@ -15,7 +15,7 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -45,7 +45,7 @@ public class GalleonStructure extends Structure implements ISpawnBoxStructure {
     public static final MapCodec<GalleonStructure> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(GalleonStructure.settingsCodec(instance),
                     StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(structure -> structure.startPool),
-                    ResourceLocation.CODEC.optionalFieldOf("start_jigsaw_name").forGetter(structure -> structure.startJigsawName),
+                    Identifier.CODEC.optionalFieldOf("start_jigsaw_name").forGetter(structure -> structure.startJigsawName),
                     Codec.INT.optionalFieldOf("y_offset", 0).forGetter(structure -> structure.yOffset),
                     Climate.ParameterPoint.CODEC.optionalFieldOf("biome_point").forGetter(structure -> structure.biomePoint),
                     Codec.BOOL.optionalFieldOf("require_sea_level", true).forGetter(structure -> structure.requireSeaLevel),
@@ -55,7 +55,7 @@ public class GalleonStructure extends Structure implements ISpawnBoxStructure {
             ).apply(instance, GalleonStructure::new));
     private static final Component OMINOUS_FLAG_PATTERN_NAME = Component.translatable("block.supplementaries.ominous_flag").withStyle(ChatFormatting.GOLD);
     private final Holder<StructureTemplatePool> startPool;
-    private final Optional<ResourceLocation> startJigsawName;
+    private final Optional<Identifier> startJigsawName;
     private final int yOffset;
     private final Optional<Climate.ParameterPoint> biomePoint;
     private final boolean requireSeaLevel;
@@ -66,7 +66,7 @@ public class GalleonStructure extends Structure implements ISpawnBoxStructure {
 
     public GalleonStructure(StructureSettings config,
                             Holder<StructureTemplatePool> startPool,
-                            Optional<ResourceLocation> startJigsawName,
+                            Optional<Identifier> startJigsawName,
                             int yOffset,
                             Optional<Climate.ParameterPoint> biomePoint,
                             boolean requireSeaLevel,

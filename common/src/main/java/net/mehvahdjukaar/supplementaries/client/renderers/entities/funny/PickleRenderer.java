@@ -16,7 +16,7 @@ import net.minecraft.client.renderer.entity.layers.BeeStingerLayer;
 import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
 import net.minecraft.client.renderer.entity.layers.PlayerItemInHandLayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
@@ -54,7 +54,7 @@ public class PickleRenderer extends LivingEntityRenderer<AbstractClientPlayer, P
     }
 
     @Override
-    public ResourceLocation getTextureLocation(AbstractClientPlayer player) {
+    public Identifier getTextureLocation(AbstractClientPlayer player) {
         return ModTextures.SEA_PICKLE_RICK;
     }
 

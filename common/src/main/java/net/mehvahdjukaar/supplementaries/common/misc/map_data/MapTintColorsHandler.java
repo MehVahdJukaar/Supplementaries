@@ -17,7 +17,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.ColorResolver;
 import net.minecraft.world.level.Level;
@@ -278,7 +278,7 @@ public class MapTintColorsHandler {
                     int i = c.getByte("index");
                     String id = c.getString("id");
                     try {
-                        ResourceKey<Biome> resourceKey = ResourceKey.create(Registries.BIOME, ResourceLocation.parse(id));
+                        ResourceKey<Biome> resourceKey = ResourceKey.create(Registries.BIOME, Identifier.parse(id));
                         provider.lookupOrThrow(Registries.BIOME).get(
                                         resourceKey)
                                 .ifPresent(b -> biomesIndexesPalette.add(i, b));
@@ -295,7 +295,7 @@ public class MapTintColorsHandler {
                     CompoundTag c = blocks.getCompound(j);
                     int i = c.getByte("index");
                     String id = c.getString("id");
-                    blockIndexesPalette.add(i, BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id)));
+                    blockIndexesPalette.add(i, BuiltInRegistries.BLOCK.get(Identifier.parse(id)));
                 }
             }
         }

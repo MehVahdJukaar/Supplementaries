@@ -2,11 +2,11 @@ package net.mehvahdjukaar.supplementaries.common.misc.map_markers.client;
 
 import net.mehvahdjukaar.moonlight.api.map.client.MapDecorationRenderer;
 import net.mehvahdjukaar.supplementaries.common.misc.map_markers.ColoredDecoration;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class ColoredDecorationRenderer extends MapDecorationRenderer<ColoredDecoration> {
 
-    public ColoredDecorationRenderer(ResourceLocation texture) {
+    public ColoredDecorationRenderer(Identifier texture) {
         super(texture);
     }
 

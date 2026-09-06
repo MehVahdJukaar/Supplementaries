@@ -19,7 +19,7 @@ import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -31,7 +31,7 @@ import java.util.Map;
 
 public class CannonBoatRenderer extends BoatRenderer {
 
-    private final Map<WoodType, ResourceLocation> textures;
+    private final Map<WoodType, Identifier> textures;
 
     public CannonBoatRenderer(EntityRendererProvider.Context context) {
         super(context, false);
@@ -40,10 +40,10 @@ public class CannonBoatRenderer extends BoatRenderer {
     }
 
     @Override
-    public ResourceLocation getTextureLocation(Boat entity) {
+    public Identifier getTextureLocation(Boat entity) {
         WoodType woodType = ((CannonBoatEntity) entity).getWoodType();
         if (woodType.isVanilla()) {
-            ResourceLocation res = super.getTextureLocation(entity);
+            Identifier res = super.getTextureLocation(entity);
             if (res != null) return res;
         }
         return textures.get(woodType);

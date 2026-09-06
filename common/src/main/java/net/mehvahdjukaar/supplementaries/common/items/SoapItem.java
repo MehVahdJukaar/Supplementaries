@@ -14,7 +14,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModSounds;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -50,7 +50,7 @@ public class SoapItem extends Item {
     }
 
     public static boolean hasBeenEatenBefore(Player player, Level level) {
-        ResourceLocation res = Supplementaries.res("husbandry/soap");
+        Identifier res = Supplementaries.res("husbandry/soap");
         if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
             AdvancementHolder a = serverLevel.getServer().getAdvancements().get(res);
             if (a != null) {

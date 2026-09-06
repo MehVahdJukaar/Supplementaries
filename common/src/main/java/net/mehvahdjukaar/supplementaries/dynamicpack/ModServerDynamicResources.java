@@ -13,7 +13,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModConstants;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModTags;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.tags.BiomeTags;
@@ -29,7 +29,7 @@ import java.util.function.Consumer;
 
 public class ModServerDynamicResources extends DynamicServerResourceProvider {
 
-    public static final Map<ResourceLocation, Resource> TAG_TRANSLATION_HACK = new HashMap<>();
+    public static final Map<Identifier, Resource> TAG_TRANSLATION_HACK = new HashMap<>();
 
     public ModServerDynamicResources() {
         super(Supplementaries.res("generated_pack"),
@@ -134,7 +134,7 @@ public class ModServerDynamicResources extends DynamicServerResourceProvider {
 
                     if (CommonConfigs.Building.BASALT_ASH_ENABLED.get()) {
                         builder.add(Biomes.BASALT_DELTAS.location());
-                        builder.addOptionalElement(ResourceLocation.parse("incendium:volcanic_deltas"));
+                        builder.addOptionalElement(Identifier.parse("incendium:volcanic_deltas"));
                     }
                     sink.addTag(builder, Registries.BIOME);
                 }

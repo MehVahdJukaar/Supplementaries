@@ -9,7 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.joml.Matrix4f;
 
 public class SlimedOverlayHud implements LayeredDraw.Layer {
@@ -46,17 +46,17 @@ public class SlimedOverlayHud implements LayeredDraw.Layer {
     }
 
     //just needed for float texture size
-    public void blit(GuiGraphics gui, ResourceLocation atlasLocation, int x, int y, int blitOffset, float uOffset, float vOffset,
+    public void blit(GuiGraphics gui, Identifier atlasLocation, int x, int y, int blitOffset, float uOffset, float vOffset,
                      float uWidth, float vHeight, int textureWidth, int textureHeight) {
         this.blit(gui, atlasLocation, x, x + uWidth, y, y + vHeight, blitOffset, uWidth, vHeight, uOffset, vOffset, textureWidth, textureHeight);
     }
 
-    public void blit(GuiGraphics gui, ResourceLocation atlasLocation, float x1, float x2, float y1, float y2, int blitOffset,
+    public void blit(GuiGraphics gui, Identifier atlasLocation, float x1, float x2, float y1, float y2, int blitOffset,
                      float uWidth, float vHeight, float uOffset, float vOffset, int textureWidth, int textureHeight) {
         innerBlit(gui, atlasLocation, x1, x2, y1, y2, blitOffset, (uOffset + 0.0F) / (float) textureWidth, (uOffset + uWidth) / (float) textureWidth, (vOffset + 0.0F) / (float) textureHeight, (vOffset + vHeight) / (float) textureHeight);
     }
 
-    public void innerBlit(GuiGraphics gui, ResourceLocation atlasLocation, float x1, float x2, float y1, float y2,
+    public void innerBlit(GuiGraphics gui, Identifier atlasLocation, float x1, float x2, float y1, float y2,
                           float blitOffset, float minU, float maxU, float minV, float maxV) {
         RenderSystem.setShaderTexture(0, atlasLocation);
         RenderSystem.setShader(GameRenderer::getPositionTexShader);

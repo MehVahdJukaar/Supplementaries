@@ -26,13 +26,13 @@ package net.mehvahdjukaar.supplementaries.integration.inspirations;//package net
 //import java.util.List;
 //
 //public class CauldronFlagClearRecipe implements ICauldronRecipe, IMultiRecipe<DisplayCauldronRecipe> {
-//    private final ResourceLocation id;
-//    public CauldronFlagClearRecipe(ResourceLocation id) {
+//    private final Identifier id;
+//    public CauldronFlagClearRecipe(Identifier id) {
 //        this.id = id;
 //    }
 //
 //    @Override
-//    public ResourceLocation getId() {
+//    public Identifier getId() {
 //        return id;
 //    }
 //

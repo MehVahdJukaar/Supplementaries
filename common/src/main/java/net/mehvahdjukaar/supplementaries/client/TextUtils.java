@@ -10,7 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
 
 public class TextUtils {
 
-    private static final ResourceLocation BEE_MOVIE_SCRIPT = Supplementaries.res("texts/bee_movie.txt");
+    private static final Identifier BEE_MOVIE_SCRIPT = Supplementaries.res("texts/bee_movie.txt");
 
     private static final List<FormattedCharSequence> CREDITS = new ArrayList<>();
     private static final List<FormattedCharSequence> BEE_MOVIE = new ArrayList<>();
@@ -65,7 +65,7 @@ public class TextUtils {
         return Minecraft.getInstance().font.split(TextUtil.parseText(text, null), LINE_WIDTH);
     }
 
-    private static String readTextFile(ResourceLocation path) {
+    private static String readTextFile(Identifier path) {
         var resource = Minecraft.getInstance().getResourceManager().getResource(path);
         if (resource.isPresent()) {
             try (BufferedReader reader = resource.get().openAsReader()) {

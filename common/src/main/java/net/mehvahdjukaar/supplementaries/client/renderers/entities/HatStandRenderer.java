@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
@@ -51,7 +51,7 @@ public class HatStandRenderer extends LivingEntityRenderer<HatStandEntity, HatSt
     }
 
     @Override
-    public ResourceLocation getTextureLocation(HatStandEntity entity) {
+    public Identifier getTextureLocation(HatStandEntity entity) {
         return ModTextures.HAT_STAND;
     }
 }

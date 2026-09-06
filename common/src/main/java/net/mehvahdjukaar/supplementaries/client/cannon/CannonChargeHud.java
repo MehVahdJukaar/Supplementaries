@@ -11,7 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
@@ -30,7 +30,7 @@ public class CannonChargeHud implements LayeredDraw.Layer {
         int iconLeft = screenWidth / 2 + 96;
         int iconTop = screenHeight - 22;
         int iconW = 14;
-        ResourceLocation tr = switch (CannonController.shootingMode.ordinal()) {
+        Identifier tr = switch (CannonController.shootingMode.ordinal()) {
             case 0 -> ModTextures.CANNON_TRAJECTORY_0_SPRITE;
             case 1 -> ModTextures.CANNON_TRAJECTORY_1_SPRITE;
             default -> ModTextures.CANNON_TRAJECTORY_2_SPRITE;
@@ -38,7 +38,7 @@ public class CannonChargeHud implements LayeredDraw.Layer {
         graphics.blitSprite(tr, iconLeft, iconTop, iconW, iconW);
 
         iconLeft = screenWidth / 2 - (96 + 14);
-        ResourceLocation tr2 = CannonController.showsTrajectory ? ModTextures.CANNON_TRAJECTORY_SHOWN_SPRITE : ModTextures.CANNON_TRAJECTORY_HIDDEN_SPRITE;
+        Identifier tr2 = CannonController.showsTrajectory ? ModTextures.CANNON_TRAJECTORY_SHOWN_SPRITE : ModTextures.CANNON_TRAJECTORY_HIDDEN_SPRITE;
         graphics.blitSprite(tr2, iconLeft, iconTop, iconW, iconW);
     }
 
@@ -48,7 +48,7 @@ public class CannonChargeHud implements LayeredDraw.Layer {
 
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE_MINUS_DST_COLOR, GlStateManager.DestFactor.ONE_MINUS_SRC_COLOR, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
         int w = 9;
-        ResourceLocation hitType;
+        Identifier hitType;
         if (CannonController.shootingMode == ShootingMode.STRAIGHT) {
             hitType = ModTextures.CANNON_CROSSHAIR_AIM_SPRITE;
         } else if (CannonController.trajectory == null || CannonController.trajectory.miss()) {

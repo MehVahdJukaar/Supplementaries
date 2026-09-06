@@ -14,7 +14,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
@@ -50,7 +50,7 @@ public class SignPostItem extends WoodBasedBlockItem {
                 || (state.getBlock() instanceof EndRodBlock && state.getValue(EndRodBlock.FACING).getAxis() == Direction.Axis.Y)) {
             return AttachType.STICK;
         }
-        ResourceLocation res = Utils.getID(b);
+        Identifier res = Utils.getID(b);
         //hardcoding this one
         if (state.is(ModTags.COLUMN_SHAPE_4X4) && !res.getNamespace().equals("blockcarpentry")) return AttachType.FENCE;
         return AttachType.WALL;

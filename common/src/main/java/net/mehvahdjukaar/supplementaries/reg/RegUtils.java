@@ -21,7 +21,7 @@ import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
@@ -116,11 +116,11 @@ public class RegUtils {
     }
 
     //candle holders
-    public static Map<DyeColor, Supplier<Block>> registerCandleHolders(ResourceLocation baseName) {
+    public static Map<DyeColor, Supplier<Block>> registerCandleHolders(Identifier baseName) {
         return registerCandleHolders(baseName, CandleHolderBlock::getDefaultParticleOffsets);
     }
 
-    public static Map<DyeColor, Supplier<Block>> registerCandleHolders(ResourceLocation baseName,
+    public static Map<DyeColor, Supplier<Block>> registerCandleHolders(Identifier baseName,
                                                                        Function<BlockState, List<Vec3>> particleOffsets) {
         Map<DyeColor, Supplier<Block>> map = new Object2ObjectLinkedOpenHashMap<>();
 

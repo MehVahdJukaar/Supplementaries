@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class ModRenderTypes extends RenderType {
     public static final RenderType CANNON_TRAJECTORY = makeRenderType(ModTextures.CANNON_TRAJECTORY);
@@ -15,7 +15,7 @@ public class ModRenderTypes extends RenderType {
         super(string, vertexFormat, mode, i, bl, bl2, runnable, runnable2);
     }
 
-    private static RenderType makeRenderType(ResourceLocation cannonTrajectoryRed) {
+    private static RenderType makeRenderType(Identifier cannonTrajectoryRed) {
         return create("supplementaries_texture_strip",
                 DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP,
                 VertexFormat.Mode.QUADS, 256,

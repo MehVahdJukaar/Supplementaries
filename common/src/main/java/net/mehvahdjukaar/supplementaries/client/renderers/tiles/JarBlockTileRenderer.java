@@ -19,7 +19,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -42,7 +42,7 @@ public class JarBlockTileRenderer extends CageBlockTileRenderer<JarBlockTile> {
         itemRenderer = minecraft.getItemRenderer();
     }
 
-    public static void renderFluid(float percentageFill, int color, int luminosity, ResourceLocation texture, PoseStack poseStack,
+    public static void renderFluid(float percentageFill, int color, int luminosity, Identifier texture, PoseStack poseStack,
                                    MultiBufferSource bufferIn, int light, int combinedOverlayIn) {
         poseStack.pushPose();
         if (luminosity != 0) light = light & 15728640 | luminosity << 4;

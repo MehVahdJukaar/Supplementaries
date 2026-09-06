@@ -16,13 +16,13 @@ package net.mehvahdjukaar.supplementaries.integration.inspirations;//package net
 //import net.minecraft.world.storage.MapData;
 //
 //public class CauldronMapClearRecipe implements ICauldronRecipe {
-//    private final ResourceLocation id;
-//    public CauldronMapClearRecipe(ResourceLocation id) {
+//    private final Identifier id;
+//    public CauldronMapClearRecipe(Identifier id) {
 //        this.id = id;
 //    }
 //
 //    @Override
-//    public ResourceLocation getId() {
+//    public Identifier getId() {
 //        return id;
 //    }
 //

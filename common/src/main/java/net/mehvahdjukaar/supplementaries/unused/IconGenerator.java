@@ -10,7 +10,7 @@ import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.item.Item;
@@ -52,7 +52,7 @@ public class IconGenerator {
     private static void makeTexture(String postfix, Item item, TextureImage... overlays) {
         var model = Minecraft.getInstance().getItemRenderer().getModel(item.getDefaultInstance(), null, null, 0);
         int s = model.isGui3d() ? 16 : 1;
-        ResourceLocation id = Utils.getID(item).withSuffix(postfix);
+        Identifier id = Utils.getID(item).withSuffix(postfix);
         RenderableDynamicTexture texture = DynamicTextureRenderer.requestFlatItemTexture(
                 id,
                 item,
