@@ -22,7 +22,9 @@ val sable_companion_version: String by extra
 dependencies {
 
 
-    modImplementation("net.mehvahdjukaar:moonlight-fabric:${moonlight_version}")
+    modImplementation("net.mehvahdjukaar:moonlight-fabric:${moonlight_version}") {
+        exclude(group = "dev.ryanhcode.sable-companion")
+    }
     // JiJ'd into Moonlight, so not on the dev runtime classpath, so add it explicitly to avoid missing schema codec class.
     modRuntimeOnly("net.mehvahdjukaar:codecui-fabric:${codecui_version}")
 

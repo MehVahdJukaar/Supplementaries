@@ -23,7 +23,9 @@ dependencies {
 
     implementation("com.github.bawnorton.mixinsquared:mixinsquared-forge:${mixin_squared_version}")
 
-    modCompileOnly("net.mehvahdjukaar:moonlight-common:${moonlight_version}")
+    modCompileOnly("net.mehvahdjukaar:moonlight-common:${moonlight_version}") {
+        exclude(group = "dev.ryanhcode.sable-companion")
+    }
     accessTransformers("net.mehvahdjukaar:moonlight-common:${moonlight_version}")
 
 

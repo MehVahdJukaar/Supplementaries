@@ -4,7 +4,7 @@ plugins {
     id("com.possible-triangle.common") apply false
     id("com.possible-triangle.fabric") apply false
     id("com.possible-triangle.neoforge") apply false
-    id("net.mehvahdjukaar.candlelight") version "1.2.4" apply false
+    id("net.mehvahdjukaar.candlelight") version "1.2.6" apply false
 
 }
 
@@ -59,7 +59,6 @@ subprojects {
         }
     }
 
-    // The upload plugin does not expose CurseForge's mandatory environment group, so add it here.
     tasks.withType<net.darkhax.curseforgegradle.TaskPublishCurseForge>().configureEach {
         doFirst {
             uploadArtifacts.forEach { it.addEnvironment("Client", "Server") }

@@ -28,7 +28,9 @@ dependencies {
     apiInclude("com.github.bawnorton.mixinsquared:mixinsquared-forge:${mixin_squared_version}")
     implementation("com.github.bawnorton.mixinsquared:mixinsquared-forge:${mixin_squared_version}")
 
-    modImplementation("net.mehvahdjukaar:moonlight-neoforge:${moonlight_version}")
+    modImplementation("net.mehvahdjukaar:moonlight-neoforge:${moonlight_version}") {
+        exclude(group = "dev.ryanhcode.sable-companion")
+    }
     accessTransformers("net.mehvahdjukaar:moonlight-neoforge:${moonlight_version}")
     // JiJ'd into Moonlight, so not on the dev runtime classpath, so add it explicitly to avoid missing schema codec class.
     modRuntimeOnly("net.mehvahdjukaar:codecui-neoforge:${codecui_version}")
