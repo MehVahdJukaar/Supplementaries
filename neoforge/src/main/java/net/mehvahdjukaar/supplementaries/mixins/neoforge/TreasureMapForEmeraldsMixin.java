@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Optional;
 
-@Mixin(targets = {"net.minecraft.world.entity.npc.VillagerTrades$TreasureMapForEmeralds"})
+@Mixin(targets = {"net.minecraft.world.item.trading.VillagerTrades$TreasureMapForEmeralds"})
 public abstract class TreasureMapForEmeraldsMixin {
     @Shadow
     @Final

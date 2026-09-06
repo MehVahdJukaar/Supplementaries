@@ -12,7 +12,7 @@ import net.mehvahdjukaar.supplementaries.common.items.FlagItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.resources.model.Material;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Holder;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.item.DyeColor;

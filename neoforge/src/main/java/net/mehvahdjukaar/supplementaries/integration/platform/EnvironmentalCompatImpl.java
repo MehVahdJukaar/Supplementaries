@@ -2,7 +2,7 @@ package net.mehvahdjukaar.supplementaries.integration.platform;
 
 import com.teamabnormals.blueprint.common.world.storage.tracking.IDataManager;
 import com.teamabnormals.environmental.core.other.EnvironmentalDataProcessors;
-import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.animal.pig.Pig;
 
 public class EnvironmentalCompatImpl {
     public static boolean maybeCleanMuddyPig(Pig pig) {

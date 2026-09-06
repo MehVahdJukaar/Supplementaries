@@ -10,7 +10,7 @@ import net.mehvahdjukaar.supplementaries.common.misc.map_data.MapLightClient;
 import net.mehvahdjukaar.supplementaries.common.misc.map_data.MapLightHandler;
 import net.mehvahdjukaar.supplementaries.common.misc.map_data.MapTintColorsClient;
 import net.mehvahdjukaar.supplementaries.common.misc.map_data.MapTintColorsHandler;
-import net.minecraft.client.gui.MapRenderer;
+import net.minecraft.client.renderer.MapRenderer;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL30;

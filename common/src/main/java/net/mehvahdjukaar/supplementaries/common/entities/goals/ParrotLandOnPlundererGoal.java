@@ -4,7 +4,7 @@ import net.mehvahdjukaar.supplementaries.common.entities.PlundererEntity;
 import net.mehvahdjukaar.supplementaries.common.entities.data.LivingEntityTamable;
 import net.mehvahdjukaar.supplementaries.reg.ModData;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.animal.ShoulderRidingEntity;
+import net.minecraft.world.entity.animal.parrot.ShoulderRidingEntity;
 
 public class ParrotLandOnPlundererGoal extends Goal {
     private final ShoulderRidingEntity entity;

@@ -7,7 +7,7 @@ import net.mehvahdjukaar.supplementaries.SuppClientPlatformStuff;
 import net.minecraft.client.renderer.block.model.BlockElement;
 import net.minecraft.client.renderer.block.model.BlockElementRotation;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.client.renderer.block.model.Variant;
+import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.util.GsonHelper;
 
 public class AwningModelLoader implements CustomModelLoader {

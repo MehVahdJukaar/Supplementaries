@@ -1,10 +1,10 @@
 package net.mehvahdjukaar.supplementaries.client;
 
 import net.mehvahdjukaar.supplementaries.Supplementaries;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.material.FluidState;
 
 public class LumiseneFluidRenderProperties {

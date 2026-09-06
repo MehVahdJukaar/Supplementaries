@@ -7,7 +7,7 @@ import net.mehvahdjukaar.supplementaries.common.entities.IQuiverEntity;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.monster.AbstractSkeleton;
+import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
 import net.minecraft.world.item.ItemStack;
 
 public record SyncEquippedQuiverPacket(int entityID, ItemStack heldQuiver) implements Message {

@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.supplementaries.integration;
 
 import net.mehvahdjukaar.candlelight.api.PlatformImpl;
-import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.animal.pig.Pig;
 
 public class EnvironmentalCompat {
 
