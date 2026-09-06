@@ -90,15 +90,15 @@ public class PresentBlockTile extends AbstractPresentBlockTile {
             this.description = "";
         }
 
-        if (!this.level.isClientSide && this.isPacked() != shouldPack) {
+        if (!this.level.isClientSide() && this.isPacked() != shouldPack) {
             if (shouldPack) {
                 this.level.playSound(null, this.worldPosition,
                         ModSounds.PRESENT_PACK.get(), SoundSource.BLOCKS, 1,
-                        level.random.nextFloat() * 0.1F + 0.95F);
+                        level.getRandom().nextFloat() * 0.1F + 0.95F);
             } else {
                 this.level.playSound(null, this.worldPosition,
                         ModSounds.PRESENT_OPEN.get(), SoundSource.BLOCKS, 1F,
-                        level.random.nextFloat() * 0.1F + 1.2F);
+                        level.getRandom().nextFloat() * 0.1F + 1.2F);
 
             }
             level.gameEvent(playerWhoChanged, GameEvent.BLOCK_CHANGE, worldPosition);
@@ -131,7 +131,7 @@ public class PresentBlockTile extends AbstractPresentBlockTile {
                     PlatHelper.openCustomMenu(serverPlayer, this);
                     PiglinAi.angerNearbyPiglins(player, true);
                 }
-                return InteractionResult.sidedSuccess(level.isClientSide);
+                return InteractionResult.sidedSuccess(level.isClientSide());
             }
             player.displayClientMessage(Component.translatable("message.supplementaries.present.info", this.recipient), true);
             return InteractionResult.FAIL;
@@ -148,7 +148,7 @@ public class PresentBlockTile extends AbstractPresentBlockTile {
         if (tag.contains("Recipient")) this.recipient = tag.getString("Recipient");
         if (tag.contains("Sender")) this.sender = tag.getString("Sender");
         if (tag.contains("Description")) this.description = tag.getString("Description");
-        if (this.level != null && !this.level.isClientSide) {
+        if (this.level != null && !this.level.isClientSide()) {
             boolean empty = this.getItem(0).isEmpty();
             this.level.setBlock(this.getBlockPos(),
                     this.getBlockState().setValue(PresentBlock.PACKED, !empty), 3);

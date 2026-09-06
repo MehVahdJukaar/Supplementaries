@@ -199,7 +199,7 @@ public class PulleyBlock extends RotatedPillarBlock implements EntityBlock, IRot
         if (!resolver.resolve() || resolver.hasNothingToMove()) return false;
 
         //inventories update as the move starts, not when the animation lands
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             for (BlockPos contributorPos : resolver.getContributedPulleys()) {
                 if (level.getBlockEntity(contributorPos) instanceof PulleyBlockTile contributorTile) {
                     updateWoundItem(level, contributorPos, contributorTile, ropeBlock, extending);

@@ -54,7 +54,7 @@ public class GobletBlock extends WaterBlock implements EntityBlock {
             // make te do the work
             if (tile.getSoftFluidTank().interactWithPlayer(player, hand, level, pos)) {
                 if (!level.isClientSide()) tile.setChanged();
-                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                return ItemInteractionResult.sidedSuccess(level.isClientSide());
             }
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -71,7 +71,7 @@ public class GobletBlock extends WaterBlock implements EntityBlock {
                     if (success && player instanceof ServerPlayer serverPlayer) {
                         Utils.awardAdvancement(serverPlayer, Supplementaries.res("nether/goblet"));
                     }
-                    if (success) return InteractionResult.sidedSuccess(level.isClientSide);
+                    if (success) return InteractionResult.sidedSuccess(level.isClientSide());
                 }
             }
         }

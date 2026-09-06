@@ -91,7 +91,7 @@ public class RoadSignFeature extends Feature<RoadSignFeature.Config> {
         if (!villages.isEmpty()) {
 
 
-            RandomSource rand = level.random;
+            RandomSource rand = level.getRandom();
             //if two signs will spawn
             boolean twoSigns = true;
             BlockPos village1;
@@ -267,7 +267,7 @@ public class RoadSignFeature extends Feature<RoadSignFeature.Config> {
             book.set(DataComponents.WRITABLE_BOOK_CONTENT, content);
             BlockPos belowPos = generatorPos.below(2);
             level.setBlockAndUpdate(belowPos, ModRegistry.NOTICE_BOARD.get().defaultBlockState().setValue(NoticeBoardBlock.HAS_BOOK, true)
-                    .setValue(NoticeBoardBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(level.random)));
+                    .setValue(NoticeBoardBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(level.getRandom())));
             if (level.getBlockEntity(belowPos) instanceof NoticeBoardBlockTile board) {
                 board.setDisplayedItem(book);
             }

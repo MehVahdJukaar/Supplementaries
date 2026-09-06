@@ -55,7 +55,7 @@ public class PancakeBlock extends WaterBlock implements ISoftFluidConsumer {
     public static boolean setTopping(BlockState state, Level worldIn, BlockPos pos, Topping topping) {
 
         if (state.getValue(TOPPING) == Topping.NONE && topping != Topping.NONE) {
-            if (!worldIn.isClientSide) {
+            if (!worldIn.isClientSide()) {
                 worldIn.setBlock(pos, state.setValue(TOPPING, topping), 3);
                 worldIn.playSound(null, pos, SoundEvents.HONEY_BLOCK_PLACE, SoundSource.BLOCKS, 1, 1.2f);
             }
@@ -69,7 +69,7 @@ public class PancakeBlock extends WaterBlock implements ISoftFluidConsumer {
         if (player.canEat(false)) {
             player.getFoodData().eat(1, 0.1F);
             player.playSound(SoundEvents.GENERIC_EAT, 1, 1);
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
 
                 this.removeLayer(state, pos, level, player);
                 return InteractionResult.CONSUME;
@@ -91,7 +91,7 @@ public class PancakeBlock extends WaterBlock implements ISoftFluidConsumer {
             Item empty = found.getSecond();
             ItemStack returnItem = empty.getDefaultInstance();
             if (!player.isCreative()) Utils.swapItem(player, handIn, returnItem);
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         } else if (item == this.asItem()) {
             return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         }

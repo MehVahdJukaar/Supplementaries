@@ -23,7 +23,7 @@ public record DataItemInteraction(RuleTest target, ItemStack stack,
 
     @Override
     public ItemStack tryExtractItem(Level level, BlockPos pos, BlockState state, Direction direction, BlockEntity tile) {
-        if (target.test(state, level.random)) {
+        if (target.test(state, level.getRandom())) {
             output.ifPresent(s -> level.setBlock(pos, s, 3));
             return stack.copy();
         }

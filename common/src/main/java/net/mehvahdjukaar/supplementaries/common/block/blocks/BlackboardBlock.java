@@ -128,7 +128,7 @@ public class BlackboardBlock extends WaterBlock implements EntityBlock, IWashabl
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof BlackboardBlockTile te) {
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof BlackboardBlockTile te) {
 
             if (stack.getItem() instanceof BrushItem) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 

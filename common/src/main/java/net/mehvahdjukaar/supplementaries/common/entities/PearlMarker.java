@@ -84,7 +84,7 @@ public class PearlMarker extends Entity {
 
     public static void onProjectileImpact(Projectile projectile, HitResult hitResult) {
         Level level = projectile.level();
-        if (!level.isClientSide && projectile instanceof ThrownEnderpearl pearl &&
+        if (!level.isClientSide() && projectile instanceof ThrownEnderpearl pearl &&
                 projectile.getOwner() instanceof PearlMarker markerEntity && projectile.removeTag("dispensed")) {
 
             markerEntity.event = Pair.of(pearl, hitResult);
@@ -185,7 +185,7 @@ public class PearlMarker extends Entity {
             }
         }
 
-        if (dead && !level.isClientSide) {
+        if (dead && !level.isClientSide()) {
             discard();
         }
     }

@@ -116,7 +116,7 @@ public class BubbleBlock extends Block implements EntityBlock {
     @Override
     public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float v) {
         super.fallOn(level, state, pos, entity, v);
-        if (!level.isClientSide && CommonConfigs.Tools.BUBBLE_BREAK.get()) {
+        if (!level.isClientSide() && CommonConfigs.Tools.BUBBLE_BREAK.get()) {
             if (canPopBubble(entity)) {
                 if (v > 3) breakBubble(level, pos, state);
                 else level.scheduleTick(pos, this, (int) Mth.clamp(7 - v / 2, 1, 5));

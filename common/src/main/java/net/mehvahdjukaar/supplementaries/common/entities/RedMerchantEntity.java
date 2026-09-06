@@ -110,14 +110,14 @@ public class RedMerchantEntity extends AbstractVillager implements RangedAttackM
             }
 
             Level level = this.level();
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 if (!this.getOffers().isEmpty()) {
                     this.setTradingPlayer(player);
                     this.openTradingScreen(player, this.getDisplayName(), 1);
                 }
 
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level.isClientSide());
         } else {
             return super.mobInteract(player, hand);
         }
@@ -222,7 +222,7 @@ public class RedMerchantEntity extends AbstractVillager implements RangedAttackM
     @Override
     public void aiStep() {
         super.aiStep();
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (attackCooldown > 0) attackCooldown--;
             this.maybeDespawn();
         }

@@ -184,7 +184,7 @@ public class JarBlockTile extends ItemDisplayTile implements IMobContainerProvid
                 ItemStack returnStack = ItemStack.EMPTY;
                 Level level = player.level();
                 level.playSound(player, this.worldPosition, ModSounds.JAR_COOKIE.get(), SoundSource.BLOCKS,
-                        1, 0.9f + level.random.nextFloat() * 0.1f);
+                        1, 0.9f + level.getRandom().nextFloat() * 0.1f);
                 player.awardStat(Stats.ITEM_USED.get(handStack.getItem()));
                 // shrink stack and replace bottle /bucket with empty ones
                 if (!player.isCreative()) {

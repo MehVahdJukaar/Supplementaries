@@ -26,7 +26,7 @@ public class SoapBlock extends Block {
     @Override
     public boolean triggerEvent(BlockState pState, Level level, BlockPos pos, int pId, int pParam) {
         if (pId == 0) {
-            RandomSource r = level.random;
+            RandomSource r = level.getRandom();
             for (int i = 0; i < 2; i++) {
                 level.addParticle(ModParticles.SUDS_PARTICLE.get(), pos.getX() + r.nextFloat(), pos.getY() + 1.1, pos.getZ() + r.nextFloat(),
                         (0.5 - r.nextFloat()) * 0.13f, (r.nextFloat()) * 0.1f, (0.5 - r.nextFloat()) * 0.13f);
@@ -39,8 +39,8 @@ public class SoapBlock extends Block {
 /*
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-        Random rand = entity.level.random;
-        if ((!level.isClientSide || entity instanceof LocalPlayer) && !entity.isSteppingCarefully()) {
+        Random rand = entity.level.getRandom();
+        if ((!level.isClientSide() || entity instanceof LocalPlayer) && !entity.isSteppingCarefully()) {
             //chance
             if (rand.nextFloat() < 0.14) {
                 Vec3 m = entity.getDeltaMovement();
@@ -65,9 +65,9 @@ public class SoapBlock extends Block {
 
     @Override
     public void stepOn(Level level, BlockPos pPos, BlockState state, Entity entity) {
-        RandomSource rand = level.random;
+        RandomSource rand = level.getRandom();
         double slipChance = 0.14;
-        if ((!level.isClientSide || entity instanceof LocalPlayer) && !entity.isSteppingCarefully()) {
+        if ((!level.isClientSide() || entity instanceof LocalPlayer) && !entity.isSteppingCarefully()) {
             if (rand.nextFloat() < slipChance) {
                 var m = entity.getDeltaMovement();
                 m.subtract(0, m.y, 0);
@@ -84,7 +84,7 @@ public class SoapBlock extends Block {
                 }
             }
         }
-        if (!level.isClientSide && entity instanceof LivingEntity le) {
+        if (!level.isClientSide() && entity instanceof LivingEntity le) {
             SlimedData data = ModData.SLIMED_DATA.getOrCreate(le);
             if (data != null && rand.nextFloat() < slipChance) {
                 data.clear(le);
@@ -96,12 +96,12 @@ public class SoapBlock extends Block {
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
         //TODO: add this functionality & soap
-        if (!level.isClientSide && (entity.xOld != entity.getX() || entity.zOld != entity.getZ())) {
+        if (!level.isClientSide() && (entity.xOld != entity.getX() || entity.zOld != entity.getZ())) {
 
             double d0 = Math.abs(entity.getX() - entity.xOld);
             double d1 = Math.abs(entity.getZ() - entity.zOld);
             if (d0 >= (double) 0.003F || d1 >= (double) 0.003F) {
-                Random rand = entity.level.random;
+                Random rand = entity.level.getRandom();
                 if (rand.nextFloat()  < 0.14 && !entity.isSteppingCarefully()) {
                     Vec3 m = entity.getDeltaMovement();
                     m = m.normalize().scale(0.12 + rand.nextFloat() * 0.15F);

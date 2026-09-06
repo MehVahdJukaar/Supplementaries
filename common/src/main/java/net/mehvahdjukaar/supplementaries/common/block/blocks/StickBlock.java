@@ -151,7 +151,7 @@ public class StickBlock extends WaterBlock implements IRotatable { // IRotationL
             if (CommonConfigs.Building.FLAG_POLE.get()) {
                 if (this != ModRegistry.STICK_BLOCK.get())
                     return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-                if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+                if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
                 else {
                     Direction moveDir = player.isShiftKeyDown() ? Direction.DOWN : Direction.UP;
                     findConnectedFlag(level, pos, Direction.UP, moveDir, 0);

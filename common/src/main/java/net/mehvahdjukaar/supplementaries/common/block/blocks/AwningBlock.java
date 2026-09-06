@@ -296,7 +296,7 @@ public class AwningBlock extends WaterBlock implements IColored {
                     SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);
             level.gameEvent(player, isSlanted ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, pos);
 
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }

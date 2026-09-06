@@ -54,7 +54,7 @@ public record SyncContraptionCannonPacket(
     @Override
     public void handle(Context context) {
         Level level = context.getPlayer().level();
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             applyToRenderBlockEntity(level);
         } else if (level instanceof ServerLevel sl) {
             relayAndPersist(sl);

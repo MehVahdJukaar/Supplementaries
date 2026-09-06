@@ -122,7 +122,7 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
             this.isWaxed = tag.getBoolean("Waxed");
         }
         if (this.level != null) {
-            if (this.level.isClientSide) this.requestModelReload();
+            if (this.level.isClientSide()) this.requestModelReload();
         }
     }
 

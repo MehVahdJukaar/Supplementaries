@@ -94,7 +94,7 @@ public class MovingPulleyBlockEntity extends PistonMovingBlockEntity {
         be.lastTicked = level.getGameTime();
         be.progressO = be.progress;
         if (be.progressO >= 1.0F) {
-            if (level.isClientSide && be.deathTicks < 5) {
+            if (level.isClientSide() && be.deathTicks < 5) {
                 be.deathTicks++;
             } else {
                 level.removeBlockEntity(pos);

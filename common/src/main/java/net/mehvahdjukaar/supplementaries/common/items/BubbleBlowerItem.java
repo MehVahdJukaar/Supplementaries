@@ -199,9 +199,9 @@ public class BubbleBlowerItem extends Item implements IThirdPersonAnimationProvi
         if (remainingUseDuration % soundLength == 0) {
             Player p = entity instanceof Player pl ? pl : null;
             level.playSound(p, entity, ModSounds.BUBBLE_BLOW.get(), entity.getSoundSource(),
-                    1.0F, MthUtils.nextWeighted(level.random, 0.20f) + 0.95f);
+                    1.0F, MthUtils.nextWeighted(level.getRandom(), 0.20f) + 0.95f);
         }
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             // runs for other players as well. I think
             Vec3 v = entity.getViewVector(0).normalize();
             double x = entity.getX() + v.x;

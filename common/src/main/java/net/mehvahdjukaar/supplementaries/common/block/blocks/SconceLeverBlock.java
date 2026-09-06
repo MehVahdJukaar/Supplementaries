@@ -43,7 +43,7 @@ public class SconceLeverBlock extends SconceWallBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             state.cycle(POWERED);
             return InteractionResult.SUCCESS;
         } else {

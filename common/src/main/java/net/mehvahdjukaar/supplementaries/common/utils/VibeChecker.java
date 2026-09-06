@@ -57,7 +57,7 @@ public class VibeChecker {
     }
 
     public static void assertSameLevel(Level level, Player player) {
-        if (level.isClientSide != player.level().isClientSide) {
+        if (level.isClientSide() != player.level().isClientSide()) {
             throw new AssertionError("Some mod tried to pass a client side level with a server side player to a use item method! This breaks the method contract! \n Level: " + level + " Player: " + player);
         }
     }

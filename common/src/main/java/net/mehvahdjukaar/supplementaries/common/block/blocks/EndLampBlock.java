@@ -41,7 +41,7 @@ public class EndLampBlock extends Block {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             int inc = player.isShiftKeyDown() ? -1 : 1;
             level.setBlockAndUpdate(pos, state.setValue(RUNE,
                     Rune.values()[(state.getValue(RUNE).ordinal() + inc + Rune.values().length) % Rune.values().length]));

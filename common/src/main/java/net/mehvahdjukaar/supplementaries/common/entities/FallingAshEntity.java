@@ -68,7 +68,7 @@ public class FallingAshEntity extends ImprovedFallingBlockEntity {
     @Override
     public void tick() {
         Level level = this.level();
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             //falling block has mostly serverside logic
             super.tick();
             return;

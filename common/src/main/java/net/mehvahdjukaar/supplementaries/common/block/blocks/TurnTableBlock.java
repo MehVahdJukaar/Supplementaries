@@ -112,7 +112,7 @@ public class TurnTableBlock extends Block implements EntityBlock {
             float f = state.getValue(INVERTED) ? 0.55F : 0.5F;
             level.playSound(player, pos, SoundEvents.COMPARATOR_CLICK, SoundSource.BLOCKS, 0.3F, f);
             level.setBlock(pos, state, 2 | 4);
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
         return InteractionResult.PASS;
     }
@@ -182,7 +182,7 @@ public class TurnTableBlock extends Block implements EntityBlock {
                 entity.setNoActionTime(20);
                 //e.velocityChanged = true;
 
-                if (e instanceof Cat cat && cat.isOrderedToSit() && !world.isClientSide) {
+                if (e instanceof Cat cat && cat.isOrderedToSit() && !world.isClientSide()) {
                     if (world.getBlockEntity(pos) instanceof TurnTableBlockTile tile) {
                         int catTimer = tile.getCatTimer();
                         if (catTimer == 0) {
@@ -216,7 +216,7 @@ public class TurnTableBlock extends Block implements EntityBlock {
     @Override
     public boolean triggerEvent(BlockState state, Level world, BlockPos pos, int eventID, int eventParam) {
         if (eventID == 0) {
-            if (world.isClientSide && ClientConfigs.Blocks.TURN_TABLE_PARTICLES.get()) {
+            if (world.isClientSide() && ClientConfigs.Blocks.TURN_TABLE_PARTICLES.get()) {
                 Direction dir = state.getValue(TurnTableBlock.FACING);
                 BlockPos front = pos.relative(dir);
 

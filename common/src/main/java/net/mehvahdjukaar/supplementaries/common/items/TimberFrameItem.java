@@ -47,7 +47,7 @@ public class TimberFrameItem extends BlockItem {
                         if (!player.isCreative() && !world.isClientSide()) {
                             context.getItemInHand().shrink(1);
                         }
-                        return InteractionResult.sidedSuccess(world.isClientSide);
+                        return InteractionResult.sidedSuccess(world.isClientSide());
                     }
                     return InteractionResult.FAIL;
                 }

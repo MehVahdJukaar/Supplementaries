@@ -84,7 +84,7 @@ public abstract class StrayMixin extends AbstractSkeleton implements IQuiverEnti
     @Override
     public void supplementaries$setQuiver(ItemStack quiver) {
         this.supplementaries$quiver = quiver;
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             //only needed when entity is alraedy spawned
             NetworkHelper.sendToAllClientPlayersTrackingEntity(this,
                     new SyncEquippedQuiverPacket(this));

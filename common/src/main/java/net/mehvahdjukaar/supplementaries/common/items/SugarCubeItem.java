@@ -29,7 +29,7 @@ public class SugarCubeItem extends BlockItem {
         if (v instanceof Horse horse && CommonConfigs.Building.SUGAR_BLOCK_HORSE_SPEED_DURATION.get() != 0) {
             ItemStack stack = player.getItemInHand(usedHand);
             horse.fedFood(player, stack);
-            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
         }
         return super.use(level, player, usedHand);
     }

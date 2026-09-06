@@ -139,7 +139,7 @@ public abstract class SelectableContainerItem<C extends SelectableContainerConte
                 player.setItemInHand(otherHand, remaining);
 
                 myStack.set(this.getComponentType(), mutable.toImmutable());
-                return InteractionResultHolder.sidedSuccess(myStack, pLevel.isClientSide);
+                return InteractionResultHolder.sidedSuccess(myStack, pLevel.isClientSide());
             }
         }
 
@@ -148,10 +148,10 @@ public abstract class SelectableContainerItem<C extends SelectableContainerConte
                 this.playInsertSound(player);
             }
             myStack.set(this.getComponentType(), mutable.toImmutable());
-            return InteractionResultHolder.sidedSuccess(myStack, pLevel.isClientSide);
+            return InteractionResultHolder.sidedSuccess(myStack, pLevel.isClientSide());
         } else {
             //same as startUsingItem but client only so it does not slow
-            if (pLevel.isClientSide) {
+            if (pLevel.isClientSide()) {
                 SelectableContainerItemHud.getInstance().setUsingItem(SlotReference.hand(hand), player);
             }
             this.playRemoveOneSound(player);
@@ -169,7 +169,7 @@ public abstract class SelectableContainerItem<C extends SelectableContainerConte
 
     @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity livingEntity, int timeCharged) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             SelectableContainerItemHud.getInstance().setUsingItem(SlotReference.EMPTY, livingEntity);
         }
         this.playInsertSound(livingEntity);

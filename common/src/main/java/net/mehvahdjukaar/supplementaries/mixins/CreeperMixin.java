@@ -40,7 +40,7 @@ public abstract class CreeperMixin extends Monster implements IPartyCreeper {
     @Override
     public void supplementaries$setFestive(boolean festive) {
         this.supplementaries$festive = festive;
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             //only needed when entity is alraedy spawned
             NetworkHelper.sendToAllClientPlayersTrackingEntity(this,
                     new SyncPartyCreeperPacket(this));

@@ -35,14 +35,14 @@ public class GoldTrapdoorBlock extends TrapDoorBlock {
             }
 
             this.playSound(player, level, pos, state.getValue(OPEN));
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
         return InteractionResult.PASS;
     }
 
     @Override
     public void neighborChanged(BlockState state, Level worldIn, BlockPos pos, Block blockIn, BlockPos fromPos, boolean isMoving) {
-        if (!worldIn.isClientSide) {
+        if (!worldIn.isClientSide()) {
             boolean hasPower = worldIn.hasNeighborSignal(pos);
             if (hasPower != state.getValue(POWERED)) {
 

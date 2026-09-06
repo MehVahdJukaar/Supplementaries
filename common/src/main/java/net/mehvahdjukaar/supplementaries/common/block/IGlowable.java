@@ -44,7 +44,7 @@ public interface IGlowable {
                         new ClientBoundParticlePacket(pos, ClientBoundParticlePacket.Kind.GLOW_ON));
             }
 
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }

@@ -53,7 +53,7 @@ public class ClockBlockTile extends BlockEntity {
         if (canReadTime && time % 20 == 0) {
             tile.updateTargetTime();
         }
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             return;
         }
         //client side animation
@@ -82,12 +82,12 @@ public class ClockBlockTile extends BlockEntity {
 
             if (time % 5 == 0) {
 
-                float d = level.random.nextFloat() * 360;
+                float d = level.getRandom().nextFloat() * 360;
                 float d0 = d - tile.roll;
                 d0 = (Mth.positiveModulo(d0 + 180, 360) - 180);
                 tile.targetRoll = d0;
 
-                d = level.random.nextFloat() * 360;
+                d = level.getRandom().nextFloat() * 360;
                 d0 = d - tile.sRoll;
                 d0 = Mth.positiveModulo(d0 + 180, 360) - 180;
                 tile.sTargetRoll = d0;
@@ -125,7 +125,7 @@ public class ClockBlockTile extends BlockEntity {
     @Override
     public void setLevel(Level level) {
         super.setLevel(level);
-        if (level.isClientSide) updateInitialTime();
+        if (level.isClientSide()) updateInitialTime();
     }
 
     public void updateInitialTime() {
@@ -146,7 +146,7 @@ public class ClockBlockTile extends BlockEntity {
         int hour = calculateHour(time);
 
         //server
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             if (level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT)) {
                 if (hour != state.getValue(ClockBlock.HOUR)) {
                     //if they are sent to the client the animation gets broken. Side effect is that you can't see hour with f3
@@ -159,7 +159,7 @@ public class ClockBlockTile extends BlockEntity {
                 }
                 this.level.playSound(null, this.worldPosition,
                         (minute % 2 == 0 ? ModSounds.CLOCK_TICK_1 : ModSounds.CLOCK_TICK_2).get(), SoundSource.BLOCKS,
-                        0.08f, MthUtils.nextWeighted(level.random, 0.1f) + 0.95f);
+                        0.08f, MthUtils.nextWeighted(level.getRandom(), 0.1f) + 0.95f);
             }
         } else {
             //hours

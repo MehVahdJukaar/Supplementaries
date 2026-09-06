@@ -50,7 +50,7 @@ public class SlimedData {
     public void setSlimedTicks(LivingEntity entity, int newSlimedTicks) {
         int old = this.slimedTicks;
         this.slimedTicks = newSlimedTicks;
-        if (!entity.level().isClientSide) {
+        if (!entity.level().isClientSide()) {
             ModData.SLIMED_DATA.sync(entity);
             if (newSlimedTicks > old) {
                 //send packet

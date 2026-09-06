@@ -52,13 +52,13 @@ public class LockBlock extends Block implements EntityBlock {
             if (tile.handleAction(player, hand, stack, "lock_block")) {
                 this.activate(state, level, pos, player);
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     public void activate(BlockState state, Level worldIn, BlockPos pos, Player player) {
-        if (!worldIn.isClientSide) {
+        if (!worldIn.isClientSide()) {
             worldIn.setBlock(pos, state.setValue(POWERED, true), 2 | 4 | 3);
             worldIn.scheduleTick(pos, this, 20);
             worldIn.gameEvent(player, GameEvent.BLOCK_ACTIVATE, pos);
@@ -69,13 +69,13 @@ public class LockBlock extends Block implements EntityBlock {
 
     protected void playSound(@Nullable Player player, Level level, BlockPos pos, boolean isOpened) {
         level.playSound(player, pos, isOpened ? SoundEvents.IRON_TRAPDOOR_OPEN : SoundEvents.IRON_TRAPDOOR_CLOSE,
-                SoundSource.BLOCKS, 1.0F, level.random.nextFloat() * 0.1F + 0.9F);
+                SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);
     }
 
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource rand) {
         super.tick(state, level, pos, rand);
-        if (!level.isClientSide && state.getValue(POWERED)) {
+        if (!level.isClientSide() && state.getValue(POWERED)) {
             level.setBlock(pos, state.setValue(POWERED, false), 2 | 4 | 3);
             level.gameEvent(null, GameEvent.BLOCK_DEACTIVATE, pos);
         }

@@ -319,7 +319,7 @@ public class StructureLocator {
             } else {
                 var structures = structureSet.get();
                 var structureList = structures.stream().toList();
-                var chosenStructure = structureList.get(level.random.nextInt(structureList.size()));
+                var chosenStructure = structureList.get(level.getRandom().nextInt(structureList.size()));
                 Pair<BlockPos, Holder<Structure>> foundPair = level.getChunkSource()
                         .getGenerator().findNearestMapStructure(level,
                                 HolderSet.direct(chosenStructure), searchCenter, searchRadius,

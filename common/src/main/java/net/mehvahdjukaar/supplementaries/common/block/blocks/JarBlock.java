@@ -79,7 +79,7 @@ public class JarBlock extends WaterBlock implements EntityBlock {
                 if (!level.isClientSide()) {
                     tile.setChanged();
                 }
-                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                return ItemInteractionResult.sidedSuccess(level.isClientSide());
             }
             if (CommonConfigs.Functional.JAR_CAPTURE.get()) {
                 return tile.getMobContainer().onInteract(level, pos, player, hand, stack);

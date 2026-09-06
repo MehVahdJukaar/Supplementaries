@@ -41,7 +41,7 @@ public class MovingSlidyBlockEntity extends PistonMovingBlockEntity {
 
     public static void tick(Level level, BlockPos pos, BlockState state, MovingSlidyBlockEntity t) {
 
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             t.spawnSlidyParticles(level, pos);
         }
 
@@ -49,7 +49,7 @@ public class MovingSlidyBlockEntity extends PistonMovingBlockEntity {
         t.lastTicked = level.getGameTime();
         t.progressO = t.progress;
         if (t.progressO >= 1.0F) {
-            if (level.isClientSide && t.deathTicks < 5) {
+            if (level.isClientSide() && t.deathTicks < 5) {
                 ++t.deathTicks;
             } else {
                 level.removeBlockEntity(pos);
@@ -90,7 +90,7 @@ public class MovingSlidyBlockEntity extends PistonMovingBlockEntity {
                     MovingSlidyBlock.maybeMove(movedState, level, pos, direction);
                     level.gameEvent(null, GameEvent.BLOCK_ACTIVATE, pos);
                 }
-                if (level.getBlockState(pos.below()).is(ModRegistry.SOAP_BLOCK.get()) && !level.isClientSide) {
+                if (level.getBlockState(pos.below()).is(ModRegistry.SOAP_BLOCK.get()) && !level.isClientSide()) {
 
                     // we are rolling a dice here so we can only run on server
                     // catch is that animation will look a bit glitchy even tho we are sending a packet too
@@ -98,7 +98,7 @@ public class MovingSlidyBlockEntity extends PistonMovingBlockEntity {
                             direction.getClockWise(),
                             direction.getCounterClockWise(),
                             direction);
-                    Util.shuffle(dirs, level.random);
+                    Util.shuffle(dirs, level.getRandom());
                     for (Direction randomDir : dirs) {
                         if (MovingSlidyBlock.maybeMove(movedState, level, pos, randomDir)) {
                             level.blockEvent(pos.below(), ModRegistry.SOAP_BLOCK.get(), 0, 0);
@@ -135,7 +135,7 @@ public class MovingSlidyBlockEntity extends PistonMovingBlockEntity {
 
     private void spawnSlidyParticles(Level level, BlockPos pos) {
         //funny particles
-        RandomSource rand = level.random;
+        RandomSource rand = level.getRandom();
         Direction dir = this.getDirection();
         Vector3f mul = dir.step().mul(-1.5f + this.progress);
         BlockState belowState = level.getBlockState(BlockPos.containing(pos.below().getCenter().add(new Vec3(mul))));

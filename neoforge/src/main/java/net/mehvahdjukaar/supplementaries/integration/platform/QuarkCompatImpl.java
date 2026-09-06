@@ -182,7 +182,7 @@ public class QuarkCompatImpl {
         if (world.getBlockEntity(pos) instanceof TinyPotatoBlockEntity te && te.getType() != TATER_IN_A_JAR_TILE.get()) {
             ItemStack stack = context.getItemInHand();
             if (!stack.has(DataComponents.BLOCK_ENTITY_DATA)) {
-                if (!world.isClientSide) {
+                if (!world.isClientSide()) {
                     Player player = context.getPlayer();
                     item.playCatchSound(player);
 
@@ -192,7 +192,7 @@ public class QuarkCompatImpl {
 
                     world.removeBlock(pos, false);
                 }
-                return InteractionResult.sidedSuccess(world.isClientSide);
+                return InteractionResult.sidedSuccess(world.isClientSide());
             }
         }
         return InteractionResult.PASS;

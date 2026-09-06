@@ -98,7 +98,7 @@ public class LumiseneBucketItem extends BucketItem {
             this.playEmptySound(player, level, pos);
             return true;
         } else {
-            if (!level.isClientSide && canReplaceBlock && !stateAt.liquid()) {
+            if (!level.isClientSide() && canReplaceBlock && !stateAt.liquid()) {
                 level.destroyBlock(pos, true);
             }
 

@@ -125,9 +125,9 @@ public class BambooSpikesBlockTile extends BlockEntity {
     public void makeParticle(Level level) {
         int color = this.getColor();
         BlockPos pos = this.getBlockPos();
-        level.addParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, color), pos.getX() + 0.5 + (level.random.nextFloat() - 0.5) * 0.75,
-                pos.getY() + 0.5 + (level.random.nextFloat() - 0.5) * 0.75,
-                pos.getZ() + 0.5 + (level.random.nextFloat() - 0.5) * 0.75, 0, 0, 0);
+        level.addParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, color), pos.getX() + 0.5 + (level.getRandom().nextFloat() - 0.5) * 0.75,
+                pos.getY() + 0.5 + (level.getRandom().nextFloat() - 0.5) * 0.75,
+                pos.getZ() + 0.5 + (level.getRandom().nextFloat() - 0.5) * 0.75, 0, 0, 0);
     }
 
     @Override

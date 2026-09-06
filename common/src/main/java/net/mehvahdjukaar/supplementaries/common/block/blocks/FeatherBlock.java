@@ -55,7 +55,7 @@ public class FeatherBlock extends Block {
 
     @Override
     public void fallOn(Level world, BlockState state, BlockPos pos, Entity entity, float height) {
-        if (!world.isClientSide) {
+        if (!world.isClientSide()) {
             if (height > 2) {
                 world.playSound(null, pos, SoundEvents.WOOL_FALL, SoundSource.BLOCKS, 1F, 0.9F);
             }
@@ -80,7 +80,7 @@ public class FeatherBlock extends Block {
     @Override
     public void entityInside(BlockState state, Level level, BlockPos blockPos, Entity entity) {
         //client side only, no point networking a kicked up feather
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             if (!(entity instanceof LivingEntity) || entity.getBlockStateOn().is(this)) {
 
                 RandomSource random = level.getRandom();
@@ -124,8 +124,8 @@ public class FeatherBlock extends Block {
         SoundType soundtype = state.getSoundType();
         level.playSound(null, pos, soundtype.getBreakSound(), SoundSource.BLOCKS, (soundtype.getVolume() + 1.0F) / 2.0F, soundtype.getPitch() * 0.8F);
 
-        if (level.isClientSide) {
-            RandomSource r = level.random;
+        if (level.isClientSide()) {
+            RandomSource r = level.getRandom();
             for (int i = 0; i < 10; i++) {
                 level.addParticle(ModParticles.FEATHER_PARTICLE.get(), pos.getX() + r.nextFloat(),
                         pos.getY() + r.nextFloat(), pos.getZ() + r.nextFloat(),

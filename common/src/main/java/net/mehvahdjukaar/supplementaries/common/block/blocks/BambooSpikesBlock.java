@@ -158,7 +158,7 @@ public class BambooSpikesBlock extends WaterBlock implements ISoftFluidConsumer,
             entityIn.makeStuckInBlock(state, new Vec3(0.95D, vy, 0.95D));
             entityIn.fallDistance = fall;
 
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 if (up && entityIn instanceof Player && entityIn.isShiftKeyDown()) return;
                 float damage = entityIn.getY() > (pos.getY() + 0.0625) ? 3 : 1.5f;
                 entityIn.hurt(getDamageSource(level), damage);
@@ -195,7 +195,7 @@ public class BambooSpikesBlock extends WaterBlock implements ISoftFluidConsumer,
                 if (!player.isCreative())
                     player.setItemInHand(hand, ItemUtils.createFilledResult(stack.copy(), player, new ItemStack(Items.GLASS_BOTTLE), false));
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
@@ -238,7 +238,7 @@ public class BambooSpikesBlock extends WaterBlock implements ISoftFluidConsumer,
     @Override
     public boolean tryWash(Level level, BlockPos pos, BlockState state, Vec3 hitVec) {
         if (state.getValue(TIPPED)) {
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 var te = level.getBlockEntity(pos);
                 if (te != null) te.setRemoved();
                 level.setBlock(pos, state.setValue(TIPPED, false), 3);

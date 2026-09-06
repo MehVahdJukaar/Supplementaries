@@ -91,7 +91,7 @@ public class SudsParticle extends BubbleBlockParticle {
 
         public Particle createParticle(SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ,
                                        double pXSpeed, double pYSpeed, double pZSpeed) {
-            RandomSource r = pLevel.random;
+            RandomSource r = pLevel.getRandom();
             return new SudsParticle(pLevel, pX, pY, pZ,
                     pXSpeed + ((0.5 - r.nextFloat()) * 0.04),
                     pYSpeed + ((0.5 - r.nextFloat()) * 0.04),

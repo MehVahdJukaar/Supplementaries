@@ -118,7 +118,7 @@ public class GlobeBlock extends WaterBlock implements EntityBlock, IWashable {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (level.getBlockEntity(pos) instanceof GlobeBlockTile tile) {
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 if (tile.isSpinningVeryFast() && player instanceof ServerPlayer serverPlayer) {
                     Utils.awardAdvancement(serverPlayer, Supplementaries.res("adventure/globe"));
                 }
@@ -129,7 +129,7 @@ public class GlobeBlock extends WaterBlock implements EntityBlock, IWashable {
                     displayCurrentCoordinates(level, player, pos);
                 }
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
         return InteractionResult.PASS;
     }
@@ -143,10 +143,10 @@ public class GlobeBlock extends WaterBlock implements EntityBlock, IWashable {
                 tile.setChanged();
                 level.sendBlockUpdated(pos, state, state, 3);
                 level.playSound(player, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1, 1);
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     level.blockEvent(pos, state.getBlock(), 2, 0);
                 }
-                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                return ItemInteractionResult.sidedSuccess(level.isClientSide());
             }
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -154,7 +154,7 @@ public class GlobeBlock extends WaterBlock implements EntityBlock, IWashable {
 
     @Override
     public void animateTick(BlockState stateIn, Level level, BlockPos pos, RandomSource rand) {
-        if (MiscUtils.getFestivity().isEarthDay() && level.isClientSide) {
+        if (MiscUtils.getFestivity().isEarthDay() && level.isClientSide()) {
             int x = pos.getX();
             int y = pos.getY();
             int z = pos.getZ();

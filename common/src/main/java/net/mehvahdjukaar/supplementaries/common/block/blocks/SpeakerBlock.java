@@ -70,7 +70,7 @@ public class SpeakerBlock extends Block implements EntityBlock {
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
         super.neighborChanged(state, level, pos, neighborBlock, fromPos, moving);
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             boolean hasPower = state.getValue(POWERED);
             if (hasPower != level.hasNeighborSignal(pos)) {
                 if (hasPower) {
@@ -124,13 +124,13 @@ public class SpeakerBlock extends Block implements EntityBlock {
                         CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, stack);
                         player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
                     }
-                    return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                    return ItemInteractionResult.sidedSuccess(level.isClientSide());
                 }
             }
             if (player instanceof ServerPlayer serverPlayer) {
                 Utils.openGuiIfPossible(tile, serverPlayer, stack, hitResult.getDirection(), hitResult.getLocation());
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
@@ -146,7 +146,7 @@ public class SpeakerBlock extends Block implements EntityBlock {
         if (eventID == 0) {
             Direction facing = state.getValue(FACING);
             world.addParticle(ModParticles.SPEAKER_SOUND.get(), pos.getX() + 0.5 + facing.getStepX() * 0.725, pos.getY() + 0.5,
-                    pos.getZ() + 0.5 + facing.getStepZ() * 0.725, world.random.nextInt(24) / 24.0D, 0.0D, 0.0D);
+                    pos.getZ() + 0.5 + facing.getStepZ() * 0.725, world.getRandom().nextInt(24) / 24.0D, 0.0D, 0.0D);
             return true;
         }
         return super.triggerEvent(state, world, pos, eventID, eventParam);

@@ -38,7 +38,7 @@ public class RedstoneIlluminatorBlock extends Block {
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
         super.neighborChanged(state, level, pos, neighborBlock, fromPos, moving);
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             int pow = level.getBestNeighborSignal(pos);
             level.setBlock(pos, state.setValue(POWER, Mth.clamp(pow, 0, 15)), 2);
         }

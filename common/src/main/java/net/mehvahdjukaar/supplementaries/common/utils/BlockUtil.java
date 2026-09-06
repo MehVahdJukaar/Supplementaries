@@ -76,7 +76,7 @@ public class BlockUtil {
                                                        @Nullable Player player) {
 
         // container shuffle stuff
-        if (!level.isClientSide && CommonConfigs.Redstone.TURN_TABLE_SHUFFLE.get() &&
+        if (!level.isClientSide() && CommonConfigs.Redstone.TURN_TABLE_SHUFFLE.get() &&
                 dir.getAxis() != Direction.Axis.Y && state.hasProperty(BarrelBlock.FACING)) {
             if (!state.is(ModTags.TURN_TABLE_CANT_SHUFFLE) && level.getBlockEntity(targetPos) instanceof Container c) {
                 shuffleContainerContent(c, level);
@@ -276,7 +276,7 @@ public class BlockUtil {
 
         for (int i = size - 1; i > 0; i--) {
             // Pick a random index from 0 to i
-            int j = level.random.nextInt(i + 1);
+            int j = level.getRandom().nextInt(i + 1);
 
             if (i == j) continue;
 

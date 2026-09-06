@@ -27,7 +27,7 @@ class ClockItemBehavior implements ItemUseBehavior {
     @Override
     public InteractionResult tryPerformingAction(Level world, Player player, InteractionHand hand,
                                                  ItemStack stack, BlockHitResult hit) {
-        if (!world.isClientSide && CommonConfigs.Tweaks.CLOCK_CLICK.get()) {
+        if (!world.isClientSide() && CommonConfigs.Tweaks.CLOCK_CLICK.get()) {
             ClockBlock.displayCurrentHour(world, player);
             player.swing(hand);
         }

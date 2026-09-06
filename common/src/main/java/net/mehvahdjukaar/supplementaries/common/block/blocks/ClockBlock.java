@@ -87,7 +87,7 @@ public class ClockBlock extends WaterBlock implements EntityBlock {
         if (!level.isClientSide()) {
             displayCurrentHour(level, player);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
     @Override
@@ -173,7 +173,7 @@ public class ClockBlock extends WaterBlock implements EntityBlock {
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
-        if (level.isClientSide && level.getBlockEntity(pos) instanceof ClockBlockTile tile) {
+        if (level.isClientSide() && level.getBlockEntity(pos) instanceof ClockBlockTile tile) {
             tile.updateInitialTime();
         }
     }

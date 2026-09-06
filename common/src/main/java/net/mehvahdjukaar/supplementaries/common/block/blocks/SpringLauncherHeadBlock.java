@@ -93,7 +93,7 @@ public class SpringLauncherHeadBlock extends DirectionalBlock {
         } else {
             entityIn.causeFallDamage(fallDistance, 0.0F, level.damageSources().fall());
             //TODO: add falling block entity support. also fix not working on servers
-            if ((entityIn instanceof LivingEntity) && !level.isClientSide && fallDistance > (float) CommonConfigs.Redstone.LAUNCHER_HEIGHT.get()) {
+            if ((entityIn instanceof LivingEntity) && !level.isClientSide() && fallDistance > (float) CommonConfigs.Redstone.LAUNCHER_HEIGHT.get()) {
                 BlockState state1 = ModRegistry.SPRING_LAUNCHER_ARM.get().defaultBlockState();
                 level.setBlock(pos, state1
                         .setValue(SpringLauncherArmBlock.EXTENDING, false).setValue(FACING, state.getValue(FACING)), 3);
@@ -166,7 +166,7 @@ public class SpringLauncherHeadBlock extends DirectionalBlock {
      */
     @Override
     public BlockState playerWillDestroy(Level worldIn, BlockPos pos, BlockState state, Player player) {
-        if (!worldIn.isClientSide && player.getAbilities().instabuild) {
+        if (!worldIn.isClientSide() && player.getAbilities().instabuild) {
             BlockPos blockpos = pos.relative(state.getValue(FACING).getOpposite());
             Block block = worldIn.getBlockState(blockpos).getBlock();
             if (block instanceof SpringLauncherBlock) {

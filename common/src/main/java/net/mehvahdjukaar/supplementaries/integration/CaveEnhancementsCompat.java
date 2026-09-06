@@ -67,7 +67,7 @@ public class CaveEnhancementsCompat {
 //        @Nullable
 //        @Override
 //        public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
-//            return level.isClientSide ? null : Utils.getTicker(blockEntityType, tile.get(), CaveEnhancementsCompat::tick);
+//            return level.isClientSide() ? null : Utils.getTicker(blockEntityType, tile.get(), CaveEnhancementsCompat::tick);
 //        }
 //
 //        @Override

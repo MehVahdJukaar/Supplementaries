@@ -113,7 +113,7 @@ public class SignPostItem extends WoodBasedBlockItem {
                     level.gameEvent(player, GameEvent.BLOCK_PLACE, blockpos);
                     if (!context.getPlayer().isCreative()) itemstack.shrink(1);
                 }
-                return InteractionResult.sidedSuccess(level.isClientSide);
+                return InteractionResult.sidedSuccess(level.isClientSide());
             }
         } else {
             Supplementaries.error();

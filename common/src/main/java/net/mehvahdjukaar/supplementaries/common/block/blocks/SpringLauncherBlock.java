@@ -109,7 +109,7 @@ public class SpringLauncherBlock extends Block {
                     BlockState sand = level.getBlockState(offset);
                     if (sand.getBlock() instanceof FallingBlock fb) {
                         level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_NONE);
-                        fb.tick(sand, (ServerLevel) level, offset, level.random);
+                        fb.tick(sand, (ServerLevel) level, offset, level.getRandom());
                         level.setBlock(pos, state, Block.UPDATE_NONE);
                     }
                 }
@@ -135,7 +135,7 @@ public class SpringLauncherBlock extends Block {
                             .setValue(SpringLauncherArmBlock.EXTENDING, true).setValue(FACING, direction));
                     level.setBlockAndUpdate(pos, state.setValue(EXTENDED, true));
                     level.playSound(null, pos, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.53F,
-                            level.random.nextFloat() * 0.25F + 0.45F);
+                            level.getRandom().nextFloat() * 0.25F + 0.45F);
                     level.gameEvent(null, GameEvent.BLOCK_ACTIVATE, pos);
                 }
             } else if (!isPowered && state.getValue(EXTENDED)) {
@@ -145,7 +145,7 @@ public class SpringLauncherBlock extends Block {
                     level.setBlockAndUpdate(offset, ModRegistry.SPRING_LAUNCHER_ARM.get().defaultBlockState()
                             .setValue(SpringLauncherArmBlock.EXTENDING, false).setValue(FACING, direction));
                     level.playSound(null, pos, SoundEvents.PISTON_CONTRACT, SoundSource.BLOCKS, 0.53F,
-                            level.random.nextFloat() * 0.15F + 0.45F);
+                            level.getRandom().nextFloat() * 0.15F + 0.45F);
                     level.gameEvent(null, GameEvent.BLOCK_DEACTIVATE, pos);
                 } else if (bs.getBlock() instanceof SpringLauncherArmBlock
                         && direction == bs.getValue(FACING)) {

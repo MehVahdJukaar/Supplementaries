@@ -219,7 +219,7 @@ public class FaucetBlockTile extends BlockEntity implements IExtraModelDataProvi
         ItemEntity drop = new ItemEntity(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, extracted);
         drop.setDeltaMovement(new Vec3(0, 0, 0));
         level.addFreshEntity(drop);
-        float f = (level.random.nextFloat() - 0.5f) / 4f;
+        float f = (level.getRandom().nextFloat() - 0.5f) / 4f;
         level.playSound(null, pos, SoundEvents.CHICKEN_EGG, SoundSource.BLOCKS, 0.3F, 0.5f + f);
     }
 

@@ -149,13 +149,13 @@ public class PedestalBlock extends WaterBlock implements EntityBlock, WorldlyCon
                 stack.consume(1, player);
                 if (!level.isClientSide()) {
                     player.setItemInHand(hand, removed);
-                    level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, level.random.nextFloat() * 0.10F + 0.95F);
+                    level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.10F + 0.95F);
                     tile.setChanged();
                 } else {
                     //also refreshTextures visuals on client. will get overwritten by packet tho
                     tile.clientSideUpdateWhenChanged(level.registryAccess());
                 }
-                resultType = ItemInteractionResult.sidedSuccess(level.isClientSide);
+                resultType = ItemInteractionResult.sidedSuccess(level.isClientSide());
             } else {
                 resultType = tile.interactWithPlayerItem(player, hand, stack);
             }

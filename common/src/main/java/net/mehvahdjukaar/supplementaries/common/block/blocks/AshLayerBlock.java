@@ -117,8 +117,8 @@ public class AshLayerBlock extends ColoredFallingBlock implements ISimpleBrushab
             if (bonemealableblock.isValidBonemealTarget(level, pos, blockstate)) {
 
                 if (level instanceof ServerLevel serverLevel) {
-                    if (bonemealableblock.isBonemealSuccess(level, level.random, pos, blockstate)) {
-                        bonemealableblock.performBonemeal(serverLevel, level.random, pos, blockstate);
+                    if (bonemealableblock.isBonemealSuccess(level, level.getRandom(), pos, blockstate)) {
+                        bonemealableblock.performBonemeal(serverLevel, level.getRandom(), pos, blockstate);
                     }
 
                     stack.shrink(1);
@@ -295,7 +295,7 @@ public class AshLayerBlock extends ColoredFallingBlock implements ISimpleBrushab
     @Override
     public void randomTick(BlockState pState, ServerLevel level, BlockPos pPos, RandomSource pRandom) {
         if (CommonConfigs.Building.ASH_RAIN.get()) {
-            if (level.isRainingAt(pPos.above()) && level.random.nextInt(4) == 0) {
+            if (level.isRainingAt(pPos.above()) && level.getRandom().nextInt(4) == 0) {
                 this.removeOneLayer(pState, pPos, level);
             }
         }
@@ -305,7 +305,7 @@ public class AshLayerBlock extends ColoredFallingBlock implements ISimpleBrushab
     public void handlePrecipitation(BlockState pState, Level level, BlockPos pPos, Biome.Precipitation pPrecipitation) {
         super.handlePrecipitation(pState, level, pPos, pPrecipitation);
         if (CommonConfigs.Building.ASH_RAIN.get()) {
-            if (level.random.nextInt(2) == 0) {
+            if (level.getRandom().nextInt(2) == 0) {
                 this.removeOneLayer(pState, pPos, level);
             }
         }
@@ -342,18 +342,18 @@ public class AshLayerBlock extends ColoredFallingBlock implements ISimpleBrushab
 
     private void addParticle(Entity entity, BlockPos pos, Level level, int layers, float upSpeed) {
         level.addParticle(ModParticles.ASH_PARTICLE.get(), entity.getX(), pos.getY() + layers * (1 / 8f), entity.getZ(),
-                Mth.randomBetween(level.random, -1.0F, 1.0F) * 0.083333336F,
+                Mth.randomBetween(level.getRandom(), -1.0F, 1.0F) * 0.083333336F,
                 upSpeed,
-                Mth.randomBetween(level.random, -1.0F, 1.0F) * 0.083333336F);
+                Mth.randomBetween(level.getRandom(), -1.0F, 1.0F) * 0.083333336F);
     }
 
     @Override
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             if (!(entity instanceof LivingEntity) || entity.getBlockStateOn().is(this)) {
 
                 boolean bl = entity.xOld != entity.getX() || entity.zOld != entity.getZ();
-                if (bl && level.random.nextInt(2) == 0) {
+                if (bl && level.getRandom().nextInt(2) == 0) {
                     addParticle(entity, pos, level, state.getValue(LAYERS), 0.05f);
                 }
             }
@@ -365,7 +365,7 @@ public class AshLayerBlock extends ColoredFallingBlock implements ISimpleBrushab
     public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float height) {
         int layers = state.getValue(LAYERS);
         entity.causeFallDamage(height, layers > 2 ? 0.3f : 1, level.damageSources().fall());
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             for (int i = 0; i < Math.min(12, height * 1.4); i++) {
 
                 addParticle(entity, pos, level, layers, 0.12f);

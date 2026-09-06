@@ -36,7 +36,7 @@ public class WrenchItem extends Item {
 
     //TODO: fix server side
     public static void playTurningEffects(BlockPos pos, boolean shiftDown, Direction dir, Level level, Player player) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             if (dir == Direction.DOWN) {
                 dir = dir.getOpposite();
             }
@@ -98,7 +98,7 @@ public class WrenchItem extends Item {
                 playTurningEffects(pos, shiftDown, dir, level, player);
                 itemstack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.getHand()));
 
-                return InteractionResult.sidedSuccess(level.isClientSide);
+                return InteractionResult.sidedSuccess(level.isClientSide());
             } else {
                 level.playSound(context.getPlayer(), player,
                         ModSounds.WRENCH_FAIL.get(), SoundSource.PLAYERS, 1.4F, 0.8F);
@@ -115,11 +115,11 @@ public class WrenchItem extends Item {
             entity.setYRot(entity.getYRot() + inc);
 
             Level level = player.level();
-            if (level.isClientSide)
+            if (level.isClientSide())
                 playTurningEffects(entity.getOnPos().above(), shiftDown, Direction.UP, level, player);
 
             stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(pUsedHand));
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
         return InteractionResult.PASS;
     }

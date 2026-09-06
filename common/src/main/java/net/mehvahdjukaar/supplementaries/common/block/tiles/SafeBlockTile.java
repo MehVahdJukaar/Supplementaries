@@ -198,7 +198,7 @@ public class SafeBlockTile extends OpenableContainerBlockTile implements IOwnerP
         double d0 = (double) this.worldPosition.getX() + 0.5D + vec3i.getX() / 2.0D;
         double d1 = (double) this.worldPosition.getY() + 0.5D + vec3i.getY() / 2.0D;
         double d2 = (double) this.worldPosition.getZ() + 0.5D + vec3i.getZ() / 2.0D;
-        this.level.playSound(null, d0, d1, d2, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 0.5F, this.level.random.nextFloat() * 0.1F + 0.65F);
+        this.level.playSound(null, d0, d1, d2, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 0.5F, this.level.getRandom().nextFloat() * 0.1F + 0.65F);
     }
 
     @Override
@@ -207,7 +207,7 @@ public class SafeBlockTile extends OpenableContainerBlockTile implements IOwnerP
         double d0 = (double) this.worldPosition.getX() + 0.5D + vec3i.getX() / 2.0D;
         double d1 = (double) this.worldPosition.getY() + 0.5D + vec3i.getY() / 2.0D;
         double d2 = (double) this.worldPosition.getZ() + 0.5D + vec3i.getZ() / 2.0D;
-        this.level.playSound(null, d0, d1, d2, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.5F, this.level.random.nextFloat() * 0.1F + 0.65F);
+        this.level.playSound(null, d0, d1, d2, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.5F, this.level.getRandom().nextFloat() * 0.1F + 0.65F);
     }
 
     @Override

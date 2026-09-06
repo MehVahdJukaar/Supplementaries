@@ -80,15 +80,15 @@ public class UrnBlock extends FallingBlock implements EntityBlock, SimpleWaterlo
     }
 
     public static void spawnExtraBrokenParticles(BlockState state, BlockPos pos, Level level) {
-        if (level.isClientSide && state.getValue(TREASURE)) {
+        if (level.isClientSide() && state.getValue(TREASURE)) {
             level.addDestroyBlockEffect(pos, state);
-            if (level.random.nextInt(20) == 0) { //TODO: server sync
+            if (level.getRandom().nextInt(20) == 0) { //TODO: server sync
                 double x = pos.getX() + 0.5;
                 double y = pos.getY() + 0.3125;
                 double z = pos.getZ() + 0.5;
                 level.addParticle(ParticleTypes.SOUL, x, y, z, 0, 0.05, 0);
-                float f = level.random.nextFloat() * 0.4F + level.random.nextFloat() > 0.9F ? 0.6F : 0.0F;
-                level.playSound(null, x, y, z, SoundEvents.SOUL_ESCAPE, SoundSource.BLOCKS, f, 0.6F + level.random.nextFloat() * 0.4F);
+                float f = level.getRandom().nextFloat() * 0.4F + level.getRandom().nextFloat() > 0.9F ? 0.6F : 0.0F;
+                level.playSound(null, x, y, z, SoundEvents.SOUL_ESCAPE, SoundSource.BLOCKS, f, 0.6F + level.getRandom().nextFloat() * 0.4F);
             }
         }
     }
@@ -222,7 +222,7 @@ public class UrnBlock extends FallingBlock implements EntityBlock, SimpleWaterlo
 
     @Override
     public BlockState playerWillDestroy(Level pLevel, BlockPos pPos, BlockState pState, Player pPlayer) {
-        if (pLevel.isClientSide && getFortuneLevel(pPlayer.getUseItem(), pPlayer.level()) == 0) {
+        if (pLevel.isClientSide() && getFortuneLevel(pPlayer.getUseItem(), pPlayer.level()) == 0) {
             spawnExtraBrokenParticles(pState, pPos, pLevel);
         }
         return super.playerWillDestroy(pLevel, pPos, pState, pPlayer);
@@ -240,7 +240,7 @@ public class UrnBlock extends FallingBlock implements EntityBlock, SimpleWaterlo
     public void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack stack, boolean bl) {
         super.spawnAfterBreak(state, level, pos, stack, bl);
         if (!state.getValue(TREASURE)) return;
-        if (level.random.nextFloat() < CommonConfigs.Functional.URN_ENTITY_SPAWN_CHANCE.get() &&
+        if (level.getRandom().nextFloat() < CommonConfigs.Functional.URN_ENTITY_SPAWN_CHANCE.get() &&
                 level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS) &&
                 !EnchantmentHelper.hasTag(stack, EnchantmentTags.PREVENTS_INFESTED_SPAWNS)) {
             List<EntityType<?>> list = new ArrayList<>();

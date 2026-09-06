@@ -27,7 +27,7 @@ class CompassItemBehavior implements ItemUseBehavior {
     @Override
     public InteractionResult tryPerformingAction(Level world, Player player, InteractionHand hand,
                                                  ItemStack stack, BlockHitResult hit) {
-        if (!world.isClientSide && CommonConfigs.Tweaks.COMPASS_CLICK.get()) {
+        if (!world.isClientSide() && CommonConfigs.Tweaks.COMPASS_CLICK.get()) {
             GlobeBlock.displayCurrentCoordinates(world, player, player.blockPosition());
             player.swing(hand);
         }

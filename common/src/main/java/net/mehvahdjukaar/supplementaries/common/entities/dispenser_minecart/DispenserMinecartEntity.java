@@ -124,7 +124,7 @@ public class DispenserMinecartEntity extends Minecart implements Container, Menu
         InteractionResult ret = InteractionResult.PASS;
         if (ret.consumesAction()) return ret;
         pPlayer.openMenu(this);
-        if (!pPlayer.level().isClientSide) {
+        if (!pPlayer.level().isClientSide()) {
             this.gameEvent(GameEvent.CONTAINER_OPEN, pPlayer);
             PiglinAi.angerNearbyPiglins(pPlayer, true);
             return InteractionResult.CONSUME;
@@ -196,7 +196,7 @@ public class DispenserMinecartEntity extends Minecart implements Container, Menu
     //------abstract-container-minecart-stuff-----
     @Override
     public void remove(Entity.RemovalReason reason) {
-        if (!this.level().isClientSide && reason.shouldDestroy()) {
+        if (!this.level().isClientSide() && reason.shouldDestroy()) {
             Containers.dropContents(this.level(), this, this);
         }
 
@@ -253,7 +253,7 @@ public class DispenserMinecartEntity extends Minecart implements Container, Menu
     public void tick() {
         super.tick();
         this.dispenser.setLevel(this.level());
-        if (!this.level().isClientSide && this.isAlive() && this.powered) {
+        if (!this.level().isClientSide() && this.isAlive() && this.powered) {
             if (!this.onActivator) this.powered = false;
             this.onActivator = false;
         }

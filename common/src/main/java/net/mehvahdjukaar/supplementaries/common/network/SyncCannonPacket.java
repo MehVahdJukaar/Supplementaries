@@ -60,7 +60,7 @@ public record SyncCannonPacket(
             return;
         }
         //trusted
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             cannon.setTrustedInternalAttributes(this.localRot, this.firePower, this.ignite, null,
                     this.ballisticData.orElse(null));
             if (stopControlling) {

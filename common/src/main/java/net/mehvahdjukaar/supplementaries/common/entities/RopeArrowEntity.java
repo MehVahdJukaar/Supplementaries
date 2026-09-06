@@ -97,7 +97,7 @@ public class RopeArrowEntity extends AbstractArrow {
 
         if (this.getCharges() <= 0) return;
         Level level = this.level();
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             this.prevPlacedPos = null;
             Entity entity = this.getOwner();
             Player player = null;
@@ -190,7 +190,7 @@ public class RopeArrowEntity extends AbstractArrow {
     @Override
     public void tick() {
         super.tick();
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (this.getCharges() != 0 && this.prevPlacedPos != null) {
                 this.continueUnwindingRope();
             }

@@ -109,7 +109,7 @@ public class SlidyBlock extends FallingBlock implements IPistonMotionReact {
         //land sound
         if (!blockEntity.isSilent()) {
             level.playSound(null, pos, state.getSoundType().getPlaceSound(),
-                    SoundSource.BLOCKS, 0.5F, level.random.nextFloat() * 0.1F + 0.9F);
+                    SoundSource.BLOCKS, 0.5F, level.getRandom().nextFloat() * 0.1F + 0.9F);
         }
     }
 
@@ -118,7 +118,7 @@ public class SlidyBlock extends FallingBlock implements IPistonMotionReact {
         if (hitResult.getDirection().getAxis() == Direction.Axis.Y) return InteractionResult.PASS;
         if (MovingSlidyBlock.maybeMove(state, level, pos, hitResult.getDirection().getOpposite())) {
             level.gameEvent(player, GameEvent.BLOCK_ACTIVATE, pos);
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
         return InteractionResult.FAIL;
     }

@@ -119,7 +119,7 @@ public class CannonBlockTile extends OpenableContainerBlockTile implements IOneU
             this.cooldownTimer -= 1;
         }
         if (this.fuseTimer > 0) {
-            if (this.level != null && this.level.isClientSide) {
+            if (this.level != null && this.level.isClientSide()) {
                 this.spawnFuseSparks();
             }
             this.fuseTimer -= 1;
@@ -131,7 +131,7 @@ public class CannonBlockTile extends OpenableContainerBlockTile implements IOneU
 
     private void spawnFuseSparks() {
         if (this.fuseTimer % 3 != 0) return;
-        RandomSource rand = this.level.random;
+        RandomSource rand = this.level.getRandom();
         Quaternionf rot = this.getWorldOrientation(1);
         Vec3 pos = this.getGlobalPosition(1);
         Vector3f wick = rot.transform(new Vector3f(0, 0, -0.4f));
@@ -335,7 +335,7 @@ public class CannonBlockTile extends OpenableContainerBlockTile implements IOneU
     }
 
     private void maybeRefreshTrajectoryData() {
-        if (level == null || level.isClientSide) return;
+        if (level == null || level.isClientSide()) return;
         //trajectory is server driven
         if (trajectoryFor != getProjectile().getItem()) {
             computeTrajectoryData();
@@ -391,7 +391,7 @@ public class CannonBlockTile extends OpenableContainerBlockTile implements IOneU
     public void ignite(@Nullable Entity entityWhoIgnited) {
         //do nothing if its already ignited
         if (this.fuseTimer > 0) return;
-        if (this.level != null && !this.level.isClientSide && !this.hasRequiredFuelAndProjectiles()) return;
+        if (this.level != null && !this.level.isClientSide() && !this.hasRequiredFuelAndProjectiles()) return;
         this.fuseTimer = CommonConfigs.Functional.CANNON_FUSE_TIME.get();
         this.entityWhoIgnitedId = entityWhoIgnited != null ? entityWhoIgnited.getUUID() : null;
         //particles

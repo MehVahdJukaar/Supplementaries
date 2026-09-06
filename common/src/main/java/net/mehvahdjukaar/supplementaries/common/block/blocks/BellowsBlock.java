@@ -152,7 +152,7 @@ public class BellowsBlock extends Block implements EntityBlock {
             tile.setManualPress();
             level.playSound(player, pos,
                     ModSounds.BELLOWS_BLOW.get(), SoundSource.BLOCKS, 0.1f, 1.5f);
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
         return super.useWithoutItem(state, level, pos, player, hitResult);
     }

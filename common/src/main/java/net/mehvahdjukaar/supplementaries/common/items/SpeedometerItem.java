@@ -46,10 +46,10 @@ public class SpeedometerItem extends Item {
 
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity entity, InteractionHand hand) {
-        if (player.level().isClientSide) {
+        if (player.level().isClientSide()) {
             calculateSpeed(player, entity);
         }
-        return InteractionResult.sidedSuccess(player.level().isClientSide);
+        return InteractionResult.sidedSuccess(player.level().isClientSide());
     }
 
     private void calculateSpeed(Player player, Entity entity) {
@@ -61,7 +61,7 @@ public class SpeedometerItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         VibeChecker.assertSameLevel(level, player);
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             calculateSpeed(player, player);
         }
         return InteractionResultHolder.success(player.getItemInHand(hand));

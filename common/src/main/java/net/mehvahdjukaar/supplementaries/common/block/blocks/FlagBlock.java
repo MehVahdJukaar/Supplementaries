@@ -110,15 +110,15 @@ public class FlagBlock extends WaterBlock implements EntityBlock, IColored {
                                               InteractionHand hand, BlockHitResult hitResult) {
         if (level.getBlockEntity(pos) instanceof FlagBlockTile) {
             if (stack.getItem() instanceof MapItem) {
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     if (MapItem.getSavedData(stack, level) instanceof ExpandedMapData data) {
                         data.ml$toggleCustomDecoration(level, pos);
                     }
                 }
-                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                return ItemInteractionResult.sidedSuccess(level.isClientSide());
             } else if (stack.isEmpty() && hand == InteractionHand.MAIN_HAND) {
                 if (CommonConfigs.Building.FLAG_POLE.get()) {
-                    if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+                    if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
                     else {
                         Direction moveDir = player.isShiftKeyDown() ? Direction.DOWN : Direction.UP;
                         StickBlock.findConnectedFlag(level, pos.below(), Direction.UP, moveDir, 0);

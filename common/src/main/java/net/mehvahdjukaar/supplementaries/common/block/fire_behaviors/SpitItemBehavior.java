@@ -17,9 +17,9 @@ public class SpitItemBehavior implements IFireItemBehavior {
         ItemEntity itementity = new ItemEntity(level, firePos.x(), firePos.y(), firePos.z(), stack);
 
         itementity.setDeltaMovement(
-                level.random.nextGaussian() * 0.0075 * direction.x * power,
-                level.random.nextGaussian() * 0.0075 * direction.y * power + 0.3,
-                level.random.nextGaussian() * 0.0075 * direction.z * power);
+                level.getRandom().nextGaussian() * 0.0075 * direction.x * power,
+                level.getRandom().nextGaussian() * 0.0075 * direction.y * power + 0.3,
+                level.getRandom().nextGaussian() * 0.0075 * direction.z * power);
         level.addFreshEntity(itementity);
         return true;
     }

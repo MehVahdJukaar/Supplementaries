@@ -101,7 +101,7 @@ public class TaterInAJarBlock extends TinyPotatoBlock {
             FluidState fluidState = level.getFluidState(pos);
             Item i = ModRegistry.JAR_ITEM.get();
             // i.playReleaseSound( level, ctx.getClickLocation());
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 Utils.swapItemNBT(player, ctx.getHand(), ctx.getItemInHand(), new ItemStack(i));
             }
             BlockState state = CompatObjects.TATER.get().defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, fluidState.getType() == Fluids.WATER);

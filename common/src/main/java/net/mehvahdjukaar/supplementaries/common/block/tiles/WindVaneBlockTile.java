@@ -74,7 +74,7 @@ public class WindVaneBlockTile extends BlockEntity {
         if (tile.windChargedTicks > 0) {
             tile.windChargedTicks--;
 
-            if (tile.windChargedTicks == 0 && !pLevel.isClientSide) {
+            if (tile.windChargedTicks == 0 && !pLevel.isClientSide()) {
                 WindVaneBlock.updatePower(pState, pLevel, pPos, false);
             }
         }

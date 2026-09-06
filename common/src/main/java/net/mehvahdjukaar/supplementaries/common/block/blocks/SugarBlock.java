@@ -39,7 +39,7 @@ public class SugarBlock extends ConcretePowderBlock {
     @Override
     public void onLand(Level level, BlockPos pos, BlockState blockState, BlockState blockState2, FallingBlockEntity fallingBlock) {
         if (level instanceof ServerLevel serverLevel) {
-            this.tick(blockState, serverLevel, pos, level.random);
+            this.tick(blockState, serverLevel, pos, level.getRandom());
         }
         if (isWater(blockState2)) {
             //level.addDestroyBlockEffect(blockPos, blockState);
@@ -68,7 +68,7 @@ public class SugarBlock extends ConcretePowderBlock {
     @Override
     public boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int param) {
         if (id == 1) {
-            if (level.isClientSide) {
+            if (level.isClientSide()) {
                 this.spawnDissolveParticles(level, pos);
             }
             if (shouldTurnToWater(level, pos)) {
@@ -147,7 +147,7 @@ public class SugarBlock extends ConcretePowderBlock {
 
     @Override
     protected void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState state) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             spawnDissolveParticles(level, pos);
         }
         SoundType soundtype = state.getSoundType();

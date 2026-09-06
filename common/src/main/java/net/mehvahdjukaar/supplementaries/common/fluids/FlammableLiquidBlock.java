@@ -388,12 +388,12 @@ public class FlammableLiquidBlock extends FiniteLiquidBlock implements ILightabl
             // burns down. Starts at raging age
             level.setBlockAndUpdate(pos, state.setValue(MISSING_LEVELS, missingLayers + 1)
                     .setValue(AGE, 4));
-            level.scheduleTick(pos, this, getFireTickDelay(level.random));
+            level.scheduleTick(pos, this, getFireTickDelay(level.getRandom()));
             return;
         }
 
         if (stage == FireStage.RAGING && fireTickOn) {
-            level.scheduleTick(pos, this, getFireTickDelay(level.random));
+            level.scheduleTick(pos, this, getFireTickDelay(level.getRandom()));
 
             //tick normal fire
             int ageAdd = random.nextInt(3) / 2;

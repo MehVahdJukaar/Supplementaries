@@ -28,7 +28,7 @@ public class LumiseneBottleItem extends Item {
             serverPlayer.awardStat(Stats.ITEM_USED.get(this));
         }
 
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             livingEntity.removeEffect(MobEffects.POISON);
         }
 

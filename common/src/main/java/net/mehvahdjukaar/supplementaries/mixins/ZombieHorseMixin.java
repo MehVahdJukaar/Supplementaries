@@ -130,7 +130,7 @@ public abstract class ZombieHorseMixin extends AbstractHorse implements IConvert
     @Override
     public void tick() {
         super.tick();
-        if (!this.level().isClientSide && this.isAlive() && !this.isNoAi()) {
+        if (!this.level().isClientSide() && this.isAlive() && !this.isNoAi()) {
             if (this.supp$isConverting()) {
                 --this.supplementaries$conversionTime;
 
@@ -151,12 +151,12 @@ public abstract class ZombieHorseMixin extends AbstractHorse implements IConvert
             Level level = this.level();
 
             this.eat(level, itemstack);
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 this.supp$startConverting();
             }
 
             cir.cancel();
-            cir.setReturnValue(InteractionResult.sidedSuccess(level.isClientSide));
+            cir.setReturnValue(InteractionResult.sidedSuccess(level.isClientSide()));
         }
     }
 }

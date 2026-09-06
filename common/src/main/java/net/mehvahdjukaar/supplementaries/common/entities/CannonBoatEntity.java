@@ -161,7 +161,7 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
 
     @Override
     public void remove(Entity.RemovalReason reason) {
-        if (!this.level().isClientSide && reason.shouldDestroy()) {
+        if (!this.level().isClientSide() && reason.shouldDestroy()) {
             Containers.dropContents(this.level(), this, this);
         }
         super.remove(reason);
@@ -183,7 +183,7 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
                 this.setBannerItem(item.copy());
                 if (!player.getAbilities().instabuild) item.shrink(1);
                 this.playSound(((BlockItem) item.getItem()).getBlock().defaultBlockState().getSoundType().getPlaceSound(), 1.0F, 1.2f);
-                return InteractionResult.sidedSuccess(level().isClientSide);
+                return InteractionResult.sidedSuccess(level().isClientSide());
             }
         }
 
@@ -268,7 +268,7 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
         if (player instanceof ServerPlayer sp) {
             openCannonGui(sp);
         }
-        if (!player.level().isClientSide) {
+        if (!player.level().isClientSide()) {
             this.gameEvent(GameEvent.CONTAINER_OPEN, player);
         }
     }
@@ -329,7 +329,7 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
     @ClientOnly
     @Override
     public void onInputUpdate(boolean b, boolean b1, boolean b2, boolean b3, boolean ctrl, boolean jump) {
-        if (jump && level().isClientSide) {
+        if (jump && level().isClientSide()) {
             CannonController.startControlling(cannon);
         }
         if (ctrl && cannon.readyToFire()) {

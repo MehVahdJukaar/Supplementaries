@@ -110,7 +110,7 @@ public class IronGateBlock extends FenceGateBlock implements SimpleWaterloggedBl
     //better done here cause of side + up
     @Override
     public void neighborChanged(BlockState state, Level world, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
-        if (!world.isClientSide) {
+        if (!world.isClientSide()) {
             boolean flag = world.hasNeighborSignal(pos);
             if (state.getValue(POWERED) != flag) {
                 state = state.setValue(POWERED, flag);
@@ -165,7 +165,7 @@ public class IronGateBlock extends FenceGateBlock implements SimpleWaterloggedBl
             if (CompatHandler.QUARK) {
                 QuarkCompat.enableFenceGateStuff();
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
 
         return InteractionResult.PASS;

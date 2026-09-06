@@ -77,7 +77,7 @@ public class UseCannonBoatBehavior extends Behavior<LivingEntity> {
             attackDelay--;
         }
         if (aimCannonAndShoot(cannon, (Raider) owner, livingentity, attackDelay <= 0)) {
-            attackDelay = Mth.randomBetweenInclusive(level.random, SHOOTING_COOLDOWN_MIN, SHOOTING_COOLDOWN_MAX); //random delay between shots
+            attackDelay = Mth.randomBetweenInclusive(level.getRandom(), SHOOTING_COOLDOWN_MIN, SHOOTING_COOLDOWN_MAX); //random delay between shots
         }
     }
 

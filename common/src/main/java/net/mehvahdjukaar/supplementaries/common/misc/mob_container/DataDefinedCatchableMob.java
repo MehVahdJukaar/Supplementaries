@@ -147,8 +147,8 @@ public final class DataDefinedCatchableMob implements ICatchableMob {
         boolean isValid(Level level) {
             return switch (this) {
                 case NONE -> false;
-                case CLIENT -> level.isClientSide;
-                case SERVER -> !level.isClientSide;
+                case CLIENT -> level.isClientSide();
+                case SERVER -> !level.isClientSide();
                 case BOTH -> true;
             };
         }
@@ -205,7 +205,7 @@ public final class DataDefinedCatchableMob implements ICatchableMob {
         ).apply(instance, LootParam::new));
 
         public void tryDropping(ServerLevel serverLevel, BlockPos pos, Entity entity) {
-            if (serverLevel.random.nextFloat() < chance) {
+            if (serverLevel.getRandom().nextFloat() < chance) {
                 LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(tableId);
                 LootParams.Builder builder = new LootParams.Builder(serverLevel)
                         .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))

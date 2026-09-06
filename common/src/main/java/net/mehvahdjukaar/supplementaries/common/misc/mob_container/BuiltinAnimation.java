@@ -42,7 +42,7 @@ public abstract class BuiltinAnimation<T extends Entity> {
     }
 
     void tick(T mob, Level world, BlockPos pos) {
-        if (world.isClientSide) {
+        if (world.isClientSide()) {
             mob.yOld = mob.getY();
             float dy = jumpY - prevJumpY;
             if (dy != 0) {
@@ -87,7 +87,7 @@ public abstract class BuiltinAnimation<T extends Entity> {
 
         @Override
         public void tick(M mob, Level world, BlockPos pos) {
-            if (world.isClientSide) {
+            if (world.isClientSide()) {
                 this.jumpY = 0.04f * Mth.sin(mob.tickCount / 10f) - 0.03f;
             }
         }
@@ -100,7 +100,7 @@ public abstract class BuiltinAnimation<T extends Entity> {
 
         @Override
         public void tick(M mob, Level world, BlockPos pos) {
-            if (world.isClientSide) {
+            if (world.isClientSide()) {
 
                 mob.squish += (mob.targetSquish - mob.squish) * 0.5F;
                 mob.oSquish = mob.squish;
@@ -139,14 +139,14 @@ public abstract class BuiltinAnimation<T extends Entity> {
         @Override
         public void tick(M mob, Level world, BlockPos pos) {
             RandomSource rand = world.getRandom();
-            if (!world.isClientSide) {
+            if (!world.isClientSide()) {
                 if (--mob.eggTime <= 0) {
                     mob.spawnAtLocation(Items.EGG);
                     mob.eggTime = rand.nextInt(6000) + 6000;
                 }
             } else {
                 mob.aiStep();
-                if (world.random.nextFloat() > (mob.onGround() ? 0.99 : 0.88)) {
+                if (world.getRandom().nextFloat() > (mob.onGround() ? 0.99 : 0.88)) {
                     mob.setOnGround(!mob.onGround());
                 }
             }
@@ -161,7 +161,7 @@ public abstract class BuiltinAnimation<T extends Entity> {
 
         @Override
         public void tick(M mob, Level world, BlockPos pos) {
-            if (world.isClientSide) {
+            if (world.isClientSide()) {
 
                 //move
                 if (this.yVel != 0)
@@ -176,7 +176,7 @@ public abstract class BuiltinAnimation<T extends Entity> {
                         //land
                         this.yVel = 0;
                     }
-                    if (world.random.nextFloat() > 0.985) {
+                    if (world.getRandom().nextFloat() > 0.985) {
                         //jump
                         this.yVel = 0.093f;
                         mob.startJumping();
@@ -198,7 +198,7 @@ public abstract class BuiltinAnimation<T extends Entity> {
 
         @Override
         public void tick(M mob, Level world, BlockPos pos) {
-            if (world.isClientSide) {
+            if (world.isClientSide()) {
 
                 mob.aiStep();
                 boolean p = mob.isPartyParrot();
@@ -217,12 +217,12 @@ public abstract class BuiltinAnimation<T extends Entity> {
 
         @Override
         public void tick(M mob, Level world, BlockPos pos) {
-            if (world.isClientSide) {
+            if (world.isClientSide()) {
 
-                if (world.random.nextFloat() > 0.7f) {
+                if (world.getRandom().nextFloat() > 0.7f) {
                     world.addParticle(ParticleTypes.PORTAL, pos.getX() + 0.5f, pos.getY() + 0.2f,
-                            pos.getZ() + 0.5f, (world.random.nextDouble() - 0.5D) * 2.0D,
-                            -world.random.nextDouble(), (world.random.nextDouble() - 0.5D) * 2.0D);
+                            pos.getZ() + 0.5f, (world.getRandom().nextDouble() - 0.5D) * 2.0D,
+                            -world.getRandom().nextDouble(), (world.getRandom().nextDouble() - 0.5D) * 2.0D);
                 }
             }
         }

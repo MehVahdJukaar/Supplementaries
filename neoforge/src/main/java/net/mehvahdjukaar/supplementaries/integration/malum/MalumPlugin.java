@@ -25,11 +25,11 @@ public class MalumPlugin {
         SapFilledLogBlock block = ((SapFilledLogBlock) backState.getBlock());
         var stripped = block.stripped;
 
-        if (level.random.nextBoolean()) {
+        if (level.getRandom().nextBoolean()) {
             BlockHelper.setBlockStateWithExistingProperties(level, pos, stripped.get().defaultBlockState(), 3);
         }
 
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             //im always on server side here T_T
             //ParticleUtil.spawnParticlesOnBlockFaces(level, pos,ParticleRegistry.WISP_PARTICLE, UniformInt.of(3, 5), );
             // RenderUtilities.create(ParticleRegistry.WISP_PARTICLE).setAlpha(0.16F, 0.0F).setLifetime(20).setSpin(0.2F).setScale(0.2F, 0.0F).setColor(block.sapColor, block.sapColor).enableNoClip().randomOffset(0.10000000149011612D, 0.10000000149011612D).randomVelocity(0.0010000000474974513D, 0.0010000000474974513D).evenlyRepeatEdges(level, pos, 8, new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST});

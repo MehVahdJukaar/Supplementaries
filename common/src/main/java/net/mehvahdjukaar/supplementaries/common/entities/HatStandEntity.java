@@ -180,7 +180,7 @@ public class HatStandEntity extends LivingEntity {
     public void aiStep() {
         super.aiStep();
         Level level = this.level();
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             this.swingAnimation.tick(!level.getFluidState(getOnPos()).isEmpty());
 
             List<Entity> list = level.getEntities(this, this.getBoundingBox());
@@ -299,7 +299,7 @@ public class HatStandEntity extends LivingEntity {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (this.level().isClientSide && source.getDirectEntity() instanceof Projectile) {
+        if (this.level().isClientSide() && source.getDirectEntity() instanceof Projectile) {
             swingAnimation.hitByEntity(source.getDirectEntity());
         }
         if ((this.level() instanceof ServerLevel sl) && !this.isRemoved()) {
@@ -359,7 +359,7 @@ public class HatStandEntity extends LivingEntity {
     @Override
     public void handleEntityEvent(byte id) {
         if (id == 32) {
-            if (this.level().isClientSide) {
+            if (this.level().isClientSide()) {
                 this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), SoundEvents.ARMOR_STAND_HIT, this.getSoundSource(), 0.3F, 1.0F, false);
                 this.lastHit = this.level().getGameTime();
             }
@@ -553,7 +553,7 @@ public class HatStandEntity extends LivingEntity {
             this.refreshDimensions();
             this.blocksBuilding = true;
         }
-        if (DATA_POSE.equals(key) && level().isClientSide) {
+        if (DATA_POSE.equals(key) && level().isClientSide()) {
             Pose pose = this.getPose();
             if (pose == Pose.SNIFFING || pose == Pose.SPIN_ATTACK) {
                 this.skibidiAnimation.start(this.tickCount);
@@ -561,7 +561,7 @@ public class HatStandEntity extends LivingEntity {
                 this.skibidiAnimation.stop();
             }
         }
-        if (FACING_TARGET.equals(key) && level().isClientSide) {
+        if (FACING_TARGET.equals(key) && level().isClientSide()) {
             OptionalInt o = this.getEntityData().get(FACING_TARGET);
             if (o.isPresent()) {
                 this.target = level().getEntity(o.getAsInt());

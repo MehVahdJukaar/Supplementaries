@@ -40,7 +40,7 @@ class ThrowableBricksBehavior implements ItemUseBehavior {
         world.playSound(null, player.getX(), player.getY(), player.getZ(),
                 ModSounds.BRICK_THROW.get(), SoundSource.NEUTRAL, 0.5F,
                 0.4F / (player.getRandom().nextFloat() * 0.4F + 0.8F));
-        if (!world.isClientSide) {
+        if (!world.isClientSide()) {
             var projectile = new ThrowableBrickEntity(player);
             projectile.setItem(stack);
             projectile.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F,
@@ -53,7 +53,7 @@ class ThrowableBricksBehavior implements ItemUseBehavior {
         if (!player.getAbilities().instabuild) {
             stack.shrink(1);
         }
-        return InteractionResult.sidedSuccess(world.isClientSide);
+        return InteractionResult.sidedSuccess(world.isClientSide());
     }
 }
 

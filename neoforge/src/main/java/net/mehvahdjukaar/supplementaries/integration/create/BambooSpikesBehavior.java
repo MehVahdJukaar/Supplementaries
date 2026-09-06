@@ -57,7 +57,7 @@ public class BambooSpikesBehavior implements MovementBehaviour {
                         continue Entities;
             //attack entities
             if (entity.isAlive() && entity instanceof LivingEntity livingEntity) {
-                if (!world.isClientSide) {
+                if (!world.isClientSide()) {
 
                     double pow = 5 * Math.pow(context.relativeMotion.length(), 0.4) + 1;
                     float damage = (float) Mth.clamp(pow, 2, 6);
@@ -67,7 +67,7 @@ public class BambooSpikesBehavior implements MovementBehaviour {
 
             }
             //throw entities (i forgot why this is here. maybe its from creates saw)
-            if (world.isClientSide == (entity instanceof Player)) {
+            if (world.isClientSide() == (entity instanceof Player)) {
                 Vec3 motionBoost = context.motion.add(0, context.motion.length() / 4f, 0);
                 int maxBoost = 4;
                 if (motionBoost.length() > maxBoost) {

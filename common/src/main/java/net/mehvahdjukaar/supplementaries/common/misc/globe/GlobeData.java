@@ -79,7 +79,7 @@ public class GlobeData extends WorldSavedData {
     }
 
     public void onReassigned(Level level) {
-        if (level.isClientSide) GlobeManager.refreshTextures();
+        if (level.isClientSide()) GlobeManager.refreshTextures();
     }
 }
 

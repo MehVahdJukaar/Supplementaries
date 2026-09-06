@@ -142,7 +142,7 @@ public class SackBlock extends ColoredFallingBlock implements EntityBlock, Simpl
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         } else if (player.isSpectator()) {
             return InteractionResult.CONSUME;
@@ -230,7 +230,7 @@ public class SackBlock extends ColoredFallingBlock implements EntityBlock, Simpl
         //land sound
         if (!blockEntity.isSilent()) {
             level.playSound(null, pos, state.getSoundType().getPlaceSound(),
-                    SoundSource.BLOCKS, 0.5F, level.random.nextFloat() * 0.1F + 0.9F);
+                    SoundSource.BLOCKS, 0.5F, level.getRandom().nextFloat() * 0.1F + 0.9F);
         }
         level.scheduleTick(pos, this, this.getDelayAfterPlace());
     }

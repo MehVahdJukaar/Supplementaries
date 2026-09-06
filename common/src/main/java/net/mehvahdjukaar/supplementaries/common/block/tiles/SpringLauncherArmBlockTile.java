@@ -62,12 +62,12 @@ public class SpringLauncherArmBlockTile extends BlockEntity {
 
     public static void tick(Level level, BlockPos pos, BlockState state, SpringLauncherArmBlockTile tile) {
         boolean extending = state.getValue(SpringLauncherArmBlock.EXTENDING);
-        if (level.isClientSide && extending) {
+        if (level.isClientSide() && extending) {
 
             double x = pos.getX() + 0.5 + tile.dx * tile.offset;
             double y = pos.getY() + tile.dy * tile.offset;
             double z = pos.getZ() + 0.5 + tile.dz * tile.offset;
-            RandomSource random = level.random;
+            RandomSource random = level.getRandom();
             for (int l = 0; l < 2; ++l) {
                 double d0 = (x + random.nextFloat() - 0.5D);
                 double d1 = (y + random.nextFloat() + 0.5D);
@@ -82,7 +82,7 @@ public class SpringLauncherArmBlockTile extends BlockEntity {
         }
         if (tile.age > 1) {
             tile.prevOffset = tile.offset;
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 Direction dir = state.getValue(SpringLauncherArmBlock.FACING);
                 if (extending) {
                     BlockState state1 = ModRegistry.SPRING_LAUNCHER_HEAD.get().defaultBlockState();

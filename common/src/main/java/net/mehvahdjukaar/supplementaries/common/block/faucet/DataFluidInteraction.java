@@ -25,7 +25,7 @@ public record DataFluidInteraction(RuleTest target, SoftFluidStack softFluid,
 
     @Override
     public FluidOffer getProvidedFluid(Level level, BlockPos pos, Direction dir, BlockState state) {
-        if (target.test(state, level.random)) {
+        if (target.test(state, level.getRandom())) {
             return FluidOffer.of(softFluid.copy(), softFluid.getCount());
         }
         return null;

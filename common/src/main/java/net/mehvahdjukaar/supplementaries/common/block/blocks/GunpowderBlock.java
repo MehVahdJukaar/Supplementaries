@@ -323,7 +323,7 @@ public class GunpowderBlock extends LightUpBlock {
 
     @Override
     public void onPlace(BlockState state, Level world, BlockPos pos, BlockState oldState, boolean moving) {
-        if (!oldState.is(state.getBlock()) && !world.isClientSide) {
+        if (!oldState.is(state.getBlock()) && !world.isClientSide()) {
             //doesn't ignite immediately
             world.scheduleTick(pos, this, getDelay());
 
@@ -339,7 +339,7 @@ public class GunpowderBlock extends LightUpBlock {
     public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving) {
         if (!isMoving && !state.is(newState.getBlock())) {
             super.onRemove(state, world, pos, newState, isMoving);
-            if (!world.isClientSide) {
+            if (!world.isClientSide()) {
                 for (Direction direction : Direction.values()) {
                     world.updateNeighborsAt(pos.relative(direction), this);
                 }
@@ -356,7 +356,7 @@ public class GunpowderBlock extends LightUpBlock {
     @Override
     public void neighborChanged(BlockState state, Level world, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean moving) {
         super.neighborChanged(state, world, pos, neighborBlock, neighborPos, moving);
-        if (!world.isClientSide) {
+        if (!world.isClientSide()) {
             world.scheduleTick(pos, this, getDelay());
         }
     }
@@ -422,7 +422,7 @@ public class GunpowderBlock extends LightUpBlock {
     public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
         int burning = state.getValue(BURNING);
 
-        if (!world.isClientSide) {
+        if (!world.isClientSide()) {
 
             if (burning == 8) {
                 world.removeBlock(pos, false);
@@ -530,7 +530,7 @@ public class GunpowderBlock extends LightUpBlock {
     @Override
     public boolean triggerEvent(BlockState state, Level world, BlockPos pos, int eventID, int eventParam) {
         if (eventID == 0) {
-            this.animateTick(state.setValue(BURNING, 1), world, pos, world.random);
+            this.animateTick(state.setValue(BURNING, 1), world, pos, world.getRandom());
             return true;
         }
         return super.triggerEvent(state, world, pos, eventID, eventParam);

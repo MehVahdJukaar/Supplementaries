@@ -237,7 +237,7 @@ public class CreateCompat {
             @Override
             public boolean handlePlayerInteraction(Player player, InteractionHand activeHand, BlockPos localPos,
                                                    AbstractContraptionEntity contraptionEntity) {
-                if (contraptionEntity.level().isClientSide) {
+                if (contraptionEntity.level().isClientSide()) {
                     BlockEntity be = contraptionEntity.getContraption().getBlockEntityClientSide(localPos);
                     return onContraptionInteractClient(be, contraptionEntity, localPos,
                             player.isSecondaryUseActive());

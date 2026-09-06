@@ -89,7 +89,7 @@ public class CannonBallExplosion extends Explosion {
                        Set<BlockPos> visited,
                        Queue<BlockPos> toVisit) {
 
-        float r = this.radius + level.random.nextFloat();
+        float r = this.radius + level.getRandom().nextFloat();
         if (!pos.equals(centerPos) && center.distanceToSqr(pos.getCenter()) > (r * r))
             return;
         if (!level.isInWorldBounds(pos) || visited.contains(pos))
@@ -128,14 +128,14 @@ public class CannonBallExplosion extends Explosion {
 
     @Override
     public void finalizeExplosion(boolean spawnParticles) {
-        if (level.isClientSide) ClientEvents.onExplosion(this);
+        if (level.isClientSide()) ClientEvents.onExplosion(this);
         if (spawnParticles) {
             this.level.addParticle(ParticleTypes.EXPLOSION, this.x, this.y, this.z, 1.0, 0.0, 0.0);
         }
         LivingEntity indirectSource = this.getIndirectSourceEntity();
         boolean hasDrop = !(indirectSource instanceof Player player && player.isCreative());
 
-        Util.shuffle((ObjectArrayList<?>) this.getToBlow(), this.level.random);
+        Util.shuffle((ObjectArrayList<?>) this.getToBlow(), this.level.getRandom());
 
         Multiset<SoundEvent> sounds = LinkedHashMultiset.create();
         for (BlockPos blockPos : this.getToBlow()) {
@@ -145,14 +145,14 @@ public class CannonBallExplosion extends Explosion {
                 destroyBlockNoEffects(blockPos, level, indirectSource, 512, sounds);
             }
         }
-        if (level.isClientSide && !sounds.isEmpty()) {
+        if (level.isClientSide() && !sounds.isEmpty()) {
             var iter = Multisets.copyHighestCountFirst(sounds).iterator();
             for (int i = 0; i < 3 && iter.hasNext(); i++) {
                 SoundEvent sound = iter.next();
 
                 //TODO: make this depend on blocks broken
                 this.level.playLocalSound(x, y, z, sound, SoundSource.BLOCKS,
-                        2.5f, 0.6F + level.random.nextFloat() * 0.2f, false);
+                        2.5f, 0.6F + level.getRandom().nextFloat() * 0.2f, false);
             }
         }
     }
@@ -164,7 +164,7 @@ public class CannonBallExplosion extends Explosion {
             return false;
         } else {
             FluidState fluidState = level.getFluidState(pos);
-            if (level.isClientSide && !(blockState.getBlock() instanceof BaseFireBlock)) {
+            if (level.isClientSide() && !(blockState.getBlock() instanceof BaseFireBlock)) {
                 sounds.add(SuppPlatformStuff.getSoundType(blockState, pos, level, entity).getBreakSound());
                 level.addDestroyBlockEffect(pos, blockState);
                 //level.levelEvent(2001, pos, Block.getId(blockState));

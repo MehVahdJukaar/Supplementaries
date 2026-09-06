@@ -64,7 +64,7 @@ public class RelayerBlock extends DirectionalBlock {
 
     @Override
     public void setPlacedBy(Level worldIn, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
-        if (!worldIn.isClientSide) this.updatePowerNextTick(state, worldIn, pos);
+        if (!worldIn.isClientSide()) this.updatePowerNextTick(state, worldIn, pos);
     }
 
     @Override

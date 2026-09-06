@@ -71,7 +71,7 @@ public class GobletBlockTile extends BlockEntity implements ISoftFluidTankProvid
         this.getOrCreateFluidTank(registries).load(tag, registries);
 
         if (this.level != null) {
-            if (this.level.isClientSide) this.requestModelReload();
+            if (this.level.isClientSide()) this.requestModelReload();
         }
     }
 

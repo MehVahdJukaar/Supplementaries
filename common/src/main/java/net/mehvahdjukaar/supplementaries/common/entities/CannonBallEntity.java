@@ -115,7 +115,7 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
             if (random.nextFloat() < speed.length() * 0.35) {
                 // random circular vector
                 Vector3f offset = new Vector3f(0, (random.nextFloat() * this.getBbWidth() * 0.7f), 0);
-                offset.rotateZ(level().random.nextFloat() * Mth.TWO_PI);
+                offset.rotateZ(level().getRandom().nextFloat() * Mth.TWO_PI);
 
                 // Apply rotations
                 offset.rotateX((float) pitch);
@@ -161,7 +161,7 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
             return;
         }
 
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             double radius = CommonConfigs.Functional.CANNONBALL_RADIUS.get();
 
             Vec3 movement = this.getDeltaMovement();
@@ -310,7 +310,7 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
             if (le.hurt(ModDamageSources.cannonBallExplosion(level(), this, this.getOwner()), amount)) {
                 elasticity = Mth.sqrt(1 - lossFactor);
             }
-            if (!level().isClientSide && le instanceof Creeper && oldHealth >= le.getMaxHealth()) {
+            if (!level().isClientSide() && le instanceof Creeper && oldHealth >= le.getMaxHealth()) {
                 maybeDropDisc(le);
             }
         }

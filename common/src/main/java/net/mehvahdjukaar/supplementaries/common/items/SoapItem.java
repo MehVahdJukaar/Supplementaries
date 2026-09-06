@@ -121,8 +121,8 @@ public class SoapItem extends Item {
         Level level = player.level();
         // called on both sides so we pass the player
         level.playSound(player, entity, ModSounds.SOAP_WASH.get(), SoundSource.PLAYERS, 1.0F,
-                0.9f + level.random.nextFloat() * 0.3f);
-        if (!level.isClientSide) {
+                0.9f + level.getRandom().nextFloat() * 0.3f);
+        if (!level.isClientSide()) {
             // spawn particles
             NetworkHelper.sendToAllClientPlayersTrackingEntityAndSelf(entity,
                     new ClientBoundParticlePacket(entity,
@@ -140,12 +140,12 @@ public class SoapItem extends Item {
         if (slimedData.isSlimed()) {
             slimedData.clear(player);
             playEffectsAndConsume(stack, player, player);
-            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
         }
         if (!hasBeenEatenBefore(player, level)) {
             if (player.canEat(true)) {
                 player.startUsingItem(hand);
-                return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+                return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
             } else {
                 return InteractionResultHolder.fail(stack);
             }
@@ -157,7 +157,7 @@ public class SoapItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack pStack, Level pLevel, LivingEntity entity) {
 
-        if (!pLevel.isClientSide) {
+        if (!pLevel.isClientSide()) {
             NetworkHelper.sendToAllClientPlayersTrackingEntityAndSelf(entity,
                     new ClientBoundParticlePacket(entity,
                             ClientBoundParticlePacket.Kind.BUBBLE_EAT, entity.getViewVector(1)));

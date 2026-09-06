@@ -68,7 +68,7 @@ public abstract class AbstractHorseMixin extends Animal {
             Level level = this.level();
             if (this.isBaby()) {
                 level.addParticle(ParticleTypes.HAPPY_VILLAGER, this.getRandomX(1.0), this.getRandomY() + 0.5, this.getRandomZ(1.0), 0.0, 0.0, 0.0);
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     this.ageUp(ageIncrement);
                 }
                 eat = true;
@@ -77,7 +77,7 @@ public abstract class AbstractHorseMixin extends Animal {
 
             if ((eat || !this.isTamed()) && this.getTemper() < this.getMaxTemper()) {
                 eat = true;
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     this.modifyTemper(newTemper);
                 }
             }

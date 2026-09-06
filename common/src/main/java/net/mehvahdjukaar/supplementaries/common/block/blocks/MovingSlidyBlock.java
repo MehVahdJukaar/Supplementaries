@@ -40,11 +40,11 @@ public class MovingSlidyBlock extends MovingPistonBlock {
         level.destroyBlock(neighborPos, true);
 
         // called on both sides because it becomes smoother
-        //if(level.isClientSide)return true; //(can causeproblem with flashback)
+        //if(level.isClientSide())return true; //(can causeproblem with flashback)
         MovingSlidyBlock.move(state, level, pos, direction, neighborPos);
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             level.playSound(null, pos, ModSounds.SLIDY_BLOCK_SLIDE.get(), SoundSource.BLOCKS,
-                    1.0F, 1.1F + level.random.nextFloat() * 0.15F);
+                    1.0F, 1.1F + level.getRandom().nextFloat() * 0.15F);
         }
         return true;
     }
@@ -57,7 +57,7 @@ public class MovingSlidyBlock extends MovingPistonBlock {
         var be = MovingSlidyBlock.newMovingBlockEntity(neighborPos, newState, state, direction);
         level.setBlockEntity(be);
 
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             NetworkHelper.sendToAllClientPlayersInDefaultRange((ServerLevel) level, neighborPos,
                     new ClientBoundSetSlidingBlockEntityPacket(be));
         }

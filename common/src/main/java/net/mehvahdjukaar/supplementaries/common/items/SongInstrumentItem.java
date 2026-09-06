@@ -36,7 +36,7 @@ public abstract class SongInstrumentItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         VibeChecker.assertSameLevel(level, player);
         player.startUsingItem(hand);
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             NetworkHelper.sendToAllClientPlayersTrackingEntityAndSelf(player, new ClientBoundFluteParrotsPacket(player, true));
         }
         return InteractionResultHolder.consume(player.getItemInHand(hand));
@@ -44,7 +44,7 @@ public abstract class SongInstrumentItem extends Item {
 
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remainingUseDuration) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             SongsManager.playRandomSong(stack, this, entity, getUseDuration(stack, entity) - remainingUseDuration);
             if (remainingUseDuration % 10 == 0) {
                 level.gameEvent(entity, GameEvent.INSTRUMENT_PLAY, entity.position());
@@ -55,7 +55,7 @@ public abstract class SongInstrumentItem extends Item {
     @Override
     public void releaseUsing(ItemStack pStack, Level pLevel, LivingEntity entity, int pTimeCharged) {
         SongsManager.clearCurrentlyPlaying(entity.getUUID());
-        if (!pLevel.isClientSide) {
+        if (!pLevel.isClientSide()) {
             NetworkHelper.sendToAllClientPlayersTrackingEntity(entity, new ClientBoundFluteParrotsPacket(entity, false));
         }
     }

@@ -220,7 +220,7 @@ public class SuppPlatformStuffImpl {
     public static InteractionResult placeBlockItem(BlockItem bi, BlockPlaceContext context) {
         //mimics what useOn does on a block item without calling use on events
         ItemStack stack = context.getItemInHand();
-        return !context.getLevel().isClientSide ? CommonHooks.onPlaceItemIntoWorld(context) :
+        return !context.getLevel().isClientSide() ? CommonHooks.onPlaceItemIntoWorld(context) :
                 ((ItemStackAccessor) (Object) stack).invokeOnItemUse(context,
                         //instead of useOn we call place directly
                         c -> bi.place(context));

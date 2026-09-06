@@ -291,7 +291,7 @@ public class SlingshotProjectileEntity extends ImprovedProjectileEntity {
             if (loyaltyLevel > 0 && this.isAcceptableReturnOwner(owner)) {
                 Vec3 force = new Vec3(owner.getX() - this.getX(), owner.getEyeY() - this.getY(), owner.getZ() - this.getZ());
                 this.setPosRaw(this.getX(), this.getY() + force.y * 0.015D * loyaltyLevel, this.getZ());
-                if (this.level().isClientSide) {
+                if (this.level().isClientSide()) {
                     this.yOld = this.getY();
                 }
 
@@ -313,7 +313,7 @@ public class SlingshotProjectileEntity extends ImprovedProjectileEntity {
     @Override
     public void playerTouch(Player playerEntity) {
         // Same as AbstractArrow code. we cant take player.take as that is just for arrows an items
-        if (!level().isClientSide && this.hasLeftOwner() && (this.isNoPhysics() || this.isStuck)) {
+        if (!level().isClientSide() && this.hasLeftOwner() && (this.isNoPhysics() || this.isStuck)) {
             boolean success = playerEntity.getAbilities().instabuild || playerEntity.
                     getInventory().add(this.getItem());
 

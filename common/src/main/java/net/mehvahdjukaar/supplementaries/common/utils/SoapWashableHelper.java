@@ -62,7 +62,7 @@ public class SoapWashableHelper {
         if (state.getBlock() instanceof SignBlock) {
             if (level.getBlockEntity(pos) instanceof SignBlockEntity te && te.isWaxed()) {
                 te.setWaxed(false);
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     te.setChanged();
                     level.sendBlockUpdated(pos, state, state, 3);
                 }

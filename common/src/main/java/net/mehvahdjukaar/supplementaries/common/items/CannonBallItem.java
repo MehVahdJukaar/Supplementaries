@@ -23,7 +23,7 @@ public class CannonBallItem extends BlockItem {
         VibeChecker.assertSameLevel(level, player);
         if (!PlatHelper.isDev() || !player.isCreative()) return super.use(level, player, handIn);
         ItemStack itemstack = player.getItemInHand(handIn);
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
 
             CannonBallEntity bombEntity = new CannonBallEntity(player);
             float pitch = -10;//player.isSneaking()?0:-20;

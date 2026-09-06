@@ -47,7 +47,7 @@ public class EndermanSkullBlockTile extends SkullBlockEntity {
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, EndermanSkullBlockTile tile) {
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             boolean watched = state.getValue(WATCHED);
             tile.prevMouthAnim = tile.mouthAnim;
             tile.mouthAnim = Mth.clamp(tile.mouthAnim + (watched ? 0.5f : -0.5f), 0, 1);

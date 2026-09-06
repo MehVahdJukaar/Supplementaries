@@ -42,7 +42,7 @@ public class CandyItem extends Item {
 
     // call for other candies from other mods
     public static void increaseSweetTooth(Level world, LivingEntity entity, int amount) {
-        if (!world.isClientSide && entity instanceof Player) {
+        if (!world.isClientSide() && entity instanceof Player) {
             UUID id = entity.getUUID();
             int i = SWEET_TOOTH_COUNTER.mergeInt(id, amount, Integer::sum);
             if (i > EFFECT_THRESHOLD) {

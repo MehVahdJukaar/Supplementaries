@@ -85,7 +85,7 @@ public class HourGlassBlock extends WaterBlock implements EntityBlock {
 
             if (player.isShiftKeyDown() && stack.isEmpty() && state.getValue(FACING).getAxis() == Direction.Axis.Y) {
                 level.playSound(player, pos, ModSounds.BLOCK_ROTATE.get(), SoundSource.BLOCKS, 1, 1);
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
                     level.setBlock(pos, state.setValue(FACING, state.getValue(FACING).getOpposite()), 3);
                     return ItemInteractionResult.CONSUME;

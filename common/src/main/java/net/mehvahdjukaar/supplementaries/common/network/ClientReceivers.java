@@ -555,7 +555,7 @@ public class ClientReceivers {
         var opt = new CannonFireParticle.Options(eulerAngles.pitch(), eulerAngles.yaw(), 1);
         speed = Vec3.ZERO;
         level.addParticle(opt, pos.x, pos.y, pos.z, speed.x, speed.y, speed.z);
-        RandomSource ran = level.random;
+        RandomSource ran = level.getRandom();
 
         CannonUtils.spawnDustRing(level, poseStack, speed);
         CannonUtils.spawnSmokeTrail(level, poseStack, ran, speed);

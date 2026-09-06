@@ -326,7 +326,7 @@ public class LegacyStructureLocator {
 
                 var set = optional.get();
                 var list = set.stream().toList();
-                var chosen = list.get(level.random.nextInt(list.size()));
+                var chosen = list.get(level.getRandom().nextInt(list.size()));
                 Pair<BlockPos, Holder<Structure>> pair = level.getChunkSource().getGenerator().findNearestMapStructure(level,
                         HolderSet.direct(chosen), pos, radius, unexplored);
                 return pair != null ? pair.getFirst() : null;

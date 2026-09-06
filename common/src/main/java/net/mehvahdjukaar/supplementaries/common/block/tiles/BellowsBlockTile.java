@@ -84,7 +84,7 @@ public class BellowsBlockTile extends BlockEntity {
                 level.playSound(null, pos,
                         blowing ? ModSounds.BELLOWS_BLOW.get() : ModSounds.BELLOWS_RETRACT.get(),
                         SoundSource.BLOCKS, 0.1f,
-                        MthUtils.nextWeighted(level.random, 0.1f) + 0.85f + 0.6f * power / 15f);
+                        MthUtils.nextWeighted(level.getRandom(), 0.1f) + 0.85f + 0.6f * power / 15f);
             }
 
             tile.lastBlowing = blowing;
@@ -206,7 +206,7 @@ public class BellowsBlockTile extends BlockEntity {
     }
 
     private void blowParticles(float air, Direction facing, Level level, boolean waterInFront) {
-        if (level.random.nextFloat() < air) {
+        if (level.getRandom().nextFloat() < air) {
             AirType type = AirType.BUBBLE;
             BlockPos facingPos = this.worldPosition.relative(facing);
             BlockPos frontPos = facingPos;
@@ -257,7 +257,7 @@ public class BellowsBlockTile extends BlockEntity {
         }
         //maybe lower chance
         else if (state.getBlock() instanceof ChangeOverTimeBlock && level instanceof ServerLevel serverLevel) {
-            state.randomTick(serverLevel, pos, level.random);
+            state.randomTick(serverLevel, pos, level.getRandom());
         }
     }
 
@@ -286,7 +286,7 @@ public class BellowsBlockTile extends BlockEntity {
         FluidState fluid = level.getFluidState(frontPos);
 
         //client. particles
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             this.blowParticles(airIntensity, facing, level, fluid.getType().is(FluidTags.WATER));
 
         }
@@ -329,7 +329,7 @@ public class BellowsBlockTile extends BlockEntity {
 
     protected void spawnParticle(Level world, BlockPos pos, Direction dir, AirType airType) {
         if (airType == AirType.SOAP) {
-            for (int m = 0; m < (1 + world.random.nextInt(3)); m++) {
+            for (int m = 0; m < (1 + world.getRandom().nextInt(3)); m++) {
                 ParticleUtil.spawnParticleOnFace(world, pos, dir, ModParticles.SUDS_PARTICLE.get(), 0.3f, 0.5f, true);
             }
 
@@ -337,11 +337,11 @@ public class BellowsBlockTile extends BlockEntity {
             double xo = dir.getStepX();
             double yo = dir.getStepY();
             double zo = dir.getStepZ();
-            double x = xo * 0.5 + pos.getX() + 0.5 + (world.random.nextFloat() - 0.5) / 3d;
-            double y = yo * 0.5 + pos.getY() + 0.5 + (world.random.nextFloat() - 0.5) / 3d;
-            double z = zo * 0.5 + pos.getZ() + 0.5 + (world.random.nextFloat() - 0.5) / 3d;
+            double x = xo * 0.5 + pos.getX() + 0.5 + (world.getRandom().nextFloat() - 0.5) / 3d;
+            double y = yo * 0.5 + pos.getY() + 0.5 + (world.getRandom().nextFloat() - 0.5) / 3d;
+            double z = zo * 0.5 + pos.getZ() + 0.5 + (world.getRandom().nextFloat() - 0.5) / 3d;
 
-            double vel = 0.125F + world.random.nextFloat() * 0.2F;
+            double vel = 0.125F + world.getRandom().nextFloat() * 0.2F;
 
             double velX = xo * vel;
             double velY = yo * vel;

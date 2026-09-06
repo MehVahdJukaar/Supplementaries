@@ -51,8 +51,8 @@ public class TrappedPresentBlock extends AbstractPresentBlock implements ILighta
     @Override
     public boolean triggerEvent(BlockState pState, Level pLevel, BlockPos pPos, int pId, int pParam) {
         if (pId == 0 && pState.getValue(ON_COOLDOWN)) {
-            if (pLevel.isClientSide) {
-                RandomSource random = pLevel.random;
+            if (pLevel.isClientSide()) {
+                RandomSource random = pLevel.getRandom();
 
                 double cx = pPos.getX() + 0.5D;
                 double cy = pPos.getY() + 0.5 + 0.4;

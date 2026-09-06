@@ -302,7 +302,7 @@ public class MobContainer {
                     if (pos != null) {
                         this.mobInstance.onContainerWaterlogged(level.getFluidState(pos).getType() != Fluids.EMPTY,
                                 this.width, this.height);
-                        if (!level.isClientSide) this.updateLightLevel(level, pos);
+                        if (!level.isClientSide()) this.updateLightLevel(level, pos);
                     }
                 }
             }
@@ -313,7 +313,7 @@ public class MobContainer {
 
     public void updateLightLevel(Level level, BlockPos pos) {
         int light = 0;
-        if (level != null && !level.isClientSide && data != null) {
+        if (level != null && !level.isClientSide() && data != null) {
             if (mobProperties != null) {
                 light = mobProperties.getLightLevel(level, pos);
             }

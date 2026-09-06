@@ -138,7 +138,7 @@ public class FodderBlock extends WaterBlock {
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (stack.getItem() instanceof HoeItem && Utils.mayPerformBlockAction(player, pos, stack)) {
             level.playSound(player, pos, SoundEvents.HOE_TILL, SoundSource.PLAYERS, 1.0F, 1.0F);
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
 
                 int layers = state.getValue(FodderBlock.LAYERS);
                 if (layers > 1) {
@@ -149,7 +149,7 @@ public class FodderBlock extends WaterBlock {
                 }
                 stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }

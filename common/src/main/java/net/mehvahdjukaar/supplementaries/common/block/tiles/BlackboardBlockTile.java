@@ -60,7 +60,7 @@ public class BlackboardBlockTile extends BlockEntity implements
     //I need this for when it's changed manually
     @Override
     public void setChanged() {
-        if (this.level == null || this.level.isClientSide) return;
+        if (this.level == null || this.level.isClientSide()) return;
         this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
         super.setChanged();
     }

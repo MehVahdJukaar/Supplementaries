@@ -71,7 +71,7 @@ public class FrameBlockTile extends MimicBlockTile {
         Block b = state.getBlock();
 
         if (b == ModRegistry.DAUB.get() && CommonConfigs.Building.REPLACE_DAUB.get()) {
-            if (level != null && !this.level.isClientSide && this.getBlockState().getBlock() instanceof IFrameBlock fb) {
+            if (level != null && !this.level.isClientSide() && this.getBlockState().getBlock() instanceof IFrameBlock fb) {
                 var s = fb.getFilledBlock(state.getBlock());
                 if (s != null) {
                     state = s.withPropertiesOf(this.getBlockState());
@@ -82,7 +82,7 @@ public class FrameBlockTile extends MimicBlockTile {
         }
         this.setHeldBlock(state);
         //called here to update immediately to prevent glitching with different model shaped
-        if (level != null && this.level.isClientSide) {
+        if (level != null && this.level.isClientSide()) {
             this.requestModelReload();
         }
 
@@ -107,19 +107,19 @@ public class FrameBlockTile extends MimicBlockTile {
                         if (!player.getAbilities().instabuild && !level.isClientSide()) {
                             stack.shrink(1);
                         }
-                        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                        return ItemInteractionResult.sidedSuccess(level.isClientSide());
                     }
                 }
             } else if (canStrip && item instanceof AxeItem && !this.getHeldBlock().isAir() && CommonConfigs.Building.AXE_TIMBER_FRAME_STRIP.get()) {
                 BlockState held = this.getHeldBlock();
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     Block.popResourceFromFace(level, pos, trace.getDirection(), new ItemStack(this.getBlockState().getBlock()));
                 }
                 level.playSound(player, pos, this.getBlockState().getSoundType().getBreakSound(),
                         SoundSource.BLOCKS, 1, 1);
                 stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
                 level.setBlockAndUpdate(pos, held);
-                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                return ItemInteractionResult.sidedSuccess(level.isClientSide());
             }
         }
         //don't try filling with other hand

@@ -84,7 +84,7 @@ public class FluteItem extends SongInstrumentItem implements IThirdPersonAnimati
     @PlatformOnly(PlatformOnly.FABRIC)
     public InteractionResult interactLivingEntity(ItemStack stack, Player playerIn, LivingEntity target, InteractionHand hand) {
         if (interactWithPet(stack, playerIn, target, hand)) {
-            return InteractionResult.sidedSuccess(playerIn.level.isClientSide);
+            return InteractionResult.sidedSuccess(playerIn.level.isClientSide());
         }
         return super.interactLivingEntity(stack, playerIn, target, hand);
     }
@@ -181,7 +181,7 @@ public class FluteItem extends SongInstrumentItem implements IThirdPersonAnimati
         bz = bz.xRot(xRot).yRot(yRot);
 
         //rotate a vector on y-axis
-        Vec3 armVec = new Vec3(0, 0, 0.28 + level.random.nextFloat() * 0.5);
+        Vec3 armVec = new Vec3(0, 0, 0.28 + level.getRandom().nextFloat() * 0.5);
 
         int mirror = entity.getMainArm() == HumanoidArm.RIGHT ^ entity.getUsedItemHand() == InteractionHand.MAIN_HAND ? -1 : 1;
 
@@ -198,7 +198,7 @@ public class FluteItem extends SongInstrumentItem implements IThirdPersonAnimati
 
         SimpleParticleType particle = entity.isUnderWater() ? ParticleTypes.BUBBLE : ParticleTypes.NOTE;
 
-        level.addParticle(particle, x, y, z, level.random.nextInt(24) / 24.0D, 0.0D, 0.0D);
+        level.addParticle(particle, x, y, z, level.getRandom().nextInt(24) / 24.0D, 0.0D, 0.0D);
     }
 
     @Override

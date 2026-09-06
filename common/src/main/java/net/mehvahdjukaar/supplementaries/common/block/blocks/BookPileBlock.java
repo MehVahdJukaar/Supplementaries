@@ -181,7 +181,7 @@ public class BookPileBlock extends WaterBlock implements EntityBlock {
                 tile.setItem(state.getValue(BOOKS), stack.copyWithCount(1));
 
                 level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
-                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                return ItemInteractionResult.sidedSuccess(level.isClientSide());
             }
              */
             //take book

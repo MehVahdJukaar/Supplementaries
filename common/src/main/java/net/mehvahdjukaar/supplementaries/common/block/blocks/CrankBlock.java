@@ -83,7 +83,7 @@ public class CrankBlock extends WaterBlock {
     @Override
     public boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int param) {
         if (id == 0) {
-            if (level.isClientSide) addParticle(state, level, pos, ParticleTypes.SMOKE);
+            if (level.isClientSide()) addParticle(state, level, pos, ParticleTypes.SMOKE);
             return true;
         }
         return super.triggerEvent(state, level, pos, id, param);
@@ -91,7 +91,7 @@ public class CrankBlock extends WaterBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             //send particles
             level.blockEvent(pos, this, 0, 0);
 
@@ -107,7 +107,7 @@ public class CrankBlock extends WaterBlock {
                 }
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
     @Override
@@ -123,7 +123,7 @@ public class CrankBlock extends WaterBlock {
         state = state.setValue(POWER, newPower);
         level.setBlock(pos, state, 3);
         this.updateNeighbors(state, level, pos);
-        float f = 0.55f + state.getValue(POWER) * 0.04f; //(ccw ? 0.6f : 0.7f)+ MthUtils.nextWeighted(level.random, 0.04f)
+        float f = 0.55f + state.getValue(POWER) * 0.04f; //(ccw ? 0.6f : 0.7f)+ MthUtils.nextWeighted(level.getRandom(), 0.04f)
         level.playSound(null, pos, ModSounds.CRANK.get(), SoundSource.BLOCKS, 0.5F, f);
         level.gameEvent(player, newPower == 0 ? GameEvent.BLOCK_DEACTIVATE : GameEvent.BLOCK_ACTIVATE, pos);
     }

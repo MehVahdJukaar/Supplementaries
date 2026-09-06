@@ -90,7 +90,7 @@ public class BookPileBlockTile extends ItemDisplayTile implements IExtraModelDat
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         if (this.level != null) {
-            if (this.level.isClientSide) this.requestModelReload();
+            if (this.level.isClientSide()) this.requestModelReload();
         }
     }
 

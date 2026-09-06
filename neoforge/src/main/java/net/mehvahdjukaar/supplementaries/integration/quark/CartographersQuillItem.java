@@ -264,7 +264,7 @@ public class CartographersQuillItem extends PathfindersQuillItem {
             }
         }
         if (reachable.isEmpty()) return null;
-        Holder<Structure> selected = reachable.get(level.random.nextInt(reachable.size()));
+        Holder<Structure> selected = reachable.get(level.getRandom().nextInt(reachable.size()));
         return selected.unwrapKey().map(ResourceKey::location).orElse(null);
     }
 

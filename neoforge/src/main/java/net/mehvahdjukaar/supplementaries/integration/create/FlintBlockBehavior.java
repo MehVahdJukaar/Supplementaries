@@ -15,7 +15,7 @@ public class FlintBlockBehavior implements MovementBehaviour {
     @Override
     public void visitNewPosition(MovementContext context, BlockPos pos) {
         Level level = context.world;
-        if (level == null || level.isClientSide) return;
+        if (level == null || level.isClientSide()) return;
         // the flint block now occupies 'pos'; it can only spark where there is air to place fire into
         if (!level.getBlockState(pos).isAir()) return;
         for (Direction dir : Direction.values()) {

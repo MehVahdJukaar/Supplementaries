@@ -88,7 +88,7 @@ public class TomatoRopeBlock extends TomatoBlock implements IRopeConnection {
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
-        if (!level.isClientSide && !state.is(oldState.getBlock())) {
+        if (!level.isClientSide() && !state.is(oldState.getBlock())) {
             level.setBlock(pos, withConnections(state, pos, level), Block.UPDATE_CLIENTS);
         }
     }

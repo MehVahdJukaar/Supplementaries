@@ -35,7 +35,7 @@ public final class NavalRaidSpawner {
 
     public static boolean acceptsWaterSpawnPos(ServerLevel level, BlockPos heightmapPos) {
         return isEnabled()
-                && level.random.nextFloat() < CommonConfigs.Functional.NAVAL_RAID_CHANCE.get()
+                && level.getRandom().nextFloat() < CommonConfigs.Functional.NAVAL_RAID_CHANCE.get()
                 && isOpenWater(level, heightmapPos);
     }
 
@@ -113,7 +113,7 @@ public final class NavalRaidSpawner {
     }
 
     private static BlockPos pickBoatPos(ServerLevel level, BlockPos spawnPos) {
-        RandomSource random = level.random;
+        RandomSource random = level.getRandom();
         for (int attempt = 0; attempt < BOAT_POS_ATTEMPTS; attempt++) {
             BlockPos candidate = spawnPos.offset(
                     random.nextIntBetweenInclusive(-BOAT_SPREAD, BOAT_SPREAD), 0,

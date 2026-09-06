@@ -46,7 +46,7 @@ public class TrappedPresentBlockTile extends AbstractPresentBlockTile {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        if (this.level != null && !this.level.isClientSide) {
+        if (this.level != null && !this.level.isClientSide()) {
             boolean empty = this.getItem(0).isEmpty();
             this.level.setBlock(this.getBlockPos(),
                     this.getBlockState().setValue(PresentBlock.PACKED, !empty), 3);
@@ -63,15 +63,15 @@ public class TrappedPresentBlockTile extends AbstractPresentBlockTile {
     }
 
     public void updateState(boolean primed) {
-        if (!this.level.isClientSide && this.isPrimed() != primed) {
+        if (!this.level.isClientSide() && this.isPrimed() != primed) {
             if (primed) {
                 this.level.playSound(null, this.worldPosition,
                         ModSounds.PRESENT_PACK.get(), SoundSource.BLOCKS, 1,
-                        level.random.nextFloat() * 0.1F + 0.95F);
+                        level.getRandom().nextFloat() * 0.1F + 0.95F);
             } else {
                 this.level.playSound(null, this.worldPosition,
                         ModSounds.PRESENT_BREAK.get(), SoundSource.BLOCKS, 0.75F,
-                        level.random.nextFloat() * 0.1F + 1.2F);
+                        level.getRandom().nextFloat() * 0.1F + 1.2F);
 
             }
             this.level.setBlock(this.getBlockPos(), this.getBlockState().setValue(TrappedPresentBlock.PACKED, primed), 3);
@@ -100,7 +100,7 @@ public class TrappedPresentBlockTile extends AbstractPresentBlockTile {
                 //boom!
                 detonate(level, pos, state, player);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level.isClientSide());
 
         }
         return InteractionResult.PASS;

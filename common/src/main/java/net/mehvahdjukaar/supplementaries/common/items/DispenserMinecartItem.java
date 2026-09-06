@@ -92,7 +92,7 @@ public class DispenserMinecartItem extends Item {
             return InteractionResult.FAIL;
         } else {
             ItemStack itemstack = pContext.getItemInHand();
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 RailShape railshape = blockstate.getBlock() instanceof BaseRailBlock railBlock ? ForgeHelper.getRailDirection(railBlock, blockstate, level, blockpos, null) : RailShape.NORTH_SOUTH;
                 double d0 = 0.0D;
                 if (railshape.isAscending()) {
@@ -106,7 +106,7 @@ public class DispenserMinecartItem extends Item {
             }
 
             itemstack.shrink(1);
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
     }
 }

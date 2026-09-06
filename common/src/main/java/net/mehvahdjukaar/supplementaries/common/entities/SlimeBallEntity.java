@@ -101,7 +101,7 @@ public class SlimeBallEntity extends ImprovedProjectileEntity {
         //this.setPos(this.position().add(missingVel));
         //this.setPos(this.position().add(surfaceNormal.x * 0.1f, surfaceNormal.y * 0.1f, surfaceNormal.z * 0.1f));
 
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             this.hasImpulse = true;
             addParticleEffects();
             this.playSound(ModSounds.SLIMEBALL_LAND.get(), 1.5f, 1);

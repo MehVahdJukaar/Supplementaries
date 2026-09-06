@@ -84,7 +84,7 @@ public class NetheriteTrapdoorBlock extends TrapDoorBlock implements ILavaAndWat
                 this.playSound(player, level, pos, open);
                 level.gameEvent(player, open ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, pos);
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }

@@ -44,7 +44,7 @@ public class HourGlassBlockTile extends ItemDisplayTile {
             }
         }
 
-        if (!pLevel.isClientSide) {
+        if (!pLevel.isClientSide()) {
             int p;
             if (dir == Direction.DOWN) {
                 p = 1 + (int) ((1 - tile.progress) * 14f);

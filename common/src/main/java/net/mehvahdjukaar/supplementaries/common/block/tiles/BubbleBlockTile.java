@@ -24,7 +24,7 @@ public class BubbleBlockTile extends BlockEntity {
     }
 
     public static void tick(Level pLevel, BlockPos pPos, BlockState pState, BubbleBlockTile tile) {
-        if (pLevel.isClientSide) {
+        if (pLevel.isClientSide()) {
             tile.prevScale = tile.scale;
             tile.scale = (float) Math.min(1, tile.scale + 0.001f + (1 - tile.scale) * ClientConfigs.Blocks.BUBBLE_BLOCK_GROW_SPEED.get());
         } else {
@@ -39,7 +39,7 @@ public class BubbleBlockTile extends BlockEntity {
                     }
                 }
             }
-            if (tile.age > lifetime && pLevel.random.nextInt(500) == 0) {
+            if (tile.age > lifetime && pLevel.getRandom().nextInt(500) == 0) {
                 BubbleBlock.breakBubble(pLevel, pPos, pState);
             }
         }

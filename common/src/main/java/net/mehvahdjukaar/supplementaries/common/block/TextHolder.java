@@ -254,9 +254,9 @@ public class TextHolder implements IAntiquable {
                 CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, stack);
                 player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
-        if (commandSuccess) return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        if (commandSuccess) return ItemInteractionResult.sidedSuccess(level.isClientSide());
 
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }

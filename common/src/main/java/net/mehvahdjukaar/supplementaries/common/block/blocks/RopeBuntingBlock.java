@@ -301,7 +301,7 @@ public class RopeBuntingBlock extends AbstractRopeBlock implements EntityBlock, 
     }
 
     public void popItem(Level level, BlockPos pos, ItemStack stack, Direction dir) {
-        if (!level.isClientSide && !stack.isEmpty() && level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS)) {
+        if (!level.isClientSide() && !stack.isEmpty() && level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS)) {
             double h = EntityType.ITEM.getHeight() / 2.0 + 0.25;
             var step = dir.step().mul(0.25f);
             double x = step.x + pos.getX() + 0.5;

@@ -14,7 +14,7 @@ import net.minecraft.world.phys.Vec3;
 class XPDroppingInteraction implements FaucetTarget.BlState {
 
     private void dropXP(Level level, BlockPos pos, int bottles) {
-        int i = Utils.getXPinaBottle(bottles, level.random);
+        int i = Utils.getXPinaBottle(bottles, level.getRandom());
 
         while (i > 0) {
             int xp = ExperienceOrb.getExperienceValue(i);
@@ -23,7 +23,7 @@ class XPDroppingInteraction implements FaucetTarget.BlState {
             orb.setDeltaMovement(new Vec3(0, 0, 0));
             level.addFreshEntity(orb);
         }
-        float f = (level.random.nextFloat() - 0.5f) / 4f;
+        float f = (level.getRandom().nextFloat() - 0.5f) / 4f;
         level.playSound(null, pos, SoundEvents.CHICKEN_EGG, SoundSource.BLOCKS, 0.3F, 0.5f + f);
     }
 

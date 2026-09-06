@@ -76,17 +76,17 @@ public class ConfettiPopperItem extends BlockItem {
         Vec3 dir = player.getLookAngle();
         ClientBoundParticlePacket packet = getConfettiPacket(heldItem, pos, dir);
         player.setXRot(oldRot);
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             NetworkHelper.sendToAllClientPlayersTrackingEntity(player, packet);
 
             level.gameEvent(player, GameEvent.EXPLODE, player.position());
         } else {
             //play immediately for client
-            ClientReceivers.spawnConfettiParticles(packet, level, level.random);
+            ClientReceivers.spawnConfettiParticles(packet, level, level.getRandom());
         }
 
         heldItem.consume(1, player);
-        return InteractionResultHolder.sidedSuccess(heldItem, level.isClientSide);
+        return InteractionResultHolder.sidedSuccess(heldItem, level.isClientSide());
     }
 
     @Override
@@ -96,7 +96,7 @@ public class ConfettiPopperItem extends BlockItem {
                 !c.isIgnited() && !pc.supplementaries$isFestive()) {
             pc.supplementaries$setFestive(true);
             stack.consume(1, player);
-            return InteractionResult.sidedSuccess(player.level().isClientSide);
+            return InteractionResult.sidedSuccess(player.level().isClientSide());
         }
         return super.interactLivingEntity(stack, player, entity, usedHand);
     }

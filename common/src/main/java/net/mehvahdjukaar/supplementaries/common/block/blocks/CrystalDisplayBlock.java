@@ -93,7 +93,7 @@ public class CrystalDisplayBlock extends WaterBlock {
     }
 
     private void updatePower(BlockState state, Level world, BlockPos pos) {
-        if (!world.isClientSide) {
+        if (!world.isClientSide()) {
             int power = Mth.clamp(world.getBestNeighborSignal(pos), 0, 15);
             Direction dir = state.getValue(FACING);
 

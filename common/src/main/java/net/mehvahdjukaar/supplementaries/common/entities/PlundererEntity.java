@@ -400,7 +400,7 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
         //same as player
         this.playShoulderEntityAmbientSound(this.getShoulderEntityLeft());
         this.playShoulderEntityAmbientSound(this.getShoulderEntityRight());
-        if (!this.level().isClientSide && (this.fallDistance > 1.5F || this.isUnderWater()) || this.isSleeping() || this.isInPowderSnow) {
+        if (!this.level().isClientSide() && (this.fallDistance > 1.5F || this.isUnderWater()) || this.isSleeping() || this.isInPowderSnow) {
             this.removeEntitiesOnShoulder();
         }
     }
@@ -408,7 +408,7 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
     @Override
     public boolean hurt(DamageSource source, float amount) {
         boolean didHurt = super.hurt(source, amount);
-        if (didHurt && !this.level().isClientSide) {
+        if (didHurt && !this.level().isClientSide()) {
             this.removeEntitiesOnShoulder();
         }
         return didHurt;
@@ -425,7 +425,7 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
     }
 
     private void respawnEntityOnShoulder(CompoundTag entityCompound) {
-        if (!this.level().isClientSide && !entityCompound.isEmpty()) {
+        if (!this.level().isClientSide() && !entityCompound.isEmpty()) {
             EntityType.create(entityCompound, this.level()).ifPresent((entity) -> {
                 LivingEntityTamable tamable = ModData.LIVING_TAMABLE.getOrCreate((LivingEntity) entity);
                 tamable.setOwner(this);
@@ -437,12 +437,12 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
     }
 
     private void playShoulderEntityAmbientSound(@Nullable CompoundTag entityCompound) {
-        if (entityCompound != null && (!entityCompound.contains("Silent") || !entityCompound.getBoolean("Silent")) && this.level().random.nextInt(200) == 0) {
+        if (entityCompound != null && (!entityCompound.contains("Silent") || !entityCompound.getBoolean("Silent")) && this.level().getRandom().nextInt(200) == 0) {
             String string = entityCompound.getString("id");
             EntityType.byString(string).filter((entityType) -> entityType == EntityType.PARROT).ifPresent((entityType) -> {
                 if (!Parrot.imitateNearbyMobs(this.level(), this)) {
                     this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-                            Parrot.getAmbient(this.level(), this.level().random), this.getSoundSource(), 1.0F, Parrot.getPitch(this.level().random));
+                            Parrot.getAmbient(this.level(), this.level().getRandom()), this.getSoundSource(), 1.0F, Parrot.getPitch(this.level().getRandom()));
                 }
             });
         }

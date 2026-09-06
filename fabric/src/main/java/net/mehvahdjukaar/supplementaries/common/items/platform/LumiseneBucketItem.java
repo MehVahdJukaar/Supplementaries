@@ -84,7 +84,7 @@ public class LumiseneBucketItem extends BucketItem {
         if (!canPlaceLiquidIn) {
             return result != null && this.emptyContents(player, level, result.getBlockPos().relative(result.getDirection()), null);
         } else {
-            if (!level.isClientSide && canReplaceBlock && !blockStateAt.liquid()) {
+            if (!level.isClientSide() && canReplaceBlock && !blockStateAt.liquid()) {
                 level.destroyBlock(pos, true);
             }
 

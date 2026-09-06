@@ -43,7 +43,7 @@ class AntiqueInkBehavior implements ItemUseOnBlockBehavior {
             if (AntiqueInkItem.toggleAntiqueInkOnSigns(world, player, pos, tile, newState)) {
                 stack.consume(1, player);
 
-                return InteractionResult.sidedSuccess(world.isClientSide);
+                return InteractionResult.sidedSuccess(world.isClientSide());
             }
         }
         return InteractionResult.PASS;

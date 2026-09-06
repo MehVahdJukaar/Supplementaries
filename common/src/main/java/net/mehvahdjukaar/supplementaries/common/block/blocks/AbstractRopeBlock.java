@@ -134,7 +134,7 @@ public abstract class AbstractRopeBlock extends WaterBlock implements IRopeConne
 
     @Override
     public void onPlace(BlockState state, Level worldIn, BlockPos pos, BlockState oldState, boolean isMoving) {
-        if (!worldIn.isClientSide) {
+        if (!worldIn.isClientSide()) {
             worldIn.scheduleTick(pos, this, 1);
             if (CompatHandler.DECO_BLOCKS) {
                 BlockPos down = pos.below();
@@ -178,7 +178,7 @@ public abstract class AbstractRopeBlock extends WaterBlock implements IRopeConne
         for (var dir : Direction.values()) {
             if (dir == Direction.UP) continue;
             if (level.getBlockState(pos.relative(dir)).is(BlockTags.FIRE)) {
-                level.scheduleTick(pos.relative(dir), Blocks.FIRE, 2 + level.random.nextInt(1));
+                level.scheduleTick(pos.relative(dir), Blocks.FIRE, 2 + level.getRandom().nextInt(1));
                 for (var d2 : Direction.Plane.HORIZONTAL) {
                     BlockPos fp = pos.relative(d2);
                     if (BaseFireBlock.canBePlacedAt(level, fp, d2.getOpposite())) {
@@ -187,7 +187,7 @@ public abstract class AbstractRopeBlock extends WaterBlock implements IRopeConne
                             fireState = fireState.setValue(FireBlock.AGE, 14);
                         }
                         level.setBlockAndUpdate(fp, fireState);
-                        level.scheduleTick(pos.relative(dir), Blocks.FIRE, 2 + level.random.nextInt(1));
+                        level.scheduleTick(pos.relative(dir), Blocks.FIRE, 2 + level.getRandom().nextInt(1));
                     }
                 }
                 return;
@@ -213,14 +213,14 @@ public abstract class AbstractRopeBlock extends WaterBlock implements IRopeConne
                     if (!player.getAbilities().instabuild) {
                         stack.shrink(1);
                     }
-                    return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                    return ItemInteractionResult.sidedSuccess(level.isClientSide());
                 }
             }
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         } else if (stack.isEmpty()) {
             if (hasConnection(Direction.UP, state)) {
                 if (findConnectedPulley(level, pos, player, 0, player.isShiftKeyDown() ? Rotation.COUNTERCLOCKWISE_90 : Rotation.CLOCKWISE_90)) {
-                    return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                    return ItemInteractionResult.sidedSuccess(level.isClientSide());
                 }
             }
             if (!player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND) {
@@ -231,13 +231,13 @@ public abstract class AbstractRopeBlock extends WaterBlock implements IRopeConne
                         if (!player.getAbilities().instabuild) {
                             Utils.addItemOrDrop(player, new ItemStack(this), InvPlacer.handOrExistingOrAnyAvoidEmptyHand(hand));
                         }
-                        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                        return ItemInteractionResult.sidedSuccess(level.isClientSide());
                     }
                 }
             }
         } else if (i instanceof ShearsItem) {
             if (hasConnection(Direction.DOWN, state)) {
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     //TODO: proper sound event here
                     level.playSound(null, pos, SoundEvents.SNOW_GOLEM_SHEAR, player == null ? SoundSource.BLOCKS : SoundSource.PLAYERS, 0.8F, 1.3F);
                     BlockState newState = setConnection(Direction.DOWN, state, false).setValue(KNOT, true);
@@ -245,7 +245,7 @@ public abstract class AbstractRopeBlock extends WaterBlock implements IRopeConne
                     //refreshTextures below
                     //level.updateNeighborsAt(pos, newState.getBlock());
                 }
-                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                return ItemInteractionResult.sidedSuccess(level.isClientSide());
             }
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -255,7 +255,7 @@ public abstract class AbstractRopeBlock extends WaterBlock implements IRopeConne
     @Override
     public void entityInside(BlockState state, Level worldIn, BlockPos pos, Entity entityIn) {
         super.entityInside(state, worldIn, pos, entityIn);
-        if (entityIn instanceof Arrow && !worldIn.isClientSide) {
+        if (entityIn instanceof Arrow && !worldIn.isClientSide()) {
             worldIn.destroyBlock(pos, true, entityIn);
             //TODO: add proper sound event
             worldIn.playSound(null, pos, SoundEvents.LEASH_KNOT_BREAK, SoundSource.BLOCKS, 1, 1);

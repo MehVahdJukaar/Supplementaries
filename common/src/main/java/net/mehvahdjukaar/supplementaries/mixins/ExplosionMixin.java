@@ -19,6 +19,6 @@ public abstract class ExplosionMixin {
 
     @Inject(method = "finalizeExplosion", at = @At("HEAD"))
     public void supp$explode(CallbackInfo ci) {
-        if (level.isClientSide) ClientEvents.onExplosion((Explosion) (Object) this);
+        if (level.isClientSide()) ClientEvents.onExplosion((Explosion) (Object) this);
     }
 }

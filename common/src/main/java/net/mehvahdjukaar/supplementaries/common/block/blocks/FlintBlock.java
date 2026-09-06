@@ -47,7 +47,7 @@ public class FlintBlock extends Block implements IPistonMotionReact {
 
     @Override
     public void onMoved(Level level, BlockPos pos, BlockState movedState, Direction direction, boolean extending) {
-        if (!extending && !level.isClientSide) {
+        if (!extending && !level.isClientSide()) {
             BlockPos firePos = pos.relative(direction);
             if (level.getBlockState(firePos).isAir()) {
                 for (Direction ironDir : Direction.values()) {
@@ -83,7 +83,7 @@ public class FlintBlock extends Block implements IPistonMotionReact {
 
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-        if (!level.isClientSide && entity instanceof LivingEntity le &&
+        if (!level.isClientSide() && entity instanceof LivingEntity le &&
                 !le.isSteppingCarefully() && le.isSprinting() && le.tickCount % 2 == 0 &&
                 le.getItemBySlot(EquipmentSlot.FEET).is(ModTags.IGNITE_FLINT_BLOCKS)) {
             if (level.getBlockState(pos.above()).isAir()) {

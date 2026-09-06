@@ -70,14 +70,14 @@ class XPBottlingBehavior implements ItemUseOnBlockBehavior {
                     Utils.swapItem(player, hand, returnStack);
 
                     if (!player.isCreative())
-                        player.giveExperiencePoints(-Utils.getXPinaBottle(1, world.random) - 3);
+                        player.giveExperiencePoints(-Utils.getXPinaBottle(1, world.getRandom()) - 3);
 
-                    if (world.isClientSide) {
+                    if (world.isClientSide()) {
                         Minecraft.getInstance().particleEngine.createTrackingEmitter(player, ModParticles.BOTTLING_XP_PARTICLE.get(), 1);
                     }
                     world.playSound(null, player.blockPosition(), SoundEvents.BOTTLE_FILL_DRAGONBREATH, SoundSource.BLOCKS, 1, 1);
 
-                    return InteractionResult.sidedSuccess(world.isClientSide);
+                    return InteractionResult.sidedSuccess(world.isClientSide());
                 }
             }
         }

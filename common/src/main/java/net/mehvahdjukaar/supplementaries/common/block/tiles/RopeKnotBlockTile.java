@@ -91,7 +91,7 @@ public class RopeKnotBlockTile extends MimicBlockTile {
         super.loadAdditional(tag, registries);
         this.cachedCollisionShape = null;
         this.cachedShape = null;
-        if (this.level != null && this.level.isClientSide) {
+        if (this.level != null && this.level.isClientSide()) {
             this.requestModelReload();
         }
     }

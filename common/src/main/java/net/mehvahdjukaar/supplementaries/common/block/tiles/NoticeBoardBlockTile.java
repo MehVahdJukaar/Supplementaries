@@ -90,12 +90,12 @@ public class NoticeBoardBlockTile extends ItemDisplayTile implements Nameable, I
             this.level.setBlock(this.worldPosition, state.setValue(BlockStateProperties.HAS_BOOK, shouldHaveBook), 2);
             if (shouldHaveBook) {
                 this.level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1F,
-                        this.level.random.nextFloat() * 0.10F + 0.85F);
+                        this.level.getRandom().nextFloat() * 0.10F + 0.85F);
             } else {
                 this.pageIndex = 0;
                 this.maxPageIndex = 0;
                 this.level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1F,
-                        this.level.random.nextFloat() * 0.10F + 0.50F);
+                        this.level.getRandom().nextFloat() * 0.10F + 0.50F);
             }
         }
     }
@@ -287,7 +287,7 @@ public class NoticeBoardBlockTile extends ItemDisplayTile implements Nameable, I
     public void turnPage() {
         this.pageIndex++;
         this.level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1F,
-                this.level.random.nextFloat() * 0.10F + 1.45F);
+                this.level.getRandom().nextFloat() * 0.10F + 1.45F);
         this.setChanged();
     }
 
@@ -302,7 +302,7 @@ public class NoticeBoardBlockTile extends ItemDisplayTile implements Nameable, I
             drop.setDefaultPickUpDelay();
             level.addFreshEntity(drop);
             this.setChanged();
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
 
         //try place or open
@@ -323,7 +323,7 @@ public class NoticeBoardBlockTile extends ItemDisplayTile implements Nameable, I
         if (player instanceof ServerPlayer sp) {
             this.tryOpeningTextEditGui(this, sp, player.getItemInHand(handIn), face, hit.getLocation());
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return ItemInteractionResult.sidedSuccess(level.isClientSide());
     }
 
     @Override

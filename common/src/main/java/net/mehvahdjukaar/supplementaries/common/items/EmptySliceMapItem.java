@@ -22,7 +22,7 @@ public class EmptySliceMapItem extends EmptyMapItem {
         VibeChecker.assertSameLevel(level, player);
 
         ItemStack itemStack = player.getItemInHand(usedHand);
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             return InteractionResultHolder.success(itemStack);
         } else {
             if (!player.getAbilities().instabuild) {

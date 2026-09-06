@@ -14,7 +14,7 @@ public class CauldronBehaviorsManager {
         if (MapHelper.removeAllCustomMarkers(level, stack, player)) {
 
             LayeredCauldronBlock.lowerFillLevel(state, level, pos);
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     };

@@ -214,7 +214,7 @@ public class BombEntity extends ImprovedProjectileEntity implements IExtraClient
 
     @Override
     public void playerTouch(Player entityIn) {
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (!this.active && entityIn.getInventory().add(new ItemStack(this.type.getItem()))) {
                 entityIn.take(this, 1);
                 this.remove(RemovalReason.DISCARDED);
@@ -249,7 +249,7 @@ public class BombEntity extends ImprovedProjectileEntity implements IExtraClient
 
     private void activateBomb() {
         Level level = level();
-        if (level.isClientSide || this.hasFuse) return;
+        if (level.isClientSide() || this.hasFuse) return;
 
         this.hasHit = true;
         // still arming: it just sits there and goes off as soon as the timer runs out
@@ -280,7 +280,7 @@ public class BombEntity extends ImprovedProjectileEntity implements IExtraClient
         level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.NETHERITE_BLOCK_BREAK, SoundSource.NEUTRAL,
                 this.type.clankVolume(), this.type.clankPitch());
 
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             if (this.active) {
                 this.createExplosion();
                 //spawn particles

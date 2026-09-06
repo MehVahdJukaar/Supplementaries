@@ -100,14 +100,14 @@ public class RopeKnotBlock extends AbstractRopeKnotBlock implements IRopeConnect
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (stack.getItem() instanceof ShearsItem) {
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 if (level.getBlockEntity(pos) instanceof RopeKnotBlockTile tile) {
                     popResource(level, pos, new ItemStack(ModRegistry.ROPE.get()));
                     level.playSound(null, pos, SoundEvents.SNOW_GOLEM_SHEAR, SoundSource.PLAYERS, 0.8F, 1.3F);
                     level.setBlock(pos, tile.getHeldBlock(), 3);
                 }
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }

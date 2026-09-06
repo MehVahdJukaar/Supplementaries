@@ -195,7 +195,7 @@ public abstract class AbstractMobContainerItem extends BlockItem {
                 if (entity != null) {
 
                     success = true;
-                    if (!world.isClientSide) {
+                    if (!world.isClientSide()) {
                         //anger entity
                         if (!player.isCreative() && entity instanceof NeutralMob ang && !entity.getType().is(ModTags.NON_ANGERABLE)) {
                             ang.forgetCurrentTargetAndRefreshUniversalAnger();
@@ -224,12 +224,12 @@ public abstract class AbstractMobContainerItem extends BlockItem {
                     //create new uuid for creative itemStack
                     if (player.isCreative() && e.getUuid() != null) {
                         stack.set(ModComponents.MOB_HOLDER_CONTENT.get(),
-                                content.copyWithNewUUID(Mth.createInsecureUUID(world.random)));
+                                content.copyWithNewUUID(Mth.createInsecureUUID(world.getRandom())));
                     }
                 } else Supplementaries.LOGGER.error("Failed to load entity from itemstack");
             }
             if (success) {
-                if (!world.isClientSide) {
+                if (!world.isClientSide()) {
                     this.playReleaseSound(world, v);
                     if (!player.hasInfiniteMaterials()) {
                         ItemStack returnItem = stack.copyWithCount(1);
@@ -237,7 +237,7 @@ public abstract class AbstractMobContainerItem extends BlockItem {
                         Utils.swapItemNBT(player, context.getHand(), stack, returnItem);
                     }
                 }
-                return InteractionResult.sidedSuccess(world.isClientSide);
+                return InteractionResult.sidedSuccess(world.isClientSide());
             }
         }
         return super.useOn(context);
@@ -330,7 +330,7 @@ public abstract class AbstractMobContainerItem extends BlockItem {
 
             this.playCatchSound(player);
             //return for client
-            if (player.level().isClientSide) return InteractionResult.SUCCESS;
+            if (player.level().isClientSide()) return InteractionResult.SUCCESS;
 
             Utils.swapItemNBT(player, hand, stack, newItem);
 
@@ -342,7 +342,7 @@ public abstract class AbstractMobContainerItem extends BlockItem {
 
             entity.remove(Entity.RemovalReason.DISCARDED);
             return InteractionResult.CONSUME;
-        } else if (!player.level().isClientSide && entity instanceof LivingEntity) {
+        } else if (!player.level().isClientSide() && entity instanceof LivingEntity) {
             player.displayClientMessage(failedMessage, true);
         }
         this.playFailSound(player);

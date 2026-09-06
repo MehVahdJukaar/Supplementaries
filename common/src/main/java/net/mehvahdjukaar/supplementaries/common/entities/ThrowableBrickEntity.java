@@ -82,7 +82,7 @@ public class ThrowableBrickEntity extends ImprovedProjectileEntity {
     protected void onHitBlock(BlockHitResult rayTraceResult) {
         super.onHitBlock(rayTraceResult);
         Level level = level();
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             Entity entity = this.getOwner();
             BlockPos pos = rayTraceResult.getBlockPos();
 
@@ -134,7 +134,7 @@ public class ThrowableBrickEntity extends ImprovedProjectileEntity {
     @Override
     protected void onHit(HitResult result) {
         super.onHit(result);
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             Vec3 v = result.getLocation();
             this.level().playSound(null, v.x, v.y, v.z, SoundEvents.NETHER_BRICKS_BREAK, SoundSource.NEUTRAL, 0.75F, 1);
             this.level().broadcastEntityEvent(this, (byte) 3);

@@ -48,7 +48,7 @@ public class DoormatBlock extends WaterBlock implements EntityBlock {
             boolean canExtract = stack.isEmpty() && (player.isShiftKeyDown() || sideHit);
             boolean canInsert = tile.isEmpty() && sideHit;
             if (canExtract ^ canInsert) {
-                if (!level.isClientSide) {
+                if (!level.isClientSide()) {
                     if (canExtract) {
                         ItemStack dropStack = tile.removeItemNoUpdate(0);
                         ItemEntity drop = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.125, pos.getZ() + 0.5, dropStack);
@@ -63,7 +63,7 @@ public class DoormatBlock extends WaterBlock implements EntityBlock {
                     tile.setChanged();
                 }
                 level.playSound(player, pos, tile.getAddItemSound(), SoundSource.BLOCKS, 1.0F, 0.8f);
-                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                return ItemInteractionResult.sidedSuccess(level.isClientSide());
             }
             //color wax and gui
             return tile.textHolderInteract(tile, 0, player, hand, stack, hitResult.getDirection(), hitResult.getLocation());

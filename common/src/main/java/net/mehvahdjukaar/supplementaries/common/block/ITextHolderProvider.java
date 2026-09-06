@@ -113,7 +113,7 @@ public interface ITextHolderProvider extends IOneUserInteractable, IWashable, IW
             result = this.tryWaxingWithItem(level, pos, player, stack);
         }
         if (result != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
-            if (!level.isClientSide && this instanceof BlockEntity te) {
+            if (!level.isClientSide() && this instanceof BlockEntity te) {
                 te.setChanged();
                 level.sendBlockUpdated(pos, state, state, 3);
             }

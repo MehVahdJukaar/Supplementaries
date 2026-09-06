@@ -39,7 +39,7 @@ public class SackBlockTile extends OpenableContainerBlockTile {
         double d2 = (double) this.worldPosition.getZ() + 0.5D;
 
         this.level.playSound(null, d0, d1, d2, ModSounds.SACK_OPEN.get(), SoundSource.BLOCKS, 1,
-                this.level.random.nextFloat() * 0.1F + 0.95F);
+                this.level.getRandom().nextFloat() * 0.1F + 0.95F);
     }
 
     @Override
@@ -48,7 +48,7 @@ public class SackBlockTile extends OpenableContainerBlockTile {
         double d1 = (double) this.worldPosition.getY() + 1;
         double d2 = (double) this.worldPosition.getZ() + 0.5D;
         this.level.playSound(null, d0, d1, d2, ModSounds.SACK_OPEN.get(), SoundSource.BLOCKS, 1,
-                this.level.random.nextFloat() * 0.1F + 0.8F);
+                this.level.getRandom().nextFloat() * 0.1F + 0.8F);
     }
 
     @Override

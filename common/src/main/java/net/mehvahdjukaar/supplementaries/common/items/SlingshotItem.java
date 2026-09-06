@@ -171,7 +171,7 @@ public class SlingshotItem extends ProjectileWeaponItem implements IFirstPersonA
             player.startUsingItem(hand);
             player.level().playSound(player, player,
                     getChargeSound(itemstack), SoundSource.PLAYERS, 1.0F,
-                    1 * (1.0F / (level.random.nextFloat() * 0.3F + 0.9F)));
+                    1 * (1.0F / (level.getRandom().nextFloat() * 0.3F + 0.9F)));
             return InteractionResultHolder.consume(itemstack);
         }
     }

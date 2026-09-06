@@ -42,7 +42,7 @@ public class GravelBricksBlock extends Block {
     @Override
     public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
         super.fallOn(level, state, pos, entity, fallDistance);
-        if (!level.isClientSide && !entity.isSteppingCarefully() && fallDistance > 3
+        if (!level.isClientSide() && !entity.isSteppingCarefully() && fallDistance > 3
                 && hasEnergyToBreak(entity)) {
             level.destroyBlock(pos, false, entity);
             if (level.getBlockEntity(pos) instanceof Container tile) {
@@ -53,7 +53,7 @@ public class GravelBricksBlock extends Block {
 
     @Override
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             // gg. we cant keep velocity into account. unless we want to have player authoritative over it as its velocity isnt synced all the times
             if (entity.yo < entity.getY() && hasEnergyToBreak(entity)) {
                 level.destroyBlock(pos, false, entity);
