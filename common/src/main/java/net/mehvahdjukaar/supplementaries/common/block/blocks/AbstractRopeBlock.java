@@ -126,14 +126,11 @@ public abstract class AbstractRopeBlock extends WaterBlock implements IRopeConne
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean movedByPiston) {
         super.neighborChanged(state, level, pos, block, orientation, movedByPiston);
-        //cant do this in updateShape
         if (!level.isClientSide() && CompatHandler.DECO_BLOCKS) {
             BlockPos down = pos.below();
-
             DecoBlocksCompat.tryConvertingRopeChandelier(level.getBlockState(down), level, down);
         }
     }
-
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {

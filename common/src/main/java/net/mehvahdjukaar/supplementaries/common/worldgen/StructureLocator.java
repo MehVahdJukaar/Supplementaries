@@ -276,8 +276,8 @@ public class StructureLocator {
                 chunkPosition, targetStructures.value(), placement, skipKnownStructures);
 
         if (checkResult != StructureCheckResult.START_NOT_PRESENT) {
-            if (!skipKnownStructures && checkResult == StructureCheckResult.START_PRESENT) {
-                // For already generated chunks, include structures without start data
+            //no start needed, trust the presence check and dont load the chunk
+            if (!skipKnownStructures) {
                 foundStructures = LocatedStructure.relativeTo(
                         placement.getLocatePos(chunkPosition),
                         targetStructures, null, searchCenter);
@@ -288,7 +288,7 @@ public class StructureLocator {
                         SectionPos.bottomOf(chunk), targetStructures.value(), chunk);
 
                 if (structureStart != null && structureStart.isValid() &&
-                        (!skipKnownStructures || structureStart.canBeReferenced())) {
+                        structureStart.canBeReferenced()) {
                     foundStructures = LocatedStructure.relativeTo(
                             placement.getLocatePos(structureStart.getChunkPos()),
                             targetStructures,
