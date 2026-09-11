@@ -49,7 +49,7 @@ public class SpeedometerItem extends Item {
         if (player.level().isClientSide()) {
             calculateSpeed(player, entity);
         }
-        return InteractionResult.sidedSuccess(player.level().isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     private void calculateSpeed(Player player, Entity entity) {

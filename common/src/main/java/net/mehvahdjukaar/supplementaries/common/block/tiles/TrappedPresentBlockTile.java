@@ -100,7 +100,7 @@ public class TrappedPresentBlockTile extends AbstractPresentBlockTile {
                 //boom!
                 detonate(level, pos, state, player);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
 
         }
         return InteractionResult.PASS;

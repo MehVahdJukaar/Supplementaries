@@ -237,7 +237,7 @@ public abstract class AbstractMobContainerItem extends BlockItem {
                         Utils.swapItemNBT(player, context.getHand(), stack, returnItem);
                     }
                 }
-                return InteractionResult.sidedSuccess(world.isClientSide());
+                return InteractionResult.SUCCESS;
             }
         }
         return super.useOn(context);

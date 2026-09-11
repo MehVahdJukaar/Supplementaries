@@ -90,7 +90,7 @@ public class FrameBlockTile extends MimicBlockTile {
         return state;
     }
 
-    public ItemInteractionResult interactWithPlayer(Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult trace,
+    public InteractionResult interactWithPlayer(Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult trace,
                                                     ItemStack stack, boolean canStrip) {
         Item item = stack.getItem();
         if (Utils.mayPerformBlockAction(player, pos, stack) && !trace.isInside()) {

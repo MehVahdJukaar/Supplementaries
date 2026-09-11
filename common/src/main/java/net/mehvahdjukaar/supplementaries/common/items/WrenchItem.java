@@ -119,7 +119,7 @@ public class WrenchItem extends Item {
                 playTurningEffects(entity.getOnPos().above(), shiftDown, Direction.UP, level, player);
 
             stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(pUsedHand));
-            return InteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }

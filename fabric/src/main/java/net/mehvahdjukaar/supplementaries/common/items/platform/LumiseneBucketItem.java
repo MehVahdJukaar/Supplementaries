@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.items.platform;
 
+import net.minecraft.world.InteractionResult;
+
 import net.mehvahdjukaar.supplementaries.common.fluids.FlammableLiquidBlock;
 import net.mehvahdjukaar.supplementaries.common.utils.VibeChecker;
 import net.minecraft.advancements.CriteriaTriggers;

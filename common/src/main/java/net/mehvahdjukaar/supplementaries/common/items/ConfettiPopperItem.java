@@ -96,7 +96,7 @@ public class ConfettiPopperItem extends BlockItem {
                 !c.isIgnited() && !pc.supplementaries$isFestive()) {
             pc.supplementaries$setFestive(true);
             stack.consume(1, player);
-            return InteractionResult.sidedSuccess(player.level().isClientSide());
+            return InteractionResult.SUCCESS;
         }
         return super.interactLivingEntity(stack, player, entity, usedHand);
     }

@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.items;
 
+import net.minecraft.world.InteractionResult;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
@@ -84,7 +86,7 @@ public class FluteItem extends SongInstrumentItem implements IThirdPersonAnimati
     @PlatformOnly(PlatformOnly.FABRIC)
     public InteractionResult interactLivingEntity(ItemStack stack, Player playerIn, LivingEntity target, InteractionHand hand) {
         if (interactWithPet(stack, playerIn, target, hand)) {
-            return InteractionResult.sidedSuccess(playerIn.level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
         return super.interactLivingEntity(stack, playerIn, target, hand);
     }
