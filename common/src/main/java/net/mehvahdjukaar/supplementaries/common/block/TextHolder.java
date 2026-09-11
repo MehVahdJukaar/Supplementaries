@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block;
 
+import net.minecraft.world.InteractionResult;
+
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
@@ -33,7 +35,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
@@ -214,7 +215,8 @@ public class TextHolder implements IAntiquable {
         this.hasGlowingText = glowing;
     }
 
-    public ItemInteractionResult playerInteract(Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack stack) {
+
+    public InteractionResult playerInteract(Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack stack) {
         Item item = stack.getItem();
         boolean success = false;
         boolean commandSuccess = this.executeClickCommandsIfPresent(player, level, pos);
@@ -254,11 +256,12 @@ public class TextHolder implements IAntiquable {
                 CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, stack);
                 player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
-        if (commandSuccess) return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        if (commandSuccess) return  InteractionResult.SUCCESS;
 
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        //return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     //Todo chang and flatten when editing

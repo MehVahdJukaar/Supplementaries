@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.minecraft.world.InteractionResult;
+
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.mehvahdjukaar.moonlight.api.block.IColored;
@@ -11,7 +13,6 @@ import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -106,7 +107,7 @@ public class FlagBlock extends WaterBlock implements EntityBlock, IColored {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hitResult) {
         if (level.getBlockEntity(pos) instanceof FlagBlockTile) {
             if (stack.getItem() instanceof MapItem) {
@@ -115,19 +116,19 @@ public class FlagBlock extends WaterBlock implements EntityBlock, IColored {
                         data.ml$toggleCustomDecoration(level, pos);
                     }
                 }
-                return ItemInteractionResult.sidedSuccess(level.isClientSide());
+                return InteractionResult.SUCCESS;
             } else if (stack.isEmpty() && hand == InteractionHand.MAIN_HAND) {
                 if (CommonConfigs.Building.FLAG_POLE.get()) {
-                    if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
+                    if (level.isClientSide()) return InteractionResult.SUCCESS;
                     else {
                         Direction moveDir = player.isShiftKeyDown() ? Direction.DOWN : Direction.UP;
                         StickBlock.findConnectedFlag(level, pos.below(), Direction.UP, moveDir, 0);
                         StickBlock.findConnectedFlag(level, pos.above(), Direction.DOWN, moveDir, 0);
                     }
-                    return ItemInteractionResult.CONSUME;
+                    return InteractionResult.CONSUME;
                 }
             }
         }
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 }

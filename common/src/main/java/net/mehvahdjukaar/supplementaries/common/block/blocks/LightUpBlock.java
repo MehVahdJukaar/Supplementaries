@@ -40,7 +40,7 @@ public abstract class LightUpBlock extends Block implements ILightable {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         return lightableInteractWithPlayerItem(state, level, pos, player, hand, stack);
     }
 

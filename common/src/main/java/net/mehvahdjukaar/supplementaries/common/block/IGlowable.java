@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block;
 
+import net.minecraft.world.InteractionResult;
+
 import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
 import net.mehvahdjukaar.supplementaries.common.network.ClientBoundParticlePacket;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -10,7 +12,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -23,11 +24,11 @@ public interface IGlowable {
     void setGlowing(boolean b);
 
     //callable on both sides
-    default ItemInteractionResult tryGlowing(Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack stack) {
+    default InteractionResult tryGlowing(Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack stack) {
         if (stack.is(Items.GLOW_INK_SAC)) {
             if (isGlowing()) {
                 level.playSound(null, pos, SoundEvents.WAXED_SIGN_INTERACT_FAIL, SoundSource.BLOCKS);
-                return ItemInteractionResult.FAIL;
+                return InteractionResult.FAIL;
             }
             level.playSound(null, pos, SoundEvents.GLOW_INK_SAC_USE, SoundSource.BLOCKS);
 
@@ -44,8 +45,8 @@ public interface IGlowable {
                         new ClientBoundParticlePacket(pos, ClientBoundParticlePacket.Kind.GLOW_ON));
             }
 
-            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 }

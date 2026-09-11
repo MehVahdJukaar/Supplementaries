@@ -115,7 +115,7 @@ public class PulleyBlock extends RotatedPillarBlock implements EntityBlock, IRot
                     PiglinAi.angerNearbyPiglins(player, true);
                 }
             }
-            return InteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }

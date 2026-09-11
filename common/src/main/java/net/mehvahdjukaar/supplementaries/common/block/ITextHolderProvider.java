@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block;
 
+import net.minecraft.world.InteractionResult;
+
 import net.mehvahdjukaar.moonlight.api.block.IOneUserInteractable;
 import net.mehvahdjukaar.moonlight.api.block.IWashable;
 import net.mehvahdjukaar.moonlight.api.block.IWaxable;
@@ -10,7 +12,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.FilteredText;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -94,25 +95,25 @@ public interface ITextHolderProvider extends IOneUserInteractable, IWashable, IW
     }
 
     @Deprecated(forRemoval = true)
-    default ItemInteractionResult textHolderInteract(BlockEntity be, int index,
+    default InteractionResult textHolderInteract(BlockEntity be, int index,
                                                      Player player, InteractionHand hand, ItemStack stack,
                                                      Direction face) {
         return textHolderInteract(be, index, player, hand, stack, face, Vec3.ZERO);
     }
 
     //calls all interfaces methods
-    default ItemInteractionResult textHolderInteract(BlockEntity be, int index,
+    default InteractionResult textHolderInteract(BlockEntity be, int index,
                                                      Player player, InteractionHand hand, ItemStack stack,
                                                      Direction face, Vec3 hit) {
         Level level = be.getLevel();
         BlockPos pos = be.getBlockPos();
         BlockState state = be.getBlockState();
 
-        ItemInteractionResult result = this.getTextHolder(index).playerInteract(level, pos, player, hand, stack);
-        if (result == ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
+        InteractionResult result = this.getTextHolder(index).playerInteract(level, pos, player, hand, stack);
+        if (result == InteractionResult.TRY_WITH_EMPTY_HAND) {
             result = this.tryWaxingWithItem(level, pos, player, stack);
         }
-        if (result != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
+        if (result != InteractionResult.TRY_WITH_EMPTY_HAND) {
             if (!level.isClientSide() && this instanceof BlockEntity te) {
                 te.setChanged();
                 level.sendBlockUpdated(pos, state, state, 3);
@@ -123,9 +124,9 @@ public interface ITextHolderProvider extends IOneUserInteractable, IWashable, IW
         }
         if (player instanceof ServerPlayer serverPlayer &&
                 this.tryOpeningTextEditGui(be, serverPlayer, stack, face, hit)) {
-            return ItemInteractionResult.CONSUME;
+            return InteractionResult.CONSUME;
         }
-        return ItemInteractionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
         // return InteractionResult.PASS;
     }
 

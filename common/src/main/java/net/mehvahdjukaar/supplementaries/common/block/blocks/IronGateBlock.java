@@ -165,7 +165,7 @@ public class IronGateBlock extends FenceGateBlock implements SimpleWaterloggedBl
             if (CompatHandler.QUARK) {
                 QuarkCompat.enableFenceGateStuff();
             }
-            return InteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
 
         return InteractionResult.PASS;

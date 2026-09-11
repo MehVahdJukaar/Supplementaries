@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.minecraft.world.InteractionResult;
+
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.block.IOptionalEntityBlock;
 import net.mehvahdjukaar.moonlight.api.block.ItemDisplayTile;
@@ -132,10 +134,10 @@ public class PedestalBlock extends WaterBlock implements EntityBlock, WorldlyCon
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hitResult) {
 
-        ItemInteractionResult resultType = ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        InteractionResult resultType = InteractionResult.TRY_WITH_EMPTY_HAND;
         if (state.getValue(ITEM_STATUS).hasTile() && level.getBlockEntity(pos) instanceof PedestalBlockTile tile) {
 
             //Indiana Jones swap
@@ -155,7 +157,8 @@ public class PedestalBlock extends WaterBlock implements EntityBlock, WorldlyCon
                     //also refreshTextures visuals on client. will get overwritten by packet tho
                     tile.clientSideUpdateWhenChanged(level.registryAccess());
                 }
-                resultType = ItemInteractionResult.sidedSuccess(level.isClientSide());
+                //resultType = ItemInteractionResult.sidedSuccess(level.isClientSide());
+                resultType = InteractionResult.SUCCESS;
             } else {
                 resultType = tile.interactWithPlayerItem(player, hand, stack);
             }

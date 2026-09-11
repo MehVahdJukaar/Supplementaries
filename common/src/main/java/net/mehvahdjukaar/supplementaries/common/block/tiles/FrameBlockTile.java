@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.tiles;
 
+import net.minecraft.world.InteractionResult;
+
 import net.mehvahdjukaar.moonlight.api.block.MimicBlockTile;
 import net.mehvahdjukaar.moonlight.api.platform.ForgeHelper;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
@@ -13,7 +15,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.AxeItem;
@@ -107,7 +108,7 @@ public class FrameBlockTile extends MimicBlockTile {
                         if (!player.getAbilities().instabuild && !level.isClientSide()) {
                             stack.shrink(1);
                         }
-                        return ItemInteractionResult.sidedSuccess(level.isClientSide());
+                        return InteractionResult.SUCCESS;
                     }
                 }
             } else if (canStrip && item instanceof AxeItem && !this.getHeldBlock().isAir() && CommonConfigs.Building.AXE_TIMBER_FRAME_STRIP.get()) {
@@ -119,11 +120,11 @@ public class FrameBlockTile extends MimicBlockTile {
                         SoundSource.BLOCKS, 1, 1);
                 stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
                 level.setBlockAndUpdate(pos, held);
-                return ItemInteractionResult.sidedSuccess(level.isClientSide());
+                return InteractionResult.SUCCESS;
             }
         }
         //don't try filling with other hand
-        return ItemInteractionResult.FAIL;
+        return InteractionResult.FAIL;
     }
 
     public static class SelfPlacementContext extends BlockPlaceContext {

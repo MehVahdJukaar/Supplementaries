@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.tiles;
 
+import net.minecraft.world.InteractionResult;
+
 import net.mehvahdjukaar.moonlight.api.block.ItemDisplayTile;
 import net.mehvahdjukaar.supplementaries.client.ModMaterials;
 import net.mehvahdjukaar.supplementaries.common.block.IMapDisplay;
@@ -291,7 +293,8 @@ public class NoticeBoardBlockTile extends ItemDisplayTile implements Nameable, I
         this.setChanged();
     }
 
-    public ItemInteractionResult interact(Player player, InteractionHand handIn, BlockHitResult hit, ItemStack stack) {
+
+    public InteractionResult interact(Player player, InteractionHand handIn, BlockHitResult hit, ItemStack stack) {
         Level level = player.level();
 
         BlockState state = this.getBlockState();
@@ -302,28 +305,28 @@ public class NoticeBoardBlockTile extends ItemDisplayTile implements Nameable, I
             drop.setDefaultPickUpDelay();
             level.addFreshEntity(drop);
             this.setChanged();
-            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
 
         //try place or open
         Direction face = hit.getDirection();
         if (face == state.getValue(NoticeBoardBlock.FACING)) {
-            ItemInteractionResult res = super.interactWithPlayerItem(player, handIn, stack);
+            InteractionResult res = super.interactWithPlayerItem(player, handIn, stack);
             if (res.consumesAction()) {
                 return res;
             }
         }
-        ItemInteractionResult r = this.textHolderInteract(this, 0, player, handIn, stack, face, hit.getLocation());
-        if (r != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return r;
+        InteractionResult r = this.textHolderInteract(this, 0, player, handIn, stack, face, hit.getLocation());
+        if (r !=  InteractionResult.TRY_WITH_EMPTY_HAND) return r;
 
 
         if (!CommonConfigs.Building.NOTICE_BOARD_GUI.get()) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (player instanceof ServerPlayer sp) {
             this.tryOpeningTextEditGui(this, sp, player.getItemInHand(handIn), face, hit.getLocation());
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     @Override

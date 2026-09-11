@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.minecraft.world.InteractionResult;
+
 import net.mehvahdjukaar.moonlight.api.block.IRotatable;
 import net.mehvahdjukaar.moonlight.api.block.WaterBlock;
 import net.mehvahdjukaar.supplementaries.common.block.ModBlockProperties;
@@ -146,21 +148,21 @@ public class StickBlock extends WaterBlock implements IRotatable { // IRotationL
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (stack.isEmpty() && hand == InteractionHand.MAIN_HAND) {
             if (CommonConfigs.Building.FLAG_POLE.get()) {
                 if (this != ModRegistry.STICK_BLOCK.get())
-                    return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-                if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
+                    return  InteractionResult.TRY_WITH_EMPTY_HAND;
+                if (level.isClientSide()) return InteractionResult.SUCCESS;
                 else {
                     Direction moveDir = player.isShiftKeyDown() ? Direction.DOWN : Direction.UP;
                     findConnectedFlag(level, pos, Direction.UP, moveDir, 0);
                     findConnectedFlag(level, pos, Direction.DOWN, moveDir, 0);
                 }
-                return ItemInteractionResult.CONSUME;
+                return InteractionResult.CONSUME;
             }
         }
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     //quark

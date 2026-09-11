@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.tiles;
 
+import net.minecraft.world.InteractionResult;
+
 
 import net.mehvahdjukaar.moonlight.api.block.MimicBlockTile;
 import net.mehvahdjukaar.moonlight.api.client.IScreenProvider;
@@ -30,7 +32,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CompassItem;
 import net.minecraft.world.item.Item;
@@ -209,7 +210,7 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
         return false;
     }
 
-    public ItemInteractionResult handleInteraction(BlockState state, ServerLevel level, BlockPos pos, Player player,
+    public InteractionResult handleInteraction(BlockState state, ServerLevel level, BlockPos pos, Player player,
                                                    InteractionHand handIn, BlockHitResult hit, ItemStack itemstack) {
         Item item = itemstack.getItem();
 
@@ -223,7 +224,7 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
             Sign sign = getSign(ind);
 
             if (!sign.active && item instanceof SignPostItem)
-                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                return InteractionResult.TRY_WITH_EMPTY_HAND;
 
             if (isSneaking) {
                 sign.toggleDirection();
@@ -231,7 +232,7 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
                 this.setChanged();
                 level.sendBlockUpdated(pos, state, state, 3);
                 level.playSound(null, pos, ModSounds.BLOCK_ROTATE.get(), SoundSource.BLOCKS, 1.0F, 1);
-                return ItemInteractionResult.CONSUME;
+                return InteractionResult.CONSUME;
             }
             //change direction with compass
             else if (item instanceof CompassItem && !state.hasProperty(HorizontalDirectionalBlock.FACING)) {
@@ -245,12 +246,12 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
                     }
                     this.setChanged();
                     level.sendBlockUpdated(pos, state, state, 3);
-                    return ItemInteractionResult.CONSUME;
+                    return InteractionResult.CONSUME;
                 }
-                return ItemInteractionResult.FAIL;
+                return InteractionResult.FAIL;
             } else if (CompatHandler.FRAMEDBLOCKS && this.framed) {
                 boolean success = FramedBlocksCompat.interactWithFramedSignPost(this, player, handIn, itemstack, level, pos);
-                if (success) return ItemInteractionResult.CONSUME;
+                if (success) return InteractionResult.CONSUME;
             }
         }
         return this.textHolderInteract(this, ind ? 0 : 1, player, handIn, itemstack, hit.getDirection(), hit.getLocation());

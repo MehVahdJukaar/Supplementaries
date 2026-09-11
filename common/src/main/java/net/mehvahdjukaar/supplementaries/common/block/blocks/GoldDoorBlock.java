@@ -70,7 +70,7 @@ public class GoldDoorBlock extends DoorBlock {
             state = state.cycle(OPEN);
             level.setBlock(pos, state, 10);
             this.playSound(player, level, pos, state.getValue(OPEN));
-            return InteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }

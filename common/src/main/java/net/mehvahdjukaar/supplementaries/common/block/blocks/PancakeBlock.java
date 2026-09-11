@@ -13,7 +13,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
@@ -83,7 +82,7 @@ public class PancakeBlock extends WaterBlock implements ISoftFluidConsumer {
     }
 
     @Override
-    public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                            InteractionHand handIn, BlockHitResult hit) {
         Item item = stack.getItem();
         var found = Topping.fromItem(stack, level.registryAccess());
@@ -91,11 +90,11 @@ public class PancakeBlock extends WaterBlock implements ISoftFluidConsumer {
             Item empty = found.getSecond();
             ItemStack returnItem = empty.getDefaultInstance();
             if (!player.isCreative()) Utils.swapItem(player, handIn, returnItem);
-            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         } else if (item == this.asItem()) {
-            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         }
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     private void removeLayer(BlockState state, BlockPos pos, Level world, Player player) {

@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.minecraft.world.InteractionResult;
+
 import net.mehvahdjukaar.moonlight.api.block.IWashable;
 import net.mehvahdjukaar.moonlight.api.block.WaterBlock;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
@@ -16,7 +18,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BrushItem;
@@ -126,14 +127,14 @@ public class BlackboardBlock extends WaterBlock implements EntityBlock, IWashabl
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof BlackboardBlockTile te) {
 
-            if (stack.getItem() instanceof BrushItem) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+            if (stack.getItem() instanceof BrushItem) return InteractionResult.PASS;
 
-            ItemInteractionResult waxingRes = te.tryWaxingWithItem(level, pos, player, stack);
-            if (waxingRes == ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
+            InteractionResult waxingRes = te.tryWaxingWithItem(level, pos, player, stack);
+            if (waxingRes == InteractionResult.TRY_WITH_EMPTY_HAND) {
                 waxingRes = te.tryGlowing(level, pos, player, hand, stack);
             }
 
@@ -141,7 +142,9 @@ public class BlackboardBlock extends WaterBlock implements EntityBlock, IWashabl
                 level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, level.getBlockState(pos)));
                 te.setChanged(); //this also sends block update in tile
             }
-            if (waxingRes != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return waxingRes;
+            if (waxingRes != InteractionResult.TRY_WITH_EMPTY_HAND) {
+                return waxingRes;
+            }
 
             //Edit below
             UseMode config = CommonConfigs.Building.BLACKBOARD_MODE.get();
@@ -162,18 +165,18 @@ public class BlackboardBlock extends WaterBlock implements EntityBlock, IWashabl
                         level.playSound(null, pos, ModSounds.BLACKBOARD_DRAW.get(),
                                 SoundSource.PLAYERS, 0.8f, 1);
                     }
-                    return ItemInteractionResult.CONSUME;
+                    return InteractionResult.CONSUME;
                 }
             }
             if (config.canOpenGui()) {
                 if (player instanceof ServerPlayer serverPlayer && !te.isWaxed()) {
                     Utils.openGuiIfPossible(te, serverPlayer, stack, hit.getDirection(), hit.getLocation());
                 }
-                return ItemInteractionResult.CONSUME;
+                return InteractionResult.CONSUME;
             }
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
-        return ItemInteractionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
     }
 
     @Override

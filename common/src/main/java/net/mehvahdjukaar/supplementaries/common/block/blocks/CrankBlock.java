@@ -107,7 +107,7 @@ public class CrankBlock extends WaterBlock {
                 }
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     @Override

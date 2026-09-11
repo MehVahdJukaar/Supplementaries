@@ -112,7 +112,7 @@ public class TurnTableBlock extends Block implements EntityBlock {
             float f = state.getValue(INVERTED) ? 0.55F : 0.5F;
             level.playSound(player, pos, SoundEvents.COMPARATOR_CLICK, SoundSource.BLOCKS, 0.3F, f);
             level.setBlock(pos, state, 2 | 4);
-            return InteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }

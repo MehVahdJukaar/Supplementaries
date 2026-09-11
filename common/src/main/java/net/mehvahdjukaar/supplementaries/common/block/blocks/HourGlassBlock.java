@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.minecraft.world.InteractionResult;
+
 import net.mehvahdjukaar.moonlight.api.block.ItemDisplayTile;
 import net.mehvahdjukaar.moonlight.api.block.WaterBlock;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
@@ -88,14 +90,14 @@ public class HourGlassBlock extends WaterBlock implements EntityBlock {
                 if (!level.isClientSide()) {
                     level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
                     level.setBlock(pos, state.setValue(FACING, state.getValue(FACING).getOpposite()), 3);
-                    return ItemInteractionResult.CONSUME;
+                    return InteractionResult.CONSUME;
                 }
-                return ItemInteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS;
             }
 
             return tile.interactWithPlayerItem(player, hand, stack);
         }
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     @Override
