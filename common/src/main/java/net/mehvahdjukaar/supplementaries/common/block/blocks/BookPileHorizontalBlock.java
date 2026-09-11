@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
@@ -23,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class BookPileHorizontalBlock extends BookPileBlock {
 
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final VoxelShape SHAPE_1_Z = Block.box(6D, 0D, 4D, 10D, 10D, 12D);
     private static final VoxelShape SHAPE_1_X = Block.box(4D, 0D, 6D, 12D, 10D, 10D);
     private static final VoxelShape SHAPE_2_Z = Block.box(3D, 0D, 4D, 13D, 10D, 12D);

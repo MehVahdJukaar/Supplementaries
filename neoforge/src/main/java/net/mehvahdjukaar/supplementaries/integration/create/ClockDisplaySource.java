@@ -36,8 +36,8 @@ public class ClockDisplaySource extends SingleLineDisplaySource {
                     }
                 }
                 if (!isNatural) {
-                    hours = sLevel.random.nextInt(70) + 24;
-                    minutes = sLevel.random.nextInt(40) + 60;
+                    hours = sLevel.getRandom().nextInt(70) + 24;
+                    minutes = sLevel.getRandom().nextInt(40) + 60;
                 }
                 MutableComponent component = Component.literal(
                         (hours < 10 ? " " : "") + hours + ":" + (minutes < 10 ? "0" : "") + minutes + (c12 ? " " : "")

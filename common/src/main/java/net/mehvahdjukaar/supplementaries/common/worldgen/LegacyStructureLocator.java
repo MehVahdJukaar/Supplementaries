@@ -53,7 +53,7 @@ public class LegacyStructureLocator {
             ServerLevel level, @NotNull TagKey<Structure> tagKey, BlockPos pos,
             int maximumChunkDistance, boolean newlyGenerated, int requiredCount,
             int maxSearches, boolean exitEarly) {
-        HolderSet<Structure> targets = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
+        HolderSet<Structure> targets = level.registryAccess().lookupOrThrow(Registries.STRUCTURE)
                 .getTag(tagKey).orElse(null);
 
         return findNearestMapFeatures(level, targets, pos, maximumChunkDistance, newlyGenerated,
@@ -319,7 +319,7 @@ public class LegacyStructureLocator {
         if (!level.getServer().getWorldData().worldGenOptions().generateStructures()) {
             return null;
         } else {
-            Optional<HolderSet.Named<Structure>> optional = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getTag(tagKey);
+            Optional<HolderSet.Named<Structure>> optional = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getTag(tagKey);
             if (optional.isEmpty()) {
                 return null;
             } else {

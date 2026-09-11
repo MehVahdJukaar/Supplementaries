@@ -103,7 +103,7 @@ public class ClientReceivers {
     public static void handleSpawnBlockParticlePacket(ClientBoundParticlePacket message) {
         withLevelDo(l -> {
             //bubble blow
-            final RandomSource ran = l.random;
+            final RandomSource ran = l.getRandom();
             switch (message.type) {
                 case BOMB_EXPLOSION -> {
                     Integer scaledRadius = message.getFirstExtraData();

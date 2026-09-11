@@ -72,7 +72,7 @@ public class ModMaterials {
     public static Material getFlagMaterialForPatternItem(Level level, BannerPatternItem item) {
         var p = ITEM_TO_PATTERNS.get(item);
         if (p == null) {
-            Registry<BannerPattern> registry = level.registryAccess().registryOrThrow(Registries.BANNER_PATTERN);
+            Registry<BannerPattern> registry = level.registryAccess().lookupOrThrow(Registries.BANNER_PATTERN);
             for (var j : registry.getTag(item.getBannerPattern()).orElseThrow()) {
                 ITEM_TO_PATTERNS.put(item, j.value());
                 return FLAG_MATERIALS.apply(j.value());

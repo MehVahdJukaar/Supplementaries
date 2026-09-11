@@ -22,7 +22,7 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
@@ -88,9 +88,9 @@ public class FlagBlockTileRenderer implements BlockEntityRenderer<FlagBlockTile>
         matrixStackIn.pushPose();
 
         int color = dyeColor.getTextureDiffuseColor();
-        float b = FastColor.ARGB32.blue(color) / 255f;
-        float g = FastColor.ARGB32.green(color) / 255f;
-        float r = FastColor.ARGB32.red(color) / 255f;
+        float b = ARGB.blue(color) / 255f;
+        float g = ARGB.green(color) / 255f;
+        float r = ARGB.red(color) / 255f;
 
         renderCurvedSegment(builder, matrixStackIn, ang, oldAng, dX, segmentlen, h, lu, lv, dX + segmentlen >= w, r, g, b);
 

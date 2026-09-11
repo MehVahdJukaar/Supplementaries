@@ -72,7 +72,7 @@ public class SackBlock extends ColoredFallingBlock implements EntityBlock, Simpl
 
     public static boolean canFall(BlockPos pos, LevelAccessor world) {
         return (world.isEmptyBlock(pos.below()) || isFree(world.getBlockState(pos.below()))) &&
-                pos.getY() >= world.getMinBuildHeight() && !IRopeConnection.isSupportingCeiling(pos.above(), world);
+                pos.getY() >= world.getMinY() && !IRopeConnection.isSupportingCeiling(pos.above(), world);
     }
 
     @SuppressWarnings("all")

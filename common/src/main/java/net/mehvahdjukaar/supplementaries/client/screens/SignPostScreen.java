@@ -9,7 +9,7 @@ import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.mehvahdjukaar.supplementaries.integration.FramedBlocksCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
@@ -85,7 +85,7 @@ public class SignPostScreen extends TextHolderEditScreen<SignPostBlockTile> {
         BlockState fence = this.tile.getHeldBlock();
         if (CompatHandler.FRAMEDBLOCKS && tile.isFramed()) fence = FramedBlocksCompat.getFramedFence();
         if (fence != null) {
-            blockRenderer.renderSingleBlock(fence, poseStack, bufferSource, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            blockRenderer.renderSingleBlock(fence, poseStack, bufferSource, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         }
         poseStack.popPose();
 
@@ -134,7 +134,7 @@ public class SignPostScreen extends TextHolderEditScreen<SignPostBlockTile> {
                     null,
                     MODELS.get(sign.woodType()),
                     1.0F, 1.0F, 1.0F,
-                    LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                    LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
 
             poseStack.popPose();
         }

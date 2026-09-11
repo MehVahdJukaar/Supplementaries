@@ -122,7 +122,7 @@ public class BoatPathNavigation extends PathNavigation {
     // nodes sit on the top water block, so aim there when the target is in or above water.
     private BlockPos toSurfaceTarget(LevelChunk chunk, BlockPos pos) {
         BlockPos.MutableBlockPos p = pos.mutable();
-        while (p.getY() > this.level.getMinBuildHeight() && chunk.getBlockState(p).isAir()) {
+        while (p.getY() > this.level.getMinY() && chunk.getBlockState(p).isAir()) {
             p.move(Direction.DOWN);
         }
         if (!chunk.getFluidState(p).is(FluidTags.WATER)) return pos;

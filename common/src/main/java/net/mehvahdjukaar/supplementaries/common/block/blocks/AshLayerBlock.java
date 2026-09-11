@@ -258,7 +258,7 @@ public class AshLayerBlock extends ColoredFallingBlock implements ISimpleBrushab
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource pRand) {
         BlockState below = level.getBlockState(pos.below());
-        if ((FallingAshEntity.isFree(below) || hasIncompleteAshPileBelow(below)) && pos.getY() >= level.getMinBuildHeight()) {
+        if ((FallingAshEntity.isFree(below) || hasIncompleteAshPileBelow(below)) && pos.getY() >= level.getMinY()) {
 
             while (state.is(this)) {
                 FallingBlockEntity fallingblockentity = FallingAshEntity.fall(level, pos, state);

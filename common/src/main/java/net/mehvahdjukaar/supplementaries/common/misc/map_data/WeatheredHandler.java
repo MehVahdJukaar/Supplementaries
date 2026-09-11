@@ -284,7 +284,7 @@ public class WeatheredHandler {
                                             BlockState blockState;
                                             MapColor newColor = null;
 
-                                            if (cY <= level.getMinBuildHeight() + 1) {
+                                            if (cY <= level.getMinY() + 1) {
                                                 newColor = Blocks.BEDROCK.defaultBlockState().getMapColor(level, mutable1);
                                             } else {
 
@@ -300,7 +300,7 @@ public class WeatheredHandler {
                                                         newColor = MapColor.GRASS;
                                                         //temp = MapColor.NONE;
                                                     }
-                                                } while (temp == MapColor.NONE && cY > level.getMinBuildHeight());
+                                                } while (temp == MapColor.NONE && cY > level.getMinY());
 
                                                 if (newColor == null) {
                                                     newColor = blockState.getMapColor(level, mutable1);

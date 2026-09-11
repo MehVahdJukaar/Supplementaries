@@ -12,7 +12,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.item.Item;
 
 import java.io.IOException;
@@ -67,7 +67,7 @@ public class IconGenerator {
                             }
 
                     );
-                    addOutline(nativeImage, FastColor.ABGR32.color(255, 0), s);
+                    addOutline(nativeImage, ARGB.color(255, 0), s);
                     for (var plus : overlays) {
                         SpriteUtils.forEachPixel(nativeImage, (x, y) -> {
                             int xx = -1 + x / s;
@@ -94,14 +94,14 @@ public class IconGenerator {
         int[][] temp = new int[nativeImage.getWidth()][nativeImage.getHeight()];
         SpriteUtils.forEachPixel(nativeImage, (x, y) -> {
             int currentColor = nativeImage.getPixelRGBA(x, y);
-            if (FastColor.ABGR32.alpha(currentColor) != 0) {
+            if (ARGB.alpha(currentColor) != 0) {
                 for (int i = -thickness; i <= thickness; i++) {
                     for (int j = -thickness; j <= thickness; j++) {
                         if (i * i + j * j <= thickness * thickness) {
                             if (x + i < 0 || x + i >= nativeImage.getWidth() || y + j < 0 || y + j >= nativeImage.getHeight())
                                 continue;
                             var currentColor2 = nativeImage.getPixelRGBA(x + i, y + j);
-                            if (FastColor.ABGR32.alpha(currentColor2) == 0) {
+                            if (ARGB.alpha(currentColor2) == 0) {
                                 temp[x + i][y + j] = color;
                             }
                         }

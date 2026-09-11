@@ -56,7 +56,7 @@ public class StructureLocator {
             int maximumChunkSearchRadius, boolean findNewlyGeneratedOnly, int requiredStructureCount,
             int maxStructuresToConsider, boolean stopSearchWhenFound) {
 
-        HolderSet<Structure> targetStructures = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
+        HolderSet<Structure> targetStructures = level.registryAccess().lookupOrThrow(Registries.STRUCTURE)
                 .getTag(structureTag).orElse(null);
 
         return findNearestStructures(level, targetStructures, searchCenter, maximumChunkSearchRadius,
@@ -312,7 +312,7 @@ public class StructureLocator {
             return null;
         } else {
             Optional<HolderSet.Named<Structure>> structureSet = level.registryAccess()
-                    .registryOrThrow(Registries.STRUCTURE).getTag(structureTag);
+                    .lookupOrThrow(Registries.STRUCTURE).getTag(structureTag);
 
             if (structureSet.isEmpty()) {
                 return null;

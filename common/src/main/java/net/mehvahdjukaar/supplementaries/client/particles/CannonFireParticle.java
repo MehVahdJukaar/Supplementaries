@@ -13,7 +13,7 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.ParticleOptions;
@@ -141,7 +141,7 @@ public class CannonFireParticle extends TextureSheetParticle {
 
     @Override
     public int getLightColor(float partialTick) {
-        if (true) return LightTexture.FULL_BRIGHT;
+        if (true) return LightCoordsUtil.FULL_BRIGHT;
         float f = ((float) this.age + partialTick) / (float) this.lifetime;
         f = Mth.clamp(f, 0.0F, 1.0F);
         int i = super.getLightColor(partialTick);

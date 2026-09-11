@@ -6,7 +6,7 @@ import net.mehvahdjukaar.moonlight.api.util.math.colors.HSLColor;
 import net.mehvahdjukaar.moonlight.api.util.math.colors.RGBColor;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
@@ -14,7 +14,7 @@ public class ColorHelper {
     private static float[][] soapColors;
 
     public static int pack(float[] rgb) {
-        return FastColor.ARGB32.color(255, (int) (rgb[0] * 255), (int) (rgb[1] * 255), (int) (rgb[2] * 255));
+        return ARGB.color(255, (int) (rgb[0] * 255), (int) (rgb[1] * 255), (int) (rgb[2] * 255));
     }
 
     //caps saturation when it's outside the colorspace that has a shape of 2 cones, like that c function describes
@@ -93,8 +93,8 @@ public class ColorHelper {
         float[][] temp = new float[c.size()][];
         for (int i = 0; i < c.size(); i++) {
             int j = c.get(i);
-            temp[i] = new float[]{FastColor.ABGR32.red(j) / 255f,
-                    FastColor.ABGR32.green(j) / 255f, FastColor.ABGR32.blue(j) / 255f};
+            temp[i] = new float[]{ARGB.blue(j) / 255f,
+                    ARGB.green(j) / 255f, ARGB.red(j) / 255f};
         }
         soapColors = temp;
     }

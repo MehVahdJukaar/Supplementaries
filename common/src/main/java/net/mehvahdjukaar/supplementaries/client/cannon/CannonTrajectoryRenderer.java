@@ -14,7 +14,7 @@ import net.mehvahdjukaar.supplementaries.common.block.tiles.CannonBlockTile;
 import net.mehvahdjukaar.supplementaries.integration.SableCompatClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.resources.model.sprite.Material;
@@ -115,8 +115,8 @@ public class CannonTrajectoryRenderer {
         poseStack.translate(targetPos.x, targetPos.y + 0.05, targetPos.z);
 
         poseStack.mulPose(Axis.XP.rotationDegrees(90));
-        int lu = LightTexture.FULL_BLOCK;
-        int lv = LightTexture.FULL_SKY;
+        int lu = LightCoordsUtil.FULL_BLOCK;
+        int lv = LightCoordsUtil.FULL_SKY;
         VertexUtil.addQuad(circleBuilder, poseStack, -2f, -2f, 2f, 2f, lu, lv);
         poseStack.popPose();
     }
@@ -154,11 +154,11 @@ public class CannonTrajectoryRenderer {
             float textureStart = scrollAmount % 1;
             consumer.addVertex(matrix, -size, py, px)
                     .setColor(1, 1, 1, 1.0F)
-                    .setLight(LightTexture.FULL_BRIGHT)
+                    .setLight(LightCoordsUtil.FULL_BRIGHT)
                     .setUv(0, textureStart);
             consumer.addVertex(matrix, size, py, px)
                     .setColor(1, 1, 1, 1.0F)
-                    .setLight(LightTexture.FULL_BRIGHT)
+                    .setLight(LightCoordsUtil.FULL_BRIGHT)
                     .setUv(5 / 16f, textureStart);
 
             double ny = trajectory.getY(segmentTime);
@@ -174,11 +174,11 @@ public class CannonTrajectoryRenderer {
             int alpha = (segmentTime + step >= maxT) ? 0 : 1;
             consumer.addVertex(matrix, size, py, px)
                     .setColor(1, 1, 1f, alpha)
-                    .setLight(LightTexture.FULL_BRIGHT)
+                    .setLight(LightCoordsUtil.FULL_BRIGHT)
                     .setUv(5 / 16f, textEnd);
             consumer.addVertex(matrix, -size, py, px)
                     .setColor(1, 1, 1f, alpha)
-                    .setLight(LightTexture.FULL_BRIGHT)
+                    .setLight(LightCoordsUtil.FULL_BRIGHT)
                     .setUv(0, textEnd);
         }
 

@@ -99,7 +99,7 @@ public class RoadSignStructure extends Structure {
     }
 
     public static void recomputeValidStructureCache(RegistryAccess access) {
-        for (var s : access.registryOrThrow(Registries.STRUCTURE).getTagOrEmpty(ModTags.ROAD_SIGN_DESTINATIONS)) {
+        for (var s : access.lookupOrThrow(Registries.STRUCTURE).getTagOrEmpty(ModTags.ROAD_SIGN_DESTINATIONS)) {
             VALID_BIOMES.addAll(s.value().biomes().stream().toList());
         }
     }

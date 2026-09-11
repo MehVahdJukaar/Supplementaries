@@ -9,7 +9,7 @@ import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.DispenserBlock;
@@ -29,7 +29,7 @@ public class PlaceHatStandBehavior extends DispenserHelper.AdditionalDispenserBe
         Consumer<HatStandEntity> consumer = EntityType.appendDefaultStackConfig((armorStandx) -> {
             armorStandx.setYRot(direction.toYRot());
         }, serverLevel, itemStack, null);
-        HatStandEntity armorStand = ModEntities.HAT_STAND.get().spawn(serverLevel, consumer, blockPos, MobSpawnType.DISPENSER, false, false);
+        HatStandEntity armorStand = ModEntities.HAT_STAND.get().spawn(serverLevel, consumer, blockPos, EntitySpawnReason.DISPENSER, false, false);
         if (armorStand != null) {
             itemStack.shrink(1);
         }

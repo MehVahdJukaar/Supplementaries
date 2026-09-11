@@ -2,7 +2,7 @@ package net.mehvahdjukaar.supplementaries.client.particles;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.core.particles.SimpleParticleType;
 
 public class SparkleParticle extends TextureSheetParticle {
@@ -35,9 +35,9 @@ public class SparkleParticle extends TextureSheetParticle {
 
     protected int getLightColor(float partialTick) {
         int total = super.getLightColor(partialTick);
-        int block = LightTexture.block(total);
-        int sky = LightTexture.sky(total);
-        return LightTexture.pack(Math.max(block, 11), sky);
+        int block = LightCoordsUtil.block(total);
+        int sky = LightCoordsUtil.sky(total);
+        return LightCoordsUtil.pack(Math.max(block, 11), sky);
     }
 
     @Override

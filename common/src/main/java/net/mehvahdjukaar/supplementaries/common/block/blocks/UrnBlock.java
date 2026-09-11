@@ -144,7 +144,7 @@ public class UrnBlock extends FallingBlock implements EntityBlock, SimpleWaterlo
 
     @Override
     public void tick(BlockState state, ServerLevel pLevel, BlockPos pos, RandomSource pRand) {
-        if (isFree(pLevel.getBlockState(pos.below())) && pos.getY() >= pLevel.getMinBuildHeight()) {
+        if (isFree(pLevel.getBlockState(pos.below())) && pos.getY() >= pLevel.getMinY()) {
             CompoundTag tag = null;
             if (pLevel.getBlockEntity(pos) instanceof UrnBlockTile tile) {
                 tag = tile.saveWithoutMetadata(pLevel.registryAccess());

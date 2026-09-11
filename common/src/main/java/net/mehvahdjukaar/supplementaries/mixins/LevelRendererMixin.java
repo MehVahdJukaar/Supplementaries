@@ -10,7 +10,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import org.joml.Matrix4f;
@@ -37,7 +37,7 @@ public abstract class LevelRendererMixin {
                     opcode = Opcodes.GETFIELD)
     )
     private void supplementaries$renderSlingshotOutline(DeltaTracker deltaTracker, boolean blockOutlines, Camera camera,
-                                                        GameRenderer gameRenderer, LightTexture lightTexture,
+                                                        GameRenderer gameRenderer, LightCoordsUtil lightTexture,
                                                         Matrix4f matrix4f, Matrix4f matrix4f2, CallbackInfo ci,
                                                         @Local PoseStack poseStack) {
         if (blockOutlines) SlingshotRendererHelper.renderBlockOutline(poseStack, camera, this.minecraft);

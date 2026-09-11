@@ -53,9 +53,9 @@ public class ConfettiParticle extends TextureSheetParticle {
         /*
         int col =  ColorHelper.getRandomBrightColor(this.random);
 
-        this.rCol = FastColor.ARGB32.red(col) / 255f;
-        this.gCol = FastColor.ARGB32.green(col) / 255f;
-        this.bCol = FastColor.ARGB32.blue(col) / 255f;
+        this.rCol = ARGB.red(col) / 255f;
+        this.gCol = ARGB.green(col) / 255f;
+        this.bCol = ARGB.blue(col) / 255f;
 
          */
     }

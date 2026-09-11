@@ -164,11 +164,11 @@ public class JarItem extends AbstractMobContainerItem {
     }
 
     @Override
-    public UseAnim getUseAnimation(ItemStack stack) {
+    public ItemUseAnimation getUseAnimation(ItemStack stack) {
         if (CommonConfigs.Functional.JAR_ITEM_DRINK.get()) {
-            return UseAnim.DRINK;
+            return ItemUseAnimation.DRINK;
         }
-        return UseAnim.NONE;
+        return ItemUseAnimation.NONE;
     }
 
     @Override

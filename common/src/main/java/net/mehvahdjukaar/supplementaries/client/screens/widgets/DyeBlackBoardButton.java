@@ -6,7 +6,7 @@ import net.mehvahdjukaar.supplementaries.client.screens.BlackBoardScreen;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.BlackboardBlock;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
 
@@ -29,9 +29,9 @@ public class DyeBlackBoardButton extends BlackboardButton {
     protected void renderButton(GuiGraphics graphics) {
         int rgb = this.color == 0 ? DyeColor.BLACK.getMapColor().col : BlackboardBlock.colorFromByte(this.color);
         float mul = shouldDrawOverlay ? 1.2f : 1.0f;
-        float b = Mth.clamp(FastColor.ARGB32.blue(rgb) / 255f * mul, 0, 1);
-        float r = Mth.clamp(FastColor.ARGB32.red(rgb) / 255f * mul, 0, 1);
-        float g = Mth.clamp(FastColor.ARGB32.green(rgb) / 255f * mul, 0, 1);
+        float b = Mth.clamp(ARGB.blue(rgb) / 255f * mul, 0, 1);
+        float r = Mth.clamp(ARGB.red(rgb) / 255f * mul, 0, 1);
+        float g = Mth.clamp(ARGB.green(rgb) / 255f * mul, 0, 1);
 
         RenderSystem.setShaderColor(r, g, b, 1.0F);
         graphics.blitSprite(ModTextures.BLACKBOARD_DYE_SPRITE,

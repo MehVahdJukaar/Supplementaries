@@ -22,7 +22,7 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.DisplaySlot;
 import net.minecraft.world.scores.Objective;
@@ -55,24 +55,24 @@ public class JarredRenderer extends LivingEntityRenderer<AbstractClientPlayer, J
             return HumanoidModel.ArmPose.EMPTY;
         } else {
             if (player.getUsedItemHand() == hand && player.getUseItemRemainingTicks() > 0) {
-                UseAnim useAnimation = itemstack.getUseAnimation();
-                if (useAnimation == UseAnim.BLOCK) {
+                ItemUseAnimation useAnimation = itemstack.getUseAnimation();
+                if (useAnimation == ItemUseAnimation.BLOCK) {
                     return HumanoidModel.ArmPose.BLOCK;
                 }
 
-                if (useAnimation == UseAnim.BOW) {
+                if (useAnimation == ItemUseAnimation.BOW) {
                     return HumanoidModel.ArmPose.BOW_AND_ARROW;
                 }
 
-                if (useAnimation == UseAnim.SPEAR) {
+                if (useAnimation == ItemUseAnimation.SPEAR) {
                     return HumanoidModel.ArmPose.THROW_SPEAR;
                 }
 
-                if (useAnimation == UseAnim.CROSSBOW && hand == player.getUsedItemHand()) {
+                if (useAnimation == ItemUseAnimation.CROSSBOW && hand == player.getUsedItemHand()) {
                     return HumanoidModel.ArmPose.CROSSBOW_CHARGE;
                 }
 
-                if (useAnimation == UseAnim.SPYGLASS) {
+                if (useAnimation == ItemUseAnimation.SPYGLASS) {
                     return HumanoidModel.ArmPose.SPYGLASS;
                 }
             } else if (!player.swinging && itemstack.getItem() == Items.CROSSBOW && CrossbowItem.isCharged(itemstack)) {

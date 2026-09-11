@@ -27,7 +27,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
@@ -79,7 +79,7 @@ public class LunchBoxItem extends SelectableContainerItem<LunchBaskedContent, Lu
         if (!toInsert.getItem().canFitInsideContainerItems()) return false;
         if (toInsert.is(ModTags.LUNCH_BASKET_BLACKLIST)) return false;
         var animation = toInsert.getItem().getUseAnimation(toInsert);
-        return animation == UseAnim.DRINK || animation == UseAnim.EAT;
+        return animation == ItemUseAnimation.DRINK || animation == ItemUseAnimation.EAT;
     }
 
     @Override
@@ -177,7 +177,7 @@ public class LunchBoxItem extends SelectableContainerItem<LunchBaskedContent, Lu
     }
 
     @Override
-    public UseAnim getUseAnimation(ItemStack stack) {
+    public ItemUseAnimation getUseAnimation(ItemStack stack) {
         var data = stack.get(getComponentType());
         if (data != null && data.canEatFrom()) {
             return data.getSelected().getUseAnimation();

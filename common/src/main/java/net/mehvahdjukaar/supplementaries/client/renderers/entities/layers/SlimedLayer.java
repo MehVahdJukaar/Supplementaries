@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.LivingEntity;
 
 
@@ -54,7 +54,7 @@ public class SlimedLayer<T extends LivingEntity, M extends EntityModel<T>> exten
         poseStack.pushPose();
         model.renderToBuffer(poseStack, consumer, packedLight,
                 LivingEntityRenderer.getOverlayCoords(entity, 0.0F),
-                FastColor.ARGB32.color((int) (alpha * 255f), 255, 255, 255));
+                ARGB.color((int) (alpha * 255f), 255, 255, 255));
         poseStack.popPose();
     }
 }

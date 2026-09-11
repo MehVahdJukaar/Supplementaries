@@ -80,7 +80,7 @@ public abstract class LocalPlayerMixin extends AbstractClientPlayer implements I
         this.supplementaries$quiverForRenderer = quiver;
     }
 
-    @WrapOperation(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/Input;tick(ZF)V"))
+    @WrapOperation(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Input;tick(ZF)V"))
     public void suppl$preventMovementWhileOperatingCannon(Input instance, boolean isSneaking, float sneakingSpeedMultiplier, Operation<Void> original) {
         original.call(instance, isSneaking, sneakingSpeedMultiplier);
         ClientEvents.modifyInputUpdate(instance, (LocalPlayer) (Object) this);

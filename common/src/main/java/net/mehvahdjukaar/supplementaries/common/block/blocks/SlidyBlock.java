@@ -39,7 +39,7 @@ public class SlidyBlock extends FallingBlock implements IPistonMotionReact {
 
     public static boolean canFall(BlockPos pos, LevelAccessor world) {
         return (world.isEmptyBlock(pos.below()) || isFree(world.getBlockState(pos.below()))) &&
-                pos.getY() >= world.getMinBuildHeight() &&
+                pos.getY() >= world.getMinY() &&
                 !IRopeConnection.isSupportingCeiling(pos.above(), world) &&
                 !hasHoneyAround(pos, world);
     }

@@ -9,7 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.npc.wanderingtrader.WanderingTraderSpawner;
@@ -77,7 +77,7 @@ public abstract class RedMerchantSpawnerMixin {
                     if (spawnPos != null && this.hasEnoughSpace(world, spawnPos)) {
                         if (!world.getBiome(spawnPos).is(Biomes.THE_VOID)) {
 
-                            RedMerchantEntity trader = ModEntities.RED_MERCHANT.get().spawn(world, spawnPos, MobSpawnType.EVENT);
+                            RedMerchantEntity trader = ModEntities.RED_MERCHANT.get().spawn(world, spawnPos, EntitySpawnReason.EVENT);
                             if (trader != null) {
                                 this.serverLevelData.setWanderingTraderId(trader.getUUID());
                                 int lifetime = 25000;

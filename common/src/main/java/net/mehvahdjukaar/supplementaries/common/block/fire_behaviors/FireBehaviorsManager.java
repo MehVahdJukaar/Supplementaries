@@ -60,7 +60,7 @@ public class FireBehaviorsManager {
         IFireItemBehavior fireBall = new SimpleProjectileBehavior<>(EntityType.SMALL_FIREBALL, ProjectileStats.FIREBALL_SPEED);
         IFireItemBehavior cannonBall = new SimpleProjectileBehavior<>(ModEntities.CANNONBALL.get(), ProjectileStats.CANNONBALL_SPEED);
 
-        for (Item i : access.registryOrThrow(Registries.ITEM)) {
+        for (Item i : access.lookupOrThrow(Registries.ITEM)) {
             if (i instanceof BlockItem bi && TntBehavior.explodesWhenHitByFlamingArrow(bi.getBlock().defaultBlockState())) {
                 registerPresentBehavior(i, tnt);
                 if (CommonConfigs.Functional.CANNON_EXPLODE_TNT.get() == CommonConfigs.TNTMode.IGNITE) {

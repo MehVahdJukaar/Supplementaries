@@ -24,7 +24,7 @@ public class ClientBoundSyncAmbientLightPacket implements Message {
     private final Object2IntMap<ResourceKey<Level>> ambientLight = new Object2IntArrayMap<>();
 
     public ClientBoundSyncAmbientLightPacket(RegistryAccess registryAccess) {
-        for (var d : registryAccess.registryOrThrow(Registries.DIMENSION).entrySet()) {
+        for (var d : registryAccess.lookupOrThrow(Registries.DIMENSION).entrySet()) {
             Object obj = d.getValue();
             //mojank shit code doesnt even respect its own contracts
             DimensionType type = null;

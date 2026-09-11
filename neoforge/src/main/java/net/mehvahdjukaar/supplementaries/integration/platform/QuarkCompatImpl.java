@@ -236,7 +236,7 @@ public class QuarkCompatImpl {
                                                 Identifier destinationType, @Nullable String name, int color) {
         HolderSet<Structure> targets = null;
         if (destination != null) {
-            var v = serverLevel.registryAccess().registryOrThrow(Registries.STRUCTURE).getTag(destination);
+            var v = serverLevel.registryAccess().lookupOrThrow(Registries.STRUCTURE).getTag(destination);
             if (v.isEmpty()) {
                 return ItemStack.EMPTY;
             } else targets = v.get();

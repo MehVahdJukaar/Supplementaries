@@ -17,7 +17,7 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -88,17 +88,17 @@ public class BlackboardTextureManager {
 
         private static int getTintedColor(TextureAtlasSprite sprite, int x, int y, int offset, int tint) {
             if (sprite == null || sprite.contents().getFrameCount() == 0) return -1;
-            int tintR = FastColor.ABGR32.red(tint);
-            int tintG = FastColor.ABGR32.green(tint);
-            int tintB = FastColor.ABGR32.blue(tint);
+            int tintR = ARGB.blue(tint);
+            int tintG = ARGB.green(tint);
+            int tintB = ARGB.red(tint);
 
             int pixel = ClientHelper.getPixelRGBA(sprite, 0, Math.min(sprite.contents().width() - 1, x + offset), Math.min(sprite.contents().height() - 1, y));
 
-            int totalB = FastColor.ARGB32.blue(pixel);
-            int totalG = FastColor.ARGB32.green(pixel);
-            int totalR = FastColor.ARGB32.red(pixel);
+            int totalB = ARGB.blue(pixel);
+            int totalG = ARGB.green(pixel);
+            int totalR = ARGB.red(pixel);
             //image has them inverted
-            return FastColor.ARGB32.color(255, totalR * tintR / 255, totalG * tintG / 255, totalB * tintB / 255);
+            return ARGB.color(255, totalR * tintR / 255, totalG * tintG / 255, totalB * tintB / 255);
         }
 
         //cant initialize right away since this texture can be created from worked main tread during model bake since it needs getQuads

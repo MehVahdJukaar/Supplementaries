@@ -198,7 +198,7 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
     }
 
     @Override
-    public boolean checkSpawnRules(LevelAccessor level, MobSpawnType reason) {
+    public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
         return super.checkSpawnRules(level, reason);
     }
 
@@ -319,7 +319,7 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
     // parrot. A bunch of copied player code
 
     @Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType,
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnType,
                                         @Nullable SpawnGroupData spawnGroupData) {
 
         RandomSource randomSource = level.getRandom();

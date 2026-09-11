@@ -230,9 +230,9 @@ public class SlingshotItem extends ProjectileWeaponItem implements IFirstPersonA
     }
 
     @Override
-    public UseAnim getUseAnimation(ItemStack stack) {
+    public ItemUseAnimation getUseAnimation(ItemStack stack) {
         //need to use NONE for custom one
-        return UseAnim.NONE;
+        return ItemUseAnimation.NONE;
     }
 
     @Override

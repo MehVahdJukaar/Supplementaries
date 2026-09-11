@@ -28,7 +28,7 @@ public abstract class SkullBlockRendererMixin {
 
     @Inject(method = "createSkullRenderers",
             at = @At(value = "INVOKE",
-                    target = "Lnet/minecraft/client/model/SkullModel;<init>(Lnet/minecraft/client/model/geom/ModelPart;)V",
+                    target = "Lnet/minecraft/client/model/object/skull/SkullModel;<init>(Lnet/minecraft/client/model/geom/ModelPart;)V",
                     ordinal = 4))
     private static void supp$addExtraSkulls(EntityModelSet entityModelSet, CallbackInfoReturnable<Map<SkullBlock.Type, SkullModelBase>> cir,
                                             @Local ImmutableMap.Builder<SkullBlock.Type, SkullModelBase> builder) {

@@ -16,7 +16,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.ContainerEntity;
 import net.minecraft.world.level.WorldGenLevel;
@@ -67,7 +67,7 @@ public class SpawnEntityWithPassengersFeature extends Feature<SpawnEntityWithPas
             if (e instanceof Mob m) {
                 if (config.persistent) m.setPersistenceRequired();
                 m.finalizeSpawn(worldgenLevel, worldgenLevel.getCurrentDifficultyAt(blockPos),
-                        MobSpawnType.STRUCTURE, null);
+                        EntitySpawnReason.STRUCTURE, null);
             }
         }
         //TODO: figure out why this deadlocks

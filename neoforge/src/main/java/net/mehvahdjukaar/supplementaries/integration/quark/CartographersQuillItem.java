@@ -117,7 +117,7 @@ public class CartographersQuillItem extends PathfindersQuillItem {
 
     @Nullable
     private static Holder<Structure> getStructureHolder(ServerLevel level, Identifier key) {
-        Registry<Structure> reg = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        Registry<Structure> reg = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
         return reg.getHolder(ResourceKey.create(reg.key(), key)).orElse(null);
     }
 
@@ -250,7 +250,7 @@ public class CartographersQuillItem extends PathfindersQuillItem {
 
     @Nullable
     private static Identifier selectRandomTarget(ServerLevel level, TagKey<Structure> tag) {
-        var targets = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getTag(tag);
+        var targets = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getTag(tag);
         return targets.map(holders -> selectRandomTarget(level, holders)).orElse(null);
     }
 

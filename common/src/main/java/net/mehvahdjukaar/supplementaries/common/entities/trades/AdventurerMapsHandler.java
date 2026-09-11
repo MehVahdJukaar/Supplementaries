@@ -34,7 +34,7 @@ public class AdventurerMapsHandler {
             return ItemStack.EMPTY;
 
         if (targets == null) {
-            targets = serverLevel.registryAccess().registryOrThrow(Registries.STRUCTURE).getTag(ModTags.ADVENTURE_MAP_DESTINATIONS)
+            targets = serverLevel.registryAccess().lookupOrThrow(Registries.STRUCTURE).getTag(ModTags.ADVENTURE_MAP_DESTINATIONS)
                     .orElse(null);
         }
 

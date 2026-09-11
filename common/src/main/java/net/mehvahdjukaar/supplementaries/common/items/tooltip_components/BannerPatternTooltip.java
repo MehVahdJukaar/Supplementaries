@@ -16,7 +16,7 @@ public record BannerPatternTooltip(Holder<BannerPattern> pattern) implements Too
     public static BannerPatternTooltip create(TagKey<BannerPattern> patternTag) {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) return null;
-        var reg = level.registryAccess().registryOrThrow(
+        var reg = level.registryAccess().lookupOrThrow(
                 Registries.BANNER_PATTERN
         );
         Optional<Holder<BannerPattern>> bannerPatternHolder = reg.getTag(patternTag)

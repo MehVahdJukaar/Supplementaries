@@ -15,7 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -34,7 +34,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.Fluids;
@@ -44,7 +44,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 public class FaucetBlock extends WaterBlock implements EntityBlock {
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty ENABLED = BlockStateProperties.ENABLED;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public static final BooleanProperty HAS_WATER = ModBlockProperties.HAS_WATER;
@@ -210,9 +210,9 @@ public class FaucetBlock extends WaterBlock implements EntityBlock {
             double z = (pos.getZ() + 0.5 + d * (random.nextFloat() - 0.5));
             int color = getTileParticleColor(pos, world);
             //get texture color if color is white
-            float r = FastColor.ARGB32.red(color) / 255f;
-            float g = FastColor.ARGB32.green(color) / 255f;
-            float b = FastColor.ARGB32.blue(color) / 255f;
+            float r = ARGB.red(color) / 255f;
+            float g = ARGB.green(color) / 255f;
+            float b = ARGB.blue(color) / 255f;
             world.addParticle(ModParticles.DRIPPING_LIQUID.get(), x, y, z, r, g, b);
         }
     }

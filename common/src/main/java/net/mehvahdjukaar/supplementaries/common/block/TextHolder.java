@@ -15,7 +15,7 @@ import net.minecraft.util.Util;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -339,7 +339,7 @@ public class TextHolder implements IAntiquable {
 
     @ClientOnly
     public TextUtil.RenderProperties getGUIRenderTextProperties() {
-        return computeRenderProperties(LightTexture.FULL_BRIGHT, Direction.UP.step(), () -> true);
+        return computeRenderProperties(LightCoordsUtil.FULL_BRIGHT, Direction.UP.step(), () -> true);
     }
 
 

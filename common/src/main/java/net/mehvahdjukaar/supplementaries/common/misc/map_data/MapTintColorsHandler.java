@@ -96,14 +96,14 @@ public class MapTintColorsHandler {
 
     private static int getBiomeId(Holder<Biome> biome, RegistryAccess registryAccess) {
         return BIOME_IDS_CACHE.computeIfAbsent(biome, r -> {
-            var biomeReg = registryAccess.registryOrThrow(Registries.BIOME);
+            var biomeReg = registryAccess.lookupOrThrow(Registries.BIOME);
             return biomeReg.getId(r.value());
         });
     }
 
     private static Holder<Biome> getBiomeFromId(int id, RegistryAccess registryAccess) {
         return IDS_TO_BIOME_CACHE.computeIfAbsent(id, r -> {
-            var biomeReg = registryAccess.registryOrThrow(Registries.BIOME);
+            var biomeReg = registryAccess.lookupOrThrow(Registries.BIOME);
             return biomeReg.getHolder(r).orElseThrow();
         });
     }
@@ -475,7 +475,7 @@ public class MapTintColorsHandler {
         }
 
         @Override
-        public int getMinBuildHeight() {
+        public int getMinY() {
             return 0;
         }
 

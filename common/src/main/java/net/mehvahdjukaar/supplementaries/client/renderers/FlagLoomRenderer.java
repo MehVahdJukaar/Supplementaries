@@ -14,7 +14,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Holder;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BannerPattern;
@@ -80,8 +80,8 @@ public class FlagLoomRenderer implements LoomItemRenderer {
 
     private static void blitFace(GuiGraphics graphics, Material material, DyeColor color, int x, int y) {
         int tint = color.getTextureDiffuseColor();
-        graphics.setColor(FastColor.ARGB32.red(tint) / 255f, FastColor.ARGB32.green(tint) / 255f,
-                FastColor.ARGB32.blue(tint) / 255f, 1);
+        graphics.setColor(ARGB.red(tint) / 255f, ARGB.green(tint) / 255f,
+                ARGB.blue(tint) / 255f, 1);
         RenderUtil.blitSpriteSection(graphics, x + ICON_X, y + ICON_Y, ICON_WIDTH, ICON_HEIGHT,
                 0, 0, FACE_WIDTH, FACE_HEIGHT, material.sprite());
     }

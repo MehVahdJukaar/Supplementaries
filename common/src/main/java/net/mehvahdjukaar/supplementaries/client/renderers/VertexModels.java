@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import org.joml.Vector3f;
@@ -21,7 +21,7 @@ public class VertexModels {
     public static int setColorForAge(float age, float phase) {
         float a = (age + phase) % 1;
         float[] col = ColorHelper.getBubbleColor(a);
-        return FastColor.ARGB32.color(255, (int) (col[0] * 255), (int) (col[1] * 255), (int) (col[2] * 255));
+        return ARGB.color(255, (int) (col[0] * 255), (int) (col[1] * 255), (int) (col[2] * 255));
     }
 
     public static void renderBubble(VertexConsumer builder, PoseStack poseStack,

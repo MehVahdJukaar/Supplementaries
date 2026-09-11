@@ -48,7 +48,7 @@ import java.util.function.Supplier;
 
 //TODO: extinguish sound. same for candle skull & interaction
 public class CandleHolderBlock extends LightUpWaterBlock implements IColored {
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<AttachFace> FACE = BlockStateProperties.ATTACH_FACE;
     public static final IntegerProperty CANDLES = BlockStateProperties.CANDLES;
     protected static final VoxelShape SHAPE_FLOOR = Block.box(5D, 0D, 5D, 11D, 14D, 11D);

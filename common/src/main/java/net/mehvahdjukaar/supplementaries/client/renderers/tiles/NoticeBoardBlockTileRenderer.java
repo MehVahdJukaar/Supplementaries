@@ -19,7 +19,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MapRenderer;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -35,7 +35,7 @@ import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.network.Filterable;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ComplexItem;
@@ -70,7 +70,7 @@ public class NoticeBoardBlockTileRenderer implements BlockEntityRenderer<NoticeB
                                                 int frontLight, int overlay, ItemStack stack, Direction dir,
                                                 LOD lod) {
 
-        if (tile.isGlowing()) frontLight = LightTexture.FULL_BRIGHT;
+        if (tile.isGlowing()) frontLight = LightCoordsUtil.FULL_BRIGHT;
 
         //render map
         if (stack.getItem() instanceof ComplexItem) {
@@ -124,9 +124,9 @@ public class NoticeBoardBlockTileRenderer implements BlockEntityRenderer<NoticeB
         VertexConsumer builder = pattern.buffer(buffer, RenderType::entityNoOutline);
         int i = tile.getDyeColor().getTextColor();
         float scale = 0.5f;//so its more similar to text. idk why its needed
-        int b = (int) (scale * (FastColor.ARGB32.blue(i)));
-        int g = (int) (scale * (FastColor.ARGB32.green(i)));
-        int r = (int) (scale * (FastColor.ARGB32.red(i)));
+        int b = (int) (scale * (ARGB.blue(i)));
+        int g = (int) (scale * (ARGB.green(i)));
+        int r = (int) (scale * (ARGB.red(i)));
         int lu = VertexUtil.lightU(frontLight);
         int lv = VertexUtil.lightV(frontLight);
         poseStack.translate(0, 0, 0.008f);

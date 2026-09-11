@@ -18,7 +18,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -101,8 +101,8 @@ public class GlobeShowcaseWidget extends AbstractWidget {
         MultiBufferSource.BufferSource buffer = graphics.bufferSource();
         // the stand is the block's own model, only the globe on top of it belongs to the block entity
         Minecraft.getInstance().getBlockRenderer().renderSingleBlock(this.tile.getBlockState(), pose, buffer,
-                LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-        renderer.render(this.tile, this.advance(), pose, buffer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        renderer.render(this.tile, this.advance(), pose, buffer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         graphics.flush();
         pose.popPose();
     }

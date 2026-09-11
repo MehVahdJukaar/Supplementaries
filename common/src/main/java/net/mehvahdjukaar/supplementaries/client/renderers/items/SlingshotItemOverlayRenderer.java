@@ -11,7 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
@@ -87,7 +87,7 @@ public class SlingshotItemOverlayRenderer extends ProjectileWeaponOverlayRendere
         poseStack.mulPose(Axis.XP.rotationDegrees(30));
         EntityRenderDispatcher entityRenderer = Minecraft.getInstance().getEntityRenderDispatcher();
         CageBlockTileRenderer.renderMobStatic(e, 16, entityRenderer, graphics.pose(), 1, bufferSource,
-                LightTexture.FULL_BRIGHT, 45);
+                LightCoordsUtil.FULL_BRIGHT, 45);
 
         poseStack.popPose();
         RenderSystem.applyModelViewMatrix();

@@ -106,7 +106,7 @@ public abstract class ExplorationMapFunctionMixin extends LootItemConditionalFun
                                  @Local ServerLevel level) {
         boolean replaceWithQuill = CompatHandler.QUARK && CommonConfigs.Tweaks.REPLACE_VANILLA_MAPS.get();
         if (supplementaries$customDecoration != null || replaceWithQuill) {
-            var targets = level.registryAccess().registryOrThrow(Registries.STRUCTURE)
+            var targets = level.registryAccess().lookupOrThrow(Registries.STRUCTURE)
                     .getTag(destination).orElse(null);
 
             Identifier marker;

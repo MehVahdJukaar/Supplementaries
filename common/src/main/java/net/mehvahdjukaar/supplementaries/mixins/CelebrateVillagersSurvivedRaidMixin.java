@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(CelebrateVillagersSurvivedRaid.class)
 public class CelebrateVillagersSurvivedRaidMixin {
 
-    @Inject(method = "tick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/npc/Villager;J)V",
+    @Inject(method = "tick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/npc/villager/Villager;J)V",
             at = @At("TAIL"))
     protected void supp$popConfetti(ServerLevel level, Villager owner, long gameTime, CallbackInfo ci) {
         RandomSource random = owner.getRandom();

@@ -102,7 +102,7 @@ public class FallingAshEntity extends ImprovedFallingBlockEntity {
 
             //fall
             if (!this.onGround()) {
-                if (this.time > 100 && (pos.getY() <= level.getMinBuildHeight() || pos.getY() > level.getMaxBuildHeight()) || this.time > 600) {
+                if (this.time > 100 && (pos.getY() <= level.getMinY() || pos.getY() > level.getMaxBuildHeight()) || this.time > 600) {
                     if (this.dropItem && level.getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
                         this.spawnAtLocation(block);
                     }

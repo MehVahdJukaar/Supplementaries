@@ -178,9 +178,11 @@ public class GlobeManager {
         private final Identifier texture;
         private final Identifier textureSepia;
         private final Model model;
+
         SpecialGlobe(Component tr, Identifier texture, Identifier textureSepia, String... key) {
             this(tr, texture, textureSepia, Model.GLOBE, key);
         }
+
         SpecialGlobe(Component tr, Identifier texture,
                      Identifier textureSepia, Model model, String... keywords) {
             this.keyWords = keywords;

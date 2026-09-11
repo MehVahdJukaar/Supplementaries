@@ -9,7 +9,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
 import net.minecraft.world.entity.monster.Monster;
@@ -30,7 +30,7 @@ public abstract class AbstractSkeletonMixin extends Monster {
     }
 
     @Inject(method = "finalizeSpawn", at = @At("TAIL"))
-    public void supp$finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, SpawnGroupData spawnGroupData, CallbackInfoReturnable<SpawnGroupData> cir) {
+    public void supp$finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnType, SpawnGroupData spawnGroupData, CallbackInfoReturnable<SpawnGroupData> cir) {
         if (this.getType() == EntityType.SKELETON || this.getType() == EntityType.STRAY && CommonConfigs.Tools.QUIVER_ENABLED.get()) {
             double chance = CommonConfigs.Tools.QUIVER_SKELETON_SPAWN.get() * (
                     CommonConfigs.Tools.QUIVER_DEPEND_ON_GLOBAL_DIFFICULTY.get() ? difficulty.getSpecialMultiplier() : 0.1);
@@ -42,7 +42,7 @@ public abstract class AbstractSkeletonMixin extends Monster {
     }
 
     @Inject(method = "performRangedAttack", at = @At(value = "INVOKE_ASSIGN",
-            target = "Lnet/minecraft/world/entity/monster/AbstractSkeleton;getArrow(Lnet/minecraft/world/item/ItemStack;FLnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/projectile/AbstractArrow;",
+            target = "Lnet/minecraft/world/entity/monster/skeleton/AbstractSkeleton;getArrow(Lnet/minecraft/world/item/ItemStack;FLnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/projectile/arrow/AbstractArrow;",
             shift = At.Shift.AFTER))
     public void supp$consumeQuiverArrow(LivingEntity target, float velocity, CallbackInfo ci, @Local(ordinal = 0) ItemStack arrow) {
         if (this instanceof IQuiverEntity quiverEntity) {

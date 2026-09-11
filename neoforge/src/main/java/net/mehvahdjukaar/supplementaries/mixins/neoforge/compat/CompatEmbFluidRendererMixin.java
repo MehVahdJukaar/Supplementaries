@@ -5,7 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.mehvahdjukaar.supplementaries.reg.ModFluids;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.material.Fluid;
@@ -56,13 +56,13 @@ public abstract class CompatEmbFluidRendererMixin {
             int minLight = ModFluids.LUMISENE_FAKE_LIGHT_EMISSION - 3;
             for (int j = 0; j < light.lm.length; j++) {
                 int l = light.lm[j];
-                int bl = LightTexture.block(l);
-                int sl = LightTexture.sky(l);
+                int bl = LightCoordsUtil.block(l);
+                int sl = LightCoordsUtil.sky(l);
                 if (bl < minLight) {
                     bl = minLight;
                 }
                 // this removes smooth lighting from lights lower than me
-                light.lm[j] = LightTexture.pack(bl, sl);
+                light.lm[j] = LightCoordsUtil.pack(bl, sl);
 
                 // no shading on emissive stuff!
                 //TODO: this cant be correct! without however stuff is shader when against blocks
@@ -81,7 +81,7 @@ public abstract class CompatEmbFluidRendererMixin {
     }
 
     @ModifyExpressionValue(method = "tesselate",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/LiquidBlockRenderer;getLightColor(Lnet/minecraft/world/level/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)I"))
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/LiquidBlockRenderer;getLightColor(Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;)I"))
     public int supplementaries$modifyLumiseneLight(int original, @Local  Fluid fluid) {
        return ModFluidsImpl.messWithFluidLight(original, fluid);
     }*/

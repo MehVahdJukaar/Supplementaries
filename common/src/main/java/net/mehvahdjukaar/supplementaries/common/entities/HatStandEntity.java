@@ -234,7 +234,7 @@ public class HatStandEntity extends LivingEntity {
     public InteractionResult interactAt(Player player, Vec3 vec, InteractionHand hand) {
         ItemStack itemStack = player.getItemInHand(hand);
         if (!itemStack.is(Items.NAME_TAG)) {
-            boolean isClientSide = player.level().isClientSide;
+            boolean isClientSide = player.level().isClientSide();
             if (player.isSecondaryUseActive()) {
                 if (isClientSide) {
                     //animation.hit(vec, 1);

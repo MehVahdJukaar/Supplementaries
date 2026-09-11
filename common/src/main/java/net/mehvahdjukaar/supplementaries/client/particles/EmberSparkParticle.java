@@ -2,9 +2,9 @@ package net.mehvahdjukaar.supplementaries.client.particles;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 
 public class EmberSparkParticle extends TextureSheetParticle {
@@ -37,7 +37,7 @@ public class EmberSparkParticle extends TextureSheetParticle {
     @Override
     protected int getLightColor(float partialTick) {
         int total = super.getLightColor(partialTick);
-        return LightTexture.pack(Math.max(LightTexture.block(total), 14), LightTexture.sky(total));
+        return LightCoordsUtil.pack(Math.max(LightCoordsUtil.block(total), 14), LightCoordsUtil.sky(total));
     }
 
     @Override
@@ -60,8 +60,8 @@ public class EmberSparkParticle extends TextureSheetParticle {
     private void updateColor() {
         //sqrt so it loses the white hot look almost immediately
         float t = Mth.sqrt(this.age / (float) this.lifetime);
-        int c = FastColor.ARGB32.lerp(t, HOT_COLOR, COLD_COLOR);
-        this.setColor(FastColor.ARGB32.red(c) / 255f, FastColor.ARGB32.green(c) / 255f, FastColor.ARGB32.blue(c) / 255f);
+        int c = ARGB.lerp(t, HOT_COLOR, COLD_COLOR);
+        this.setColor(ARGB.red(c) / 255f, ARGB.green(c) / 255f, ARGB.blue(c) / 255f);
     }
 
     public static class Factory implements ParticleProvider<SimpleParticleType> {

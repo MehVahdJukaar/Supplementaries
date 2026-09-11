@@ -7,7 +7,7 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -58,10 +58,10 @@ public class SlingshotRendererHelper {
 
                 int color = ClientConfigs.Items.SLINGSHOT_OUTLINE_COLOR.get();
                 //config is setup to use RGBA
-                float r = FastColor.ARGB32.red(color) / 255f;
-                float g = FastColor.ARGB32.green(color) / 255f;
-                float b = FastColor.ARGB32.blue(color) / 255f;
-                float a = FastColor.ARGB32.alpha(color) / 255f;
+                float r = ARGB.red(color) / 255f;
+                float g = ARGB.green(color) / 255f;
+                float b = ARGB.blue(color) / 255f;
+                float a = ARGB.alpha(color) / 255f;
 
                 renderVoxelShape(matrixStack, builder, blockstate.getShape(level, pos, CollisionContext.of(camera.getEntity())),
                         pos.getX() - pX, pos.getY() - pY, pos.getZ() - pZ, r, g, b, a);
