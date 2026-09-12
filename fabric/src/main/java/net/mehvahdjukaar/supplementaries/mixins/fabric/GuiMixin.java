@@ -30,7 +30,7 @@ public class GuiMixin {
         return !CannonController.cancelsXPBar();
     }
 
-    @Inject(method = "extractHotbarAndDecorations", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "extractItemHotbar", at = @At("HEAD"), cancellable = true)
     public void supp$cannonCancelHotbar(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
         if (CannonController.cancelsHotBar()) ci.cancel();
     }

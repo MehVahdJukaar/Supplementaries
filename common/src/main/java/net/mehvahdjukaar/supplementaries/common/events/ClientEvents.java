@@ -9,6 +9,7 @@ import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
 import net.mehvahdjukaar.supplementaries.client.MobHeadShadersManager;
 import net.mehvahdjukaar.supplementaries.client.cannon.CannonController;
+import net.mehvahdjukaar.supplementaries.common.block.tiles.CannonBlockTile;
 import net.mehvahdjukaar.supplementaries.client.hud.SelectableContainerItemHud;
 import net.mehvahdjukaar.supplementaries.client.renderers.CapturedMobCache;
 import net.mehvahdjukaar.supplementaries.client.screens.ConfigButton;
@@ -35,6 +36,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.entity.player.Input;
+import net.minecraft.world.phys.Vec2;
 import net.minecraft.client.player.ClientInput;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Direction;
@@ -205,6 +207,10 @@ public class ClientEvents {
         if (CannonController.isActive()) {
             CannonController.onInputUpdate(instance);
             preventShiftTillNextKeyUp = true;
+        } else if (CannonBlockTile.riddenBy(player) != null) {
+            Input keys = instance.keyPresses;
+            instance.keyPresses = new Input(false, false, false, false, false, keys.shift(), keys.sprint());
+            instance.moveVector = Vec2.ZERO;
         } else if (preventShiftTillNextKeyUp) {
             Input keys = instance.keyPresses;
 

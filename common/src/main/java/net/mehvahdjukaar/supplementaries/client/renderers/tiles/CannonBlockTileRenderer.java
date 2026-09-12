@@ -8,6 +8,7 @@ import net.mehvahdjukaar.moonlight.api.util.math.EntityAngles;
 import net.mehvahdjukaar.moonlight.api.util.math.MthUtils;
 import net.mehvahdjukaar.supplementaries.client.ModMaterials;
 import net.mehvahdjukaar.supplementaries.client.cannon.CannonController;
+import net.mehvahdjukaar.supplementaries.client.cannon.CannonRiderRenderer;
 import net.mehvahdjukaar.supplementaries.client.cannon.CannonTrajectoryRenderer;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.CannonBlock;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.CannonBlockTile;
@@ -20,6 +21,7 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -95,6 +97,9 @@ public class CannonBlockTileRenderer implements BlockEntityRenderer<CannonBlockT
         @Nullable
         public CannonBlockTile trajectoryTile;
         public float partialTick;
+        @Nullable
+        public AvatarRenderState rider;
+        public boolean hidden;
     }
 
     public static Anim extractAnim(CannonBlockTile tile, float partialTick) {
@@ -182,7 +187,6 @@ public class CannonBlockTileRenderer implements BlockEntityRenderer<CannonBlockT
         return new State();
     }
 
-
     @Override
     public void extractRenderState(CannonBlockTile tile, State state, float partialTick, Vec3 cameraPos,
                                    ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
@@ -190,10 +194,13 @@ public class CannonBlockTileRenderer implements BlockEntityRenderer<CannonBlockT
         state.anim = extractAnim(tile, partialTick);
         state.trajectoryTile = CannonController.isControlling(tile) ? tile : null;
         state.partialTick = partialTick;
+        state.rider = tile.hasRider() ? CannonRiderRenderer.extractRider(tile, partialTick) : null;
+        state.hidden = CannonController.hidesCannon(tile);
     }
 
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        if (state.hidden) return;
         if (Minecraft.getInstance().debugEntries.isCurrentlyEnabled(DebugScreenEntries.ENTITY_HITBOXES)) {
             Vector3f forward = new Vector3f(0, 0, 2).rotate(state.anim.headRot());
             Vec3 center = state.blockPos.getCenter();
@@ -207,6 +214,17 @@ public class CannonBlockTileRenderer implements BlockEntityRenderer<CannonBlockT
         }
 
         submitCannonModel(model, sprites, state.anim, poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY);
+
+        if (state.rider != null) {
+            poseStack.pushPose();
+            poseStack.mulPose(state.anim.baseRot());
+
+            model.setupAnim(state.anim);
+            model.legs.translateAndRotate(poseStack);
+            model.pivot.translateAndRotate(poseStack);
+            CannonRiderRenderer.submitRider(state.rider, poseStack, collector, camera, state.lightCoords);
+            poseStack.popPose();
+        }
         poseStack.popPose();
 
     }

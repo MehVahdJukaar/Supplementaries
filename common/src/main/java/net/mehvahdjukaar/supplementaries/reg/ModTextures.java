@@ -78,6 +78,7 @@ public class ModTextures {
     public static final Identifier PRESENT_EMPTY_GUI_TEXTURE = Supplementaries.res("textures/gui/present_empty_gui.png");
     public static final Identifier TRAPPED_PRESENT_GUI_TEXTURE = Supplementaries.res("textures/gui/trapped_present_gui.png");
     public static final Identifier CANNON_GUI_TEXTURE = Supplementaries.res("textures/gui/cannon_gui.png");
+    public static final Identifier CANNON_OVERLAY_TEXTURE = Supplementaries.res("textures/gui/cannon_overlay.png");
     public static final Identifier RED_MERCHANT_GUI_TEXTURE = Supplementaries.res("textures/gui/red_merchant.png");
     public static final Identifier TATTERED_BOOK_GUI_TEXTURE = Supplementaries.res("textures/gui/tattered_book.png");
     public static final Identifier TATTERED_PAGE_FORWARD_HIGHLIGHTED_SPRITE = Supplementaries.res("book/page_forward_highlighted");

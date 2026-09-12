@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.mixins;
 
+import net.mehvahdjukaar.supplementaries.client.cannon.CannonRiderRenderer;
 import net.mehvahdjukaar.supplementaries.client.renderers.entities.funny.PicklePlayer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -32,5 +33,13 @@ public abstract class PlayerModelMixin extends HumanoidModel<AvatarRenderState> 
             this.head.visible = true;
             supp$hidingHead = false;
         }
+    }
+
+    @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)V", at = @At("TAIL"))
+    private void suppl$onlyShowRiderHead(AvatarRenderState state, CallbackInfo ci) {
+        if (!CannonRiderRenderer.isRenderingFromCannon(state)) return;
+        this.allParts().forEach(p -> p.visible = false);
+        head.visible = true;
+        this.hat.visible = true;
     }
 }

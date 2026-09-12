@@ -17,6 +17,7 @@ import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodTypeRegistry;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
+import net.mehvahdjukaar.supplementaries.client.cannon.CannonRiderRenderer;
 import net.mehvahdjukaar.supplementaries.client.FlowerBoxModelsManager;
 import net.mehvahdjukaar.supplementaries.client.GlobeManager;
 import net.mehvahdjukaar.supplementaries.client.LumiseneFluidRenderProperties;
@@ -330,6 +331,7 @@ public class ClientRegistry {
         event.register(Creeper.class, CreeperRenderState.class, PartyHatLayer.Creeper.HAT, PartyHatLayer.Creeper::extractHat);
         event.register(Avatar.class, AvatarRenderState.class, PicklePlayer.RENDER_DATA, PicklePlayer::extractRenderData);
         event.register(Avatar.class, AvatarRenderState.class, PARTYING_SHOULDER_PARROTS, ClientReceivers::extractPartyingShoulderParrots);
+        event.register(Avatar.class, AvatarRenderState.class, CannonRiderRenderer.IN_CANNON, CannonRiderRenderer::extractInCannon);
         event.register(IronGolem.class, IronGolemRenderState.class, THICK_GOLEM,
                 (golem, state, partialTicks) -> golem.getUUID().getLeastSignificantBits() % 420 == 0 ? true : null);
     }

@@ -8,6 +8,8 @@ import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.PlayerFaceExtractor;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -29,7 +31,7 @@ public class CannonChargeHud {
         int iconLeft = screenWidth / 2 + 96;
         int iconTop = screenHeight - 22;
         int iconW = 14;
-        Identifier tr = switch (CannonController.shootingMode.ordinal()) {
+        Identifier tr = switch (CannonController.getShootingMode().ordinal()) {
             case 0 -> ModTextures.CANNON_TRAJECTORY_0_SPRITE;
             case 1 -> ModTextures.CANNON_TRAJECTORY_1_SPRITE;
             default -> ModTextures.CANNON_TRAJECTORY_2_SPRITE;
@@ -41,20 +43,33 @@ public class CannonChargeHud {
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, tr2, iconLeft, iconTop, iconW, iconW);
     }
 
-    private static void renderCrossHair(GuiGraphicsExtractor graphics, int screenWidth, int screenHeight) {
+    private static void renderBarrelOverlay(GuiGraphicsExtractor graphics) {
+        int w = graphics.guiWidth();
+        int h = graphics.guiHeight();
+        graphics.blit(RenderPipelines.GUI_TEXTURED, ModTextures.CANNON_OVERLAY_TEXTURE, 0, 0, 0, 0, w, h, w, h);
+    }
+
+    //replaces the vanilla one from GuiMixin so it renders in the same layer with the same state
+    public static void renderCrossHair(GuiGraphicsExtractor graphics) {
         int w = 9;
         Identifier hitType;
-        if (CannonController.shootingMode == ShootingMode.STRAIGHT) {
+        if (CannonController.getShootingMode() == ShootingMode.STRAIGHT) {
             hitType = ModTextures.CANNON_CROSSHAIR_AIM_SPRITE;
         } else if (CannonController.trajectory == null || CannonController.trajectory.miss()) {
             hitType = ModTextures.CANNON_CROSSHAIR_MISS_SPRITE;
         } else hitType = ModTextures.CANNON_CROSSHAIR_HIT_SPRITE;
 
-        graphics.blitSprite(RenderPipelines.CROSSHAIR, hitType, (screenWidth - w) / 2, (screenHeight - w) / 2, w, w);
+        graphics.nextStratum();
+        graphics.blitSprite(RenderPipelines.CROSSHAIR, hitType, (graphics.guiWidth() - w) / 2, (graphics.guiHeight() - w) / 2, w, w);
     }
 
     public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
         if (mc.options.hideGui) return;
+
+        if (mc.options.getCameraType().isFirstPerson() && CannonBlockTile.riddenBy(mc.player) != null) {
+            renderBarrelOverlay(graphics);
+        }
+
         if (CannonController.isActive()) {
 
             CannonBlockTile cannon = CannonController.cannon;
@@ -64,11 +79,9 @@ public class CannonChargeHud {
 
             renderHotBar(graphics, screenWidth, screenHeight, cannon);
 
-            renderCrossHair(graphics, screenWidth, screenHeight);
-
             renderBar(graphics, screenWidth, screenHeight, cannon, deltaTracker.getGameTimeDeltaPartialTick(false));
 
-            renderTrajectoryIcons(graphics, screenWidth, screenHeight);
+            if (!CannonController.isFirstPersonAiming()) renderTrajectoryIcons(graphics, screenWidth, screenHeight);
 
         } else if (mc.player.getVehicle() instanceof ITileEntityCarry tc && tc.getCarriedTileEntity() instanceof CannonBlockTile cbt) {
             int screenWidth = graphics.guiWidth();
@@ -83,8 +96,16 @@ public class CannonChargeHud {
 
         Player player = Minecraft.getInstance().player;
         int yPos = screenHeight - 16 - 3;
-        this.renderSlot(graphics, left + 1 + 47 + 2, yPos, player, cannon.getProjectile(), 1);
+        if (cannon.getRider() instanceof AbstractClientPlayer rider) {
+            renderFace(graphics, left + 1 + 47 + 2, yPos, rider);
+        } else {
+            this.renderSlot(graphics, left + 1 + 47 + 2, yPos, player, cannon.getProjectile(), 1);
+        }
         this.renderSlot(graphics, left + 1 + 113 + 2, yPos, player, cannon.getFuel(), 1);
+    }
+
+    private static void renderFace(GuiGraphicsExtractor graphics, int x, int y, AbstractClientPlayer rider) {
+        PlayerFaceExtractor.extractRenderState(graphics, rider.getSkin(), x, y, 16);
     }
 
     private void renderBar(GuiGraphicsExtractor graphics, int screenWidth, int screenHeight, CannonBlockTile cannon,
