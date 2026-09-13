@@ -16,6 +16,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.stream.IntStream;
@@ -102,19 +104,20 @@ public class HourGlassBlockTile extends ItemDisplayTile {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        this.progress = tag.getFloat("Progress");
-        this.prevProgress = tag.getFloat("PrevProgress");
+    protected void loadAdditional(ValueInput input) {
+        this.progress = input.getFloatOr("Progress", 0);
+
+        this.prevProgress = input.getFloatOr("PrevProgress", 0);
         this.cachedTexture = null;
         this.sandData = null;
-        super.loadAdditional(tag, registries);
+        super.loadAdditional(input);
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        tag.putFloat("Progress", this.progress);
-        tag.putFloat("PrevProgress", this.prevProgress);
+    public void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putFloat("Progress", this.progress);
+        output.putFloat("PrevProgress", this.prevProgress);
     }
 
     @Override

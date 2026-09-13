@@ -32,11 +32,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import net.minecraft.core.component.DataComponentGetter;
 
 public class BookPileBlockTile extends ItemDisplayTile implements IExtraModelDataProvider {
 
@@ -82,20 +85,20 @@ public class BookPileBlockTile extends ItemDisplayTile implements IExtraModelDat
     }
 
     @Override
-    public void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.saveAdditional(compound, registries);
+    public void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
         if (this.level != null) {
             if (this.level.isClientSide()) this.requestModelReload();
         }
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentInput componentInput) {
+    protected void applyImplicitComponents(DataComponentGetter componentInput) {
         //dumb because the component thing always overrides the tile content even when not set
         NonNullList<ItemStack> itemsCopy = null;
         if (componentInput.get(DataComponents.CONTAINER) == null) {

@@ -16,6 +16,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -76,21 +78,14 @@ public class BlockGeneratorBlockTile extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        if (this.config != null) {
-            var ops = registries.createSerializationContext(NbtOps.INSTANCE);
-            tag.put("config", RoadSignFeature.Config.CODEC.encodeStart(ops, this.config).getOrThrow());
-        }
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.storeNullable("config", RoadSignFeature.Config.CODEC, this.config);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        if (tag.contains("config")) {
-            var ops = registries.createSerializationContext(NbtOps.INSTANCE);
-            this.config = RoadSignFeature.Config.CODEC.decode(ops, tag.get("config"))
-                    .getOrThrow().getFirst();
-        }
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        input.read("config",RoadSignFeature.Config.CODEC).ifPresent(c -> this.config = c);
     }
 }

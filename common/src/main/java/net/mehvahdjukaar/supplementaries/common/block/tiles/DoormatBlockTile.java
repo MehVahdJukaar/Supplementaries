@@ -18,6 +18,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -42,19 +44,17 @@ public class DoormatBlockTile extends ItemDisplayTile implements ITextHolderProv
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        this.textHolder.load(tag, registries, this.getBlockPos());
-        if (tag.contains("Waxed")) {
-            this.isWaxed = tag.getBoolean("Waxed");
-        }
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.textHolder.load(input, this.getBlockPos());
+        this.isWaxed = input.getBooleanOr("Waxed", false);
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        this.textHolder.save(tag, registries);
-        if (isWaxed) tag.putBoolean("Waxed", isWaxed);
+    public void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        this.textHolder.save(output);
+        if (isWaxed) output.putBoolean("Waxed", isWaxed);
     }
 
     public Direction getDirection() {

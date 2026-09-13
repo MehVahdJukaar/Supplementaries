@@ -24,7 +24,10 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.core.component.DataComponentGetter;
 
 public class LunchBoxBlockTile extends OpenableContainerBlockTile {
     @Nullable
@@ -93,23 +96,15 @@ public class LunchBoxBlockTile extends OpenableContainerBlockTile {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        if (dyeColor != null) {
-            var t = DyedItemColor.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), dyeColor)
-                    .getOrThrow();
-            tag.put("Color", t);
-        }
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.storeNullable("Color", DyedItemColor.CODEC, this.dyeColor);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        var t = tag.get("Color");
-        if (t != null) {
-            dyeColor = DyedItemColor.CODEC.decode(registries.createSerializationContext(NbtOps.INSTANCE), t)
-                    .getOrThrow().getFirst();
-        }
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        input.read("Color", DyedItemColor.CODEC).ifPresent(c -> this.dyeColor = c);
     }
 
     @Override
@@ -123,7 +118,7 @@ public class LunchBoxBlockTile extends OpenableContainerBlockTile {
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentInput componentInput) {
+    protected void applyImplicitComponents(DataComponentGetter componentInput) {
         super.applyImplicitComponents(componentInput);
         var content = componentInput.get(ModComponents.LUNCH_BASKET_CONTENT.get());
         if (content != null) {
@@ -146,9 +141,9 @@ public class LunchBoxBlockTile extends OpenableContainerBlockTile {
     }
 
     @Override
-    public void removeComponentsFromTag(CompoundTag tag) {
-        super.removeComponentsFromTag(tag);
-        tag.remove("Items");
+    public void removeComponentsFromTag(ValueOutput output) {
+        super.removeComponentsFromTag(output);
+        output.discard("Items");
     }
 
     @Nullable

@@ -11,6 +11,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 
 public class PedestalBlockTile extends ItemDisplayTile {
     //needed on servers for crystals
@@ -63,16 +65,16 @@ public class PedestalBlockTile extends ItemDisplayTile {
 
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
         //needed on client
-        this.type = DisplayType.values()[tag.getInt("Type")];
+        this.type = DisplayType.values()[input.getIntOr("Type", 0)];
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        tag.putInt("Type", this.type.ordinal());
+    public void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt("Type", this.type.ordinal());
     }
 
     @Override

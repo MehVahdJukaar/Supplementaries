@@ -33,6 +33,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
@@ -236,17 +238,18 @@ public class FaucetBlockTile extends BlockEntity implements IExtraModelDataProvi
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        this.transferCooldown = tag.getInt("TransferCooldown");
-        this.tempFluidHolder.load(tag, registries);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.transferCooldown = input.getIntOr("TransferCooldown", 0);
+        //TODO: check this loads
+        input.read("fluid", SoftFluidStack.CODEC).ifPresent(this.tempFluidHolder::setFluid);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        tag.putInt("TransferCooldown", this.transferCooldown);
-        this.tempFluidHolder.save(tag, registries);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt("TransferCooldown", this.transferCooldown);
+        output.store("fluid", SoftFluidStack.CODEC, this.tempFluidHolder.getFluid());
 
     }
 

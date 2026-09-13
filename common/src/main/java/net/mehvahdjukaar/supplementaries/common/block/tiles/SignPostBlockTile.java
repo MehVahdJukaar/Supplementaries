@@ -1,7 +1,5 @@
 package net.mehvahdjukaar.supplementaries.common.block.tiles;
 
-import net.minecraft.world.InteractionResult;
-
 
 import net.mehvahdjukaar.moonlight.api.block.MimicBlockTile;
 import net.mehvahdjukaar.moonlight.api.client.IScreenProvider;
@@ -32,6 +30,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CompassItem;
 import net.minecraft.world.item.Item;
@@ -42,6 +41,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -114,14 +115,12 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        this.framed = tag.getBoolean("Framed");
-        this.signUp.load(tag.getCompound("SignUp"), registries, this.worldPosition);
-        this.signDown.load(tag.getCompound("SignDown"), registries, this.worldPosition);
-        if (tag.contains("Waxed")) {
-            this.isWaxed = tag.getBoolean("Waxed");
-        }
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.framed = input.getBooleanOr("Framed", false);
+        this.signUp.load(input.childOrEmpty("SignUp"), this.worldPosition);
+        this.signDown.load(input.childOrEmpty("SignDown"), this.worldPosition);
+        this.isWaxed = input.getBooleanOr("Waxed", false);
         if (this.level != null) {
             if (this.level.isClientSide()) this.requestModelReload();
         }
@@ -146,16 +145,17 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    public void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
         if (this.mimic.isAir()) {
             //for wall ones
-            tag.remove("Mimic");
+            // tag.remove("Mimic");
+            output.discard("Mimic");
         }
-        tag.putBoolean("Framed", this.framed);
-        tag.put("SignUp", this.signUp.save(registries));
-        tag.put("SignDown", this.signDown.save(registries));
-        if (isWaxed) tag.putBoolean("Waxed", isWaxed);
+        output.putBoolean("Framed", this.framed);
+        this.signUp.save(output.child("SignUp"));
+        this.signDown.save(output.child("SignDown"));
+        if (isWaxed) output.putBoolean("Waxed", isWaxed);
     }
 
     public boolean rotateSign(boolean up, float angle, boolean constrainAngle) {
@@ -305,23 +305,21 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
             this.text = new TextHolder(1, 90);
         }
 
-        public void load(CompoundTag compound, HolderLookup.Provider registries, BlockPos pos) {
-            this.active = compound.getBoolean("Active");
-            this.left = compound.getBoolean("Left");
-            this.setYaw(compound.getFloat("Yaw"));
-            this.woodType = WoodTypeRegistry.INSTANCE.get(Identifier.parse(compound.getString("WoodType")));
-            this.text.load(compound, registries, pos);
-
+        public void load(ValueInput input, BlockPos pos) {
+            this.active = input.getBooleanOr("Active", false);
+            this.left = input.getBooleanOr("Left", false);
+            this.setYaw(input.getFloatOr("Yaw", 0));
+            this.woodType = WoodTypeRegistry.INSTANCE.get(Identifier.parse(input.getStringOr("WoodType", "")));
+            this.text.load(input, pos);
         }
 
-        public CompoundTag save(HolderLookup.Provider registries) {
-            CompoundTag compound = new CompoundTag();
-            compound.putFloat("Yaw", this.yaw);
-            compound.putBoolean("Left", this.left);
-            compound.putBoolean("Active", this.active);
-            compound.putString("WoodType", this.woodType.toString());
-            this.text.save(compound, registries);
-            return compound;
+        public void save(ValueOutput output) {
+            output.putFloat("Yaw", this.yaw);
+            output.putBoolean("Left", this.left);
+            output.putBoolean("Active", this.active);
+
+            output.putString("WoodType", this.woodType.toString());
+            this.text.save(output);
         }
 
         public void pointToward(BlockPos myPos, BlockPos targetPos) {

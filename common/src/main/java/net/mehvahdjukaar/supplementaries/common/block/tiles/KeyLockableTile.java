@@ -14,6 +14,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 
 public class KeyLockableTile extends BlockEntity implements IKeyLockable {
 
@@ -83,18 +85,16 @@ public class KeyLockableTile extends BlockEntity implements IKeyLockable {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        if (tag.contains("Password")) {
-            this.password = tag.getString("Password");
-        } else this.password = null;
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.password = input.getString("Password").orElse(null);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
         if (this.password != null) {
-            tag.putString("Password", this.password);
+            output.putString("Password", this.password);
         }
     }
 

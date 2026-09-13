@@ -25,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -44,8 +45,8 @@ public class TrappedPresentBlockTile extends AbstractPresentBlockTile {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    protected void loadAdditional(ValueInput input){
+        super.loadAdditional(input);
         if (this.level != null && !this.level.isClientSide()) {
             boolean empty = this.getItem(0).isEmpty();
             this.level.setBlock(this.getBlockPos(),

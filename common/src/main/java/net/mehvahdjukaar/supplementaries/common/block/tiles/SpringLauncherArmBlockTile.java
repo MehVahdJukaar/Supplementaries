@@ -21,6 +21,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.AABB;
@@ -170,27 +172,30 @@ public class SpringLauncherArmBlockTile extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        this.age = tag.getInt("Age");
-        this.offset = tag.getDouble("Offset");
-        this.prevOffset = tag.getDouble("PrevOffset");
-        this.increment = tag.getDouble("Increment");
-        this.dx = tag.getInt("Dx");
-        this.dy = tag.getInt("Dy");
-        this.dz = tag.getInt("Dz");
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.age = input.getIntOr("Age", 0);
+        //  this.offset = input.getFloatOr("Offset", 0);
+        this.offset = input.getDoubleOr("Offset", 0);
+        this.prevOffset = input.getDoubleOr("PrevOffset", 0);
+        this.increment = input.getDoubleOr("Increment", 0);
+        this.dx = input.getIntOr("Dx", 0);
+        this.dy = input.getIntOr("Dy", 0);
+        this.dz = input.getIntOr("Dz", 0);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        tag.putInt("Age", this.age);
-        tag.putDouble("Offset", this.offset);
-        tag.putDouble("PrevOffset", this.prevOffset);
-        tag.putDouble("Increment", this.increment);
-        tag.putInt("Dx", this.dx);
-        tag.putInt("Dy", this.dy);
-        tag.putInt("Dz", this.dz);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+
+        output.putInt("Age", this.age);
+        output.putDouble("Offset", this.offset);
+        output.putDouble("PrevOffset", this.prevOffset);
+        output.putDouble("Increment", this.increment);
+        output.putInt("Dx", this.dx);
+        output.putInt("Dy", this.dy);
+        // output.putByte("Dz", (byte) this.dz);
+        output.putInt("Dz", this.dz);
     }
 /*
     @Override

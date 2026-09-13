@@ -30,12 +30,17 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 
 import static net.mehvahdjukaar.supplementaries.common.block.blocks.BlackboardBlock.colorToByte;
+import net.minecraft.core.component.DataComponentGetter;
+import com.mojang.serialization.Codec;
+import java.util.stream.LongStream;
 
 public class BlackboardBlockTile extends BlockEntity implements
         IOneUserInteractable, IScreenProvider, IWaxable, IGlowable, IExtraModelDataProvider {
@@ -66,29 +71,27 @@ public class BlackboardBlockTile extends BlockEntity implements
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        //old logic
-        if (tag.contains("Waxed") || tag.contains("Pixels")) {
-            boolean waxed = tag.contains("Waxed") && tag.getBoolean("Waxed");
-            byte[][] pixels = new byte[16][16];
-            if (tag.contains("Pixels")) {
-                pixels = BlackboardData.unpackPixels(tag.getLongArray("Pixels"));
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        var parsed = input.read(BlackboardData.MAP_CODEC);
+        if (parsed.isPresent()) {
+            this.data = parsed.get();
+        } else {
+            long[] packed = input.read("Pixels", Codec.LONG_STREAM).map(LongStream::toArray).orElse(null); //old logic
+            boolean waxed = input.getBooleanOr("Waxed", false);
+            if (packed != null || waxed) {
+                byte[][] pixels = packed == null ? new byte[16][16] : BlackboardData.unpackPixels(packed);
+                this.data = new BlackboardData(pixels, false, waxed);
             }
-            this.data = new BlackboardData(pixels, false, waxed);
-        } else if (tag.contains("values")) {
-            var ops = registries.createSerializationContext(NbtOps.INSTANCE);
-            this.data = BlackboardData.CODEC.parse(ops, tag).getOrThrow();
         }
         this.requestModelReload();
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
         if (!this.data.equals(BlackboardData.EMPTY)) {
-            var ops = registries.createSerializationContext(NbtOps.INSTANCE);
-            tag.merge((CompoundTag) BlackboardData.CODEC.encodeStart(ops, data).getOrThrow());
+            output.store(BlackboardData.MAP_CODEC, this.data);
         }
     }
 
@@ -101,7 +104,7 @@ public class BlackboardBlockTile extends BlockEntity implements
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentInput componentInput) {
+    protected void applyImplicitComponents(DataComponentGetter componentInput) {
         super.applyImplicitComponents(componentInput);
         var data = componentInput.get(ModComponents.BLACKBOARD.get());
         if (data != null) {
@@ -113,12 +116,12 @@ public class BlackboardBlockTile extends BlockEntity implements
     }
 
     @Override
-    public void removeComponentsFromTag(CompoundTag tag) {
-        super.removeComponentsFromTag(tag);
+    public void removeComponentsFromTag(ValueOutput output) {
+        super.removeComponentsFromTag(output);
         //same as in the components itself
-        tag.remove("values");
-        tag.remove("glow");
-        tag.remove("waxed");
+        output.discard("values");
+        output.discard("glow");
+        output.discard("waxed");
     }
 
     public void clearPixels() {

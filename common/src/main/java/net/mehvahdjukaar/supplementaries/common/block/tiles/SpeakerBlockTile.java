@@ -31,10 +31,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.network.chat.ComponentSerialization;
 
 public class SpeakerBlockTile extends BlockEntity implements Nameable, IOneUserInteractable, IScreenProvider {
     public Object ccHack = null;
@@ -100,38 +104,31 @@ public class SpeakerBlockTile extends BlockEntity implements Nameable, IOneUserI
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        if (tag.contains("CustomName", 8)) {
-            this.customName = Component.Serializer.fromJson(tag.getString("CustomName"), registries);
-        }
-
-        this.message = Component.Serializer.fromJson(tag.getString("Message"), registries);
-        if (tag.contains("FilteredMessage")) {
-            this.filteredMessage = Component.Serializer.fromJson(tag.getString("FilteredMessage"), registries);
-        } else filteredMessage = message;
-        var m = Mode.values()[tag.getInt("Mode")];
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.customName = parseCustomNameSafe(input, "CustomName");
+        this.message =  input.read("Message", ComponentSerialization.CODEC).orElse(Component.empty());
+        this.filteredMessage = input.read("FilteredMessage", ComponentSerialization.CODEC).orElse(this.message);
+        var m = Mode.values()[input.getIntOr("Mode", 0)];
         if (m == Mode.NARRATOR && !CommonConfigs.Redstone.SPEAKER_NARRATOR.get()) m = Mode.CHAT;
         this.mode = m;
-        this.volume = tag.getDouble("Volume");
+        this.volume = input.getDoubleOr("Volume", 0);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        if (this.customName != null) {
-            tag.putString("CustomName", Component.Serializer.toJson(this.customName, registries));
-        }
-        tag.putString("Message", Component.Serializer.toJson(this.message, registries));
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.storeNullable("CustomName", ComponentSerialization.CODEC, this.customName);
+        output.store("Message", ComponentSerialization.CODEC, this.message);
         if (this.message != this.filteredMessage) {
-            tag.putString("FilteredMessage", Component.Serializer.toJson(this.filteredMessage, registries));
+            output.store("FilteredMessage", ComponentSerialization.CODEC, this.filteredMessage);
         }
-        tag.putInt("Mode", this.mode.ordinal());
-        tag.putDouble("Volume", this.volume);
+        output.putInt("Mode", this.mode.ordinal());
+        output.putDouble("Volume", this.volume);
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentInput componentInput) {
+    protected void applyImplicitComponents(DataComponentGetter componentInput) {
         super.applyImplicitComponents(componentInput);
         var name = componentInput.get(DataComponents.CUSTOM_NAME);
         if (name != null) {
