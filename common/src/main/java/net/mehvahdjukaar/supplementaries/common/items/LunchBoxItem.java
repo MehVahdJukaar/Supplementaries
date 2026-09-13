@@ -214,7 +214,8 @@ public class LunchBoxItem extends SelectableContainerItem<LunchBaskedContent, Lu
         var foodCooldown = p.getCooldowns().cooldowns.get(item);
         if (foodCooldown != null) {
             //just nice to have visual indication, technically a nerf as it applies to all food
-            p.getCooldowns().addCooldown(this, foodCooldown.endTime - foodCooldown.startTime);
+            // check
+            p.getCooldowns().addCooldown(this, foodCooldown.endTime() - foodCooldown.startTime());
         }
        /*
             ItemCooldowns cooldowns = p.getCooldowns();

@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.items.components;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.ChatFormatting;
@@ -36,11 +37,12 @@ public class BlackboardData implements TooltipComponent, TooltipProvider {
             Codec.LONG_STREAM.xmap(LongStream::toArray, Arrays::stream)
                     .xmap(BlackboardData::unpackPixels, BlackboardData::packPixels)
     );
-    public static final Codec<BlackboardData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+    public static final MapCodec<BlackboardData> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             MATRIX_CODEC_OR_LEGACY.fieldOf("values").forGetter(v -> v.pixels),
             Codec.BOOL.fieldOf("glow").forGetter(v -> v.glow),
             Codec.BOOL.fieldOf("waxed").forGetter(v -> v.waxed)
     ).apply(instance, BlackboardData::new));
+    public static final Codec<BlackboardData> CODEC = MAP_CODEC.codec();
     private final byte[][] pixels;
     private final boolean glow;
     private final boolean waxed;
