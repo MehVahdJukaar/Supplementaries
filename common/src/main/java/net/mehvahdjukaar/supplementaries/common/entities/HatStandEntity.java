@@ -241,7 +241,7 @@ public class HatStandEntity extends LivingEntity {
                     swingAnimation.addImpulse(0.001f);
                     swingAnimation.addPositiveImpulse(1.2f);
                 }
-                return InteractionResult.sidedSuccess(isClientSide);
+                return InteractionResult.SUCCESS;
             }
             if (player.isSpectator()) {
                 return InteractionResult.SUCCESS;

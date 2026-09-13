@@ -60,7 +60,8 @@ public abstract class SkellyHorseMixin extends AbstractHorse implements IConvert
             if (stack.getItem() == Items.ROTTEN_FLESH && supplementaries$fleshCount < CommonConfigs.Tweaks.ZOMBIE_HORSE_COST.get()) {
                 this.supp$feedRottenFlesh(player, hand, stack);
                 cir.cancel();
-                cir.setReturnValue(InteractionResult.sidedSuccess(player.level().isClientSide()));
+                // cir.setReturnValue(InteractionResult.sidedSuccess(player.level().isClientSide()));
+                cir.setReturnValue(InteractionResult.SUCCESS);
             }
         }
     }

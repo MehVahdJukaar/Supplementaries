@@ -98,7 +98,7 @@ public class ServerEventsFabric {
                         level.playSound(player, pos, SoundEvents.HOE_TILL, SoundSource.BLOCKS, 1.0F, 1.0F);
                         stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
                         level.setBlockAndUpdate(pos, RakedGravelBlock.getConnectedState(raked, level, pos, player.getDirection()));
-                        return InteractionResult.sidedSuccess(level.isClientSide());
+                        return InteractionResult.SUCCESS;
                     }
                 }
             }

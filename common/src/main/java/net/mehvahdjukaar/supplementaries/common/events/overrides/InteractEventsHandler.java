@@ -253,7 +253,7 @@ public class InteractEventsHandler {
         // if (player instanceof ServerPlayer serverPlayer && !isRanged) {
         //     CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, stack);
         // }
-        return InteractionResult.sidedSuccess(level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
 }

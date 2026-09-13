@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.items;
 
+import net.minecraft.world.InteractionResult;
+
 import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.supplementaries.common.entities.CannonBallEntity;
 import net.mehvahdjukaar.supplementaries.common.utils.VibeChecker;

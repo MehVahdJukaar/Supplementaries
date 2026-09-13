@@ -117,7 +117,7 @@ public class RedMerchantEntity extends AbstractVillager implements RangedAttackM
                 }
 
             }
-            return InteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         } else {
             return super.mobInteract(player, hand);
         }

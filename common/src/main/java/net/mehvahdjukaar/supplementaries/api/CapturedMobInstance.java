@@ -1,10 +1,11 @@
 package net.mehvahdjukaar.supplementaries.api;
 
+import net.minecraft.world.InteractionResult;
+
 import net.mehvahdjukaar.supplementaries.common.misc.mob_container.MobContainer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.entity.player.Player;
@@ -48,8 +49,8 @@ public class CapturedMobInstance<T extends Entity> {
      * @param entityData actual mob nbt that is stored in the container. Use this only if you want to store permanent data in your entity which will be kept when it will be released from the container.
      * @return Pass to do nothing. Success or Consume to prevent any further action
      */
-    public ItemInteractionResult onPlayerInteract(Level world, BlockPos pos, Player player, InteractionHand hand, ItemStack stack, CompoundTag entityData) {
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    public InteractionResult onPlayerInteract(Level world, BlockPos pos, Player player, InteractionHand hand, ItemStack stack, CompoundTag entityData) {
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
 

@@ -59,7 +59,6 @@ import org.violetmoon.quark.content.tweaks.module.DoubleDoorOpeningModule;
 import org.violetmoon.quark.content.tweaks.module.EnhancedLaddersModule;
 import org.violetmoon.quark.content.tweaks.module.MoreBannerLayersModule;
 import org.violetmoon.zeta.piston.ZetaPistonStructureResolver;
-import org.violetmoon.zeta.piston.ZetaPistonStructureResolver;
 
 import java.util.List;
 import java.util.function.Supplier;
@@ -192,7 +191,7 @@ public class QuarkCompatImpl {
 
                     world.removeBlock(pos, false);
                 }
-                return InteractionResult.sidedSuccess(world.isClientSide());
+                return InteractionResult.SUCCESS;
             }
         }
         return InteractionResult.PASS;

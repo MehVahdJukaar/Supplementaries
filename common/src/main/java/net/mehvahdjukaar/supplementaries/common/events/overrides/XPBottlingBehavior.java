@@ -77,7 +77,7 @@ class XPBottlingBehavior implements ItemUseOnBlockBehavior {
                     }
                     world.playSound(null, player.blockPosition(), SoundEvents.BOTTLE_FILL_DRAGONBREATH, SoundSource.BLOCKS, 1, 1);
 
-                    return InteractionResult.sidedSuccess(world.isClientSide());
+                    return InteractionResult.SUCCESS;
                 }
             }
         }

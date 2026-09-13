@@ -156,7 +156,7 @@ public abstract class ZombieHorseMixin extends AbstractHorse implements IConvert
             }
 
             cir.cancel();
-            cir.setReturnValue(InteractionResult.sidedSuccess(level.isClientSide()));
+            cir.setReturnValue(InteractionResult.SUCCESS);
         }
     }
 }

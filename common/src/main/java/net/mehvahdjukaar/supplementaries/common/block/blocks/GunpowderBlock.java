@@ -391,8 +391,9 @@ public class GunpowderBlock extends LightUpBlock {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        ItemInteractionResult lightUp = super.useItemOn(stack, state, level, pos, player, hand, hitResult);
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        //if (!player.getAbilities().mayBuild) return InteractionResult.PASS;
+        InteractionResult lightUp = super.useItemOn(stack, state, level, pos, player, hand, hitResult);
         if (lightUp.consumesAction()) return lightUp;
         if (Utils.mayPerformBlockAction(player, pos, player.getItemInHand(hand))) {
             if (isCross(state) || isDot(state)) {

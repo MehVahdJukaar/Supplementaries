@@ -131,7 +131,7 @@ public class PresentBlockTile extends AbstractPresentBlockTile {
                     PlatHelper.openCustomMenu(serverPlayer, this);
                     PiglinAi.angerNearbyPiglins(player, true);
                 }
-                return InteractionResult.sidedSuccess(level.isClientSide());
+                return InteractionResult.SUCCESS;
             }
             player.displayClientMessage(Component.translatable("message.supplementaries.present.info", this.recipient), true);
             return InteractionResult.FAIL;

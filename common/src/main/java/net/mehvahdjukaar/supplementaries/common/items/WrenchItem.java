@@ -98,7 +98,7 @@ public class WrenchItem extends Item {
                 playTurningEffects(pos, shiftDown, dir, level, player);
                 itemstack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.getHand()));
 
-                return InteractionResult.sidedSuccess(level.isClientSide());
+                return InteractionResult.SUCCESS;
             } else {
                 level.playSound(context.getPlayer(), player,
                         ModSounds.WRENCH_FAIL.get(), SoundSource.PLAYERS, 1.4F, 0.8F);

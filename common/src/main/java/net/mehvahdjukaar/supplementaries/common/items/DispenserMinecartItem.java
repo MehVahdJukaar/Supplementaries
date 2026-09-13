@@ -106,7 +106,7 @@ public class DispenserMinecartItem extends Item {
             }
 
             itemstack.shrink(1);
-            return InteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
     }
 }

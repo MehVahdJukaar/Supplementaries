@@ -46,8 +46,7 @@ dependencies {
     modCompileOnly("curse.maven:farmers-delight-refabricated-993166:8088691")
 
 
-
-    modImplementation("me.shedaniel.cloth:cloth-config-fabric:${cloth_version}")
+    //modImplementation("me.shedaniel.cloth:cloth-config-fabric:${cloth_version}")
     modCompileOnly("curse.maven:yacl-667299:4574163")
 
     modCompileOnly("curse.maven:modmenu-308702:7808443")

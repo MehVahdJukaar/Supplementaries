@@ -50,7 +50,7 @@ class SoapBehavior implements ItemUseOnBlockBehavior {
                 player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
                 CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, stack);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }

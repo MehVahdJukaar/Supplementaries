@@ -45,7 +45,7 @@ public class KeyItem extends Item {
             var tile = level.getBlockEntity(pos);
             if (tile instanceof KeyLockableTile t) {
                 if (t.tryClearingKey(context.getPlayer(), context.getItemInHand())) {
-                    return InteractionResult.sidedSuccess(level.isClientSide());
+                    return InteractionResult.SUCCESS;
                 }
             } else if (tile instanceof SafeBlockTile) { //why is this needed?
                 return level.getBlockState(pos).useItemOn(

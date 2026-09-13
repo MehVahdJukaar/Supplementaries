@@ -183,7 +183,7 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
                 this.setBannerItem(item.copy());
                 if (!player.getAbilities().instabuild) item.shrink(1);
                 this.playSound(((BlockItem) item.getItem()).getBlock().defaultBlockState().getSoundType().getPlaceSound(), 1.0F, 1.2f);
-                return InteractionResult.sidedSuccess(level().isClientSide());
+                return InteractionResult.SUCCESS;
             }
         }
 

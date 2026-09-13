@@ -73,6 +73,6 @@ dependencies {
 
     modCompileOnly("curse.maven:blueprint-382216:5292242")
 
-    modApi("dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:[${sable_companion_version},)")
+    modCompileOnly("dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:[${sable_companion_version},)")
 
 }

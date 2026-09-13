@@ -158,7 +158,7 @@ public class BookPileBlock extends WaterBlock implements EntityBlock {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (Utils.mayPerformBlockAction(player, pos, stack) && level.getBlockEntity(pos) instanceof BookPileBlockTile tile) {
 

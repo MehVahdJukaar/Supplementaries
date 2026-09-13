@@ -31,7 +31,7 @@ class MapMarkerBehavior implements ItemUseOnBlockBehavior {
                                                  ItemStack stack, BlockHitResult hit) {
         BlockPos pos = hit.getBlockPos();
         if (MapHelper.toggleMarkersAtPos(level, pos, stack, player)) {
-            return InteractionResult.sidedSuccess(level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }

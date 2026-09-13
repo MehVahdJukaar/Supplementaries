@@ -53,7 +53,7 @@ class ThrowableSlimeballBehavior implements ItemUseBehavior {
         if (!player.getAbilities().instabuild) {
             stack.shrink(1);
         }
-        return InteractionResult.sidedSuccess(world.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 }
 
