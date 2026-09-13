@@ -13,7 +13,6 @@ import net.mehvahdjukaar.supplementaries.common.block.tiles.CannonBlockTile;
 import net.mehvahdjukaar.supplementaries.client.hud.SelectableContainerItemHud;
 import net.mehvahdjukaar.supplementaries.client.renderers.CapturedMobCache;
 import net.mehvahdjukaar.supplementaries.client.screens.ConfigButton;
-import net.mehvahdjukaar.supplementaries.client.screens.FunnyScreen;
 import net.mehvahdjukaar.supplementaries.client.screens.WelcomeMessageScreen;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.AbstractRopeBlock;
 import net.mehvahdjukaar.supplementaries.common.entities.IPartyCreeper;
@@ -22,7 +21,6 @@ import net.mehvahdjukaar.supplementaries.common.events.overrides.InteractEventsH
 import net.mehvahdjukaar.supplementaries.common.events.overrides.SuppAdditionalPlacement;
 import net.mehvahdjukaar.supplementaries.common.network.SyncEquippedQuiverPacket;
 import net.mehvahdjukaar.supplementaries.common.network.SyncPartyCreeperPacket;
-import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.minecraft.ChatFormatting;
@@ -103,10 +101,7 @@ public class ClientEvents {
             }
             if (!disabled) newScreen = WelcomeMessageScreen.createOptifine(newScreen);
         }
-        boolean unfunny = ClientConfigs.General.UNFUNNY.get();
-        if (MiscUtils.Festivity.compute().isAprilsFool()) {
-            newScreen = new FunnyScreen(newScreen, unfunny);
-        }
+        newScreen = WelcomeMessageScreen.setup(newScreen);
         if (!ClientConfigs.General.NO_INCOMPATIBLE_MODS.get() && WelcomeMessageScreen.hasIncompat() && !PlatHelper.isDev()) {
             newScreen = WelcomeMessageScreen.createIncompatibleMods(newScreen);
         }

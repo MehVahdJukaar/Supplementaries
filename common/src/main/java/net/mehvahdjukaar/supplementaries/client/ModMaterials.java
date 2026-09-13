@@ -48,6 +48,7 @@ public class ModMaterials {
     public static final SpriteId CANNON_TARGET_MATERIAL = new SpriteId(LOCATION_BLOCKS, Supplementaries.res("block/cannon_target"));
     public static final SpriteId CANNON_TARGET_RED_MATERIAL = new SpriteId(LOCATION_BLOCKS, Supplementaries.res("block/cannon_target_charging"));
     public static final SpriteId WIND_VANE_MATERIAL = new SpriteId(TextureAtlas.LOCATION_BLOCKS, Supplementaries.res("block/wind_vane"));
+    public static final SpriteId PIGNATA_MATERIAL = new SpriteId(LOCATION_BLOCKS, Supplementaries.res("block/pignata"));
     public static final Map<DyeColor, SpriteId> BUNTING_MATERIAL =
             Arrays.stream(DyeColor.values()).collect(Collectors.toMap(Function.identity(),
                     c -> new SpriteId(TextureAtlas.LOCATION_BLOCKS,

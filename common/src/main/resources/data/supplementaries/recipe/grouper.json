@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "supplementaries:flag",
+      "flag": "grouper"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "grouper"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "111",
+    "2#2",
+    "111"
+  ],
+  "key": {
+    "#": "minecraft:redstone",
+    "1": "minecraft:prismarine",
+    "2": "minecraft:sea_lantern"
+  },
+  "result": {
+    "id": "supplementaries:grouper"
+  }
+}

@@ -157,6 +157,7 @@ public class ClientRegistry {
     public static final ModelLayerLocation BUNTING_MODEL = loc("bunting");
     public static final ModelLayerLocation ROPE_LEASH_KNOT_MODEL = loc("rope_leash_knot");
     public static final ModelLayerLocation SMALL_ROPE_LEASH_KNOT_MODEL = loc("rope_leash_knot_small");
+    public static final ModelLayerLocation PIGNATA_MODEL = loc("pignata");
 
     //special models locations
     public static final Identifier BOAT_MODEL = modelRes("block/jar_boat_ship");
@@ -383,6 +384,7 @@ public class ClientRegistry {
         event.register(ModRegistry.BUNTING_TILE.get(), BuntingBlockTileRenderer::new);
         event.register(ModRegistry.MOVING_SLIDY_BLOCK_TILE.get(), SlidyBlockRenderer::new);
         event.register(ModRegistry.MOVING_PULLEY_BLOCK_TILE.get(), MovingPulleyRenderer::new);
+        event.register(ModRegistry.PIGNATA_TILE.get(), PignataBlockTileRenderer::new);
     }
 
     @EventCalled
@@ -393,6 +395,7 @@ public class ClientRegistry {
         event.register(Supplementaries.res("blackboard"), BlackboardItemRenderer.Unbaked.CODEC);
         event.register(Supplementaries.res("bubble_block"), BubbleBlockItemRenderer.Unbaked.CODEC);
         event.register(Supplementaries.res("flag"), FlagItemRenderer.Unbaked.CODEC);
+        event.register(Supplementaries.res("pignata"), PignataItemRenderer.Unbaked.CODEC);
     }
 
     @EventCalled
@@ -493,6 +496,7 @@ public class ClientRegistry {
         event.register(CANNON_MODEL, CannonBlockTileRenderer::createMesh);
         event.register(WIND_VANE_MODEL, WindVaneBlockTileRenderer::createMesh);
         event.register(BUNTING_MODEL, BuntingBlockTileRenderer::createMesh);
+        event.register(PIGNATA_MODEL, PignataBlockTileRenderer::createMesh);
         event.register(ROPE_LEASH_KNOT_MODEL, ClientRegistry::createRopeLeashKnot);
         event.register(SMALL_ROPE_LEASH_KNOT_MODEL, ClientRegistry::createSmallRopeLeashKnot);
     }

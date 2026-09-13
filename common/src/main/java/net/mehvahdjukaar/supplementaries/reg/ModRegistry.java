@@ -7,6 +7,7 @@ import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.platform.RegHelper;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
+import net.mehvahdjukaar.supplementaries.common.block.ModBlockProperties.GrouperMatch;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.*;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.*;
 import net.mehvahdjukaar.supplementaries.common.entities.BombEntity;
@@ -538,6 +539,12 @@ public class ModRegistry {
     //diode block
     public static final Supplier<Block> RELAYER = regWithItem(RELAYER_NAME, p -> new RelayerBlock(p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OBSERVER).isRedstoneConductor((s, l, p) -> false));
 
+    //block comparator
+    public static final Supplier<Block> GROUPER = regWithItem(GROUPER_NAME, p -> new GrouperBlock(p), () ->
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PRISMARINE)
+                    .lightLevel(s -> s.getValue(GrouperBlock.MATCH) == GrouperMatch.NONE ? 0 : 5)
+    );
+
     //piston launcher base
     public static final Supplier<Block> SPRING_LAUNCHER = regWithItem(SPRING_LAUNCHER_NAME, p -> new SpringLauncherBlock(p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)
                     .strength(4f, 5f)
@@ -649,6 +656,16 @@ public class ModRegistry {
     public static final Supplier<BlockEntityType<WindVaneBlockTile>> WIND_VANE_TILE = regTile(
             WIND_VANE_NAME, () -> PlatHelper.newBlockEntityType(
                     WindVaneBlockTile::new, WIND_VANE.get()));
+
+    //pignata
+    public static final Supplier<Block> PIGNATA = regWithItem(PIGNATA_NAME, p -> new PignataBlock(p), () ->
+            BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT)
+                    .noOcclusion()
+    );
+
+    public static final Supplier<BlockEntityType<PignataBlockTile>> PIGNATA_TILE = regTile(
+            PIGNATA_NAME, () -> PlatHelper.newBlockEntityType(
+                    PignataBlockTile::new, PIGNATA.get()));
 
     //faucet
     public static final Supplier<Block> FAUCET = regWithItem(FAUCET_NAME, p -> new FaucetBlock(p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BARS)

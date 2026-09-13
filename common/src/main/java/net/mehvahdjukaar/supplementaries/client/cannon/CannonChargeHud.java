@@ -46,7 +46,18 @@ public class CannonChargeHud {
     private static void renderBarrelOverlay(GuiGraphicsExtractor graphics) {
         int w = graphics.guiWidth();
         int h = graphics.guiHeight();
-        graphics.blit(RenderPipelines.GUI_TEXTURED, ModTextures.CANNON_OVERLAY_TEXTURE, 0, 0, 0, 0, w, h, w, h);
+        int size = Math.min(w, h);
+        int left = (w - size) / 2;
+        int top = (h - size) / 2;
+        int right = left + size;
+        int bottom = top + size;
+        int barrelBorderColor = 0xff1d1d1d;
+
+        graphics.blit(RenderPipelines.GUI_TEXTURED, ModTextures.CANNON_OVERLAY_TEXTURE, left, top, 0, 0, size, size, size, size);
+        graphics.fill(0, 0, w, top, barrelBorderColor);
+        graphics.fill(0, bottom, w, h, barrelBorderColor);
+        graphics.fill(0, top, left, bottom, barrelBorderColor);
+        graphics.fill(right, top, w, bottom, barrelBorderColor);
     }
 
     //replaces the vanilla one from GuiMixin so it renders in the same layer with the same state
