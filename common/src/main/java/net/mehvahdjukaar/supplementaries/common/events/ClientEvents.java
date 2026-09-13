@@ -204,8 +204,9 @@ public class ClientEvents {
             preventShiftTillNextKeyUp = true;
         } else if (CannonBlockTile.riddenBy(player) != null) {
             Input keys = instance.keyPresses;
-            instance.keyPresses = new Input(false, false, false, false, false, keys.shift(), keys.sprint());
+            instance.keyPresses = new Input(false, false, false, false, false, false, keys.sprint());
             instance.moveVector = Vec2.ZERO;
+            preventShiftTillNextKeyUp = true;
         } else if (preventShiftTillNextKeyUp) {
             Input keys = instance.keyPresses;
 

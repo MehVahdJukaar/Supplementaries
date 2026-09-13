@@ -239,8 +239,16 @@ public class CannonController {
         cannon.sendOpenGuiRequest();
     }
 
-    private static void onKeyShift() {
-        stopControllingAndSync();
+    private static boolean onKeyShift() {
+        if (isActive()) {
+            stopControllingAndSync();
+            return true;
+        }
+        LocalPlayer player = Minecraft.getInstance().player;
+        CannonBlockTile ridden = CannonBlockTile.riddenBy(player);
+        if (ridden == null) return false;
+        ridden.syncToServer(false, true, player);
+        return true;
     }
 
     public static boolean onMouseScrolled(double scrollDelta) {
@@ -304,11 +312,12 @@ public class CannonController {
 
     //called by mixin. its cancellable. maybe switch all to this
     public static boolean onEarlyKeyPress(int key, int scanCode, int action, int modifiers) {
-        if (!isActive()) return false;
+        if (action != GLFW.GLFW_PRESS) return false;
         var options = Minecraft.getInstance().options;
 
-        if (action != GLFW.GLFW_PRESS) return false;
         KeyEvent event = new KeyEvent(key, scanCode, modifiers);
+        if (options.keyShift.matches(event)) return onKeyShift();
+        if (!isActive()) return false;
         if (key == GLFW.GLFW_KEY_ESCAPE) {
             stopControllingAndSync();
             return true;
@@ -318,10 +327,6 @@ public class CannonController {
         }
         if (options.keyJump.matches(event)) {
             onKeyJump();
-            return true;
-        }
-        if (options.keyShift.matches(event)) {
-            onKeyShift();
             return true;
         }
         return false;
