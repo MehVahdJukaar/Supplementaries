@@ -1,7 +1,5 @@
 package net.mehvahdjukaar.supplementaries.common.misc.mob_container;
 
-import net.minecraft.world.InteractionResult;
-
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -16,6 +14,8 @@ import net.mehvahdjukaar.supplementaries.api.ICatchableMob;
 import net.mehvahdjukaar.supplementaries.client.renderers.CapturedMobCache;
 import net.mehvahdjukaar.supplementaries.common.block.ModBlockProperties;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
@@ -31,6 +31,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.entity.animal.fish.AbstractFish;
@@ -53,6 +54,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.level.storage.TagValueOutput;
 
 //still a mess.
 //TODO: finish
@@ -167,8 +170,10 @@ public class MobContainer {
             abstractFish.setFromBucket(true);
         }
 
-        CompoundTag mobTag = new CompoundTag();
-        entity.save(mobTag);
+        TagValueOutput out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, entity.registryAccess());
+        entity.save(out);
+
+        CompoundTag mobTag = out.buildResult();
 
         if (mobTag.isEmpty()) {
             Supplementaries.LOGGER.error("Failed to capture entity {}. Something went wrong :/", entity);
@@ -252,7 +257,15 @@ public class MobContainer {
         return container;
     }
 
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+    public void save(ValueOutput output) {
+        if (this.data != null) output.store(MobData.CODEC, this.data);
+    }
+
+    public void load(ValueInput input) {
+        input.read(MobData.CODEC).ifPresent(this::setData);
+    }
+
+    public CompoundTag saveToTag(CompoundTag tag, HolderLookup.Provider registries) {
         if (this.data != null) {
             RegistryOps<Tag> ops = registries.createSerializationContext(NbtOps.INSTANCE);
             RecordBuilder<Tag> mapBuilder = ops.mapBuilder();

@@ -36,9 +36,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Locale;
+import net.minecraft.core.component.DataComponentGetter;
+import net.mehvahdjukaar.moonlight.api.fluids.SoftFluidStack;
 
 public class JarBlockTile extends ItemDisplayTile implements IMobContainerProvider, ISoftFluidTankProvider, IExtraModelDataProvider {
     public static final ModelDataKey<ResourceKey<SoftFluid>> FLUID = ModBlockProperties.FLUID;
@@ -66,7 +70,7 @@ public class JarBlockTile extends ItemDisplayTile implements IMobContainerProvid
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentInput componentInput) {
+    protected void applyImplicitComponents(DataComponentGetter componentInput) {
         super.applyImplicitComponents(componentInput);
         SoftFluidTankView fluidView = componentInput.get(ModComponents.SOFT_FLUID_CONTENT.get());
         if (fluidView != null) {
@@ -90,12 +94,12 @@ public class JarBlockTile extends ItemDisplayTile implements IMobContainerProvid
     }
 
     @Override
-    public void removeComponentsFromTag(CompoundTag tag) {
-        super.removeComponentsFromTag(tag);
+    public void removeComponentsFromTag(ValueOutput output) {
+        super.removeComponentsFromTag(output);
         //ugly. removes stuff that's put in components
-        tag.remove("fluid");
-        tag.remove("MobHolder");
-        tag.remove("BucketHolder");
+        output.discard("fluid");
+        output.discard("MobHolder");
+        output.discard("BucketHolder");
     }
 
     @Override
@@ -242,17 +246,18 @@ public class JarBlockTile extends ItemDisplayTile implements IMobContainerProvid
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        this.getOrCreateFluidTank(registries).load(tag, registries);
-        this.mobContainer.load(tag, registries);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        //not sure about lookup here
+        input.read("fluid", SoftFluidStack.CODEC).ifPresent(this.getOrCreateFluidTank(input.lookup())::setFluid);
+        this.mobContainer.load(input);
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        this.getOrCreateFluidTank(registries).save(tag, registries);
-        this.mobContainer.save(tag, registries);
+    public void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        if (this.fluidHolder != null) output.store("fluid", SoftFluidStack.CODEC, this.fluidHolder.getFluid());
+        this.mobContainer.save(output);
     }
 
     public boolean hasContent() {

@@ -22,7 +22,10 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.core.component.DataComponentGetter;
 
 
 public class BambooSpikesBlockTile extends BlockEntity {
@@ -131,32 +134,27 @@ public class BambooSpikesBlockTile extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        tag.putInt("Charges", this.charges);
-        tag.putLong("LastTicked", this.lastTicked);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt("Charges", this.charges);
+        output.putLong("LastTicked", this.lastTicked);
 
         if (this.hasPotion()) {
-            var ops = registries.createSerializationContext(NbtOps.INSTANCE);
-            tag.put("Potion", PotionContents.CODEC.encodeStart(ops, this.potion).getOrThrow());
+            output.store("Potion", PotionContents.CODEC, this.potion);
         }
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        this.charges = tag.getInt("Charges");
-        this.lastTicked = tag.getLong("LastTicked");
-        if (tag.contains("Potion")) {
-            var ops = registries.createSerializationContext(NbtOps.INSTANCE);
-            PotionContents.CODEC.decode(ops, tag.get("Potion")).ifSuccess(
-                    p -> this.potion = p.getFirst()
-            );
-        } else this.potion = PotionContents.EMPTY;
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+
+        this.charges = input.getIntOr("Charges", 0);
+        this.lastTicked = input.getLongOr("LastTicked", 0);
+        this.potion = input.read("Potion", PotionContents.CODEC).orElse(PotionContents.EMPTY);
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentInput componentInput) {
+    protected void applyImplicitComponents(DataComponentGetter componentInput) {
         super.applyImplicitComponents(componentInput);
         var potion = componentInput.get(DataComponents.POTION_CONTENTS);
         if (potion != null) {
@@ -175,10 +173,10 @@ public class BambooSpikesBlockTile extends BlockEntity {
     }
 
     @Override
-    public void removeComponentsFromTag(CompoundTag tag) {
-        super.removeComponentsFromTag(tag);
-        tag.remove("Potion");
-        tag.remove("Charges");
+    public void removeComponentsFromTag(ValueOutput output) {
+        super.removeComponentsFromTag(output);
+        output.discard("Potion");
+        output.discard("Charges");
     }
 
     @Override

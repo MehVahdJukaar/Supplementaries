@@ -27,8 +27,11 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.gameevent.GameEvent;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.core.component.DataComponentGetter;
 
 public class PresentBlockTile extends AbstractPresentBlockTile {
 
@@ -140,14 +143,11 @@ public class PresentBlockTile extends AbstractPresentBlockTile {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        this.recipient = "";
-        this.sender = "";
-        this.description = "";
-        if (tag.contains("Recipient")) this.recipient = tag.getString("Recipient");
-        if (tag.contains("Sender")) this.sender = tag.getString("Sender");
-        if (tag.contains("Description")) this.description = tag.getString("Description");
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.recipient = input.getStringOr("Recipient", "");
+        this.sender = input.getStringOr("Sender", "");
+        this.description = input.getStringOr("Description", "");
         if (this.level != null && !this.level.isClientSide()) {
             boolean empty = this.getItem(0).isEmpty();
             this.level.setBlock(this.getBlockPos(),
@@ -156,11 +156,11 @@ public class PresentBlockTile extends AbstractPresentBlockTile {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        if (!this.recipient.isEmpty()) tag.putString("Recipient", this.recipient);
-        if (!this.sender.isEmpty()) tag.putString("Sender", this.sender);
-        if (!this.description.isEmpty()) tag.putString("Description", this.description);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        if (!this.recipient.isEmpty()) output.putString("Recipient", this.recipient);
+        if (!this.sender.isEmpty()) output.putString("Sender", this.sender);
+        if (!this.description.isEmpty()) output.putString("Description", this.description);
     }
 
     @Override
@@ -174,7 +174,7 @@ public class PresentBlockTile extends AbstractPresentBlockTile {
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentInput componentInput) {
+    protected void applyImplicitComponents(DataComponentGetter componentInput) {
         super.applyImplicitComponents(componentInput);
         PresentAddress address = componentInput.get(ModComponents.ADDRESS.get());
         if (address != null) {
@@ -185,11 +185,12 @@ public class PresentBlockTile extends AbstractPresentBlockTile {
     }
 
     @Override
-    public void removeComponentsFromTag(CompoundTag tag) {
-        super.removeComponentsFromTag(tag);
-        tag.remove("Recipient");
-        tag.remove("Sender");
-        tag.remove("Description");
+    public void removeComponentsFromTag(ValueOutput output) {
+        super.removeComponentsFromTag(output);
+
+        output.discard("Recipient");
+        output.discard("Sender");
+        output.discard("Description");
     }
 
     @Override

@@ -22,6 +22,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -169,17 +170,14 @@ public class BuntingBlockTile extends DynamicRenderedItemDisplayTile {
 
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
         //NBT items backward compat
-        ListTag listTag = tag.getList("Items", 10);
-        for (int i = 0; i < listTag.size(); ++i) {
-            CompoundTag compoundTag = listTag.getCompound(i);
-            CompoundTag nbt = compoundTag.getCompound("tag");
-            if (!nbt.isEmpty()) {
-                int j = compoundTag.getByte("Slot") & 255;
-                DyeColor dye = DyeColor.byName(nbt.getString("Color"), DyeColor.WHITE);
-                this.getItem(j).set(DataComponents.BASE_COLOR, dye);
+        for (ValueInput item : input.childrenListOrEmpty("Items")) {
+            String color = item.childOrEmpty("tag").getStringOr("Color", "");
+            if (!color.isEmpty()) {
+                int slot = item.getByteOr("Slot", (byte) 0) & 255;
+                this.getItem(slot).set(DataComponents.BASE_COLOR, DyeColor.byName(color, DyeColor.WHITE));
             }
         }
 

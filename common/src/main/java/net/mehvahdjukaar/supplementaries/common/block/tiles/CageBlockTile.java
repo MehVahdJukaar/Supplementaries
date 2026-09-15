@@ -16,7 +16,10 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.core.component.DataComponentGetter;
 
 public class CageBlockTile extends BlockEntity implements IMobContainerProvider {
 
@@ -34,15 +37,15 @@ public class CageBlockTile extends BlockEntity implements IMobContainerProvider 
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        this.mobContainer.load(tag, registries);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.mobContainer.load(input);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        this.mobContainer.save(tag, registries);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        this.mobContainer.save(output);
     }
 
     @Override
@@ -54,7 +57,7 @@ public class CageBlockTile extends BlockEntity implements IMobContainerProvider 
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentInput componentInput) {
+    protected void applyImplicitComponents(DataComponentGetter componentInput) {
         super.applyImplicitComponents(componentInput);
         MobContainerView view = componentInput.get(ModComponents.MOB_HOLDER_CONTENT.get());
         if (view != null) {
@@ -63,10 +66,11 @@ public class CageBlockTile extends BlockEntity implements IMobContainerProvider 
     }
 
     @Override
-    public void removeComponentsFromTag(CompoundTag tag) {
-        super.removeComponentsFromTag(tag);
-        tag.remove("MobHolder");
-        tag.remove("BucketHolder");
+    public void removeComponentsFromTag(ValueOutput output) {
+        super.removeComponentsFromTag(output);
+
+        output.discard("MobHolder");
+        output.discard("BucketHolder");
     }
 
     @Override

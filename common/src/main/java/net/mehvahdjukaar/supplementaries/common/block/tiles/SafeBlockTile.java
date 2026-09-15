@@ -31,9 +31,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.UUIDUtil;
 
 public class SafeBlockTile extends OpenableContainerBlockTile implements IOwnerProtected, IKeyLockable {
 
@@ -216,27 +220,21 @@ public class SafeBlockTile extends OpenableContainerBlockTile implements IOwnerP
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        if (tag.contains("Owner")) {
-            this.owner = tag.getUUID("Owner");
-        } else this.owner = null;
-        if (tag.contains("OwnerName")) {
-            this.ownerName = tag.getString("OwnerName");
-        } else this.owner = null;
-        if (tag.contains("Password")) {
-            this.password = tag.getString("Password");
-        } else this.password = null;
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.owner = input.read("Owner", UUIDUtil.CODEC).orElse(null);
+        ownerName = input.getString("OwnerName").orElse(null);
+        this.password = input.getString("Password").orElse(null);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        this.saveOwner(tag);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.storeNullable("Owner", UUIDUtil.CODEC, this.getOwner());
         if (this.ownerName != null)
-            tag.putString("OwnerName", this.ownerName);
+            output.putString("OwnerName", this.ownerName);
         if (this.password != null)
-            tag.putString("Password", this.password);
+            output.putString("Password", this.password);
     }
 
     @Override
@@ -249,7 +247,7 @@ public class SafeBlockTile extends OpenableContainerBlockTile implements IOwnerP
     }
 
     @Override
-    protected void applyImplicitComponents(DataComponentInput componentInput) {
+    protected void applyImplicitComponents(DataComponentGetter componentInput) {
         super.applyImplicitComponents(componentInput);
         SafeOwner safeOwner = componentInput.get(ModComponents.SAFE_OWNER.get());
         if (safeOwner != null) {
@@ -260,11 +258,11 @@ public class SafeBlockTile extends OpenableContainerBlockTile implements IOwnerP
     }
 
     @Override
-    public void removeComponentsFromTag(CompoundTag tag) {
-        super.removeComponentsFromTag(tag);
-        tag.remove("Owner");
-        tag.remove("OwnerName");
-        tag.remove("Password");
+    public void removeComponentsFromTag(ValueOutput output) {
+        super.removeComponentsFromTag(output);
+        output.discard("Owner");
+        output.discard("OwnerName");
+        output.discard("Password");
     }
 
     @Override

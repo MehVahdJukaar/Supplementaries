@@ -14,6 +14,8 @@ import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 
 public class SusGravelBricksTile extends RandomizableContainerBlockEntity {
 
@@ -24,25 +26,25 @@ public class SusGravelBricksTile extends RandomizableContainerBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
         if (!this.items.getFirst().isEmpty()) {
-            tag.put("item", this.items.getFirst().save(registries));
+            // tag.put("item", this.items.getFirst().save(registries));
+            output.store("item", ItemStack.CODEC, this.items.getFirst());
         }
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        if (tag.contains("item", 10)) {
-            this.items.set(0, ItemStack.parseOptional(registries, tag.getCompound("item")));
-        }
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.items.set(0, input.read("item", ItemStack.CODEC).orElse(ItemStack.EMPTY));
     }
 
     @Override
-    public void removeComponentsFromTag(CompoundTag tag) {
-        super.removeComponentsFromTag(tag);
-        tag.remove("item");
+    public void removeComponentsFromTag(ValueOutput output) {
+        super.removeComponentsFromTag(output);
+
+        output.discard("item");
     }
 
     @Override

@@ -19,7 +19,11 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.network.chat.ComponentSerialization;
 
 public class FlagBlockTile extends BlockEntity implements Nameable, IColored {
 
@@ -46,34 +50,25 @@ public class FlagBlockTile extends BlockEntity implements Nameable, IColored {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
         if (!this.patterns.equals(BannerPatternLayers.EMPTY)) {
-            tag.put("patterns", BannerPatternLayers.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), this.patterns)
-                    .getOrThrow());
+            output.store("patterns", BannerPatternLayers.CODEC, this.patterns);
         }
-        if (this.name != null) {
-            tag.putString("CustomName", Component.Serializer.toJson(this.name, registries));
-        }
+        output.storeNullable("CustomName", ComponentSerialization.CODEC, name);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        if (tag.contains("CustomName", 8)) {
-            this.name = Component.Serializer.fromJson(tag.getString("CustomName"), registries);
-        }
-        if (tag.contains("patterns")) {
-            BannerPatternLayers.CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), tag.get("patterns")).resultOrPartial((string) -> {
-                Supplementaries.LOGGER.error("Failed to parse flag patterns: '{}'", string);
-            }).ifPresent((bannerPatternLayers) -> {
-                this.patterns = bannerPatternLayers;
-            });
-        }
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+
+        this.name = parseCustomNameSafe(input, "CustomName");
+        // this.patterns = input.read("patterns", BannerPatternLayers.CODEC).orElse(BannerPatternLayers.EMPTY);
+        input.read("patterns", BannerPatternLayers.CODEC).ifPresent(p -> this.patterns = p);
     }
 
     @Override
-    protected void applyImplicitComponents(BlockEntity.DataComponentInput componentInput) {
+    protected void applyImplicitComponents(DataComponentGetter componentInput) {
         super.applyImplicitComponents(componentInput);
         this.patterns = componentInput.getOrDefault(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY);
         this.name = componentInput.get(DataComponents.CUSTOM_NAME);
@@ -87,9 +82,9 @@ public class FlagBlockTile extends BlockEntity implements Nameable, IColored {
     }
 
     @Override
-    public void removeComponentsFromTag(CompoundTag tag) {
-        tag.remove("patterns");
-        tag.remove("CustomName");
+    public void removeComponentsFromTag(ValueOutput output) {
+        output.discard("patterns");
+        output.discard("CustomName");
     }
 
     @Override

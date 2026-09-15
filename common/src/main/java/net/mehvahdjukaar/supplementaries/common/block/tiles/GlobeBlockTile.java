@@ -18,7 +18,10 @@ import net.minecraft.world.Nameable;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.network.chat.ComponentSerialization;
 
 public class GlobeBlockTile extends BlockEntity implements Nameable {
 
@@ -102,23 +105,19 @@ public class GlobeBlockTile extends BlockEntity implements Nameable {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        if (tag.contains("CustomName", 8)) {
-            this.setCustomName(Component.Serializer.fromJson(tag.getString("CustomName"), registries));
-        }
-        this.yaw = tag.getFloat("Yaw");
-        this.sheared = tag.getBoolean("Sheared");
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.setCustomName(parseCustomNameSafe(input, "CustomName"));
+        this.yaw = input.getFloatOr("Yaw", 0);
+        this.sheared = input.getBooleanOr("Sheared", false);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        if (this.customName != null) {
-            tag.putString("CustomName", Component.Serializer.toJson(this.customName, registries));
-        }
-        tag.putFloat("Yaw", this.yaw);
-        tag.putBoolean("Sheared", this.sheared);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.storeNullable("CustomName", ComponentSerialization.CODEC, this.customName);
+        output.putFloat("Yaw", this.yaw);
+        output.putBoolean("Sheared", this.sheared);
     }
 
     public void spin() {

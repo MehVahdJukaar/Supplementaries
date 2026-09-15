@@ -8,17 +8,13 @@ accessible class net/minecraft/client/gui/screens/MenuScreens$ScreenConstructor
 accessible field net/minecraft/client/renderer/GameRenderer effectActive Z
 
 #plunderer boat stuff
-#26.1 TODO accessible field net/minecraft/world/entity/vehicle/boat/Boat deltaRotation F
-#26.1 TODO accessible method net/minecraft/world/entity/vehicle/boat/Boat controlBoat ()V
+accessible field net/minecraft/world/entity/vehicle/boat/AbstractBoat deltaRotation F
+accessible method net/minecraft/world/entity/vehicle/boat/AbstractBoat controlBoat ()V
 accessible method net/minecraft/world/entity/ai/navigation/PathNavigation shouldTargetNextNodeInDirection (Lnet/minecraft/world/phys/Vec3;)Z
 accessible field net/minecraft/world/level/block/piston/PistonBaseBlock isSticky Z
 accessible method net/minecraft/world/level/block/piston/PistonBaseBlock getNeighborSignal (Lnet/minecraft/world/level/SignalGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z
-#26.1 TODO accessible field net/minecraft/world/item/ItemCooldowns$CooldownInstance endTime I
-#26.1 TODO accessible field net/minecraft/world/item/ItemCooldowns$CooldownInstance startTime I
 
 accessible field net/minecraft/world/item/ItemCooldowns cooldowns Ljava/util/Map;
-accessible class net/minecraft/world/item/ItemCooldowns$CooldownInstance
-accessible method net/minecraft/world/item/ItemCooldowns$CooldownInstance <init> (II)V
 
 accessible class net/minecraft/world/item/BrushItem$DustParticlesDelta
 accessible method  net/minecraft/world/item/BrushItem$DustParticlesDelta <init> (DDD)V
@@ -38,7 +34,7 @@ accessible field net/minecraft/world/level/block/ConcretePowderBlock concrete Ln
 accessible method net/minecraft/world/entity/animal/wolf/Wolf setCollarColor (Lnet/minecraft/world/item/DyeColor;)V
 
 # map stuff
-#26.1 TODO accessible class net/minecraft/client/renderer/MapRenderer$MapInstance
+accessible class net/minecraft/client/resources/MapTextureManager$MapInstance
 accessible method net/minecraft/world/level/storage/loot/functions/ExplorationMapFunction <init> (Ljava/util/List;Lnet/minecraft/tags/TagKey;Lnet/minecraft/core/Holder;BIZ)V
 accessible field net/minecraft/world/level/storage/loot/functions/ExplorationMapFunction zoom B
 accessible field net/minecraft/world/level/storage/loot/functions/ExplorationMapFunction mapDecoration Lnet/minecraft/core/Holder;
@@ -58,7 +54,7 @@ accessible field net/minecraft/world/entity/Mob goalSelector Lnet/minecraft/worl
 accessible field net/minecraft/world/ticks/LevelTicks allContainers Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;
 # fire delegate
 accessible method net/minecraft/world/level/block/FireBlock getIgniteOdds (Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)I
-#26.1 TODO accessible method net/minecraft/world/level/block/FireBlock getStateWithAge (Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;I)Lnet/minecraft/world/level/block/state/BlockState;
+accessible method net/minecraft/world/level/block/FireBlock getStateWithAge (Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;I)Lnet/minecraft/world/level/block/state/BlockState;
 accessible method net/minecraft/world/level/block/FireBlock isNearRain (Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Z
 #piston stuff
 accessible field net/minecraft/world/level/block/piston/PistonMovingBlockEntity lastTicked J
@@ -72,11 +68,11 @@ accessible method net/minecraft/world/level/block/piston/PistonMovingBlockEntity
 accessible field net/minecraft/world/inventory/ShulkerBoxMenu container Lnet/minecraft/world/Container;
 
 #sign renderer
-#26.1 TODO accessible method net/minecraft/client/renderer/blockentity/SignRenderer translateSignText (Lcom/mojang/blaze3d/vertex/PoseStack;ZLnet/minecraft/world/phys/Vec3;)V
+#26.1 TODO gone, AbstractSignRenderer submits render states now
 
 accessible method net/minecraft/server/network/ServerGamePacketListenerImpl filterTextPacket (Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
 accessible method net/minecraft/server/network/ServerGamePacketListenerImpl filterTextPacket (Ljava/util/List;)Ljava/util/concurrent/CompletableFuture;
-#26.1 TODO accessible method net/minecraft/world/level/block/entity/SignBlockEntity createCommandSourceStack (Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/commands/CommandSourceStack;
+accessible method net/minecraft/world/level/block/entity/SignBlockEntity createCommandSourceStack (Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/commands/CommandSourceStack;
 #wet wolf
 accessible field net/minecraft/world/entity/animal/wolf/Wolf isWet Z
 
@@ -84,17 +80,15 @@ accessible field net/minecraft/world/entity/animal/wolf/Wolf isWet Z
 accessible method net/minecraft/world/level/block/DoorBlock playSound (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Z)V
 
 #hanging sign
-#26.1 TODO accessible method net/minecraft/client/renderer/blockentity/SignRenderer renderSignText (Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/SignText;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IIIZ)V
+#26.1 TODO was SignRenderer.renderSignText, now AbstractSignRenderer.submitSignText(S,PoseStack,SubmitNodeCollector,SignText)
 
 #parrot model on shoulder
-#26.1 TODO accessible method net/minecraft/client/model/animal/parrot/ParrotModel prepare (Lnet/minecraft/client/model/animal/parrot/ParrotModel$State;)V
-#26.1 TODO accessible method net/minecraft/client/model/animal/parrot/ParrotModel setupAnim (Lnet/minecraft/client/model/animal/parrot/ParrotModel$State;IFFFFF)V
+accessible method net/minecraft/client/model/animal/parrot/ParrotModel prepare (Lnet/minecraft/client/model/animal/parrot/ParrotModel$Pose;)V
 
 accessible field net/minecraft/client/GameNarrator narrator Lcom/mojang/text2speech/Narrator;
 
 
 #explosions
-#26.1 TODO accessible field net/minecraft/world/level/Explosion source Lnet/minecraft/world/entity/Entity;
 
 accessible field net/minecraft/world/level/block/CrossCollisionBlock PROPERTY_BY_DIRECTION Ljava/util/Map;
 
@@ -108,10 +102,6 @@ accessible class net/minecraft/world/level/biome/Biome$ClimateSettings
 accessible method net/minecraft/world/level/biome/Biome$ClimateSettings <init> (ZFLnet/minecraft/world/level/biome/Biome$TemperatureModifier;F)V
 
 #font stuff
-#26.1 TODO accessible class net/minecraft/client/gui/Font$StringRenderOutput
-#26.1 TODO accessible field net/minecraft/client/gui/Font$StringRenderOutput x F
-#26.1 TODO accessible field net/minecraft/client/gui/Font$StringRenderOutput y F
-#26.1 TODO accessible method net/minecraft/client/gui/Font getFontSet (Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/gui/font/FontSet;
 
 #beacon name
 accessible field net/minecraft/world/level/block/entity/BeaconBlockEntity name Lnet/minecraft/network/chat/Component;
@@ -137,17 +127,12 @@ accessible field net/minecraft/world/level/storage/loot/LootParams$Builder luck 
 #camera stuff
 accessible method net/minecraft/client/Camera setRotation (FF)V
 accessible method net/minecraft/client/Camera setPosition (Lnet/minecraft/world/phys/Vec3;)V
-#26.1 TODO accessible field net/minecraft/world/entity/projectile/Projectile ownerUUID Ljava/util/UUID;
-#26.1 TODO accessible field net/minecraft/world/entity/projectile/Projectile cachedOwner Lnet/minecraft/world/entity/Entity;
 
 #game renderer post process for skuls
-#26.1 TODO accessible field net/minecraft/client/renderer/GameRenderer postEffect Lnet/minecraft/client/renderer/PostChain;
 
-#26.1 TODO accessible method net/minecraft/client/renderer/GameRenderer loadEffect (Lnet/minecraft/resources/Identifier;)V
 
 #flower pot fabric
 accessible field net/minecraft/world/level/block/FlowerPotBlock POTTED_BY_CONTENT Ljava/util/Map;
 
 accessible field net/minecraft/world/level/block/ColoredFallingBlock dustColor Lnet/minecraft/util/ColorRGBA;
-#26.1 TODO accessible method net/minecraft/world/level/Explosion getIndirectSourceEntityInternal (Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/entity/LivingEntity;
 

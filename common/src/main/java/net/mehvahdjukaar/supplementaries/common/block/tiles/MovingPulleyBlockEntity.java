@@ -15,6 +15,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.piston.PistonMovingBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jetbrains.annotations.Nullable;
 
@@ -66,27 +68,20 @@ public class MovingPulleyBlockEntity extends PistonMovingBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        if (this.progressStep != 0.5F) tag.putFloat("supp_progress_step", this.progressStep);
-        if (this.leadingState != null) {
-            tag.put("supp_leading_state", NbtUtils.writeBlockState(this.leadingState));
-        }
-        if (this.extendPhantom) tag.putBoolean("supp_extend_phantom", true);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        if (this.progressStep != 0.5F) output.putFloat("supp_progress_step", this.progressStep);
+        output.storeNullable("supp_leading_state", BlockState.CODEC, this.leadingState);
+        if (this.extendPhantom) output.putBoolean("supp_extend_phantom", true);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        if (tag.contains("supp_progress_step", CompoundTag.TAG_FLOAT)) {
-            this.progressStep = tag.getFloat("supp_progress_step");
-        }
-        if (tag.contains("supp_leading_state", CompoundTag.TAG_COMPOUND)) {
-            this.leadingState = NbtUtils.readBlockState(
-                    registries.lookupOrThrow(Registries.BLOCK),
-                    tag.getCompound("supp_leading_state"));
-        }
-        this.extendPhantom = tag.getBoolean("supp_extend_phantom");
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.progressStep = input.getFloatOr("supp_progress_step", this.progressStep);
+        input.read("supp_leading_state", BlockState.CODEC).ifPresent(s -> this.leadingState = s);
+
+        this.extendPhantom = input.getBooleanOr("supp_extend_phantom", false);
     }
 
     //copy of PistonMovingBlockEntity.tick with progressStep instead of the hardcoded 0.5F.

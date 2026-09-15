@@ -63,8 +63,6 @@ public class GenericProjectileBehavior implements IBallisticBehavior {
 
                 // setup entity
                 if (entity instanceof Projectile pr) {
-                    pr.cachedOwner = null;
-                    pr.ownerUUID = null;
                     pr.setOwner(owner);
 
                     pr.shoot(facing.x, facing.y, facing.z,

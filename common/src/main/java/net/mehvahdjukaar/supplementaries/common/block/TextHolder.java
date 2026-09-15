@@ -1,7 +1,5 @@
 package net.mehvahdjukaar.supplementaries.common.block;
 
-import net.minecraft.world.InteractionResult;
-
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
@@ -19,6 +17,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -35,6 +35,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
@@ -91,20 +92,24 @@ public class TextHolder implements IAntiquable {
     }
 
     //removing command source crap
-    public void load(CompoundTag compound, HolderLookup.Provider registries, BlockPos pos) {
-        if (compound.contains("TextHolder")) {
-
-            CompoundTag com = compound.getCompound("TextHolder");
-            this.color = DyeColor.byName(com.getString("color"), DyeColor.BLACK);
-            this.hasGlowingText = com.getBoolean("has_glowing_text");
-            this.hasAntiqueInk = com.getBoolean("has_antique_ink");
+    public void load(ValueInput input, BlockPos pos) {
+        //TODO: check this still reads old saves
+        var child = input.child("TextHolder");
+        if (child.isPresent()) {
+            ValueInput com = child.get();
+            this.color = DyeColor.byName(com.getStringOr("color", ""), DyeColor.BLACK);
+            this.hasGlowingText = com.getBooleanOr("has_glowing_text", false);
+            this.hasAntiqueInk = com.getBooleanOr("has_antique_ink", false);
             if (lines != 0) {
                 try {
-                    var v = decodeMessage(com.get("message"), registries, pos);
-                    System.arraycopy(v, 0, messages, 0, v.length);
-                    var filtered = com.get("filtered_message");
-                    if (filtered != null) {
-                        v = decodeMessage(filtered, registries, pos);
+                    var message = com.read("message", compCodec(lines));
+                    if (message.isPresent()) {
+                        var v = updateForEntity(message.get(), pos);
+                        System.arraycopy(v, 0, messages, 0, v.length);
+                    }
+                    var filtered = com.read("filtered_message", compCodec(lines));
+                    if (filtered.isPresent()) {
+                        var v = updateForEntity(filtered.get(), pos);
                         System.arraycopy(v, 0, filteredMessages, 0, v.length);
                     } else {
                         System.arraycopy(messages, 0, filteredMessages, 0, messages.length);
@@ -119,11 +124,8 @@ public class TextHolder implements IAntiquable {
         }
     }
 
-    private Component[] decodeMessage(Tag com, HolderLookup.Provider registries, BlockPos pos) {
-        var ops = registries.createSerializationContext(NbtOps.INSTANCE);
-
-        return Arrays.stream(compCodec(lines).decode(ops, com).getOrThrow()
-                .getFirst()).map(c -> {
+    private Component[] updateForEntity(Component[] decoded, BlockPos pos) {
+        return Arrays.stream(decoded).map(c -> {
             MinecraftServer currentServer = PlatHelper.getCurrentServer();
             if (currentServer != null && currentServer.overworld() instanceof ServerLevel sl) {
                 try {
@@ -137,21 +139,17 @@ public class TextHolder implements IAntiquable {
     }
 
 
-    public CompoundTag save(CompoundTag compound, HolderLookup.Provider registries) {
-        CompoundTag com = new CompoundTag();
+    public void save(ValueOutput output) {
+        ValueOutput com = output.child("TextHolder");
         com.putString("color", this.color.getName());
         com.putBoolean("has_glowing_text", this.hasGlowingText);
         com.putBoolean("has_antique_ink", this.hasAntiqueInk);
         if (lines != 0) {
-            var ops = registries.createSerializationContext(NbtOps.INSTANCE);
-
-            com.put("message", compCodec(lines).encodeStart(ops, messages).getOrThrow());
+            com.store("message", compCodec(lines), messages);
             if (hasFilteredMessage()) {
-                com.put("filtered_message", compCodec(lines).encodeStart(ops, filteredMessages).getOrThrow());
+                com.store("filtered_message", compCodec(lines), filteredMessages);
             }
         }
-        compound.put("TextHolder", com);
-        return compound;
     }
 
     private boolean hasFilteredMessage() {
@@ -260,7 +258,6 @@ public class TextHolder implements IAntiquable {
         }
         if (commandSuccess) return  InteractionResult.SUCCESS;
 
-        //return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
@@ -277,7 +274,7 @@ public class TextHolder implements IAntiquable {
             Style style = component.getStyle();
             ClickEvent clickEvent = style.getClickEvent();
             if (clickEvent != null && clickEvent.getAction() == ClickEvent.Action.RUN_COMMAND) {
-                player.getServer().getCommands().performPrefixedCommand(createCommandSourceStack(player, level, pos), clickEvent.getValue());
+                player.getServer().getCommands().performPrefixedCommand(createCommandSourceStack(player, (ServerLevel) level, pos), clickEvent.getValue());
                 success = true;
             }
         }

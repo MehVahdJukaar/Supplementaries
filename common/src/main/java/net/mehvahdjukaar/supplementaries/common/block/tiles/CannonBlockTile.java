@@ -45,6 +45,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
@@ -56,6 +58,8 @@ import org.joml.Vector3f;
 
 import java.util.Optional;
 import java.util.UUID;
+import net.minecraft.core.UUIDUtil;
+import com.mojang.serialization.Codec;
 
 public class CannonBlockTile extends OpenableContainerBlockTile implements IOneUserInteractable {
 
@@ -191,56 +195,39 @@ public class CannonBlockTile extends OpenableContainerBlockTile implements IOneU
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        tag.putInt("cooldown", this.cooldownTimer);
-        tag.putInt("fuse_timer", this.fuseTimer);
-        tag.putByte("fire_power", this.powerLevel);
-        var ops = registries.createSerializationContext(NbtOps.INSTANCE);
-        if (entityWhoIgnitedId != null) {
-            tag.putUUID("ignited_by", entityWhoIgnitedId);
-        }
-        if (breakWhitelist != null) {
-            tag.put("break_whitelist", CannonballWhitelist.CODEC.encodeStart(ops, breakWhitelist).getOrThrow());
-        }
-        tag.put("orientation", ExtraCodecs.QUATERNIONF.encodeStart(ops, orientation.getRotation(1)).getOrThrow());
-        tag.put("trajectory", BallisticData.CODEC.encodeStart(ops, trajectoryData).getOrThrow());
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt("cooldown", this.cooldownTimer);
+        output.putInt("fuse_timer", this.fuseTimer);
+        output.putByte("fire_power", this.powerLevel);
+        output.storeNullable("ignited_by", UUIDUtil.CODEC, entityWhoIgnitedId);
+        output.storeNullable("break_whitelist", CannonballWhitelist.CODEC, breakWhitelist);
+
+        output.store("orientation", ExtraCodecs.QUATERNIONF, orientation.getRotation(1));
+        output.store("trajectory", BallisticData.CODEC, trajectoryData);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    protected void loadAdditional(ValueInput input){
+        super.loadAdditional(input);
         // baseline for the render-state sync so a disk-loaded, already-loaded cannon syncs correctly on the next change
         this.lastSyncedLoaded = !this.getFuel().isEmpty();
-        this.cooldownTimer = tag.getInt("cooldown");
-        this.fuseTimer = Math.max(this.fuseTimer, tag.getInt("fuse_timer")); //don lose client animation
-        this.setFirePower(tag.getByte("fire_power"));
-        var ops = registries.createSerializationContext(NbtOps.INSTANCE);
-        if (tag.contains("ignited_by")) {
-            this.entityWhoIgnitedId = tag.getUUID("ignited_by");
-        }
-        if (tag.contains("break_whitelist")) {
-            this.breakWhitelist = CannonballWhitelist.CODEC.parse(NbtOps.INSTANCE,
-                            tag.get("break_whitelist")).resultOrPartial(Supplementaries.LOGGER::error)
-                    .orElse(CannonballWhitelist.EMPTY);
-        }
+        this.cooldownTimer = input.getIntOr("cooldown", 0);
+        this.fuseTimer = Math.max(this.fuseTimer, input.getIntOr("fuse_timer", 0)); //don lose client animation
+        this.setFirePower(input.getByteOr("fire_power", (byte) 0));
+        input.read("ignited_by", UUIDUtil.CODEC).ifPresent(u -> this.entityWhoIgnitedId = u);
+        input.read("break_whitelist", CannonballWhitelist.CODEC).ifPresent(w -> breakWhitelist = w);
         Quaternionf quat;
         //backwards compat
-        if (tag.contains("yaw")) {
-            float yaw = 180 + tag.getFloat("yaw");
-            float pitch = tag.getFloat("pitch");
-            quat = EntityAngles.of(pitch, yaw).toQuaternion();
+        var oldYaw = input.read("yaw", Codec.FLOAT);
+        if (oldYaw.isPresent()) {
+            quat = EntityAngles.of(input.getFloatOr("pitch", 0), 180 + oldYaw.get()).toQuaternion();
         } else {
-            quat = ExtraCodecs.QUATERNIONF.parse(ops, tag.get("orientation"))
-                    .resultOrPartial(Supplementaries.LOGGER::error).orElse(new Quaternionf());
+            quat = input.read("orientation", ExtraCodecs.QUATERNIONF).map(Quaternionf::new).orElseGet(Quaternionf::new);
         }
         this.orientation.orient(quat);
         this.snapToWantedRotationInstantly();
-        if (tag.contains("trajectory")) {
-            this.trajectoryData = BallisticData.CODEC.parse(NbtOps.INSTANCE, tag.get("trajectory"))
-                    .resultOrPartial(Supplementaries.LOGGER::error)
-                    .orElse(BallisticData.LINE);
-        }
+        input.read("trajectory", BallisticData.CODEC).ifPresent(t -> this.trajectoryData = t);
     }
 
     @Override

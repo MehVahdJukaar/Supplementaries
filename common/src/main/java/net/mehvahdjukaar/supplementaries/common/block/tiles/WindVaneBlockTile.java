@@ -13,6 +13,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 
 public class WindVaneBlockTile extends BlockEntity {
     private static final int WIND_CHARGED_DURATION = 40;
@@ -105,9 +107,10 @@ public class WindVaneBlockTile extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        this.windChargedTicks = tag.getInt("wind_charged_ticks");
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+
+        this.windChargedTicks = input.getIntOr("wind_charged_ticks", 0);
 
 
         float tp = (float) (Math.PI * 2);
@@ -115,9 +118,9 @@ public class WindVaneBlockTile extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        tag.putInt("wind_charged_ticks", this.windChargedTicks);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt("wind_charged_ticks", this.windChargedTicks);
     }
 
     public float getYaw(float partialTicks) {
