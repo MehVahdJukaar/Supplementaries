@@ -45,6 +45,9 @@ import java.util.List;
 import java.util.Objects;
 import java.util.OptionalInt;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+
 public class HatStandEntity extends LivingEntity {
     public static final EntityDataAccessor<Byte> DATA_CLIENT_FLAGS = SynchedEntityData.defineId(HatStandEntity.class, EntityDataSerializers.BYTE);
     public static final EntityDataAccessor<Rotations> DATA_HEAD_POSE = SynchedEntityData.defineId(HatStandEntity.class, EntityDataSerializers.ROTATIONS);
@@ -143,14 +146,14 @@ public class HatStandEntity extends LivingEntity {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
         ItemStack stack = this.helmet.getFirst();
         if (!stack.isEmpty())
             compound.put("Helmet", stack.save(level().registryAccess(), new CompoundTag()));
-        compound.putBoolean("Invisible", this.isInvisible());
-        compound.putBoolean("NoBasePlate", this.isNoBasePlate());
-        compound.putBoolean("DisabledSlots", this.slotsDisabled);
+        output.putBoolean("Invisible", this.isInvisible());
+        output.putBoolean("NoBasePlate", this.isNoBasePlate());
+        output.putBoolean("DisabledSlots", this.slotsDisabled);
         ListTag compoundTag = new ListTag();
         if (!DEFAULT_HEAD_POSE.equals(this.headPose)) {
             compoundTag = this.headPose.save();
@@ -159,14 +162,14 @@ public class HatStandEntity extends LivingEntity {
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
         if (compound.contains("Helmet")) {
             this.helmet.set(0, ItemStack.parseOptional(level().registryAccess(), compound.getCompound("Helmet")));
         }
-        this.setInvisible(compound.getBoolean("Invisible"));
-        this.setNoBasePlate(compound.getBoolean("NoBasePlate"));
-        this.slotsDisabled = compound.getBoolean("DisabledSlots");
+        this.setInvisible(input.getBooleanOr("Invisible", false));
+        this.setNoBasePlate(input.getBooleanOr("NoBasePlate", false));
+        this.slotsDisabled = input.getBooleanOr("DisabledSlots", false);
         ListTag listTag = compound.getList("HeadPose", 5);
         this.setHeadPose(listTag.isEmpty() ? DEFAULT_HEAD_POSE : new Rotations(listTag));
     }

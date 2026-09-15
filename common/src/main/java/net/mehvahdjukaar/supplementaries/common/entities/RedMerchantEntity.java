@@ -41,6 +41,8 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumSet;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public class RedMerchantEntity extends AbstractVillager implements RangedAttackMob {
     @Nullable
@@ -146,23 +148,18 @@ public class RedMerchantEntity extends AbstractVillager implements RangedAttackM
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        compound.putInt("DespawnDelay", this.despawnDelay);
-        if (this.wanderTarget != null) {
-            compound.put("WanderTarget", NbtUtils.writeBlockPos(this.wanderTarget));
-        }
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        //if (this.despawnDelay > 0) output.putInt("DespawnDelay", this.despawnDelay);
+        output.putInt("DespawnDelay", this.despawnDelay);
+        output.storeNullable("WanderTarget", BlockPos.CODEC, this.wanderTarget);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        if (compound.contains("DespawnDelay", 99)) {
-            this.despawnDelay = compound.getInt("DespawnDelay");
-        }
-        NbtUtils.readBlockPos(compound, "wander_target").ifPresent((blockPos) -> {
-            this.wanderTarget = blockPos;
-        });
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.despawnDelay = input.getIntOr("DespawnDelay", despawnDelay);
+        this.wanderTarget = input.read("WanderTarget", BlockPos.CODEC).orElse(null);
 
         this.setAge(Math.max(0, this.getAge()));
     }

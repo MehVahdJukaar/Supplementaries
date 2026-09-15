@@ -43,6 +43,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public class BombEntity extends ImprovedProjectileEntity implements IExtraClientSpawnData {
 
@@ -103,21 +105,23 @@ public class BombEntity extends ImprovedProjectileEntity implements IExtraClient
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        compound.putBoolean("Active", this.active);
-        compound.putInt("Type", this.type.ordinal());
-        compound.putInt("ArmingTimer", this.armingTimer);
-        compound.putBoolean("Hit", this.hasHit);
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        //  output.putBoolean("Active", this.active && !this.hasHit);
+        output.putBoolean("Active", this.active);
+        output.putInt("Type", this.type.ordinal());
+        output.putInt("ArmingTimer", this.armingTimer);
+        output.putBoolean("Hit", hasHit);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        this.active = compound.getBoolean("Active");
-        this.type = BombType.values()[compound.getInt("Type")];
-        this.armingTimer = compound.getInt("ArmingTimer");
-        this.hasHit = compound.getBoolean("Hit");
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.active = input.getBooleanOr("Active", false);
+        this.type = BombType.values()[input.getIntOr("Type", 0)];
+
+        this.armingTimer = input.getIntOr("ArmingTimer", 0);
+        this.hasHit = input.getBooleanOr("Hit", false);
     }
 
     @Override

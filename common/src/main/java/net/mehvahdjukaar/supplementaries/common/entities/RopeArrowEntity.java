@@ -33,6 +33,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public class RopeArrowEntity extends AbstractArrow {
     private BlockPos prevPlacedPos = null;
@@ -67,19 +69,16 @@ public class RopeArrowEntity extends AbstractArrow {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        if (this.prevPlacedPos != null) {
-            compound.put("PrevPlacedPos", NbtUtils.writeBlockPos(this.prevPlacedPos));
-        }
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        //if (this.prevPlacedPos != null) output.store("PrevPlacedPos", BlockPos.CODEC, this.prevPlacedPos);
+        output.storeNullable("PrevPlacedPos", BlockPos.CODEC, this.prevPlacedPos);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        if (compound.contains("PrevPlacedPos")) {
-            this.prevPlacedPos = NbtUtils.readBlockPos(compound, "PrevPlacedPos").orElse(null);
-        }
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.prevPlacedPos = input.read("PrevPlacedPos", BlockPos.CODEC).orElse(null);
     }
 
     @Override

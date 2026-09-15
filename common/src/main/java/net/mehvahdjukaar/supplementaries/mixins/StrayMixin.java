@@ -19,6 +19,8 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 @Mixin(Stray.class)
 public abstract class StrayMixin extends AbstractSkeleton implements IQuiverEntity {
@@ -59,21 +61,21 @@ public abstract class StrayMixin extends AbstractSkeleton implements IQuiverEnti
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
         if (!this.supplementaries$quiver.isEmpty()) {
-            compound.put("Quiver", supplementaries$quiver.save(level().registryAccess(), new CompoundTag()));
-            compound.putFloat("QuiverDropChance", supplementaries$quiverDropChance);
+            output.store("Quiver", ItemStack.CODEC, supplementaries$quiver);
+            output.putFloat("QuiverDropChance", supplementaries$quiverDropChance);
         }
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        if (compound.contains("Quiver")) {
-            this.supplementaries$setQuiver(ItemStack.parseOptional(level().registryAccess(), compound.getCompound("Quiver")));
-            this.supplementaries$quiverDropChance = compound.getFloat("QuiverDropChance");
-        }
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        input.read("Quiver", ItemStack.CODEC).ifPresent(q -> {
+            this.supplementaries$setQuiver(q);
+            this.supplementaries$quiverDropChance = input.getFloatOr("QuiverDropChance", 0);
+        });
     }
 
     @Override

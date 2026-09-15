@@ -56,6 +56,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, ContainerEntity, IControllableVehicle, ITileEntityCarry, IOneUserInteractable {
 
@@ -132,23 +134,19 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
-        compound.putString("WoodType", getWoodType().getId().toString());
-        var cannonTag = this.cannon.saveWithoutMetadata(this.registryAccess());
-        compound.put("Cannon", cannonTag);
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putString("WoodType", getWoodType().getId().toString());
+        this.cannon.saveCustomOnly(output.child("Cannon"));
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
-        String woodTypeId = compound.getString("WoodType");
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        String woodTypeId = input.getStringOr("WoodType", "");
         WoodType type = WoodTypeRegistry.INSTANCE.get(Identifier.parse(woodTypeId));
         if (type != null) this.setWoodType(type);
-        if (compound.contains("Cannon")) {
-            var cannonTag = compound.getCompound("Cannon");
-            this.cannon.loadWithComponents(cannonTag, this.registryAccess());
-        }
+        input.child("Cannon").ifPresent(this.cannon::loadWithComponents);
     }
 
     @Override

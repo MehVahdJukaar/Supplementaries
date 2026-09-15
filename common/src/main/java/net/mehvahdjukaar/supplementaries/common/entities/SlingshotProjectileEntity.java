@@ -46,6 +46,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
 
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+
 public class SlingshotProjectileEntity extends ImprovedProjectileEntity {
 
     protected static final int MAX_AGE = 700;
@@ -119,15 +122,15 @@ public class SlingshotProjectileEntity extends ImprovedProjectileEntity {
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        this.setLoyalty(tag.getByte("Loyalty"));
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.setLoyalty(input.getByteOr("Loyalty", (byte) 0));
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putByte("Loyalty", this.getLoyalty());
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putByte("Loyalty", this.getLoyalty());
     }
 
     public byte getLoyalty() {

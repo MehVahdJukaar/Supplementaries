@@ -38,6 +38,8 @@ import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 //this is a mess and should extend AbstractMinecartContainer
 public class DispenserMinecartEntity extends Minecart implements Container, MenuProvider {
@@ -82,19 +84,19 @@ public class DispenserMinecartEntity extends Minecart implements Container, Menu
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag pCompound) {
-        super.addAdditionalSaveData(pCompound);
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
         pCompound.put("Dispenser", this.dispenser.saveWithoutMetadata(level().registryAccess()));
-        pCompound.putBoolean("Powered", this.powered);
-        pCompound.putBoolean("OnActivator", this.onActivator);
+        output.putBoolean("Powered", this.powered);
+        output.putBoolean("OnActivator", this.onActivator);
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag pCompound) {
-        super.readAdditionalSaveData(pCompound);
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
         this.dispenser.loadWithComponents(pCompound.getCompound("Dispenser"), level().registryAccess());
-        this.powered = pCompound.getBoolean("Powered");
-        this.onActivator = pCompound.getBoolean("OnActivator");
+        this.powered = input.getBooleanOr("Powered", false);
+        this.onActivator = input.getBooleanOr("OnActivator", false);
     }
 
     @Override

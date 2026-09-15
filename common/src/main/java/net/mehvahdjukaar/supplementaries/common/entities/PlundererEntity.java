@@ -50,6 +50,8 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public class PlundererEntity extends AbstractIllager implements InventoryCarrier, ISpyglassMob {
     protected static final EntityDataAccessor<Boolean> USING_SPYGLASS =
@@ -203,8 +205,8 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
         RegistryAccess ra = this.registryAccess();
         this.writeInventoryToTag(compound, ra);
 
@@ -217,8 +219,8 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
         RegistryAccess ra = this.registryAccess();
         this.readInventoryFromTag(compound, ra);
         this.setCanPickUpLoot(true);

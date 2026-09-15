@@ -27,6 +27,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 @OptionalMixin(value = "com.github.alexthe668.domesticationinnovation.DomesticationMod", classLoaded = false)
 @Mixin(ZombieHorse.class)
@@ -58,15 +60,16 @@ public abstract class ZombieHorseMixin extends AbstractHorse implements IConvert
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt("ConversionTime", this.supplementaries$conversionTime);
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putInt("ConversionTime", this.supplementaries$conversionTime);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compoundNBT) {
-        this.addAdditionalSaveData(compoundNBT);
-        this.supplementaries$conversionTime = compoundNBT.getInt("ConversionTime");
+    public void readAdditionalSaveData(ValueInput input) {
+        //TODO: test
+        this.addAdditionalSaveData(input);
+        this.supplementaries$conversionTime = input.getIntOr("ConversionTime", 0);
     }
 
     public boolean supp$isConverting() {
