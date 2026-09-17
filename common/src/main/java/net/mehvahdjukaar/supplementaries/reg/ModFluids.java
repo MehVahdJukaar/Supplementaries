@@ -30,6 +30,11 @@ import net.minecraft.world.level.material.PushReaction;
 
 import java.util.function.Supplier;
 
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+
+import java.util.List;
+
 public class ModFluids {
 
     public static final int LUMISENE_MAX_LAYERS = 16;
@@ -45,41 +50,45 @@ public class ModFluids {
         LUMISENE_FLUID = registerFluid(ModConstants.LUMISENE_NAME, LumiseneFluid::new);
 
         LUMISENE_BLOCK = RegHelper.registerBlock(Supplementaries.res(ModConstants.LUMISENE_NAME),
-                () -> new FlammableLiquidBlock(LUMISENE_FLUID,
-                        BlockBehaviour.Properties.of()
+                p -> new FlammableLiquidBlock(LUMISENE_FLUID, p, 0),
+                () -> BlockBehaviour.Properties.of()
                                 .replaceable()
                                 .instabreak()
                                 .noTerrainParticles()
                                 .mapColor(DyeColor.ORANGE)
                                 .pushReaction(PushReaction.DESTROY)
                                 .liquid()
-                                .noCollission()
+                        .noCollision()
                                 .noLootTable()
-                                .hasPostProcess((state, level, pos) -> true)
+                        .postProcess((state, level, pos) -> pos)
                                 .sound(SoundType.EMPTY)
-                                .strength(0, 100.0F),
-                        0));
+                        .strength(0, 100.0f));
 
         LUMISENE_BUCKET = RegHelper.registerItem(Supplementaries.res(ModConstants.LUMISENE_BUCKET_NAME),
-                ModFluids::createLumiseneBucket);
+                ModFluids::createLumiseneBucket, new Item.Properties()
+                        .stacksTo(1)
+                        .craftRemainder(Items.BUCKET));
 
         LUMISENE_BOTTLE = RegHelper.registerItem(Supplementaries.res(ModConstants.LUMISENE_BOTTLE_NAME),
-                () -> new LumiseneBottleItem(new Item.Properties()
+                LumiseneBottleItem::new, new Item.Properties()
                         .stacksTo(1)
                         .craftRemainder(Items.GLASS_BOTTLE)
                         .food(new FoodProperties.Builder()
-                                .nutrition(0).saturationModifier(0).alwaysEdible()
-                                .effect(new MobEffectInstance(MobEffects.GLOWING, CommonConfigs.Functional.GLOWING_DURATION.get(), 0), 1)
-                                .effect(new MobEffectInstance(ModRegistry.FLAMMABLE, CommonConfigs.Functional.FLAMMABLE_DURATION.get(), 0), 1)
-                                .build())
-                ));
+                                        .nutrition(0).saturationModifier(0).alwaysEdible()
+                                        .build(),
+                                Consumables.defaultFood()
+                                        .onConsume(new ApplyStatusEffectsConsumeEffect(List.of(
+                                                new MobEffectInstance(MobEffects.GLOWING, CommonConfigs.Functional.GLOWING_DURATION.get(), 0),
+                                                new MobEffectInstance(ModRegistry.FLAMMABLE, CommonConfigs.Functional.FLAMMABLE_DURATION.get(), 0))))
+                                        .build())
+        );
     }
 
     public static void init() {
     }
 
     @PlatformImpl
-    private static BucketItem createLumiseneBucket() {
+    private static BucketItem createLumiseneBucket(Item.Properties properties) {
         throw new AssertionError();
     }
 

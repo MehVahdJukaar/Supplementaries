@@ -8,6 +8,7 @@ import net.mehvahdjukaar.supplementaries.common.commands.*;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.Permissions;
 
 public class ModCommands {
 
@@ -26,7 +27,7 @@ public class ModCommands {
         var node = dispatcher.register(
                 Commands.literal(Supplementaries.MOD_ID)
                         .then(Commands.literal("globe")
-                                .requires((p) -> p.hasPermission(2))
+                                .requires((p) -> p.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                                 .then(ChangeGlobeSeedCommand.register(context))
                                 .then(ResetGlobeSeedCommand.register(context))
                         )
