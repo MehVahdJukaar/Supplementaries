@@ -21,6 +21,8 @@ import net.minecraft.world.level.block.ConcretePowderBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 
 public class SugarBlock extends ConcretePowderBlock {
 
@@ -53,8 +55,8 @@ public class SugarBlock extends ConcretePowderBlock {
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos currentPos, BlockPos neighborPos) {
-        level.scheduleTick(currentPos, this, this.getDelayAfterPlace());
+    public BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos currentPos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
+        ticks.scheduleTick(currentPos, this, this.getDelayAfterPlace());
         return state;
     }
 

@@ -44,6 +44,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
+
 //TODO: maybe stick buntings?
 public class RopeBuntingBlock extends AbstractRopeBlock implements EntityBlock, IRotatable, IWashable {
 
@@ -274,13 +278,13 @@ public class RopeBuntingBlock extends AbstractRopeBlock implements EntityBlock, 
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return ModRegistry.ROPE_ITEM.get().getDefaultInstance();
     }
 
     @Override
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor level, BlockPos pos, BlockPos facingPos) {
-        var newState = super.updateShape(stateIn, facing, facingState, level, pos, facingPos);
+    public BlockState updateShape(BlockState stateIn, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
+        var newState = super.updateShape(stateIn, level, ticks, pos, facing, facingPos, facingState, random);
         if (facing.getAxis().isHorizontal() &&
                 hasConnection(facing, stateIn) &&
                 level.getBlockEntity(pos) instanceof BuntingBlockTile tile) {

@@ -33,6 +33,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
 
 public class FirePitBlock extends LightUpWaterBlock {
     public static final BooleanProperty HANGING = BlockStateProperties.HANGING;
@@ -96,12 +98,12 @@ public class FirePitBlock extends LightUpWaterBlock {
     }
 
     @Override
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
-        stateIn = super.updateShape(stateIn, facing, facingState, level, currentPos, facingPos);
+    public BlockState updateShape(BlockState stateIn, LevelReader level, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
+        stateIn = super.updateShape(stateIn, level, ticks, currentPos, facing, facingPos, facingState, random);
         if (facing == Direction.UP) {
             stateIn = stateIn.setValue(HANGING, IRopeConnection.isSupportingCeiling(currentPos.above(), level));
         }
-        return getDir(stateIn).getOpposite() == facing && !stateIn.canSurvive(level, currentPos) ? Blocks.AIR.defaultBlockState() : super.updateShape(stateIn, facing, facingState, level, currentPos, facingPos);
+        return (getDir(stateIn).getOpposite() == facing && !stateIn.canSurvive(level, currentPos)) ? Blocks.AIR.defaultBlockState() : super.updateShape(stateIn, level, ticks, currentPos, facing, facingPos, facingState, random);
     }
 
     @Override

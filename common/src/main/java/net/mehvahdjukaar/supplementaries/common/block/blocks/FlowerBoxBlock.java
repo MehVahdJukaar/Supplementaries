@@ -37,6 +37,12 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public class FlowerBoxBlock extends WaterBlock implements EntityBlock {
 
     public static final IntegerProperty LIGHT_LEVEL = ModBlockProperties.LIGHT_LEVEL_0_15;
@@ -114,9 +120,9 @@ public class FlowerBoxBlock extends WaterBlock implements EntityBlock {
     }
 
     @Override
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn, BlockPos currentPos, BlockPos facingPos) {
+    public BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
         if (!this.canSurvive(stateIn, worldIn, currentPos)) return Blocks.AIR.defaultBlockState();
-        BlockState s = super.updateShape(stateIn, facing, facingState, worldIn, currentPos, facingPos);
+        BlockState s = super.updateShape(stateIn, worldIn, ticks, currentPos, facing, facingPos, facingState, random);
         if (stateIn.getValue(ATTACHMENT) == AttachFace.CEILING && facing == Direction.UP) {
             if (!facingState.isSolid()) {
                 s = s.setValue(ATTACHMENT, AttachFace.FLOOR);

@@ -42,7 +42,7 @@ public class SpringLauncherArmBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return new ItemStack(ModRegistry.SPRING_LAUNCHER.get());
     }
 

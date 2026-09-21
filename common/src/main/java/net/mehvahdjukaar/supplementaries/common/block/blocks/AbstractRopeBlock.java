@@ -45,6 +45,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.Map;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.redstone.Orientation;
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+
 public abstract class AbstractRopeBlock extends WaterBlock implements IRopeConnection {
 
     //TODO: make solid when player is not colliding
@@ -107,20 +112,28 @@ public abstract class AbstractRopeBlock extends WaterBlock implements IRopeConne
     }
 
     @Override
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn, BlockPos currentPos, BlockPos facingPos) {
-        super.updateShape(stateIn, facing, facingState, worldIn, currentPos, facingPos);
+    public BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
+        super.updateShape(stateIn, worldIn, ticks, currentPos, facing, facingPos, facingState, random);
         if (!worldIn.isClientSide()) {
-            worldIn.scheduleTick(currentPos, this, 1);
+            ticks.scheduleTick(currentPos, this, 1);
         }
 
         stateIn = updateConnection(stateIn, facing, currentPos, worldIn);
 
-        if (facing == Direction.DOWN && !worldIn.isClientSide() && CompatHandler.DECO_BLOCKS) {
-            DecoBlocksCompat.tryConvertingRopeChandelier(facingState, worldIn, facingPos);
-        }
-
         return stateIn;
     }
+
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, block, orientation, movedByPiston);
+        //cant do this in updateShape
+        if (!level.isClientSide() && CompatHandler.DECO_BLOCKS) {
+            BlockPos down = pos.below();
+
+            DecoBlocksCompat.tryConvertingRopeChandelier(level.getBlockState(down), level, down);
+        }
+    }
+
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {

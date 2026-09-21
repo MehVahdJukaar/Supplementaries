@@ -105,8 +105,8 @@ public abstract class AbstractPresentBlock extends WaterBlock implements EntityB
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
-        ItemStack itemstack = super.getCloneItemStack(level, pos, state);
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+        ItemStack itemstack = super.getCloneItemStack(level, pos, state, includeData);
         if (level.getBlockEntity(pos) instanceof AbstractPresentBlockTile tile) {
             return Utils.saveTileToItem(tile);
         }

@@ -79,11 +79,11 @@ public class CageBlock extends WaterBlock implements EntityBlock {
 
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         if (level.getBlockEntity(pos) instanceof CageBlockTile tile) {
             return Utils.saveTileToItem(tile);
         }
-        return super.getCloneItemStack(level, pos, state);
+        return super.getCloneItemStack(level, pos, state, includeData);
     }
 
     // end shulker box code

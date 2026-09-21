@@ -134,12 +134,13 @@ public class UrnBlock extends FallingBlock implements EntityBlock, SimpleWaterlo
 
     //called when a neighbor is placed
     @Override
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn, BlockPos currentPos, BlockPos facingPos) {
+    public BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
         if (stateIn.getValue(WATERLOGGED)) {
-            worldIn.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
+            ticks.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
         }
-        worldIn.scheduleTick(currentPos, this, this.getDelayAfterPlace());
-        return super.updateShape(stateIn, facing, facingState, worldIn, currentPos, facingPos);
+        ticks.scheduleTick(currentPos, this, this.getDelayAfterPlace());
+
+        return super.updateShape(stateIn, worldIn, ticks, currentPos, facing, facingPos, facingState, random);
     }
 
     @Override

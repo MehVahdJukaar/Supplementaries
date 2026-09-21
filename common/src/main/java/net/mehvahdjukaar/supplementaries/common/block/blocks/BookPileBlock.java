@@ -118,7 +118,7 @@ public class BookPileBlock extends WaterBlock implements EntityBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         if (level.getBlockEntity(pos) instanceof BookPileBlockTile tile) {
             tile.getItem(state.getValue(BOOKS) - 1);
         }

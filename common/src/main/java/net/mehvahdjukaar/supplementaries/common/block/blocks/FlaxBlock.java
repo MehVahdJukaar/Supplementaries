@@ -33,6 +33,9 @@ import org.jetbrains.annotations.Nullable;
 
 import static net.minecraft.world.InteractionHand.MAIN_HAND;
 
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+
 //btw this should never grow a upper stage with age <4. Such block has a funny model and it you see it its some mod doing some fuckery or unsafe assumptions
 public class FlaxBlock extends CropBlock implements IBeeGrowable {
     public static final int DOUBLE_AGE = 4; //age at which it grows in block above
@@ -85,12 +88,12 @@ public class FlaxBlock extends CropBlock implements IBeeGrowable {
 
     //double plant code
     @Override
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn, BlockPos currentPos, BlockPos facingPos) {
+    public BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
         DoubleBlockHalf half = stateIn.getValue(HALF);
 
         if (facing.getAxis() != Direction.Axis.Y || (half == DoubleBlockHalf.LOWER != (facing == Direction.UP) || this.isSingle(stateIn)) || (facingState.is(this) && facingState.getValue(HALF) != half)) {
             return half == DoubleBlockHalf.LOWER && facing == Direction.DOWN && !stateIn.canSurvive(worldIn, currentPos)
-                    ? Blocks.AIR.defaultBlockState() : super.updateShape(stateIn, facing, facingState, worldIn, currentPos, facingPos);
+                    ? Blocks.AIR.defaultBlockState() : super.updateShape(stateIn, worldIn, ticks, currentPos, facing, facingPos, facingState, random);
         } else {
             return Blocks.AIR.defaultBlockState();
         }

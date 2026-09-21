@@ -24,6 +24,8 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
 
 public class RopeKnotBlock extends AbstractRopeKnotBlock implements IRopeConnection {
 
@@ -42,10 +44,9 @@ public class RopeKnotBlock extends AbstractRopeKnotBlock implements IRopeConnect
 
     @SuppressWarnings("ConstantConditions")
     @Override
-    public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor world, BlockPos currentPos,
-                                  BlockPos facingPos) {
+    public BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
         if (state.getValue(WATERLOGGED)) {
-            world.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
+            ticks.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
         }
         BlockState newState = state.setValue(RopeBlock.FACING_TO_PROPERTY_MAP.get(facing), this.shouldConnectToFace(state, facingState, facingPos, facing, world));
         if (world.getBlockEntity(currentPos) instanceof RopeKnotBlockTile tile) {
@@ -62,12 +63,13 @@ public class RopeKnotBlock extends AbstractRopeKnotBlock implements IRopeConnect
             BlockState newHeld = null;
 
             if (newHeld == null) {
-                newHeld = oldHeld.updateShape(facing, facingState, world, currentPos, facingPos);
+                newHeld = oldHeld.updateShape(world, ticks, currentPos, facing, facingPos, facingState, random);
             }
 
             //manually refreshTextures facing states
             if (!(facingState.getBlock() instanceof IRopeConnection)) {
-                BlockState newFacing = facingState.updateShape(facing.getOpposite(), newHeld, world, facingPos, currentPos);
+                //BlockState newFacing = facingState.updateShape(facing.getOpposite(), newHeld, world, facingPos, currentPos);
+                BlockState newFacing = facingState.updateShape(world, ticks, facingPos, facing.getOpposite(), currentPos, newHeld, random);
 
                 if (newFacing != facingState) {
                     if (otherTile != null) {
@@ -114,12 +116,12 @@ public class RopeKnotBlock extends AbstractRopeKnotBlock implements IRopeConnect
 
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         if (level.getBlockEntity(pos) instanceof RopeKnotBlockTile tile) {
             BlockState mimic = tile.getHeldBlock();
             return mimic.getBlock().getCloneItemStack(level, pos, state);
         }
-        return super.getCloneItemStack(level, pos, state);
+        return super.getCloneItemStack(level, pos, state, includeData);
     }
 
     @Override

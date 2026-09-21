@@ -46,6 +46,11 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 //TODO: extinguish sound. same for candle skull & interaction
 public class CandleHolderBlock extends LightUpWaterBlock implements IColored {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
@@ -261,18 +266,10 @@ public class CandleHolderBlock extends LightUpWaterBlock implements IColored {
     }
 
     @Override
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn, BlockPos currentPos, BlockPos facingPos) {
-        return getFacing(stateIn).getOpposite() == facing && !stateIn.canSurvive(worldIn, currentPos) ? Blocks.AIR.defaultBlockState() : super.updateShape(stateIn, facing, facingState, worldIn, currentPos, facingPos);
+    public BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
+        return getFacing(stateIn).getOpposite() == facing && !stateIn.canSurvive(worldIn, currentPos) ? Blocks.AIR.defaultBlockState() : super.updateShape(stateIn, worldIn, ticks, currentPos, facing, facingPos, facingState, random);
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents,
-                                TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-        if (!MiscUtils.showsHints(tooltipFlag)) return;
-        tooltipComponents.add((Component.translatable("message.supplementaries.candle_holder"))
-                .withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
-    }
 
     @Nullable
     @Override

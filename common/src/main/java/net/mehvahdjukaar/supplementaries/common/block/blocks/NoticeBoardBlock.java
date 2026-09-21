@@ -88,7 +88,7 @@ public class NoticeBoardBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
+    public BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
         if (facing == state.getValue(FACING)) {
             if (level.getBlockEntity(currentPos) instanceof NoticeBoardBlockTile) {
                 boolean culled = facingState.isSolidRender(level, currentPos) &&

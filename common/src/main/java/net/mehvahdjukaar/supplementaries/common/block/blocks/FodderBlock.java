@@ -31,6 +31,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
 
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
+
 public class FodderBlock extends WaterBlock {
     public static final IntegerProperty LAYERS = BlockStateProperties.LAYERS;
     private static final int MAX_LAYERS = 8;
@@ -77,7 +81,7 @@ public class FodderBlock extends WaterBlock {
 
     //ugly but works
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState facingState, LevelAccessor world, BlockPos currentPos, BlockPos otherPos) {
+    public BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess ticks, BlockPos currentPos, Direction direction, BlockPos otherPos, BlockState facingState, RandomSource random) {
         if (facingState.is(this)) {
             if (direction == Direction.UP) {
                 int layers = state.getValue(LAYERS);
@@ -113,7 +117,7 @@ public class FodderBlock extends WaterBlock {
                 }
             }
         }
-        return super.updateShape(state, direction, facingState, world, currentPos, otherPos);
+        return super.updateShape(state, world, ticks, currentPos, direction, otherPos, facingState, random);
     }
 
     @Override

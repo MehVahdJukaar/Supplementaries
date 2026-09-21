@@ -13,17 +13,20 @@ import net.minecraft.world.level.storage.loot.LootParams;
 
 import java.util.List;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
+
 public class AshenBasaltBlock extends Block {
     public AshenBasaltBlock(Properties properties) {
         super(properties);
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos currentPos, BlockPos neighborPos) {
+    public BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos currentPos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
         if (direction == Direction.UP && !neighborState.is(ModRegistry.ASH_BLOCK.get())) {
             return Blocks.BASALT.defaultBlockState();
         }
-        return super.updateShape(state, direction, neighborState, level, currentPos, neighborPos);
+        return super.updateShape(state, level, ticks, currentPos, direction, neighborPos, neighborState, random);
     }
 
     @Override
@@ -32,7 +35,7 @@ public class AshenBasaltBlock extends Block {
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return Blocks.BASALT.getCloneItemStack(level, pos, Blocks.BASALT.defaultBlockState());
     }
 }

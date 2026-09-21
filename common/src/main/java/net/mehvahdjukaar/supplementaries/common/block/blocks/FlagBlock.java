@@ -54,9 +54,9 @@ public class FlagBlock extends WaterBlock implements EntityBlock, IColored {
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return level.getBlockEntity(pos) instanceof FlagBlockTile tile ?
-                Utils.saveTileToItem(tile) : super.getCloneItemStack(level, pos, state);
+                Utils.saveTileToItem(tile) : super.getCloneItemStack(level, pos, state, includeData);
     }
 
     @Override

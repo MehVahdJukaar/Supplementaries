@@ -39,6 +39,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
 
 public class PedestalBlock extends WaterBlock implements EntityBlock, WorldlyContainerHolder, IOptionalEntityBlock {
     public static final BooleanProperty UP = BlockStateProperties.UP;
@@ -60,7 +62,7 @@ public class PedestalBlock extends WaterBlock implements EntityBlock, WorldlyCon
                 .setValue(DOWN, false).setValue(WATERLOGGED, false).setValue(ITEM_STATUS, DisplayStatus.EMPTY));
     }
 
-    public static boolean canConnectTo(BlockState state, BlockPos pos, LevelAccessor world, Direction dir, boolean hasItem) {
+    public static boolean canConnectTo(BlockState state, BlockPos pos, LevelReader world, Direction dir, boolean hasItem) {
         if (state.getBlock() instanceof PedestalBlock) {
             if (dir == Direction.DOWN) {
                 return !state.getValue(ITEM_STATUS).hasTile();
@@ -108,8 +110,8 @@ public class PedestalBlock extends WaterBlock implements EntityBlock, WorldlyCon
 
     //called when a neighbor is placed
     @Override
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
-        super.updateShape(stateIn, facing, facingState, level, currentPos, facingPos);
+    public BlockState updateShape(BlockState stateIn, LevelReader level, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
+        super.updateShape(stateIn, level, ticks, currentPos, facing, facingPos, facingState, random);
         if (facing == Direction.UP) {
             boolean hasItem = stateIn.getValue(ITEM_STATUS).hasItem();
 
@@ -156,7 +158,6 @@ public class PedestalBlock extends WaterBlock implements EntityBlock, WorldlyCon
                     //also refreshTextures visuals on client. will get overwritten by packet tho
                     tile.clientSideUpdateWhenChanged(level.registryAccess());
                 }
-                //resultType = ItemInteractionResult.sidedSuccess(level.isClientSide());
                 resultType = InteractionResult.SUCCESS;
             } else {
                 resultType = tile.interactWithPlayerItem(player, hand, stack);

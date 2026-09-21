@@ -26,6 +26,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+
 public class RakedGravelBlock extends ColoredFallingBlock {
     public static final EnumProperty<RakeDirection> RAKE_DIRECTION = ModBlockProperties.RAKE_DIRECTION;
     public static final MapCodec<RakedGravelBlock> CODEC = RecordCodecBuilder.mapCodec(
@@ -162,11 +164,11 @@ public class RakedGravelBlock extends ColoredFallingBlock {
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState fromState, LevelAccessor world, BlockPos pos, BlockPos fromPos) {
+    public BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos fromPos, BlockState fromState, RandomSource random) {
         if (direction == Direction.UP && !state.canSurvive(world, pos)) {
-            world.scheduleTick(pos, this, 1);
+            ticks.scheduleTick(pos, this, 1);
         }
-        return super.updateShape(state, direction, fromState, world, pos, fromPos);
+        return super.updateShape(state, world, ticks, pos, direction, fromPos, fromState, random);
     }
 
     @Override

@@ -23,6 +23,9 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
+
 // A bad copy of wall block just because we cant cahnge its shape
 public class WickerFenceBlock extends WaterBlock {
     public static final EnumProperty<WallSide> EAST_WALL = BlockStateProperties.EAST_WALL;
@@ -174,8 +177,8 @@ public class WickerFenceBlock extends WaterBlock {
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos currentPos, BlockPos neighborPos) {
-        state = super.updateShape(state, direction, neighborState, level, currentPos, neighborPos);
+    public BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos currentPos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
+        state = super.updateShape(state, level, ticks, currentPos, direction, neighborPos, neighborState, random);
         return switch (direction) {
             case DOWN -> this.allUpdate(state, currentPos, level);
             case UP -> this.topUpdate(level, state, neighborPos, neighborState);

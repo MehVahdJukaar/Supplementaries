@@ -42,6 +42,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.redstone.Orientation;
 
 public class FaucetBlock extends WaterBlock implements EntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -104,9 +106,9 @@ public class FaucetBlock extends WaterBlock implements EntityBlock {
     }
 
     @Override
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn, BlockPos currentPos, BlockPos facingPos) {
+    public BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
         if (stateIn.getValue(WATERLOGGED)) {
-            worldIn.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
+            ticks.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
         }
         if (facing == Direction.DOWN) {
             boolean canConnectDown = canConnect(facingState, worldIn, facingPos, facing.getOpposite());
@@ -138,7 +140,8 @@ public class FaucetBlock extends WaterBlock implements EntityBlock {
         }
     }
 
-    private boolean canConnect(BlockState downState, LevelAccessor world, BlockPos pos, Direction dir) {
+
+    private boolean canConnect(BlockState downState, LevelReader world, BlockPos pos, Direction dir) {
         if (downState.getBlock() instanceof JarBlock) return true;
         else if (downState.getBlock() instanceof AbstractCauldronBlock) return false;
         else if (downState.is(ModTags.FAUCET_CONNECTION_BLACKLIST)) return false;

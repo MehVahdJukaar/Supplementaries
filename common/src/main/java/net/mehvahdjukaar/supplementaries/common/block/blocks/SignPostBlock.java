@@ -68,12 +68,12 @@ public class SignPostBlock extends FenceMimicBlock implements EntityBlock, IRota
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         if (level.getBlockEntity(pos) instanceof SignPostBlockTile tile) {
             Block block = tile.getHeldBlock().getBlock();
             return block.getCloneItemStack(level, pos, block.defaultBlockState());
         }
-        return super.getCloneItemStack(level, pos, state);
+        return super.getCloneItemStack(level, pos, state, includeData);
     }
 
     @VirtualOverride("neoforge")

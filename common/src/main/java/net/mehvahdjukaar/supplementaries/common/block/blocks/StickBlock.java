@@ -40,6 +40,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import net.mehvahdjukaar.supplementaries.common.utils.BlockUtil;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
+
 public class StickBlock extends WaterBlock implements IRotatable { // IRotationLockable,
     public static final BooleanProperty AXIS_X = ModBlockProperties.AXIS_X;
     public static final BooleanProperty AXIS_Y = ModBlockProperties.AXIS_Y;
@@ -206,14 +211,14 @@ public class StickBlock extends WaterBlock implements IRotatable { // IRotationL
     }
 
     @Override
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor levelIn, BlockPos currentPos, BlockPos facingPos) {
+    public BlockState updateShape(BlockState stateIn, LevelReader levelIn, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
         if (this == ModRegistry.STICK_BLOCK.get()) {
             //  if (facing == Direction.DOWN && !levelIn.isClientSide() && CompatHandler.FARMERS_DELIGHT) {
             //     FarmersDelightCompat.tryTomatoLogging(facingState, levelIn, facingPos,false);
             //  }
         }
 
-        return super.updateShape(stateIn, facing, facingState, levelIn, currentPos, facingPos);
+        return super.updateShape(stateIn, levelIn, ticks, currentPos, facing, facingPos, facingState, random);
     }
 
 }

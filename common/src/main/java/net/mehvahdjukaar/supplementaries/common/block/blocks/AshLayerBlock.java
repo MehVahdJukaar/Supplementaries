@@ -56,6 +56,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
 
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+
 public class AshLayerBlock extends ColoredFallingBlock implements ISimpleBrushable {
     public static final IntegerProperty LAYERS = BlockStateProperties.LAYERS;
     public static final MapCodec<AshLayerBlock> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
@@ -240,7 +244,7 @@ public class AshLayerBlock extends ColoredFallingBlock implements ISimpleBrushab
 
     //ugly but works
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState facingState, LevelAccessor world, BlockPos currentPos, BlockPos otherPos) {
+    public BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess ticks, BlockPos currentPos, Direction direction, BlockPos otherPos, BlockState facingState, RandomSource random) {
         if (world instanceof ServerLevel serverLevel) {
             BlockPos pos = currentPos.above();
             BlockState state1 = world.getBlockState(pos);
@@ -252,7 +256,7 @@ public class AshLayerBlock extends ColoredFallingBlock implements ISimpleBrushab
             }
             updateBasaltBelow(currentPos, serverLevel);
         }
-        return super.updateShape(state, direction, facingState, world, currentPos, otherPos);
+        return super.updateShape(state, world, ticks, currentPos, direction, otherPos, facingState, random);
     }
 
     @Override

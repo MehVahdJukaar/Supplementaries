@@ -25,6 +25,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.function.BiConsumer;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+
 public class PlanterBlock extends WaterBlock {
 
     public static final BooleanProperty EXTENDED = BlockStateProperties.EXTENDED;

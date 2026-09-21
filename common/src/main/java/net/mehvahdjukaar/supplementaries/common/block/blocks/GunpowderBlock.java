@@ -45,6 +45,10 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Locale;
 import java.util.Map;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.level.redstone.ExperimentalRedstoneUtils;
+
 /**
  * The main gunpowder block. Very similar to the RedstoneWireBlock
  * block.
@@ -201,7 +205,7 @@ public class GunpowderBlock extends LightUpBlock {
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState otherState, LevelAccessor world, BlockPos pos, BlockPos otherPos) {
+    public BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos otherPos, BlockState otherState, RandomSource random) {
         //should be server only
 
         BlockState newState;
