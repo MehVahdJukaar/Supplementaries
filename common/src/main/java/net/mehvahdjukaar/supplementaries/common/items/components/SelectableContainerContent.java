@@ -327,7 +327,7 @@ public abstract class SelectableContainerContent<M extends SelectableContainerCo
         }
 
         public int getSlotLimit(int slot) {
-            return 99;
+            return Integer.MAX_VALUE;
         }
 
         protected int getStackLimit(int slot, ItemStack stack) {
