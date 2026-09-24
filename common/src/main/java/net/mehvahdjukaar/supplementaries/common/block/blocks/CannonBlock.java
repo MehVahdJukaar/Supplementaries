@@ -60,6 +60,11 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Optional;
 
+import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public class CannonBlock extends DirectionalBlock implements EntityBlock, ILightable, IRotatable, IAnalogRotatable {
 
     public static final int MAX_POWER_LEVELS = 4;

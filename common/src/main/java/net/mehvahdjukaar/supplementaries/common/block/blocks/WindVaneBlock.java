@@ -33,6 +33,10 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.function.BiConsumer;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public class WindVaneBlock extends WaterBlock implements EntityBlock {
     public static final IntegerProperty WIND_STRENGTH = ModBlockProperties.WIND_STRENGTH;
     protected static final VoxelShape SHAPE = Block.box(2, 0D, 2, 14, 16, 14);

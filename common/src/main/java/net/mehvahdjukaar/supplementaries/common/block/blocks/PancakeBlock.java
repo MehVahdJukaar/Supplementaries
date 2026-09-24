@@ -36,6 +36,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.Arrays;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
+
 public class PancakeBlock extends WaterBlock implements ISoftFluidConsumer {
 
     public static final IntegerProperty PANCAKES = ModBlockProperties.PANCAKES_1_8;

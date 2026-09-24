@@ -28,6 +28,11 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public class NetheriteDoorBlock extends DoorBlock implements EntityBlock {
 
     public NetheriteDoorBlock(Properties builder) {

@@ -27,6 +27,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public class RopeArrowItem extends ArrowItem {
     protected final int maxCharges;
 
@@ -91,14 +95,15 @@ public class RopeArrowItem extends ArrowItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-        tooltipComponents.add(Component.translatable("message.supplementaries.rope_arrow_tooltip", getRopes(stack),
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, display, tooltipComponents, tooltipFlag);
+
+        tooltipComponents.accept(Component.translatable("message.supplementaries.rope_arrow_tooltip", getRopes(stack),
                 this.maxCharges));
         if (!MiscUtils.showsHints(tooltipFlag)) return;
         var override = CommonConfigs.getRopeOverride();
         if (override != null) {
-            tooltipComponents.add(Component.translatable("message.supplementaries.rope_arrow", override.key().location().toString())
+            tooltipComponents.accept(Component.translatable("message.supplementaries.rope_arrow", override.key().location().toString())
                     .withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         }
     }

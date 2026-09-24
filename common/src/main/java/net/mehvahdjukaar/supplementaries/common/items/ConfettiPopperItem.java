@@ -32,6 +32,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public class ConfettiPopperItem extends BlockItem {
 
     public ConfettiPopperItem(Block block, Properties properties) {
@@ -107,11 +111,11 @@ public class ConfettiPopperItem extends BlockItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, display, tooltipComponents, tooltipFlag);
         ConfettiColors colorsComp = stack.get(ModComponents.CONFETTI_COLORS.get());
         if (colorsComp != null) {
-            colorsComp.addToTooltip(context, tooltipComponents::add, tooltipFlag);
+            colorsComp.addToTooltip(context, tooltipComponents, tooltipFlag, stack);
         }
     }
 }

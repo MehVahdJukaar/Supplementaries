@@ -31,6 +31,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public class LockBlock extends Block implements EntityBlock {
 
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;

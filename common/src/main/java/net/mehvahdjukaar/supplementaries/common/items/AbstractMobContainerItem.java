@@ -45,6 +45,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public abstract class AbstractMobContainerItem extends BlockItem {
 
     private final float mobContainerHeight;
@@ -248,11 +252,11 @@ public abstract class AbstractMobContainerItem extends BlockItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, display, tooltipComponents, tooltipFlag);
         MobContainerView content = stack.get(ModComponents.MOB_HOLDER_CONTENT.get());
         if (content != null) {
-            content.addToTooltip(context, tooltipComponents::add, tooltipFlag);
+            content.addToTooltip(context, tooltipComponents, tooltipFlag, stack);
         }
         if (MiscUtils.showsHints(tooltipFlag)) {
             this.addPlacementTooltip(tooltipComponents);

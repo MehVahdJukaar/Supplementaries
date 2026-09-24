@@ -37,6 +37,10 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public class JarItem extends AbstractMobContainerItem {
 
     protected final MutableComponent HINT = Component.translatable("message.supplementaries.jar").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY);
@@ -104,20 +108,20 @@ public class JarItem extends AbstractMobContainerItem {
     //full jar stuff
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, display, tooltipComponents, tooltipFlag);
 
         int len = tooltipComponents.size();
         ItemsUtil.addShulkerLikeTooltips(stack, tooltipComponents);
 
         SoftFluidTankView tank = stack.get(ModComponents.SOFT_FLUID_CONTENT.get());
         if (tank != null) {
-            tank.addToTooltip(context, tooltipComponents::add, tooltipFlag);
+            tank.addToTooltip(context, tooltipComponents, tooltipFlag, stack);
         }
 
         if (len == tooltipComponents.size() && !stack.has(DataComponents.BLOCK_ENTITY_DATA)) {
             if (MiscUtils.showsHints(tooltipFlag)) {
-                tooltipComponents.add(HINT);
+                tooltipComponents.accept(HINT);
             }
         }
     }

@@ -78,7 +78,7 @@ public class PedestalBlock extends WaterBlock implements EntityBlock, WorldlyCon
         return !above.is(ModRegistry.PEDESTAL.get()) && !above.isRedstoneConductor(level, pos.above());
     }
 
-    public static DisplayStatus getStatus(LevelAccessor level, BlockPos pos, boolean hasItem) {
+    public static DisplayStatus getStatus(LevelReader level, BlockPos pos, boolean hasItem) {
         if (hasItem) return DisplayStatus.FULL;
         return canHaveItemAbove(level, pos) ? DisplayStatus.EMPTY : DisplayStatus.NONE;
     }

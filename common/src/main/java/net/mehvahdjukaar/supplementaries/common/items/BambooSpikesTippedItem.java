@@ -22,6 +22,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public class BambooSpikesTippedItem extends BlockItem implements SimpleWaterloggedBlock {
 
 
@@ -63,8 +67,8 @@ public class BambooSpikesTippedItem extends BlockItem implements SimpleWaterlogg
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltips, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltips, tooltipFlag);
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltips, TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, display, tooltips, tooltipFlag);
         getPotion(stack).addPotionTooltip(tooltips::add, BambooSpikesBlockTile.POTION_MULTIPLIER, context.tickRate());
     }
 

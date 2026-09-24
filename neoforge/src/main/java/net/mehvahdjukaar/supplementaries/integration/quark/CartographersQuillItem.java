@@ -39,6 +39,10 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public class CartographersQuillItem extends PathfindersQuillItem {
 
     private static final Map<Key, InteractionResultHolder<BlockPos>> RESULTS = new ConcurrentHashMap<>();
@@ -56,16 +60,16 @@ public class CartographersQuillItem extends PathfindersQuillItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> components, TooltipFlag flags) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> components, TooltipFlag flags) {
         Identifier structure = getTarget(stack);
         if (structure == null) {
-            components.add(Component.translatable("message.supplementaries.cartographers_quill").withStyle(ChatFormatting.GRAY));
+            components.accept(Component.translatable("message.supplementaries.cartographers_quill").withStyle(ChatFormatting.GRAY));
             return;
         }
         if (Optional.ofNullable(stack.get(QuarkDataComponents.IS_SEARCHING)).orElse(false)) {
-            components.add(PathfindersQuillItem.getSearchingComponent().withStyle(ChatFormatting.BLUE));
+            components.accept(PathfindersQuillItem.getSearchingComponent().withStyle(ChatFormatting.BLUE));
         }
-        components.add(Component.translatableWithFallback(
+        components.accept(Component.translatableWithFallback(
                         "structure." + structure.getNamespace() + "." + structure.getPath(),
                         structure.toString())
                 .withStyle(ChatFormatting.GRAY));

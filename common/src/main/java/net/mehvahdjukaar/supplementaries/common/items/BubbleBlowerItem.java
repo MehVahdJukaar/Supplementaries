@@ -40,6 +40,10 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public class BubbleBlowerItem extends Item implements IThirdPersonAnimationProvider, IFirstPersonAnimationProvider {
 
     public BubbleBlowerItem(Properties properties) {
@@ -113,11 +117,11 @@ public class BubbleBlowerItem extends Item implements IThirdPersonAnimationProvi
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, display, tooltipComponents, tooltipFlag);
         int charges = this.getCharges(stack);
         if (charges != 0) {
-            tooltipComponents.add(Component.translatable("message.supplementaries.bubble_blower_tooltip",
+            tooltipComponents.accept(Component.translatable("message.supplementaries.bubble_blower_tooltip",
                     charges, this.getMaxCharges(stack)));
         }
     }

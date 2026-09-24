@@ -14,6 +14,10 @@ import net.minecraft.world.level.block.Block;
 import java.util.List;
 import java.util.function.Supplier;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public class FlagItem extends BlockItem implements IColored, ILoomItem {
 
     public FlagItem(Block block, Properties properties) {
@@ -26,8 +30,8 @@ public class FlagItem extends BlockItem implements IColored, ILoomItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, display, tooltipComponents, tooltipFlag);
         BannerItem.appendHoverTextFromBannerBlockEntityTag(stack, tooltipComponents);
     }
 

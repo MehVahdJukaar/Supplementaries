@@ -19,6 +19,16 @@ import net.minecraft.world.level.block.Block;
 
 import java.util.Optional;
 
+import net.mehvahdjukaar.supplementaries.common.block.tiles.KeyLockableTile;
+import net.mehvahdjukaar.supplementaries.common.items.components.SafeOwner;
+import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
+import net.mehvahdjukaar.supplementaries.reg.ModComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public class SafeItem extends BlockItem {
     public SafeItem(Block blockIn, Properties builder) {
         super(blockIn, builder);
@@ -27,6 +37,19 @@ public class SafeItem extends BlockItem {
     @Override
     public boolean canFitInsideContainerItems() {
         return false;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, display, tooltipComponents, tooltipFlag);
+        SafeOwner owner = stack.get(ModComponents.SAFE_OWNER.get());
+
+        if (owner != null) {
+            owner.addToTooltip(context, tooltipComponents, tooltipFlag, stack);
+        }
+        ItemsUtil.addShulkerLikeTooltips(stack, tooltipComponents);
+        if (!MiscUtils.showsHints(tooltipFlag)) return;
+        tooltipComponents.accept(KeyLockableTile.KEY_LOCKABLE_TOOLTIP);
     }
 
     @Override

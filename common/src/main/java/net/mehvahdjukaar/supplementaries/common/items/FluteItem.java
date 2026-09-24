@@ -43,6 +43,10 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public class FluteItem extends SongInstrumentItem implements IThirdPersonAnimationProvider,
         IThirdPersonSpecialItemRenderer, IFirstPersonAnimationProvider {
 
@@ -158,11 +162,11 @@ public class FluteItem extends SongInstrumentItem implements IThirdPersonAnimati
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, display, tooltipComponents, tooltipFlag);
         FluteTargets flutePet = stack.get(ModComponents.FLUTE_PETS.get());
         if (flutePet != null) {
-            flutePet.addToTooltip(context, tooltipComponents::add, tooltipFlag);
+            flutePet.addToTooltip(context, tooltipComponents, tooltipFlag, stack);
         }
     }
 

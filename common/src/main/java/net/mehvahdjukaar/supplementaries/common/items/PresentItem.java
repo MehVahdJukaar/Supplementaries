@@ -14,6 +14,10 @@ import net.minecraft.world.level.block.Block;
 
 import java.util.List;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public class PresentItem extends BlockItem implements IColored {
 
     public PresentItem(Block block, Properties properties) {
@@ -21,11 +25,11 @@ public class PresentItem extends BlockItem implements IColored {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+        super.appendHoverText(stack, context, display, tooltipComponents, tooltipFlag);
         PresentAddress address = stack.get(ModComponents.ADDRESS.get());
         if (address != null) {
-            address.addToTooltip(context, tooltipComponents::add, tooltipFlag);
+            address.addToTooltip(context, tooltipComponents, tooltipFlag, stack);
         }
     }
 

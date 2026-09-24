@@ -29,6 +29,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+
+import java.util.function.Consumer;
+
 public abstract class SelectableContainerItem<C extends SelectableContainerContent<M>,
         M extends SelectableContainerContent.Mut<C>> extends Item {
 
@@ -211,10 +215,10 @@ public abstract class SelectableContainerItem<C extends SelectableContainerConte
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         var data = stack.get(this.getComponentType());
         if (data != null) {
-            data.addToTooltip(context, tooltipComponents::add, tooltipFlag);
+            data.addToTooltip(context, tooltipComponents, tooltipFlag, stack);
         }
     }
 
