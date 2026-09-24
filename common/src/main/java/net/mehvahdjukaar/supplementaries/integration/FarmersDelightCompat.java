@@ -40,12 +40,14 @@ public class FarmersDelightCompat {
 
     public static void init() {
         ROPE_TOMATO = RegHelper.registerBlock(Supplementaries.res("rope_tomatoes"),
-                () -> new TomatoRopeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)
-                        .forceSolidOff()));
+                TomatoRopeBlock::new,
+                () -> BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)
+                        .forceSolidOff());
         STICK_TOMATOES = RegHelper.registerBlock(Supplementaries.res("stick_tomatoes"),
-                () -> new TomatoStickBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)
+                TomatoStickBlock::new,
+                () -> BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)
                         .forceSolidOff()
-                        .sound(STICK_TOMATO_SOUND)));
+                        .sound(STICK_TOMATO_SOUND));
     }
 
 
@@ -88,11 +90,16 @@ public class FarmersDelightCompat {
         return false;
     }
 
-    public static PlanterBlock makePlanterRich() {
-        return new PlanterRichBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_TERRACOTTA)
+
+    public static PlanterBlock makePlanterRich(BlockBehaviour.Properties properties) {
+        return new PlanterRichBlock(properties, CompatObjects.RICH_SOIL);
+    }
+
+    public static BlockBehaviour.Properties richPlanterProperties() {
+        return BlockBehaviour.Properties.ofFullCopy(Blocks.RED_TERRACOTTA)
                 .strength(2f, 6f)
                 .requiresCorrectToolForDrops()
-                .randomTicks(), CompatObjects.RICH_SOIL);
+                .randomTicks();
     }
 
     public static class PlanterRichBlock extends PlanterBlock {

@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.integration;
 
+import net.minecraft.world.item.Item;
 import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
 import net.mehvahdjukaar.moonlight.api.platform.RegHelper;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.CandleHolderBlock;
@@ -37,9 +38,10 @@ public class BuzzierBeesCompat {
     private static void registerCandle(Identifier id, String _end, Supplier<ParticleType<?>> flame,
                                        Function<BlockState, List<Vec3>> offsets) {
         var name = id.getPath() + _end;
-        var b = RegHelper.registerBlockWithItem(id.withPath(name),
-                () -> new CandleHolderBlock(null, BlockBehaviour.Properties.ofFullCopy(ModRegistry.SCONCE.get()),
-                        flame, offsets));
+        var b = RegHelper.registerBlock(id.withPath(name),
+                p -> new CandleHolderBlock(null, p, flame, offsets),
+                () -> BlockBehaviour.Properties.ofFullCopy(ModRegistry.SCONCE.get()));
+        RegHelper.registerBlockItem(id.withPath(name), b, new Item.Properties());
         BB_CANDLES.add(b);
         ModRegistry.ALL_CANDLE_HOLDERS.add(b);
     }

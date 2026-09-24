@@ -18,6 +18,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 @OptionalMixin(value = "io.izzel.arclight.common.mixin.core.world.entity.monster.CreeperMixin")
 @Mixin(Creeper.class)
@@ -62,18 +64,16 @@ public abstract class CompatCreeperArclightMixin extends Monster implements IPar
     @Inject(method = "addAdditionalSaveData",
             require = 0,
             at = @At("TAIL"))
-    public void supp$addPartyCreeperData(CompoundTag compound, CallbackInfo ci) {
+    public void supp$addPartyCreeperData(ValueOutput output, CallbackInfo ci) {
         if (this.supplementaries$festive) {
-            compound.putBoolean("Party", true);
+            output.putBoolean("Party", true);
         }
     }
 
     @Inject(method = "readAdditionalSaveData",
             require = 0,
             at = @At("TAIL"))
-    public void supp$readPartyCreeperData(CompoundTag compound, CallbackInfo ci) {
-        if (compound.contains("Party")) {
-            this.supplementaries$setFestive(compound.getBoolean("Party"));
-        }
+    public void supp$readPartyCreeperData(ValueInput input, CallbackInfo ci) {
+        this.supplementaries$setFestive(input.getBooleanOr("Party", false));
     }
 }

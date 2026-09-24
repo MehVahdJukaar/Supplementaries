@@ -16,6 +16,10 @@ import vectorwing.farmersdelight.common.block.TomatoBlock;
 
 import java.util.Map;
 
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.util.RandomSource;
+
 /**
  * A tomato crop that visually connects like our rope. Created when a vine climbs onto our rope.
  * Extends the FD crop (so it keeps growing/harvesting) and implements {@link IRopeConnection} for
@@ -71,10 +75,9 @@ public class TomatoRopeBlock extends TomatoBlock implements IRopeConnection {
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction facing, BlockState facingState,
-                                  LevelAccessor world, BlockPos currentPos, BlockPos facingPos) {
+    public BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
         // keep the tomato survival scheduling
-        super.updateShape(state, facing, facingState, world, currentPos, facingPos);
+        super.updateShape(state, world, ticks, currentPos, facing, facingPos, facingState, random);
         return updateConnection(state, facing, currentPos, world);
     }
 

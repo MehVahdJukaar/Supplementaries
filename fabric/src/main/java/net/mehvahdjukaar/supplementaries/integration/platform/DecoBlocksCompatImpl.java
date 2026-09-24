@@ -31,6 +31,8 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import java.util.List;
 import java.util.function.Supplier;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+
 public class DecoBlocksCompatImpl {
 
     public static final Supplier<Block> CHANDELIER_ROPE;
@@ -147,7 +149,7 @@ public class DecoBlocksCompatImpl {
         }
 
         @Override
-        public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn, BlockPos currentPos, BlockPos facingPos) {
+        public BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
             if (facing == Direction.UP && !(facingState.getBlock() instanceof AbstractRopeBlock)) {
                 return defMimic.get();
             }

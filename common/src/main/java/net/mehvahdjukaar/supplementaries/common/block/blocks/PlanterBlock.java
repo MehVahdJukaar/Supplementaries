@@ -61,15 +61,15 @@ public class PlanterBlock extends WaterBlock {
     }
 
     @Override
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn, BlockPos currentPos, BlockPos facingPos) {
-        super.updateShape(stateIn, facing, facingState, worldIn, currentPos, facingPos);
+    public BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
+        super.updateShape(stateIn, worldIn, ticks, currentPos, facing, facingPos, facingState, random);
         if (facing == Direction.UP) {
             return stateIn.setValue(EXTENDED, this.canConnect(worldIn, currentPos));
         }
         return stateIn;
     }
 
-    private boolean canConnect(LevelAccessor world, BlockPos pos) {
+    private boolean canConnect(LevelReader world, BlockPos pos) {
         BlockPos up = pos.above();
         BlockState state = world.getBlockState(up);
         Block b = state.getBlock();
