@@ -95,7 +95,7 @@ public class SignPostWallBlock extends WaterBlock implements EntityBlock {
                 return sign2.getItem();
             }
         }
-        return super.getCloneItemStack(level, pos, state);
+        return super.getCloneItemStack(level, pos, state, includeData);
     }
 
     @VirtualOverride("neoforge")
