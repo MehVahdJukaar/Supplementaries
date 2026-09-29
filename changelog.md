@@ -1,2 +1,3 @@
 - fixed a bug with sodium
 - more port related fixes
+- fixed a isue with pulleys
