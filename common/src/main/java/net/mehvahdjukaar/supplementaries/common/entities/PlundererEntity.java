@@ -8,7 +8,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModEntities;
 import net.mehvahdjukaar.supplementaries.common.entities.controllers.BoatMoveController;
 import net.mehvahdjukaar.supplementaries.common.entities.controllers.BoatPathNavigation;
 import net.mehvahdjukaar.supplementaries.common.entities.controllers.LookControlWithSpyglass;
-import net.mehvahdjukaar.supplementaries.common.entities.data.LivingEntityTamable;
+import net.mehvahdjukaar.supplementaries.common.entities.data.LivingEntityTamableAttachment;
 import net.mehvahdjukaar.supplementaries.common.entities.goals.*;
 import net.mehvahdjukaar.supplementaries.reg.ModData;
 import net.mehvahdjukaar.supplementaries.reg.ModSounds;
