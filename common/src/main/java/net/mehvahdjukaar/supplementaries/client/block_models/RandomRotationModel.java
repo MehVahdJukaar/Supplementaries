@@ -25,7 +25,7 @@ import java.util.List;
 
 public class RandomRotationModel implements CustomBlockModel {
 
-    // Precompute to avoid race conditions due to sodium and company
+    //precomputed, sodium calls this from multiple threads...
     private final QuadBatch[] quadCache = new QuadBatch[4];
     private final BlockStateModel wrapped;
 
@@ -33,7 +33,7 @@ public class RandomRotationModel implements CustomBlockModel {
         this.wrapped = wrapped;
 
         List<BlockStateModelPart> parts = new ArrayList<>();
-        ClientHelper.collectModelParts(wrapped, null, null, null, RandomSource.create(42), parts); // deterministic seed
+        ClientHelper.collectModelParts(wrapped, null, null, null, RandomSource.create(42), parts);
         for (int i = 0; i < 4; i++) {
             float angle = i * 90f;
             quadCache[i] = buildRotatedQuads(parts, angle);

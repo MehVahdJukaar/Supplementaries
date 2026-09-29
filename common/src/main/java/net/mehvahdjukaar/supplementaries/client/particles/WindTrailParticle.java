@@ -31,10 +31,8 @@ public class WindTrailParticle extends DirectionOrientedBillboardParticle {
         this.lifetime = 5 + random.nextInt(10);
 
         double normalizedTick = (double) entity.tickCount / lifetime;
-
-        // Map normalized value to the desired age transition
+        // young entities get older particles
         if (normalizedTick < 0.5) {
-            // As tickCount increases from 0 to lifetime/2, age increases smoothly from 0 to maximum
             this.age += random.nextInt(Mth.ceil((0.5 - normalizedTick) * lifetime));
         }
 
