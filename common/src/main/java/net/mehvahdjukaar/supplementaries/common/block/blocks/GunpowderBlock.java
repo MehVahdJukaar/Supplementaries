@@ -238,7 +238,7 @@ public class GunpowderBlock extends LightUpBlock {
                 if (!downState.is(Blocks.OBSERVER)) {
 
                     BlockPos blockpos = mutable.relative(direction.getOpposite());
-                    BlockState blockstate1 = downState.updateShape(direction.getOpposite(), world.getBlockState(blockpos), world, mutable, blockpos);
+                    BlockState blockstate1 = downState.updateShape(world, world, mutable, direction.getOpposite(), blockpos, world.getBlockState(blockpos), world.getRandom());
                     updateOrDestroy(downState, blockstate1, world, mutable, var1, var2);
                 }
 
@@ -247,7 +247,7 @@ public class GunpowderBlock extends LightUpBlock {
                 if (!upState.is(Blocks.OBSERVER)) {
 
                     BlockPos pos1 = mutable.relative(direction.getOpposite());
-                    BlockState blockstate2 = upState.updateShape(direction.getOpposite(), world.getBlockState(pos1), world, mutable, pos1);
+                    BlockState blockstate2 = upState.updateShape(world, world, mutable, direction.getOpposite(), pos1, world.getBlockState(pos1), world.getRandom());
                     updateOrDestroy(upState, blockstate2, world, mutable, var1, var2);
                 }
             }
@@ -358,8 +358,8 @@ public class GunpowderBlock extends LightUpBlock {
      * neighbor Block
      */
     @Override
-    public void neighborChanged(BlockState state, Level world, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean moving) {
-        super.neighborChanged(state, world, pos, neighborBlock, neighborPos, moving);
+    public void neighborChanged(BlockState state, Level world, BlockPos pos, Block neighborBlock, @Nullable Orientation orientation, boolean moving) {
+        super.neighborChanged(state, world, pos, neighborBlock, orientation, moving);
         if (!world.isClientSide()) {
             world.scheduleTick(pos, this, getDelay());
         }
@@ -417,7 +417,8 @@ public class GunpowderBlock extends LightUpBlock {
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             BlockPos blockpos = pos.relative(direction);
             if (state.getValue(PROPERTY_BY_DIRECTION.get(direction)).isConnected() != newState.getValue(PROPERTY_BY_DIRECTION.get(direction)).isConnected() && world.getBlockState(blockpos).isRedstoneConductor(world, blockpos)) {
-                world.updateNeighborsAtExceptFromFacing(blockpos, newState.getBlock(), direction.getOpposite());
+                world.updateNeighborsAtExceptFromFacing(blockpos, newState.getBlock(), direction.getOpposite(),
+                        ExperimentalRedstoneUtils.initialOrientation(world, direction, Direction.UP));
             }
         }
 

@@ -14,6 +14,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.level.redstone.Orientation;
+import org.jetbrains.annotations.Nullable;
 
 public class MovingSlidyBlockSource extends DirectionalBlock {
 
@@ -46,7 +48,7 @@ public class MovingSlidyBlockSource extends DirectionalBlock {
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean isMoving) {
         BlockState frontState = level.getBlockState(pos.relative(state.getValue(FACING)));
         if (!frontState.is(ModRegistry.MOVING_SLIDY_BLOCK.get()) ||
                 frontState.getValue(FACING) != state.getValue(FACING)) {

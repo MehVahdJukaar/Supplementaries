@@ -28,6 +28,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
+import net.minecraft.world.level.storage.ValueInput;
 
 public class SlimeBallEntity extends ImprovedProjectileEntity {
 
@@ -55,9 +56,9 @@ public class SlimeBallEntity extends ImprovedProjectileEntity {
     }
 
     @Override
-    public void load(CompoundTag compound) {
-        super.load(compound);
-        this.bounces = compound.getInt("bounces");
+    public void load(ValueInput input) {
+        super.load(input);
+        this.bounces = input.getIntOr("bounces", 0);
     }
 
     @Override

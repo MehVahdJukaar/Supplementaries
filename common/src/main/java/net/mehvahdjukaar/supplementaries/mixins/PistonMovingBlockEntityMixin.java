@@ -22,6 +22,9 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.mehvahdjukaar.supplementaries.common.utils.BlockUtil;
 
 @Mixin(PistonMovingBlockEntity.class)
 public abstract class PistonMovingBlockEntityMixin extends BlockEntity implements ICarryingMovingPiston {
@@ -79,7 +82,7 @@ public abstract class PistonMovingBlockEntityMixin extends BlockEntity implement
         if (be == null) return null;
         CompoundTag nbt = this.supp$carriedBeNbt;
         if (nbt != null && BlockMovementHelper.matchesCapturedType(be, nbt)) {
-            be.loadWithComponents(nbt, this.level.registryAccess());
+            BlockUtil.loadTileFromNbt(be, nbt, this.level.registryAccess());
         }
         be.setLevel(this.level);
         be.clearRemoved();
@@ -88,17 +91,13 @@ public abstract class PistonMovingBlockEntityMixin extends BlockEntity implement
     }
 
     @Inject(method = "saveAdditional", at = @At("TAIL"))
-    private void supp$saveCarriedBeNbt(CompoundTag tag, HolderLookup.Provider registries, CallbackInfo ci) {
-        if (this.supp$carriedBeNbt != null) {
-            tag.put("supp_carried_be", this.supp$carriedBeNbt.copy());
-        }
+    private void supp$saveCarriedBeNbt(ValueOutput output, CallbackInfo ci) {
+        output.storeNullable("supp_carried_be", CompoundTag.CODEC, this.supp$carriedBeNbt);
     }
 
     @Inject(method = "loadAdditional", at = @At("TAIL"))
-    private void supp$loadCarriedBeNbt(CompoundTag tag, HolderLookup.Provider registries, CallbackInfo ci) {
-        if (tag.contains("supp_carried_be", CompoundTag.TAG_COMPOUND)) {
-            this.supp$carriedBeNbt = tag.getCompound("supp_carried_be").copy();
-        }
+    private void supp$loadCarriedBeNbt(ValueInput input, CallbackInfo ci) {
+        this.supp$carriedBeNbt = input.read("supp_carried_be", CompoundTag.CODEC).orElse(null);
     }
 
     @Override

@@ -80,7 +80,7 @@ public class NetheriteDoorBlock extends DoorBlock implements EntityBlock {
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level worldIn, BlockPos pos, Block blockIn, BlockPos fromPos, boolean isMoving) {
+    public void neighborChanged(BlockState state, Level worldIn, BlockPos pos, Block blockIn, @Nullable Orientation orientation, boolean isMoving) {
     }
 
     @Override
@@ -103,10 +103,4 @@ public class NetheriteDoorBlock extends DoorBlock implements EntityBlock {
         return null;
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-        if (!MiscUtils.showsHints(tooltipFlag)) return;
-        tooltipComponents.add(KeyLockableTile.KEY_LOCKABLE_TOOLTIP);
-    }
 }

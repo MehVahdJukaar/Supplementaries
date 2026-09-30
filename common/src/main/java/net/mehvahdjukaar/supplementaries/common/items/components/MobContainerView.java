@@ -22,6 +22,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+import net.minecraft.core.component.DataComponentGetter;
+
 public class MobContainerView implements TooltipProvider {
 
     public static final Codec<MobContainerView> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -88,7 +90,7 @@ public class MobContainerView implements TooltipProvider {
     }
 
     @Override
-    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
+    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag, DataComponentGetter components) {
         String name = this.inner.getData().getName();
         if (name != null) {
             tooltipAdder.accept(Component.translatable(name).withStyle(ChatFormatting.GRAY));

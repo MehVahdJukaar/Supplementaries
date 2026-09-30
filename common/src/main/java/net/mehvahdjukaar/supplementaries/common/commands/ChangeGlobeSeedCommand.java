@@ -12,13 +12,15 @@ import net.minecraft.server.level.ServerLevel;
 
 import java.util.Random;
 
+import net.minecraft.server.permissions.Permissions;
+
 public class ChangeGlobeSeedCommand implements Command<CommandSourceStack> {
 
     private static final Random rand = new Random();
 
     public static ArgumentBuilder<CommandSourceStack, ?> register(CommandBuildContext dispatcher) {
         return Commands.literal("newseed")
-                .requires(cs -> cs.hasPermission(2))
+                .requires(cs -> cs.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                 .executes(new ChangeGlobeSeedCommand());
     }
 

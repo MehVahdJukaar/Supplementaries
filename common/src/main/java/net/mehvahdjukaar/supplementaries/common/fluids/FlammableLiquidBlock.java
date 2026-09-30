@@ -51,6 +51,11 @@ import org.jetbrains.annotations.Nullable;
 import java.util.function.Supplier;
 import java.util.stream.IntStream;
 
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+
 // diff property means we need a diff class
 
 public class FlammableLiquidBlock extends FiniteLiquidBlock implements ILightable {
@@ -71,7 +76,7 @@ public class FlammableLiquidBlock extends FiniteLiquidBlock implements ILightabl
     }
 
     //TODO: in fire check
-    public static boolean shouldNotHaveFire(BlockState state, BlockPos pos, LevelAccessor levelAccessor) {
+    public static boolean shouldNotHaveFire(BlockState state, BlockPos pos, LevelReader levelAccessor) {
         return
                 //state.getValue(MISSING_LEVELS) < 5 || //its inverted
                 levelAccessor.getFluidState(pos.above()).is(state.getFluidState().getType());
@@ -162,8 +167,8 @@ public class FlammableLiquidBlock extends FiniteLiquidBlock implements ILightabl
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
-        super.neighborChanged(state, level, pos, block, fromPos, isMoving);
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean isMoving) {
+        super.neighborChanged(state, level, pos, block, orientation, isMoving);
         if (level instanceof ServerLevel sl) {
             // doesn't set off immediately
             MiscUtils.scheduleTickOverridingExisting(sl, pos, this, getReactToFireDelay());
@@ -208,8 +213,8 @@ public class FlammableLiquidBlock extends FiniteLiquidBlock implements ILightabl
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos currentPos, BlockPos neighborPos) {
-        var newShape = super.updateShape(state, direction, neighborState, level, currentPos, neighborPos);
+    public BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos currentPos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
+        var newShape = super.updateShape(state, level, ticks, currentPos, direction, neighborPos, neighborState, random);
         if (isLitUp(state, level, currentPos) && shouldNotHaveFire(newShape, currentPos, level)) {
             return newShape.setValue(AGE, 0);
         }
@@ -263,7 +268,7 @@ public class FlammableLiquidBlock extends FiniteLiquidBlock implements ILightabl
     }
 
     @Override
-    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise) {
         if (entity instanceof Projectile projectile) {
             this.lightableInteractWithEntity(level, state, projectile, pos);
         }
@@ -292,7 +297,7 @@ public class FlammableLiquidBlock extends FiniteLiquidBlock implements ILightabl
                     0, false, false));
         }
 
-        super.entityInside(state, level, pos, entity);
+        super.entityInside(state, level, pos, entity, effectApplier, isPrecise);
     }
 
 

@@ -43,6 +43,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.redstone.Orientation;
 
 public class TurnTableBlock extends Block implements EntityBlock {
 
@@ -136,11 +137,12 @@ public class TurnTableBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level world, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
-        super.neighborChanged(state, world, pos, neighborBlock, fromPos, moving);
+    public void neighborChanged(BlockState state, Level world, BlockPos pos, Block neighborBlock, @Nullable Orientation orientation, boolean moving) {
+        super.neighborChanged(state, world, pos, neighborBlock, orientation, moving);
         boolean powerChanged = this.updatePower(state, world, pos);
         // if power changed and is powered or facing block changed
-        if (world.getBlockState(pos).getValue(POWER) != 0 && (powerChanged || fromPos.equals(pos.relative(state.getValue(FACING)))))
+        //not sure about orientation
+        if (world.getBlockState(pos).getValue(POWER) != 0 && (powerChanged || orientation == null || orientation.getFront() == state.getValue(FACING).getOpposite()))
             this.tryRotate(world, pos);
     }
 

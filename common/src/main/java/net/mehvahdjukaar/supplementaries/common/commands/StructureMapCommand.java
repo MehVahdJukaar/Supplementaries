@@ -21,13 +21,15 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import java.util.Objects;
 import java.util.Optional;
 
+import net.minecraft.server.permissions.Permissions;
+
 
 public class StructureMapCommand {
     private static final DynamicCommandExceptionType ERROR_STRUCTURE_INVALID = new DynamicCommandExceptionType((object) -> Component.translatable("commands.locate.structure.invalid", object));
 
     public static ArgumentBuilder<CommandSourceStack, ?> register(CommandBuildContext context) {
         return Commands.literal("structure_map")
-                .requires(cs -> cs.hasPermission(2))
+                .requires(cs -> cs.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.argument("structure", ResourceOrTagKeyArgument.resourceOrTagKey(Registries.STRUCTURE))
                         .executes(c -> StructureMapCommand.giveMap(c, 2))
                         .then(Commands.argument("zoom", IntegerArgumentType.integer())

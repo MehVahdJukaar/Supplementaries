@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.block;
 
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.player.Player;
@@ -21,7 +22,7 @@ import java.util.Optional;
 public interface ILavaAndWaterLoggable extends BucketPickup, LiquidBlockContainer {
 
     @Override
-    default boolean canPlaceLiquid(@Nullable Player player, BlockGetter reader, BlockPos pos, BlockState state, Fluid fluid) {
+    default boolean canPlaceLiquid(@Nullable LivingEntity player, BlockGetter reader, BlockPos pos, BlockState state, Fluid fluid) {
         return (!state.getValue(ModBlockProperties.LAVALOGGED) && fluid == Fluids.LAVA)
                 || (!state.getValue(BlockStateProperties.WATERLOGGED) && fluid == Fluids.WATER);
     }
@@ -46,7 +47,7 @@ public interface ILavaAndWaterLoggable extends BucketPickup, LiquidBlockContaine
     }
 
 
-    default ItemStack pickupBlock(@Nullable Player player, LevelAccessor pLevel, BlockPos pPos, BlockState pState) {
+    default ItemStack pickupBlock(@Nullable LivingEntity player, LevelAccessor pLevel, BlockPos pPos, BlockState pState) {
         if (pState.getValue(BlockStateProperties.WATERLOGGED)) {
             pLevel.setBlock(pPos, pState.setValue(BlockStateProperties.WATERLOGGED, Boolean.FALSE), 3);
             if (!pState.canSurvive(pLevel, pPos)) {

@@ -13,7 +13,6 @@ public class ReloadConfigsCommand implements Command<CommandSourceStack> {
 
     public static ArgumentBuilder<CommandSourceStack, ?> register(CommandBuildContext dispatcher) {
         return Commands.literal("reload")
-                .requires((p) -> p.hasPermission(0))
                 .executes(new ReloadConfigsCommand());
     }
 

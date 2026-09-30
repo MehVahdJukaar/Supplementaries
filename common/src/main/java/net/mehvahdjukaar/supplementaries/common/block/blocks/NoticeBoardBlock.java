@@ -123,8 +123,8 @@ public class NoticeBoardBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level world, BlockPos pos, Block pBlock, BlockPos pFromPos, boolean pIsMoving) {
-        super.neighborChanged(state, world, pos, pBlock, pFromPos, pIsMoving);
+    public void neighborChanged(BlockState state, Level world, BlockPos pos, Block pBlock, @Nullable Orientation orientation, boolean pIsMoving) {
+        super.neighborChanged(state, world, pos, pBlock, orientation, pIsMoving);
         boolean powered = world.getBestNeighborSignal(pos) > 0;
         if (powered != state.getValue(POWERED)) {
             //reacts to rising edge

@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
+import net.mehvahdjukaar.supplementaries.common.utils.BlockUtil;
 
 public class FallingUrnEntity extends ImprovedFallingBlockEntity {
 
@@ -70,7 +71,7 @@ public class FallingUrnEntity extends ImprovedFallingBlockEntity {
         BlockPos pos = this.blockPosition();
         if (tag != null && !tag.isEmpty()) {
             tile = new UrnBlockTile(pos, state);
-            tile.loadWithComponents(tag, level().registryAccess());
+            BlockUtil.loadTileFromNbt(tile, tag, level().registryAccess());
         }
         Level level = level();
         Block.dropResources(state, level, pos, tile, null, ItemStack.EMPTY);

@@ -12,13 +12,14 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.neoforged.neoforge.server.command.EnumArgument;
+import net.minecraft.server.permissions.Permissions;
 
 public class RecordSongCommandImpl {
 
 
     public static ArgumentBuilder<CommandSourceStack, ?> register(CommandBuildContext dispatcher) {
         return Commands.literal("record")
-                .requires(cs -> cs.hasPermission(2))
+                .requires(cs -> cs.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.literal("stop").executes(c -> RecordSongCommandImpl.stop(c, "", 0))
                         .then(Commands.argument("name", StringArgumentType.word())
                                 .executes(c -> RecordSongCommandImpl.stop(c, StringArgumentType.getString(c, "name"), 0))

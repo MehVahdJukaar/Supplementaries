@@ -22,6 +22,8 @@ import net.minecraft.world.phys.shapes.*;
 
 import java.util.TreeMap;
 
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+
 public class FeatherBlock extends Block {
 
     protected static final VoxelShape COLLISION_SHAPE = Block.box(0, 0, 0, 16, 11, 16);
@@ -78,7 +80,7 @@ public class FeatherBlock extends Block {
     }
 
     @Override
-    public void entityInside(BlockState state, Level level, BlockPos blockPos, Entity entity) {
+    public void entityInside(BlockState state, Level level, BlockPos blockPos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise) {
         //client side only, no point networking a kicked up feather
         if (level.isClientSide()) {
             if (!(entity instanceof LivingEntity) || entity.getBlockStateOn().is(this)) {

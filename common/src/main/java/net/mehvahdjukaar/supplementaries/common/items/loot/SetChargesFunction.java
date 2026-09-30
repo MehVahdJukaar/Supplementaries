@@ -14,6 +14,8 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.List;
 
+import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
+
 public class SetChargesFunction extends LootItemConditionalFunction {
 
     public static final MapCodec<SetChargesFunction> CODEC = RecordCodecBuilder.mapCodec((instance) ->
@@ -29,7 +31,7 @@ public class SetChargesFunction extends LootItemConditionalFunction {
     }
 
     @Override
-    public LootItemFunctionType<SetChargesFunction> getType() {
+    public MapCodec<? extends LootItemFunction> codec() {
         return ModRegistry.SET_CHARGES_FUNCTION.get();
     }
 

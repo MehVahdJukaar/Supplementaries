@@ -207,30 +207,24 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
     @Override
     public void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
-        RegistryAccess ra = this.registryAccess();
-        this.writeInventoryToTag(compound, ra);
-
+        this.writeInventoryToTag(output);
         if (!this.getShoulderEntityLeft().isEmpty()) {
-            compound.put("ShoulderEntityLeft", this.getShoulderEntityLeft());
+            output.store("ShoulderEntityLeft", CompoundTag.CODEC, this.getShoulderEntityLeft());
         }
         if (!this.getShoulderEntityRight().isEmpty()) {
-            compound.put("ShoulderEntityRight", this.getShoulderEntityRight());
+            output.store("ShoulderEntityRight", CompoundTag.CODEC, this.getShoulderEntityRight());
         }
     }
 
     @Override
     public void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
-        RegistryAccess ra = this.registryAccess();
-        this.readInventoryFromTag(compound, ra);
+        this.readInventoryFromTag(input);
         this.setCanPickUpLoot(true);
-
-        if (compound.contains("ShoulderEntityLeft", 10)) {
-            this.setShoulderEntityLeft(compound.getCompound("ShoulderEntityLeft"));
-        }
-        if (compound.contains("ShoulderEntityRight", 10)) {
-            this.setShoulderEntityRight(compound.getCompound("ShoulderEntityRight"));
-        }
+        input.read("ShoulderEntityLeft", CompoundTag.CODEC).ifPresent(this::setShoulderEntityLeft);
+        //this.setShoulderEntityLeft(input.read("ShoulderEntityLeft", CompoundTag.CODEC).orElse(new CompoundTag()));
+        //this.setShoulderEntityRight(input.read("ShoulderEntityRight", CompoundTag.CODEC).orElse(new CompoundTag()));
+        input.read("ShoulderEntityRight", CompoundTag.CODEC).ifPresent(this::setShoulderEntityRight);
 
     }
 
@@ -439,8 +433,8 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
     }
 
     private void playShoulderEntityAmbientSound(@Nullable CompoundTag entityCompound) {
-        if (entityCompound != null && (!entityCompound.contains("Silent") || !entityCompound.getBoolean("Silent")) && this.level().getRandom().nextInt(200) == 0) {
-            String string = entityCompound.getString("id");
+        if (entityCompound != null && !entityCompound.getBooleanOr("Silent", false) && this.level().getRandom().nextInt(200) == 0) {
+            String string = entityCompound.getStringOr("id", "");
             EntityType.byString(string).filter((entityType) -> entityType == EntityType.PARROT).ifPresent((entityType) -> {
                 if (!Parrot.imitateNearbyMobs(this.level(), this)) {
                     this.level().playSound(null, this.getX(), this.getY(), this.getZ(),

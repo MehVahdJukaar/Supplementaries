@@ -102,10 +102,4 @@ public class LockBlock extends Block implements EntityBlock {
         return new KeyLockableTile(pPos, pState);
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-        if (!MiscUtils.showsHints(tooltipFlag)) return;
-        tooltipComponents.add(KeyLockableTile.KEY_LOCKABLE_TOOLTIP);
-    }
 }

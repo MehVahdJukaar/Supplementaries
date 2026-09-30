@@ -18,6 +18,8 @@ import net.minecraft.world.level.Level;
 import java.util.Objects;
 import java.util.function.Consumer;
 
+import net.minecraft.core.component.DataComponentGetter;
+
 // immutable view of a SoftFluidTank
 public class SoftFluidTankView implements TooltipProvider {
 
@@ -74,7 +76,7 @@ public class SoftFluidTankView implements TooltipProvider {
     }
 
     @Override
-    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
+    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag, DataComponentGetter components) {
         if (!this.inner.isEmpty()) {
             SoftFluidStack fluid = this.inner.getFluid();
             Component fluidName = fluid.getDisplayName();

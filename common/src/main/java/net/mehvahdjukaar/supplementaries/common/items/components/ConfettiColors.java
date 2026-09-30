@@ -25,6 +25,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.function.Consumer;
 
+import net.minecraft.core.component.DataComponentGetter;
+
 public class ConfettiColors implements TooltipProvider {
     public static final Codec<ConfettiColors> CODEC = Codec.INT.listOf().xmap(
             list -> new ConfettiColors(list.stream().mapToInt(i -> i).toArray()),
@@ -122,7 +124,7 @@ public class ConfettiColors implements TooltipProvider {
     }
 
     @Override
-    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
+    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag, DataComponentGetter components) {
         for (int colorInt : colors) {
             DyeColor dye = DIFFUSE_TO_COLOR.get(colorInt);
             if (dye != null) {

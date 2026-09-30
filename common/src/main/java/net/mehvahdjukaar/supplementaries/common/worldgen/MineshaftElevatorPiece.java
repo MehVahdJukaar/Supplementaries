@@ -44,9 +44,10 @@ public class MineshaftElevatorPiece extends MineshaftPieces.MineShaftPiece {
 
     public MineshaftElevatorPiece(StructurePieceSerializationContext context, CompoundTag compoundTag) {
         super(ModWorldgen.MINESHAFT_ELEVATOR_PIECE.get(), compoundTag);
-        this.direction = Direction.from2DDataValue(compoundTag.getInt("D"));
-        this.floor = compoundTag.getByte("F");
-        this.hasChain = compoundTag.getBoolean("C");
+        this.direction = Direction.from2DDataValue(compoundTag.getIntOr("D", 0));
+
+        this.floor = compoundTag.getByteOr("F", (byte) 0);
+        this.hasChain = compoundTag.getBooleanOr("C", false);
         this.setOrientation(direction);
     }
 

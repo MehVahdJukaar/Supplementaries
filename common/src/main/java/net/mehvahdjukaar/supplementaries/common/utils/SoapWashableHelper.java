@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.piston.PistonHeadBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.PistonType;
 import net.minecraft.world.phys.Vec3;
+import net.mehvahdjukaar.supplementaries.common.utils.BlockUtil;
 
 public class SoapWashableHelper {
 
@@ -221,7 +222,7 @@ public class SoapWashableHelper {
         if (oldBetag != null) {
             BlockEntity be = level.getBlockEntity(pos);
             if (be != null) {
-                be.loadWithComponents(oldBetag, level.registryAccess());
+                BlockUtil.loadTileFromNbt(be, oldBetag, level.registryAccess());
             }
         }
     }

@@ -20,6 +20,8 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.List;
 
+import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
+
 public class RandomEnchantFunction extends LootItemConditionalFunction {
 
 
@@ -40,7 +42,7 @@ public class RandomEnchantFunction extends LootItemConditionalFunction {
     }
 
     @Override
-    public LootItemFunctionType<RandomEnchantFunction> getType() {
+    public MapCodec<? extends LootItemFunction> codec() {
         return ModRegistry.CURSE_LOOT_FUNCTION.get();
     }
 

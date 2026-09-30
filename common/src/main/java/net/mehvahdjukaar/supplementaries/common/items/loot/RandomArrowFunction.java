@@ -85,7 +85,7 @@ public class RandomArrowFunction extends LootItemConditionalFunction {
     }
 
     @Override
-    public LootItemFunctionType<RandomArrowFunction> getType() {
+    public MapCodec<? extends LootItemFunction> codec() {
         return ModRegistry.RANDOM_ARROW_FUNCTION.get();
     }
 

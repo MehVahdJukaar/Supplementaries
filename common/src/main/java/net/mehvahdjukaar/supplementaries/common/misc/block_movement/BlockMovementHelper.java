@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.piston.PistonBaseBlock;
 import net.minecraft.world.level.block.piston.PistonStructureResolver;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
+import net.mehvahdjukaar.supplementaries.common.utils.BlockUtil;
 
 public class BlockMovementHelper {
 
@@ -79,12 +80,12 @@ public class BlockMovementHelper {
         if (!placedState.hasBlockEntity() || !(placedState.getBlock() instanceof EntityBlock entityBlock)) return;
         BlockEntity restored = entityBlock.newBlockEntity(pos, placedState);
         if (restored == null || !matchesCapturedType(restored, nbt)) return;
-        restored.loadWithComponents(nbt, level.registryAccess());
+        BlockUtil.loadTileFromNbt(restored, nbt, level.registryAccess());
         level.setBlockEntity(restored);
     }
 
     public static boolean matchesCapturedType(BlockEntity be, CompoundTag nbt) {
-        String id = nbt.getString("id");
+        String id = nbt.getStringOr("id", "");
         //old data has no id saved
         if (id.isEmpty()) return true;
         Identifier type = Identifier.tryParse(id);

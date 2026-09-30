@@ -86,7 +86,7 @@ public class DispenserMinecartEntity extends Minecart implements Container, Menu
     @Override
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
-        pCompound.put("Dispenser", this.dispenser.saveWithoutMetadata(level().registryAccess()));
+        this.dispenser.saveCustomOnly(output.child("Dispenser"));
         output.putBoolean("Powered", this.powered);
         output.putBoolean("OnActivator", this.onActivator);
     }
@@ -94,7 +94,8 @@ public class DispenserMinecartEntity extends Minecart implements Container, Menu
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
-        this.dispenser.loadWithComponents(pCompound.getCompound("Dispenser"), level().registryAccess());
+        //this.dispenser.loadWithComponents(pCompound.getCompound("Dispenser"), level().registryAccess());
+        input.child("Dispenser").ifPresent(this.dispenser::loadWithComponents);
         this.powered = input.getBooleanOr("Powered", false);
         this.onActivator = input.getBooleanOr("OnActivator", false);
     }

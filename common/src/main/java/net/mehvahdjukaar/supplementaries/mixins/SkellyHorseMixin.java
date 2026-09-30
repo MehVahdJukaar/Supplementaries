@@ -28,6 +28,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 @Mixin(SkeletonHorse.class)
 public abstract class SkellyHorseMixin extends AbstractHorse implements IConvertableHorse {
@@ -42,15 +44,15 @@ public abstract class SkellyHorseMixin extends AbstractHorse implements IConvert
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-    public void addAdditionalSaveData(CompoundTag compoundNBT, CallbackInfo ci) {
-        compoundNBT.putInt("FleshCount", this.supplementaries$fleshCount);
-        compoundNBT.putInt("ConversionTime", this.supplementaries$conversionTime);
+    public void addAdditionalSaveData(ValueOutput output, CallbackInfo ci) {
+        output.putInt("FleshCount", this.supplementaries$fleshCount);
+        output.putInt("ConversionTime", this.supplementaries$conversionTime);
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-    public void readAdditionalSaveData(CompoundTag compoundNBT, CallbackInfo ci) {
-        this.supplementaries$fleshCount = compoundNBT.getInt("FleshCount");
-        this.supplementaries$conversionTime = compoundNBT.getInt("ConversionTime");
+    public void readAdditionalSaveData(ValueInput input, CallbackInfo ci) {
+        this.supplementaries$fleshCount = input.getIntOr("FleshCount", 0);
+        this.supplementaries$conversionTime = input.getIntOr("ConversionTime", 0);
     }
 
     @Inject(method = "mobInteract", at = @At(value = "HEAD"), cancellable = true)

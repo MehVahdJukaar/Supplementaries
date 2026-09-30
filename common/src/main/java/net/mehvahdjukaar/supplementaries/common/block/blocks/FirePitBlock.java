@@ -70,12 +70,12 @@ public class FirePitBlock extends LightUpWaterBlock {
     }
 
     @Override
-    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise) {
         if (isLitUp(state, level, pos) && entity instanceof LivingEntity) {
             entity.hurt(level.damageSources().inFire(), this.fireDamage);
         }
 
-        super.entityInside(state, level, pos, entity);
+        super.entityInside(state, level, pos, entity, effectApplier, isPrecise);
     }
 
     @Override

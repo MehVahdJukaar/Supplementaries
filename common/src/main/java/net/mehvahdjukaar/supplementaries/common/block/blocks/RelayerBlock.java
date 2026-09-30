@@ -19,6 +19,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.level.redstone.ExperimentalRedstoneUtils;
 
 public class RelayerBlock extends DirectionalBlock {
 
@@ -68,8 +70,8 @@ public class RelayerBlock extends DirectionalBlock {
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
-        super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, @Nullable Orientation orientation, boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, neighborBlock, orientation, movedByPiston);
         this.updatePowerNextTick(state, level, pos);
     }
 
@@ -116,8 +118,10 @@ public class RelayerBlock extends DirectionalBlock {
         level.setBlock(pos, state.setValue(POWERED, pow != 0).setValue(POWER, Mth.clamp(pow, 0, 15)), 1 | 2 | 4);
 
         BlockPos blockPos = pos.relative(back);
-        level.neighborChanged(blockPos, this, pos);
-        level.updateNeighborsAtExceptFromFacing(blockPos, this, front);
+        Orientation orientation = ExperimentalRedstoneUtils.initialOrientation(level, back, Direction.UP);
+
+        level.neighborChanged(blockPos, this, orientation);
+        level.updateNeighborsAtExceptFromFacing(blockPos, this, front, orientation);
         // guarded so two relayers looking at each other dont keep waking each other up forever
         if (powerChanged) updateRelayersLookingAt(level, pos, this, back);
     }
@@ -134,7 +138,7 @@ public class RelayerBlock extends DirectionalBlock {
             BlockPos relayerPos = pos.relative(dir);
             BlockState relayer = level.getBlockState(relayerPos);
             if (relayer.getBlock() instanceof RelayerBlock && relayer.getValue(FACING) == dir.getOpposite()) {
-                level.neighborChanged(relayerPos, source, pos);
+                level.neighborChanged(relayerPos, source, ExperimentalRedstoneUtils.initialOrientation(level, dir, Direction.UP));
             }
         }
     }

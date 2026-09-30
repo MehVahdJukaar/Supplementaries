@@ -22,6 +22,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 @Mixin(Skeleton.class)
 public abstract class SkeletonMixin extends AbstractSkeleton implements IQuiverEntity {
@@ -63,19 +65,19 @@ public abstract class SkeletonMixin extends AbstractSkeleton implements IQuiverE
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-    public void addAdditionalSaveData(CompoundTag compound, CallbackInfo ci) {
+    public void addAdditionalSaveData(ValueOutput output, CallbackInfo ci) {
         if (!this.supplementaries$quiver.isEmpty()) {
-            compound.put("Quiver", supplementaries$quiver.save(level().registryAccess(), new CompoundTag()));
-            compound.putFloat("QuiverDropChance", supplementaries$quiverDropChance);
+            output.store("Quiver", ItemStack.CODEC, supplementaries$quiver);
+            output.putFloat("QuiverDropChance", supplementaries$quiverDropChance);
         }
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-    public void readAdditionalSaveData(CompoundTag compound, CallbackInfo ci) {
-        if (compound.contains("Quiver")) {
-            this.supplementaries$setQuiver(ItemStack.parseOptional(level().registryAccess(), compound.getCompound("Quiver")));
-            this.supplementaries$quiverDropChance = compound.getFloat("QuiverDropChance");
-        }
+    public void readAdditionalSaveData(ValueInput input, CallbackInfo ci) {
+        input.read("Quiver", ItemStack.CODEC).ifPresent(q -> {
+            this.supplementaries$setQuiver(q);
+            this.supplementaries$quiverDropChance = input.getFloatOr("QuiverDropChance", 0);
+        });
     }
 
     @Override

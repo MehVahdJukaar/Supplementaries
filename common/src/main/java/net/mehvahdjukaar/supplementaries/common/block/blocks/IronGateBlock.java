@@ -74,9 +74,9 @@ public class IronGateBlock extends FenceGateBlock implements SimpleWaterloggedBl
     }
 
     @Override
-    public BlockState updateShape(BlockState stateIn, Direction facing, BlockState facingState, LevelAccessor worldIn, BlockPos currentPos, BlockPos facingPos) {
+    public BlockState updateShape(BlockState stateIn, LevelReader worldIn, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
         if (stateIn.getValue(WATERLOGGED)) {
-            worldIn.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
+            ticks.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(worldIn));
         }
         if (CommonConfigs.Building.DOUBLE_IRON_GATE.get() && facing.getAxis().isVertical() &&
                 facingState.getBlock() instanceof IronGateBlock && !stateIn.getValue(POWERED)) {
@@ -113,7 +113,7 @@ public class IronGateBlock extends FenceGateBlock implements SimpleWaterloggedBl
 
     //better done here cause of side + up
     @Override
-    public void neighborChanged(BlockState state, Level world, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
+    public void neighborChanged(BlockState state, Level world, BlockPos pos, Block neighborBlock, @Nullable Orientation orientation, boolean moving) {
         if (!world.isClientSide()) {
             boolean flag = world.hasNeighborSignal(pos);
             if (state.getValue(POWERED) != flag) {

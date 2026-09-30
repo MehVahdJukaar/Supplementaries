@@ -19,6 +19,8 @@ import java.util.*;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
+import net.minecraft.core.component.DataComponentGetter;
+
 public record FluteTargets(Set<Pet> pets) implements TooltipProvider {
 
     public static final Codec<FluteTargets> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -47,9 +49,9 @@ public record FluteTargets(Set<Pet> pets) implements TooltipProvider {
     }
 
     @Override
-    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
+    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag, DataComponentGetter components) {
         for (Pet pet : this.pets) {
-            pet.addToTooltip(context, tooltipAdder, tooltipFlag);
+            pet.addToTooltip(context, tooltipAdder, tooltipFlag, components);
         }
     }
 
@@ -76,7 +78,7 @@ public record FluteTargets(Set<Pet> pets) implements TooltipProvider {
         }
 
         @Override
-        public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
+        public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag, DataComponentGetter components) {
             tooltipAdder.accept(name.copy().withStyle(ChatFormatting.GRAY));
         }
     }

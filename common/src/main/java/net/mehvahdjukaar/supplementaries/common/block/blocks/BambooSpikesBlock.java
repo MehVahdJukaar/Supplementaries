@@ -69,6 +69,8 @@ import java.util.function.Supplier;
 
 import static net.mehvahdjukaar.supplementaries.common.items.BambooSpikesTippedItem.getPotion;
 
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+
 public class BambooSpikesBlock extends WaterBlock implements ISoftFluidConsumer, EntityBlock, IWashable, IPistonMotionReact {
     public static final EnumProperty<Direction> FACING = DirectionalBlock.FACING;
     public static final BooleanProperty TIPPED = ModBlockProperties.TIPPED;
@@ -148,7 +150,7 @@ public class BambooSpikesBlock extends WaterBlock implements ISoftFluidConsumer,
     }
 
     @Override
-    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entityIn) {
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entityIn, InsideBlockEffectApplier effectApplier, boolean isPrecise) {
         if (entityIn instanceof Player player && player.isCreative()) return;
         if (entityIn instanceof LivingEntity le && entityIn.isAlive()) {
             boolean up = state.getValue(FACING) == Direction.UP;

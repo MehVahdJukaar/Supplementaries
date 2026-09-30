@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
 
 public abstract class LightUpBlock extends Block implements ILightable {
 
@@ -51,7 +52,7 @@ public abstract class LightUpBlock extends Block implements ILightable {
     }
 
     @Override
-    public void entityInside(BlockState state, Level worldIn, BlockPos pos, Entity entityIn) {
+    public void entityInside(BlockState state, Level worldIn, BlockPos pos, Entity entityIn, InsideBlockEffectApplier effectApplier, boolean isPrecise) {
         if (entityIn instanceof Projectile projectile) {
             this.lightableInteractWithEntity(worldIn, state, projectile, pos);
         }

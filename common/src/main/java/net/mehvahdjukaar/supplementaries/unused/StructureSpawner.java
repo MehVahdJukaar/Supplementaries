@@ -9,6 +9,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+import net.mehvahdjukaar.supplementaries.common.utils.BlockUtil;
 
 public class StructureSpawner {
 
@@ -29,7 +30,7 @@ public class StructureSpawner {
                     var te = BlockEntityType.STRUCTURE_BLOCK.getBlockEntity(level, offset);
                     CompoundTag compoundTag = te.saveWithoutMetadata(level.registryAccess());
                     compoundTag.putString("name", string);
-                    te.loadWithComponents(compoundTag, level.registryAccess());
+                    BlockUtil.loadTileFromNbt(te, compoundTag, level.registryAccess());
                     te.setStructureName(t);
                     te.loadStructureInfo(serverLevel);
                     te.placeStructure(serverLevel);

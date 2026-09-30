@@ -67,7 +67,7 @@ public class MovingSlidyBlockEntity extends PistonMovingBlockEntity {
                         SUPPRESS_OBSERVER_HACK.set(true);
                         level.setBlock(pos, blockState, 67 | Block.UPDATE_KNOWN_SHAPE);
                         SUPPRESS_OBSERVER_HACK.set(false);
-                        level.neighborChanged(pos, blockState.getBlock(), pos);
+                        level.neighborChanged(pos, blockState.getBlock(), null);
 
                         if (level instanceof ServerLevel sl) blockState.tick(sl, pos, sl.getRandom());
                     }

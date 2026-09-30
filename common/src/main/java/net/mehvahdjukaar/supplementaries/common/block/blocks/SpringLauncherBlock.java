@@ -26,6 +26,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.redstone.Orientation;
 
 public class SpringLauncherBlock extends Block {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
@@ -178,8 +179,8 @@ public class SpringLauncherBlock extends Block {
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
-        super.neighborChanged(state, level, pos, neighborBlock, fromPos, moving);
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, @Nullable Orientation orientation, boolean moving) {
+        super.neighborChanged(state, level, pos, neighborBlock, orientation, moving);
         this.checkForMove(state, level, pos);
     }
 }

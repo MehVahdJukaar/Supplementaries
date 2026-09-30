@@ -40,13 +40,13 @@ public class PlundererParrotOnShoulderLayer<T extends PlundererEntity, A extends
 
     private void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T livingEntity, float limbSwing, float limbSwingAmount, float netHeadYaw, float headPitch, boolean leftShoulder) {
         CompoundTag compoundTag = leftShoulder ? livingEntity.getShoulderEntityLeft() : livingEntity.getShoulderEntityRight();
-        EntityType.byString(compoundTag.getString("id")).filter((entityType) -> entityType == EntityType.PARROT).ifPresent((entityType) -> {
+        EntityType.byString(compoundTag.getStringOr("id", "")).filter((entityType) -> entityType == EntityType.PARROT).ifPresent((entityType) -> {
             poseStack.pushPose();
             poseStack.translate(leftShoulder ? 0.4F : -0.4F, livingEntity.isCrouching() ? -1.3F : -1.5F, 0.0F);
-            Parrot.Variant variant = Parrot.Variant.byId(compoundTag.getInt("Variant"));
+            Parrot.Variant variant = Parrot.Variant.byId(compoundTag.getIntOr("Variant", 0));
             VertexConsumer vertexConsumer = buffer.getBuffer(this.model.renderType(ParrotRenderer.getVariantTexture(variant)));
 
-            if (compoundTag.getBoolean("record_playing")) {
+            if (compoundTag.getBooleanOr("record_playing", false)) {
                 renderDancing(model, poseStack, vertexConsumer, packedLight,
                         OverlayTexture.NO_OVERLAY, limbSwing, limbSwingAmount, netHeadYaw, headPitch,
                         livingEntity.tickCount, 0);

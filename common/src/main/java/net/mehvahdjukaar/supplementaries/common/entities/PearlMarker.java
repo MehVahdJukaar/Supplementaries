@@ -47,6 +47,7 @@ import java.util.List;
 
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.mehvahdjukaar.supplementaries.common.utils.BlockUtil;
 
 public class PearlMarker extends Entity {
 
@@ -232,11 +233,11 @@ public class PearlMarker extends Entity {
                     if (level.setBlockAndUpdate(fromPos, Blocks.AIR.defaultBlockState()) &&
                             level.setBlockAndUpdate(toPos, newState)) {
                         // gets rid of triggered state of dispenser
-                        newState.handleNeighborChanged(level, toPos, level.getBlockState(toPos.below()).getBlock(), toPos.below(), true);
+                        newState.handleNeighborChanged(level, toPos, level.getBlockState(toPos.below()).getBlock(), null, true);
 
                         BlockEntity dstEntity = level.getBlockEntity(toPos);
                         if (isValidBlockEntity(dstEntity)) {
-                            dstEntity.loadWithComponents(nbt, level.registryAccess());
+                            BlockUtil.loadTileFromNbt(dstEntity, nbt, level.registryAccess());
                         }
                         SoundType type = state.getSoundType();
                         level.playSound(null, toPos, type.getPlaceSound(), SoundSource.BLOCKS, (type.getVolume() + 1.0F) / 2.0F, type.getPitch() * 0.8F);

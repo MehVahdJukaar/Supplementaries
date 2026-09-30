@@ -211,10 +211,11 @@ public class SpringLauncherHeadBlock extends DirectionalBlock {
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level worldIn, BlockPos pos, Block blockIn, BlockPos fromPos, boolean isMoving) {
+    public void neighborChanged(BlockState state, Level worldIn, BlockPos pos, Block blockIn, @Nullable Orientation orientation, boolean isMoving) {
         if (state.canSurvive(worldIn, pos)) {
-            BlockPos blockpos = pos.relative(state.getValue(FACING).getOpposite());
-            worldIn.getBlockState(blockpos).handleNeighborChanged(worldIn, blockpos, blockIn, fromPos, false);
+            Direction back = state.getValue(FACING).getOpposite();
+
+            worldIn.neighborChanged(pos.relative(back), blockIn, ExperimentalRedstoneUtils.withFront(orientation, back));
         }
     }
 

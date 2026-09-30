@@ -151,8 +151,8 @@ public class FaucetBlock extends WaterBlock implements EntityBlock {
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level world, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
-        super.neighborChanged(state, world, pos, neighborBlock, fromPos, moving);
+    public void neighborChanged(BlockState state, Level world, BlockPos pos, Block neighborBlock, @Nullable Orientation orientation, boolean moving) {
+        super.neighborChanged(state, world, pos, neighborBlock, orientation, moving);
         this.updateBlock(state, world, pos, false);
     }
 

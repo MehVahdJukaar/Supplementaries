@@ -6,6 +6,7 @@
   "base": {
     "tag": "minecraft:trimmable_armor"
   },
+  "pattern": "supplementaries:blast",
   "template": {
     "item": "supplementaries:blast_armor_trim_smithing_template"
   }

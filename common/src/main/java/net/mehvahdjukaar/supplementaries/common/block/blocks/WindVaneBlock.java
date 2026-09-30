@@ -82,12 +82,6 @@ public class WindVaneBlock extends WaterBlock implements EntityBlock {
         return super.triggerEvent(state, level, pos, id, param);
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-        if (!MiscUtils.showsHints(tooltipFlag)) return;
-        tooltipComponents.add(Component.translatable("message.supplementaries.wind_vane").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
-    }
 
     //model=block model+ tile. animated=tile, inv=inv
     @Override

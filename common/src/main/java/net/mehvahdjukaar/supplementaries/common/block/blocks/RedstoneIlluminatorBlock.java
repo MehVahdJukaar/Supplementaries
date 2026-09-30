@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.redstone.Orientation;
 
 public class RedstoneIlluminatorBlock extends Block {
     public static final IntegerProperty POWER = BlockStateProperties.POWER;
@@ -36,8 +37,8 @@ public class RedstoneIlluminatorBlock extends Block {
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
-        super.neighborChanged(state, level, pos, neighborBlock, fromPos, moving);
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, @Nullable Orientation orientation, boolean moving) {
+        super.neighborChanged(state, level, pos, neighborBlock, orientation, moving);
         if (!level.isClientSide()) {
             int pow = level.getBestNeighborSignal(pos);
             level.setBlock(pos, state.setValue(POWER, Mth.clamp(pow, 0, 15)), 2);

@@ -17,6 +17,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
+import net.minecraft.core.component.DataComponentGetter;
+
 public abstract class SelectableContainerContent<M extends SelectableContainerContent.Mut<?>> implements TooltipComponent, TooltipProvider {
 
     protected final NonNullList<ItemStack> stacks;
@@ -100,7 +102,7 @@ public abstract class SelectableContainerContent<M extends SelectableContainerCo
     }
 
     @Override
-    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
+    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag, DataComponentGetter components) {
         if (selectedItemCount != 0) {
             tooltipAdder.accept(Component.translatable("message.supplementaries.quiver.tooltip",
                             getSelectedItem().getDescription(), selectedItemCount)

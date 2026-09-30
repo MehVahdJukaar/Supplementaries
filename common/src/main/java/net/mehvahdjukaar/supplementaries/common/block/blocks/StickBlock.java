@@ -101,7 +101,8 @@ public class StickBlock extends WaterBlock implements IRotatable { // IRotationL
                 CompoundTag tag = tile.saveWithoutMetadata(level.registryAccess());
                 BlockEntity te = level.getBlockEntity(toPos);
                 if (te != null) {
-                    te.loadWithComponents(tag, level.registryAccess());
+                    //te.loadWithComponents(tag, level.registryAccess());
+                    BlockUtil.loadTileFromNbt(te, tag, level.registryAccess());
                 }
                 level.playSound(null, toPos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1F, 1.4F);
                 return true;

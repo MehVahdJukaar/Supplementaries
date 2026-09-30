@@ -15,6 +15,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
 
 public class GravelBricksBlock extends Block {
 
@@ -52,7 +53,7 @@ public class GravelBricksBlock extends Block {
     }
 
     @Override
-    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise) {
         if (!level.isClientSide()) {
             // gg. we cant keep velocity into account. unless we want to have player authoritative over it as its velocity isnt synced all the times
             if (entity.yo < entity.getY() && hasEnergyToBreak(entity)) {
@@ -62,6 +63,6 @@ public class GravelBricksBlock extends Block {
                 }
             }
         }
-        super.entityInside(state, level, pos, entity);
+        super.entityInside(state, level, pos, entity, effectApplier, isPrecise);
     }
 }

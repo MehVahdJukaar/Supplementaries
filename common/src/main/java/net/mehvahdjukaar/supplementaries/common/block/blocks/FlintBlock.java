@@ -29,6 +29,9 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
+import net.minecraft.world.level.redstone.Orientation;
+import org.jetbrains.annotations.Nullable;
+
 public class FlintBlock extends Block implements IPistonMotionReact {
     private static final Long2ObjectMap<Direction> BY_NORMAL = Arrays.stream(Direction.values())
             .collect(Collectors.toMap((direction) -> new BlockPos(direction.getNormal()).asLong(),
@@ -101,11 +104,17 @@ public class FlintBlock extends Block implements IPistonMotionReact {
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block oldBlock, BlockPos targetPos, boolean isMoving) {
-        super.neighborChanged(state, level, pos, oldBlock, targetPos, isMoving);
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block oldBlock, @Nullable Orientation orientation, boolean isMoving) {
+        super.neighborChanged(state, level, pos, oldBlock, orientation, isMoving);
+        //TODO: can it be null?
+        if (orientation == null) {
+            return;
+        }
+        Direction dir = orientation.getFront();
+        //BlockPos targetPos = pos.relative(dir);
+        BlockPos targetPos = pos.relative(dir.getOpposite());
         BlockState newState = level.getBlockState(targetPos);
         if (!newState.isAir() || !oldBlock.builtInRegistryHolder().is(ModTags.FLINT_METALS)) return;
-        Direction dir = BY_NORMAL.get(pos.subtract(targetPos).asLong());
         for (Direction pistonDir : Direction.values()) {
             if (dir.getAxis() == pistonDir.getAxis()) continue;
 

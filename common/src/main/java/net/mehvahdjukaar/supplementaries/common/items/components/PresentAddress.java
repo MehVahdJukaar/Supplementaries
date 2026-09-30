@@ -18,6 +18,8 @@ import java.util.function.Consumer;
 
 import static net.mehvahdjukaar.supplementaries.common.block.tiles.PresentBlockTile.PUBLIC_KEY;
 
+import net.minecraft.core.component.DataComponentGetter;
+
 public final class PresentAddress implements TooltipProvider {
 
     public static final Codec<PresentAddress> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -75,7 +77,7 @@ public final class PresentAddress implements TooltipProvider {
     }
 
     @Override
-    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
+    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag, DataComponentGetter components) {
         boolean isPacked = false;
         if (senderComp != null) {
             tooltipAdder.accept(senderComp);

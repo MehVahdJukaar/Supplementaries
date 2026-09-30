@@ -148,19 +148,6 @@ public class SafeBlock extends Block implements ILavaAndWaterLoggable, EntityBlo
         }
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-
-        SafeOwner owner = stack.get(ModComponents.SAFE_OWNER.get());
-        if (owner != null) {
-            owner.addToTooltip(context, tooltipComponents::add, tooltipFlag);
-        }
-        ItemsUtil.addShulkerLikeTooltips(stack, tooltipComponents);
-
-        if (!MiscUtils.showsHints(tooltipFlag)) return;
-        tooltipComponents.add(KeyLockableTile.KEY_LOCKABLE_TOOLTIP);
-    }
 
     //overrides creative drop
     @Override

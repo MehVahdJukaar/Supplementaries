@@ -38,7 +38,7 @@ public class TrappedPresentBlockTile extends AbstractPresentBlockTile {
     public static boolean isPrimed(ItemStack stack) {
         var beData = stack.get(DataComponents.BLOCK_ENTITY_DATA);
         if (beData != null) {
-            CompoundTag tag = beData.getUnsafe().getCompound("BlockEntityTag");
+            CompoundTag tag = beData.getUnsafe().getCompoundOrEmpty("BlockEntityTag");
             return tag.contains("Items");
         }
         return false;

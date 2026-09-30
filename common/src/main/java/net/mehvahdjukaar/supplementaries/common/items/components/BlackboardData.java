@@ -20,6 +20,8 @@ import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.stream.LongStream;
 
+import net.minecraft.core.component.DataComponentGetter;
+
 public class BlackboardData implements TooltipComponent, TooltipProvider {
 
     private static final Component WAXED_TOOLTIP = Component.translatable("message.supplementaries.blackboard").withStyle(ChatFormatting.GRAY);
@@ -242,7 +244,7 @@ public class BlackboardData implements TooltipComponent, TooltipProvider {
     }
 
     @Override
-    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
+    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag, DataComponentGetter components) {
         if (waxed) {
             tooltipAdder.accept(WAXED_TOOLTIP);
         }

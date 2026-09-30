@@ -149,29 +149,23 @@ public class HatStandEntity extends LivingEntity {
     public void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         ItemStack stack = this.helmet.getFirst();
-        if (!stack.isEmpty())
-            compound.put("Helmet", stack.save(level().registryAccess(), new CompoundTag()));
+        if (!stack.isEmpty()) output.store("Helmet", ItemStack.CODEC, stack);
         output.putBoolean("Invisible", this.isInvisible());
         output.putBoolean("NoBasePlate", this.isNoBasePlate());
         output.putBoolean("DisabledSlots", this.slotsDisabled);
-        ListTag compoundTag = new ListTag();
         if (!DEFAULT_HEAD_POSE.equals(this.headPose)) {
-            compoundTag = this.headPose.save();
+            output.store("HeadPose", Rotations.CODEC, this.headPose);
         }
-        compound.put("HeadPose", compoundTag);
     }
 
     @Override
     public void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
-        if (compound.contains("Helmet")) {
-            this.helmet.set(0, ItemStack.parseOptional(level().registryAccess(), compound.getCompound("Helmet")));
-        }
+        this.helmet.set(0, input.read("Helmet", ItemStack.CODEC).orElse(ItemStack.EMPTY));
         this.setInvisible(input.getBooleanOr("Invisible", false));
         this.setNoBasePlate(input.getBooleanOr("NoBasePlate", false));
         this.slotsDisabled = input.getBooleanOr("DisabledSlots", false);
-        ListTag listTag = compound.getList("HeadPose", 5);
-        this.setHeadPose(listTag.isEmpty() ? DEFAULT_HEAD_POSE : new Rotations(listTag));
+        this.setHeadPose(input.read("HeadPose", Rotations.CODEC).orElse(DEFAULT_HEAD_POSE));
     }
 
     @Override

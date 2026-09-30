@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.redstone.Orientation;
 
 public class TrappedPresentBlock extends AbstractPresentBlock implements ILightable {
 
@@ -94,8 +95,8 @@ public class TrappedPresentBlock extends AbstractPresentBlock implements ILighta
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level world, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
-        super.neighborChanged(state, world, pos, block, fromPos, isMoving);
+    public void neighborChanged(BlockState state, Level world, BlockPos pos, Block block, @Nullable Orientation orientation, boolean isMoving) {
+        super.neighborChanged(state, world, pos, block, orientation, isMoving);
         boolean isPowered = world.hasNeighborSignal(pos);
         if (isPowered) {
             tryLightUp(null, state, pos, world, FireSoundType.FIRE_CHANGE);

@@ -17,6 +17,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
+import net.minecraft.core.component.DataComponentGetter;
+
 public class LunchBaskedContent extends SelectableContainerContent<LunchBaskedContent.Mutable> {
 
     public static final Codec<LunchBaskedContent> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -53,8 +55,8 @@ public class LunchBaskedContent extends SelectableContainerContent<LunchBaskedCo
     }
 
     @Override
-    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
-        super.addToTooltip(context, tooltipAdder, tooltipFlag);
+    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag, DataComponentGetter components) {
+        super.addToTooltip(context, tooltipAdder, tooltipFlag, components);
         tooltipAdder.accept(isOpen ? OPEN_TOOLTIP : CLOSED_TOOLTIP);
     }
 

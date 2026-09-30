@@ -28,6 +28,12 @@ import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.redstone.Orientation;
+import org.jetbrains.annotations.Nullable;
+
 // diff property means we need a diff class
 public class FiniteLiquidBlock extends Block implements BucketPickup, LiquidBlockContainer {
 
@@ -119,15 +125,15 @@ public class FiniteLiquidBlock extends Block implements BucketPickup, LiquidBloc
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos currentPos, BlockPos neighborPos) {
+    public BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos currentPos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
         if (state.getFluidState().isSource() || neighborState.getFluidState().isSource()) {
-            level.scheduleTick(currentPos, state.getFluidState().getType(), this.fluid.getTickDelay(level));
+            ticks.scheduleTick(currentPos, state.getFluidState().getType(), this.fluid.getTickDelay(level));
         }
-        return super.updateShape(state, direction, neighborState, level, currentPos, neighborPos);
+        return super.updateShape(state, level, ticks, currentPos, direction, neighborPos, neighborState, random);
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean isMoving) {
         level.scheduleTick(pos, state.getFluidState().getType(), this.fluid.getTickDelay(level));
     }
 
@@ -137,7 +143,7 @@ public class FiniteLiquidBlock extends Block implements BucketPickup, LiquidBloc
     }
 
     @Override
-    public ItemStack pickupBlock(Player player, LevelAccessor level, BlockPos pos, BlockState state) {
+    public ItemStack pickupBlock(@Nullable LivingEntity puller, LevelAccessor level, BlockPos pos, BlockState state) {
         //find connected blocks around. if their LEVEL sum is greater than 13 pickup fluid and delete them
         AtomicInteger currentLevel = new AtomicInteger(state.getFluidState().getAmount());
         Map<BlockPos, Integer> posList = new HashMap<>();
@@ -187,7 +193,7 @@ public class FiniteLiquidBlock extends Block implements BucketPickup, LiquidBloc
     }
 
     @Override
-    public boolean canPlaceLiquid(Player player, BlockGetter level, BlockPos pos, BlockState state, Fluid fluid) {
+    public boolean canPlaceLiquid(@Nullable LivingEntity player, BlockGetter level, BlockPos pos, BlockState state, Fluid fluid) {
         return fluid == this.fluid;
     }
 

@@ -35,6 +35,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.core.HolderLookup;
+
 public class BlockUtil {
 
     //rotation stuff
@@ -100,7 +104,7 @@ public class BlockUtil {
                         level.setBlock(targetPos, rotated, 11);
                         //also needs to call neighbor changed
                         //copied from rail. calls neighbor updated. we need both this and updatefromneighbor
-                        level.neighborChanged(rotated, targetPos, rotated.getBlock(), targetPos, false);
+                        level.neighborChanged(rotated, targetPos, rotated.getBlock(), null, false);
                     }
                     return Optional.of(dir);
                 }
@@ -354,7 +358,7 @@ public class BlockUtil {
                 if (tile != null) {
                     CompoundTag tag = tile.saveWithoutMetadata(level.registryAccess());
                     if (level.getBlockEntity(targetPos) instanceof ChestBlockEntity newChestTile) {
-                        newChestTile.loadWithComponents(tag, level.registryAccess());
+                        loadTileFromNbt(newChestTile, tag, level.registryAccess());
                     }
                     tile.setRemoved();
                 }
@@ -429,4 +433,8 @@ public class BlockUtil {
         }
     }
 
+
+    public static void loadTileFromNbt(BlockEntity tile, CompoundTag tag, HolderLookup.Provider registries) {
+        tile.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, registries, tag));
+    }
 }

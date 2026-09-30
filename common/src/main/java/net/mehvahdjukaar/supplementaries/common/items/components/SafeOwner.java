@@ -24,6 +24,8 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+import net.minecraft.core.component.DataComponentGetter;
+
 public final class SafeOwner implements TooltipProvider {
 
     // field order must match the constructor. lenient on owner because older versions wrote the
@@ -71,7 +73,7 @@ public final class SafeOwner implements TooltipProvider {
     }
 
     @Override
-    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag) {
+    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag, DataComponentGetter components) {
         if (!PlatHelper.getPhysicalSide().isClient()) return;
         if (CommonConfigs.Functional.SAFE_SIMPLE.get()) {
             if (owner != null) {

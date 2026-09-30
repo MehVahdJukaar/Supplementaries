@@ -352,7 +352,7 @@ public class AshLayerBlock extends ColoredFallingBlock implements ISimpleBrushab
     }
 
     @Override
-    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise) {
         if (level.isClientSide()) {
             if (!(entity instanceof LivingEntity) || entity.getBlockStateOn().is(this)) {
 
@@ -362,7 +362,7 @@ public class AshLayerBlock extends ColoredFallingBlock implements ISimpleBrushab
                 }
             }
         }
-        super.entityInside(state, level, pos, entity);
+        super.entityInside(state, level, pos, entity, effectApplier, isPrecise);
     }
 
     @Override

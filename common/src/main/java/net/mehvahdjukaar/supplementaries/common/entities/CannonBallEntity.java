@@ -46,6 +46,8 @@ import org.joml.Vector3f;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.minecraft.world.level.storage.ValueInput;
+
 public class CannonBallEntity extends ImprovedProjectileEntity {
 
     //for collisions that we should ignore since they were handled by the other entity
@@ -72,9 +74,9 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
     }
 
     @Override
-    public void load(CompoundTag compound) {
-        super.load(compound);
-        this.bounces = compound.getInt("bounces");
+    public void load(ValueInput input) {
+        super.load(input);
+        bounces = input.getIntOr("bounces", 0);
     }
 
 

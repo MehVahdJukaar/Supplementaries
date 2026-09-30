@@ -32,6 +32,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 public class ItemsUtil {
 
@@ -132,9 +133,9 @@ public class ItemsUtil {
         throw new AssertionError();
     }
 
-    public static void addShulkerLikeTooltips(ItemStack stack, List<Component> tooltip) {
+    public static void addShulkerLikeTooltips(ItemStack stack, Consumer<Component> tooltip) {
         if (stack.has(DataComponents.CONTAINER_LOOT)) {
-            tooltip.add(UNKNOWN_CONTENTS);
+            tooltip.accept(UNKNOWN_CONTENTS);
         }
         int i = 0;
         int j = 0;
@@ -143,12 +144,12 @@ public class ItemsUtil {
             ++j;
             if (i <= 4) {
                 ++i;
-                tooltip.add(Component.translatable("container.shulkerBox.itemCount", itemStack.getHoverName(), itemStack.getCount()));
+                tooltip.accept(Component.translatable("container.shulkerBox.itemCount", itemStack.getHoverName(), itemStack.getCount()));
             }
         }
 
         if (j - i > 0) {
-            tooltip.add(Component.translatable("container.shulkerBox.more", j - i).withStyle(ChatFormatting.ITALIC));
+            tooltip.accept(Component.translatable("container.shulkerBox.more", j - i).withStyle(ChatFormatting.ITALIC));
         }
     }
 }

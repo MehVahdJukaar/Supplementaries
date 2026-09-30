@@ -112,7 +112,7 @@ public class MovingPulleyBlockEntity extends PistonMovingBlockEntity {
                             movedAfter = movedAfter.setValue(BlockStateProperties.WATERLOGGED, false);
                         }
                         level.setBlock(pos, movedAfter, 67);
-                        level.neighborChanged(pos, movedAfter.getBlock(), pos);
+                        level.neighborChanged(pos, movedAfter.getBlock(), null);
                         CompoundTag carriedNbt = ((ICarryingMovingPiston) be).supp$getCarriedBlockEntityNbt();
                         if (carriedNbt != null) {
                             BlockMovementHelper.restoreBlockEntity(level, pos, movedAfter, carriedNbt);

@@ -62,6 +62,8 @@ import org.joml.Vector3f;
 import java.util.List;
 import java.util.function.Consumer;
 
+import net.mehvahdjukaar.supplementaries.common.utils.BlockUtil;
+
 public class ClientReceivers {
 
     private static void withPlayerDo(Consumer<Player> action) {
@@ -321,7 +323,7 @@ public class ClientReceivers {
     public static void handleSyncCannonBoat(ClientBoundUpdateCannonBoatPacket packet) {
         withLevelDo(l -> {
             if (packet.target().findTileOrContainedTile(l) instanceof CannonBlockTile ct) {
-                ct.loadWithComponents(packet.tileTag(), l.registryAccess());
+                BlockUtil.loadTileFromNbt(ct, packet.tileTag(), l.registryAccess());
             } else {
                 Supplementaries.LOGGER.error("Could not find tile or contained tile for tile {}", packet.tileTag());
             }
