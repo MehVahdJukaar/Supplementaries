@@ -15,12 +15,10 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
-import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.List;
 
-import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 
 public class RandomEnchantFunction extends LootItemConditionalFunction {
 
@@ -42,7 +40,7 @@ public class RandomEnchantFunction extends LootItemConditionalFunction {
     }
 
     @Override
-    public MapCodec<? extends LootItemFunction> codec() {
+    public MapCodec<? extends LootItemConditionalFunction> codec() {
         return ModRegistry.CURSE_LOOT_FUNCTION.get();
     }
 

@@ -16,7 +16,6 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
-import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.ArrayList;
@@ -42,7 +41,7 @@ public class RandomArrowFunction extends LootItemConditionalFunction {
 
     //call on mod setup
     public static void setup() {
-        for (Holder<Potion> potion : BuiltInRegistries.POTION.holders().toList()) {
+        for (Holder<Potion> potion : BuiltInRegistries.POTION.listElements().toList()) {
             if (potion.is(ModTags.QUIVER_POTION_BLACKLIST)) continue;
             boolean isNegative = false;
             for (var e : potion.value().getEffects()) {
@@ -85,7 +84,7 @@ public class RandomArrowFunction extends LootItemConditionalFunction {
     }
 
     @Override
-    public MapCodec<? extends LootItemFunction> codec() {
+    public MapCodec<? extends LootItemConditionalFunction> codec() {
         return ModRegistry.RANDOM_ARROW_FUNCTION.get();
     }
 
