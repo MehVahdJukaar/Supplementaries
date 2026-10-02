@@ -43,12 +43,12 @@ public class HatStandItem extends Item {
                     if (level instanceof ServerLevel serverLevel) {
                         level.removeBlock(blockpos, false);
                         Consumer<HatStandEntity> consumer = EntityType.createDefaultStackConfig(serverLevel, itemstack, context.getPlayer());
-                        HatStandEntity dummy = type.create(serverLevel, consumer, blockpos, EntitySpawnReason.SPAWN_EGG, false, false);
+                        HatStandEntity dummy = type.create(serverLevel, consumer, blockpos, EntitySpawnReason.SPAWN_ITEM_USE, false, false);
                         if (dummy == null) {
                             return InteractionResult.FAIL;
                         }
                         float rotation = Mth.floor((Mth.wrapDegrees(context.getRotation() - 180.0F) + 11.25) / 22.5F) * 22.5F;
-                        dummy.moveTo(vec3.x, vec3.y, vec3.z, rotation, 0.0F);
+                        dummy.snapTo(vec3.x, vec3.y, vec3.z, rotation, 0.0F);
                         dummy.setYHeadRot(rotation);
 
                         level.addFreshEntity(dummy);

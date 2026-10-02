@@ -80,11 +80,6 @@ public class RopeArrowItem extends ArrowItem {
     }
 
     @Override
-    public boolean isValidRepairItem(ItemStack toRepair, ItemStack repair) {
-        return false;
-    }
-
-    @Override
     public int getBarColor(ItemStack stack) {
         return 0x6f4c36;
     }
@@ -103,7 +98,7 @@ public class RopeArrowItem extends ArrowItem {
         if (!MiscUtils.showsHints(tooltipFlag)) return;
         var override = CommonConfigs.getRopeOverride();
         if (override != null) {
-            tooltipComponents.accept(Component.translatable("message.supplementaries.rope_arrow", override.key().location().toString())
+            tooltipComponents.accept(Component.translatable("message.supplementaries.rope_arrow", override.key().identifier().toString())
                     .withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
         }
     }

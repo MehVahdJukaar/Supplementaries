@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.items;
 
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
@@ -59,21 +61,21 @@ public class FluteItem extends SongInstrumentItem implements IThirdPersonAnimati
     public static boolean interactWithPet(ItemStack stack, Player player, Entity target, InteractionHand hand) {
         if (!(target instanceof LivingEntity)) return false;
 
-        if (target instanceof TamableAnimal animal && animal.isTame() && animal.getOwnerUUID().equals(player.getUUID())
-                || target.getType().is(ModTags.FLUTE_PET)) {
+        if (target instanceof TamableAnimal animal && animal.isTame() && animal.isOwnedBy(player)
+                || target.is(ModTags.FLUTE_PET)) {
 
             if (target instanceof AbstractHorse horse && !horse.isTamed()) return false;
-            else if (target instanceof Fox fox && !fox.trusts(player.getUUID())) return false;
+            else if (target instanceof Fox fox && !fox.trusts(player)) return false;
 
             FluteTargets flutePets = stack.getOrDefault(ModComponents.FLUTE_PETS.get(),
                     FluteTargets.of(target));
             if (flutePets.size() > 5) {
-                player.displayClientMessage(Component.translatable("message.supplementaries.flute"), true);
+                MiscUtils.displayClientMessage(player, Component.translatable("message.supplementaries.flute"), true);
             } else {
                 flutePets = flutePets.andAdd(target);
                 stack.set(ModComponents.FLUTE_PETS.get(), flutePets);
                 player.setItemInHand(hand, stack);
-                player.getCooldowns().addCooldown(stack.getItem(), 20);
+                player.getCooldowns().addCooldown(stack, 20);
             }
             return true;
         }
@@ -104,18 +106,13 @@ public class FluteItem extends SongInstrumentItem implements IThirdPersonAnimati
     }*/
 
     @Override
-    public boolean isValidRepairItem(ItemStack pStack, ItemStack pRepairCandidate) {
-        return pRepairCandidate.is(Items.BAMBOO);
-    }
-
-    @Override
     public boolean isFoil(ItemStack pStack) {
         FluteTargets flutePet = pStack.get(ModComponents.FLUTE_PETS.get());
         return flutePet != null || super.isFoil(pStack);
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand handIn) {
+    public InteractionResult use(Level level, Player player, InteractionHand handIn) {
         super.use(level, player, handIn);
         ItemStack stack = player.getItemInHand(handIn);
         if (level instanceof ServerLevel serverLevel) {
@@ -144,21 +141,21 @@ public class FluteItem extends SongInstrumentItem implements IThirdPersonAnimati
                 List<Entity> entities = level.getEntities(player, bb, TamableAnimal.class::isInstance);
                 for (Entity e : entities) {
                     TamableAnimal pet = ((TamableAnimal) e);
-                    if (pet.isTame() && !pet.isOrderedToSit() && pet.getOwnerUUID().equals(player.getUUID())) {
+                    if (pet.isTame() && !pet.isOrderedToSit() && pet.isOwnedBy(player)) {
                         pet.randomTeleport(x, y, z, false);
                     }
                 }
-                player.getCooldowns().addCooldown(this, 20);
+                player.getCooldowns().addCooldown(stack, 20);
             }
         }
         //consumes on both so doesn't swing hand
-        return InteractionResultHolder.consume(stack);
+        return InteractionResult.CONSUME;
     }
 
     @Override
-    public void releaseUsing(ItemStack stack, Level pLevel, LivingEntity entity, int pTimeCharged) {
-        super.releaseUsing(stack, pLevel, entity, pTimeCharged);
-        stack.hurtAndBreak(1, entity, LivingEntity.getSlotForHand(entity.getUsedItemHand()));
+    public boolean releaseUsing(ItemStack stack, Level pLevel, LivingEntity entity, int pTimeCharged) {
+        stack.hurtAndBreak(1, entity, entity.getUsedItemHand());
+        return super.releaseUsing(stack, pLevel, entity, pTimeCharged);
     }
 
     @Override
@@ -229,29 +226,13 @@ public class FluteItem extends SongInstrumentItem implements IThirdPersonAnimati
     }
 
     @Override
-    public <T extends LivingEntity> boolean poseRightArm(ItemStack stack, HumanoidModel<T> model, T entity, HumanoidArm mainHand) {
-        if (entity.getUseItemRemainingTicks() > 0 && entity.getUseItem().getItem() == this) {
-            this.animateHands(model, entity, false);
-            return true;
-        }
-        return false;
+    public Result poseArm(ItemStack stack, HumanoidModel<?> model, HumanoidRenderState state, HumanoidArm arm) {
+        if (!state.isUsingItem || stack.getItem() != this) return Result.PASS;
+        this.animateHands(model, state, arm == HumanoidArm.LEFT);
+        return Result.HANDLED_BOTH_ARMS;
     }
 
-    @Override
-    public boolean isTwoHanded() {
-        return true;
-    }
-
-    @Override
-    public <T extends LivingEntity> boolean poseLeftArm(ItemStack stack, HumanoidModel<T> model, T entity, HumanoidArm mainHand) {
-        if (entity.getUseItemRemainingTicks() > 0 && entity.getUseItem().getItem() == this) {
-            this.animateHands(model, entity, true);
-            return true;
-        }
-        return false;
-    }
-
-    private <T extends LivingEntity> void animateHands(HumanoidModel<T> model, T entity, boolean leftHand) {
+    private void animateHands(HumanoidModel<?> model, HumanoidRenderState state, boolean leftHand) {
 
         ModelPart mainHand = leftHand ? model.leftArm : model.rightArm;
         ModelPart offHand = leftHand ? model.rightArm : model.leftArm;
@@ -266,7 +247,7 @@ public class FluteItem extends SongInstrumentItem implements IThirdPersonAnimati
         //head rot + hand offset from flute
         float downFacingRot = Mth.clamp(headXRot, 0f, 0.8f);
 
-        float xRot = getMaxHeadXRot(headXRot) - (entity.isCrouching() ? 1F : 0.0F)
+        float xRot = getMaxHeadXRot(headXRot) - (state.isCrouching ? 1F : 0.0F)
                 - 0.3f + downFacingRot * 0.5f;
 
         bx = bx.xRot(xRot);
@@ -308,8 +289,8 @@ public class FluteItem extends SongInstrumentItem implements IThirdPersonAnimati
         // model.leftArm.z = -model.rightArm.z;
 
         //hax. unbobs left arm
-        AnimationUtils.bobModelPart(model.leftArm, entity.tickCount, 1.0F);
-        AnimationUtils.bobModelPart(model.rightArm, entity.tickCount, -1.0F);
+        AnimationUtils.bobModelPart(model.leftArm, state.ageInTicks, 1.0F);
+        AnimationUtils.bobModelPart(model.rightArm, state.ageInTicks, -1.0F);
     }
 
     @Override

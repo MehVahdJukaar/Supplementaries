@@ -30,19 +30,8 @@ public class FlagItem extends BlockItem implements IColored, ILoomItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        super.appendHoverText(stack, context, display, tooltipComponents, tooltipFlag);
-        BannerItem.appendHoverTextFromBannerBlockEntityTag(stack, tooltipComponents);
-    }
-
-    @Override
     public DyeColor getLoomBaseColor(ItemStack stack) {
         return this.getColor();
-    }
-
-    @Override
-    public Identifier getLoomSlotIcon() {
-        return ModTextures.FLAG_ICON;
     }
 
     @Override

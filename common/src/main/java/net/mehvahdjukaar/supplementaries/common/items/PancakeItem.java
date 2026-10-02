@@ -2,6 +2,7 @@ package net.mehvahdjukaar.supplementaries.common.items;
 
 import net.mehvahdjukaar.moonlight.api.item.additional_placements.AdditionalItemPlacement;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -14,8 +15,8 @@ public class PancakeItem extends Item {
     }
 
     @Override
-    public String getDescriptionId() {
-        return ModRegistry.PANCAKE.get().getDescriptionId();
+    public Component getName(ItemStack stack) {
+        return ModRegistry.PANCAKE.get().getName();
     }
 
     @Override

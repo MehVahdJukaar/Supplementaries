@@ -1,5 +1,10 @@
 package net.mehvahdjukaar.supplementaries.common.items;
 
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.model.geom.ModelPart;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.mehvahdjukaar.moonlight.api.item.IFirstPersonAnimationProvider;
 import net.mehvahdjukaar.moonlight.api.item.IThirdPersonAnimationProvider;
@@ -25,7 +30,7 @@ import net.minecraft.stats.Stats;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.parrot.Parrot;
 import net.minecraft.world.entity.player.Player;
@@ -103,27 +108,28 @@ public class SlingshotItem extends ProjectileWeaponItem implements IFirstPersonA
     }
 
     @Override
-    public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeCharged) {
+    public boolean releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeCharged) {
         //same as bow
         if (entity instanceof ServerPlayer player) {
 
             int useDuration = this.getUseDuration(stack, entity) - timeCharged;
             float power = getPowerForTime(useDuration, stack, entity);
             if ((power >= 0.085D)) {
-                if (tryShootingParrot(player, stack, power)) return;
+                if (tryShootingParrot(player, stack, power)) return true;
                 ItemStack ammo = player.getProjectile(stack);
                 if (!ammo.isEmpty()) {
                     List<ItemStack> projectiles = draw(stack, ammo, player);
 
                     power = applyPowerModifiers(stack, power);
                     if (!projectiles.isEmpty()) {
-                        this.shoot(player.serverLevel(), player, player.getUsedItemHand(), stack,
+                        this.shoot(player.level(), player, player.getUsedItemHand(), stack,
                                 projectiles, power, 1.0F, false, null);
                         player.awardStat(Stats.ITEM_USED.get(this));
                     }
                 }
             }
         }
+        return super.releaseUsing(stack, level, entity, timeCharged);
     }
 
     @Override
@@ -160,19 +166,19 @@ public class SlingshotItem extends ProjectileWeaponItem implements IFirstPersonA
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         VibeChecker.assertSameLevel(level, player);
         ItemStack itemstack = player.getItemInHand(hand);
         boolean flag = this.getAllSupportedProjectiles().test(player.getProjectile(itemstack));
 
         if (!flag) {
-            return InteractionResultHolder.fail(itemstack);
+            return InteractionResult.FAIL;
         } else {
             player.startUsingItem(hand);
             player.level().playSound(player, player,
                     getChargeSound(itemstack), SoundSource.PLAYERS, 1.0F,
                     1 * (1.0F / (level.getRandom().nextFloat() * 0.3F + 0.9F)));
-            return InteractionResultHolder.consume(itemstack);
+            return InteractionResult.CONSUME;
         }
     }
 
@@ -208,7 +214,7 @@ public class SlingshotItem extends ProjectileWeaponItem implements IFirstPersonA
                 case FireChargeItem fireChargeItem -> {
                     return CommonConfigs.Tools.SLINGSHOT_FIRECHARGE.get();
                 }
-                case DispensibleContainerItem dispensibleContainerItem when i.hasCraftingRemainingItem() -> {
+                case DispensibleContainerItem dispensibleContainerItem when i.getCraftingRemainder() != null -> {
                     return CommonConfigs.Tools.SLINGSHOT_BUCKETS.get();
                 }
                 default -> {
@@ -235,45 +241,24 @@ public class SlingshotItem extends ProjectileWeaponItem implements IFirstPersonA
         return ItemUseAnimation.NONE;
     }
 
-    @Override
-    public <T extends LivingEntity> boolean poseLeftArm(ItemStack stack, HumanoidModel<T> model, T entity, HumanoidArm mainHand) {
-        if (entity.getUseItemRemainingTicks() > 0 && entity.getUseItem().getItem() == this) {
-            model.leftArm.yRot = MthUtils.wrapRad(0.1F + model.head.yRot);
-            model.leftArm.xRot = MthUtils.wrapRad((-(float) Math.PI / 2F) + model.head.xRot);
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public boolean isTwoHanded() {
-        return false;
-    }
-
     //TODO: finish this
     @Override
-    public <T extends LivingEntity> boolean poseRightArm(ItemStack stack, HumanoidModel<T> model, T entity, HumanoidArm mainHand) {
-        if (entity.getUseItemRemainingTicks() > 0 && entity.getUseItem().getItem() == this) {
-            model.rightArm.yRot = MthUtils.wrapRad(-0.1F + model.head.yRot);
-            //model.leftArm.yRot = 0.1F + model.head.yRot + 0.4F;
-            model.rightArm.xRot = MthUtils.wrapRad((-(float) Math.PI / 2F) + model.head.xRot);
-            //model.leftArm.xRot = (-(float) Math.PI / 2F) + model.head.xRot;
+    public Result poseArm(ItemStack stack, HumanoidModel<?> model, HumanoidRenderState state, HumanoidArm arm){
+        if (state.isUsingItem && stack.getItem() == this) {
+            if (arm == HumanoidArm.LEFT){
+                model.leftArm.yRot = MthUtils.wrapRad(0.1F + model.head.yRot);
+                model.leftArm.xRot = MthUtils.wrapRad((-(float) Math.PI / 2F) + model.head.xRot);
+            } else {
+                model.rightArm.yRot = MthUtils.wrapRad(-0.1F + model.head.yRot);
+                //model.leftArm.yRot = 0.1F + model.head.yRot + 0.4F;
+                model.rightArm.xRot = MthUtils.wrapRad((-(float) Math.PI / 2F) + model.head.xRot);
+                //model.leftArm.xRot = (-(float) Math.PI / 2F) + model.head.xRot;
 
-            /*
-            model.leftArm.xRot = model.rightArm.xRot;
-            float f = (float) SlingshotItem.getChargeDuration(entity.getUseItem());
-            float f1 = MathHelper.clamp((float) entity.getTicksUsingItem(), 0.0F, f);
-            float f2 = f1 / f;
-
-            model.leftArm.yRot = (float) (0.1F + model.head.yRot + MathHelper.lerp(f2, ClientConfigs.general.TEST1.get(), ClientConfigs.general.TEST2.get()) * (float) (true ? 1 : -1));
-            */
-            //if(ClientConfigs.general.TEST3.get()<0)
-            // model.leftArm.xRot = (float) (1f*ClientConfigs.general.TEST3.get());//MathHelper.lerp(f2, model.leftArm.xRot, (-(float) Math.PI / 2F));
-
-            //animateCrossbowCharge(model.leftArm, model.leftArm, entity, mainHand == HandSide.RIGHT);
-            return true;
+                //animateCrossbowCharge(model.leftArm, model.leftArm, entity, mainHand == HandSide.RIGHT);
+            }
+            return Result.HANDLED;
         }
-        return false;
+        return Result.PASS;
     }
 
     @Override
@@ -310,7 +295,7 @@ public class SlingshotItem extends ProjectileWeaponItem implements IFirstPersonA
         if (parrots[0].isEmpty() && parrots[1].isEmpty()) return false;
 
         power = applyPowerModifiers(stack, power);
-        shootParrots(player.serverLevel(), player, player.getUsedItemHand(), stack,
+        shootParrots(player.level(), player, player.getUsedItemHand(), stack,
                 parrots, power, 1.0F);
         player.awardStat(Stats.ITEM_USED.get(this));
 
@@ -333,7 +318,7 @@ public class SlingshotItem extends ProjectileWeaponItem implements IFirstPersonA
                 Entity projectile = createEntityOnShoulder(shooter, j == 0);
                 shootParrot(shooter, projectile, j, velocity, inaccuracy, k);
                 level.addFreshEntity(projectile);
-                weapon.hurtAndBreak(1, shooter, LivingEntity.getSlotForHand(hand));
+                weapon.hurtAndBreak(1, shooter, hand);
                 if (projectile instanceof Parrot) wasParrot = true;
                 if (weapon.isEmpty()) {
                     break;
@@ -360,7 +345,6 @@ public class SlingshotItem extends ProjectileWeaponItem implements IFirstPersonA
             //same as getMovementToShoot
             Vec3 vec3 = (new Vec3(x, y, z)).normalize().add(random.triangle(0.0, 0.0172275 * (double) inaccuracy), random.triangle(0.0, 0.0172275 * (double) inaccuracy), random.triangle(0.0, 0.0172275 * (double) inaccuracy)).scale(velocity);
             parrot.setDeltaMovement(vec3);
-            parrot.hasImpulse = true;
             double d = vec3.horizontalDistance();
             parrot.setYRot((float) (Mth.atan2(vec3.x, vec3.z) * 57.2957763671875));
             parrot.setXRot((float) (Mth.atan2(vec3.y, d) * 57.2957763671875));
@@ -377,7 +361,8 @@ public class SlingshotItem extends ProjectileWeaponItem implements IFirstPersonA
     @Nullable
     private Entity createEntityOnShoulder(ServerPlayer player, boolean left) {
         CompoundTag entityCompound = left ? player.getShoulderEntityLeft() : player.getShoulderEntityRight();
-        var e = EntityType.create(entityCompound, player.level());
+        var e = EntityType.create(TagValueInput.create(ProblemReporter.DISCARDING, player.registryAccess(), entityCompound),
+                player.level(), EntitySpawnReason.LOAD);
         if (e.isPresent()) {
             if (left) {
                 ((PlayerAccessor) player).invokeSetShoulderEntityLeft(new CompoundTag());

@@ -41,7 +41,7 @@ public class DispenserMinecartItem extends Item {
             RailShape railshape = blockstate.getBlock() instanceof BaseRailBlock railBlock ? ForgeHelper.getRailDirection(railBlock, blockstate, level, blockpos, null) : RailShape.NORTH_SOUTH;
             double d3;
             if (blockstate.is(BlockTags.RAILS)) {
-                if (railshape.isAscending()) {
+                if (railshape.isSlope()) {
                     d3 = 0.6D;
                 } else {
                     d3 = 0.1D;
@@ -53,7 +53,7 @@ public class DispenserMinecartItem extends Item {
 
                 BlockState blockstate1 = level.getBlockState(blockpos.below());
                 RailShape railshape1 = blockstate1.getBlock() instanceof BaseRailBlock railBlock ? blockstate1.getValue(railBlock.getShapeProperty()) : RailShape.NORTH_SOUTH;
-                if (direction != Direction.DOWN && railshape1.isAscending()) {
+                if (direction != Direction.DOWN && railshape1.isSlope()) {
                     d3 = -0.4D;
                 } else {
                     d3 = -0.9D;
@@ -95,7 +95,7 @@ public class DispenserMinecartItem extends Item {
             if (!level.isClientSide()) {
                 RailShape railshape = blockstate.getBlock() instanceof BaseRailBlock railBlock ? ForgeHelper.getRailDirection(railBlock, blockstate, level, blockpos, null) : RailShape.NORTH_SOUTH;
                 double d0 = 0.0D;
-                if (railshape.isAscending()) {
+                if (railshape.isSlope()) {
                     d0 = 0.5D;
                 }
 

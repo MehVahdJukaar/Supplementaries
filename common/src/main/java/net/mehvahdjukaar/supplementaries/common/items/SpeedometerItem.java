@@ -1,12 +1,10 @@
 package net.mehvahdjukaar.supplementaries.common.items;
 
+import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import net.mehvahdjukaar.supplementaries.common.utils.VibeChecker;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.item.ItemPropertyFunction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -55,30 +53,15 @@ public class SpeedometerItem extends Item {
     private void calculateSpeed(Player player, Entity entity) {
         double speed = getBPS(entity);
         double s = roundToSignificantFigures(speed, 3);
-        player.displayClientMessage(Component.translatable("message.supplementaries.speedometer", s), true);
+        MiscUtils.displayClientMessage(player, Component.translatable("message.supplementaries.speedometer", s), true);
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         VibeChecker.assertSameLevel(level, player);
         if (level.isClientSide()) {
             calculateSpeed(player, player);
         }
-        return InteractionResultHolder.success(player.getItemInHand(hand));
-    }
-
-    public static class SpeedometerItemProperty implements ItemPropertyFunction {
-        @Override
-        public float call(ItemStack stack, @Nullable ClientLevel world, @Nullable LivingEntity player, int seed) {
-            Entity entity = player != null ? player : stack.getEntityRepresentation();
-            if (entity == null) {
-                return 0.0F;
-            } else {
-                double speed = getBPS(entity);
-                double max = 60;
-                return (float) Math.min((speed / max), 1);
-            }
-        }
+        return InteractionResult.SUCCESS;
     }
 }
-
