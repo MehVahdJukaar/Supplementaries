@@ -17,7 +17,6 @@ public class CompatHandlerClient {
         if (DECO_BLOCKS) DecoBlocksCompat.setupClient();
         if (CAVE_ENHANCEMENTS) CaveEnhancementsCompat.setupClient();
         if (QUARK) QuarkClientCompat.setupClient();
-        // Create client setup runs from the NeoForge CompatHandlerClientImpl.doSetup() (Create is NeoForge-only).
         if (FLYWHEEL) FlywheelCompat.setupClient();
 
     }
