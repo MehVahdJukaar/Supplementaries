@@ -5,7 +5,7 @@ import net.mehvahdjukaar.supplementaries.common.utils.VibeChecker;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.EmptyMapItem;
 import net.minecraft.world.item.ItemStack;
@@ -18,12 +18,12 @@ public class EmptySliceMapItem extends EmptyMapItem {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
+    public InteractionResult use(Level level, Player player, InteractionHand usedHand) {
         VibeChecker.assertSameLevel(level, player);
 
         ItemStack itemStack = player.getItemInHand(usedHand);
         if (level.isClientSide()) {
-            return InteractionResultHolder.success(itemStack);
+            return InteractionResult.SUCCESS;
         } else {
             if (!player.getAbilities().instabuild) {
                 itemStack.shrink(1);
@@ -36,13 +36,13 @@ public class EmptySliceMapItem extends EmptyMapItem {
             ItemStack itemStack2 = DepthDataHandler.createSliceMap(level, player.getBlockX(), player.getBlockZ(), (byte) 0,
                     true, false, slice);
             if (itemStack.isEmpty()) {
-                return InteractionResultHolder.consume(itemStack2);
+                return InteractionResult.SUCCESS.heldItemTransformedTo(itemStack2);
             } else {
                 if (!player.getInventory().add(itemStack2.copy())) {
                     player.drop(itemStack2, false);
                 }
 
-                return InteractionResultHolder.consume(itemStack);
+                return InteractionResult.CONSUME;
             }
         }
     }

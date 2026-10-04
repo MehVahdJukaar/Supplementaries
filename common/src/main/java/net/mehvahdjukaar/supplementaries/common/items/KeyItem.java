@@ -52,8 +52,7 @@ public class KeyItem extends Item {
                                 context.getItemInHand(),
                                 level, context.getPlayer(), context.getHand(),
                                 new BlockHitResult(Vec3.atCenterOf(pos),
-                                        Direction.UP, pos, false))
-                        .result();
+                                        Direction.UP, pos, false));
             }
         }
         return super.useOn(context);

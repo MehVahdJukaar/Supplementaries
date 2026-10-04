@@ -12,7 +12,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -55,11 +54,6 @@ public class ConfettiPopperItem extends BlockItem {
     }
 
     @Override
-    public String getDescriptionId() {
-        return this.getOrCreateDescriptionId();
-    }
-
-    @Override
     protected boolean canPlace(BlockPlaceContext context, BlockState state) {
         return (context.isSecondaryUseActive() || (context.canPlace() &&
                 context.getLevel().getBlockState(context.getClickedPos()).is(this.getBlock())))
@@ -67,7 +61,7 @@ public class ConfettiPopperItem extends BlockItem {
     }
 
     @Override
-    public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, @NotNull Player player, InteractionHand hand) {
+    public @NotNull InteractionResult use(@NotNull Level level, @NotNull Player player, InteractionHand hand) {
         VibeChecker.assertSameLevel(level, player);
         ItemStack heldItem = player.getItemInHand(hand);
 
@@ -90,7 +84,7 @@ public class ConfettiPopperItem extends BlockItem {
         }
 
         heldItem.consume(1, player);
-        return InteractionResultHolder.sidedSuccess(heldItem, level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     @Override

@@ -71,7 +71,7 @@ public class SafeItem extends BlockItem {
         boolean sbtTooltip = CompatHandler.SHULKER_BOX_TOOLTIP && ShulkerBoxTooltipCompat.hasPreviewProvider(pStack);
         if (quarkTooltip && !sbtTooltip) {
             var container = pStack.get(DataComponents.CONTAINER);
-            if (container != null && container.stream().anyMatch(s -> !s.isEmpty())) {
+            if (container != null && container.nonEmptyItems().iterator().hasNext()){
                 return Optional.of(new InventoryViewTooltip(container, CommonConfigs.Functional.SACK_SLOTS.get()));
             }
         }

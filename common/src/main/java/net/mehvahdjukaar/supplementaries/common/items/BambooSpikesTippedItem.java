@@ -69,7 +69,8 @@ public class BambooSpikesTippedItem extends BlockItem implements SimpleWaterlogg
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltips, TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, context, display, tooltips, tooltipFlag);
-        getPotion(stack).addPotionTooltip(tooltips::add, BambooSpikesBlockTile.POTION_MULTIPLIER, context.tickRate());
+        PotionContents.addPotionTooltip(getPotion(stack).getAllEffects(), tooltips,
+                BambooSpikesBlockTile.POTION_MULTIPLIER, context.tickRate());
     }
 
     @Override
@@ -83,9 +84,7 @@ public class BambooSpikesTippedItem extends BlockItem implements SimpleWaterlogg
     }
 
     @Override
-    public String getDescriptionId(ItemStack stack) {
-        PotionContents p = getPotion(stack);
-        return Potion.getName(p.potion(),
-                "item.supplementaries.bamboo_spikes_tipped.effect.");
+    public Component getName(ItemStack stack) {
+        return getPotion(stack).getName("item.supplementaries.bamboo_spikes_tipped.effect.");
     }
 }

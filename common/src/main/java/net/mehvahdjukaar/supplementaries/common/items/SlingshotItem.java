@@ -371,11 +371,12 @@ public class SlingshotItem extends ProjectileWeaponItem implements IFirstPersonA
             }
             Entity entity = e.get();
             if (entity instanceof TamableAnimal ta) {
-                ta.setOwnerUUID(player.getUUID());
+                //ta.setOwnerReference(EntityReference.of(player));
+                ta.setOwner(player);
                 ta.setOrderedToSit(true);
             }
             entity.setPos(player.getX(), player.getEyeY() - 0.1F, player.getZ());
-            player.serverLevel().addWithUUID(entity);
+            player.level().addWithUUID(entity);
             return entity;
         }
         return null;

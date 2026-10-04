@@ -27,7 +27,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
@@ -133,7 +132,7 @@ public class FluteItem extends SongInstrumentItem implements IThirdPersonAnimati
                         }
                     }
                 }
-                player.getCooldowns().addCooldown(this, 20);
+                player.getCooldowns().addCooldown(stack, 20);
 
             } else if (CommonConfigs.Tools.FLUTE_UNBOUND.get()) {
                 //disabled. dont like

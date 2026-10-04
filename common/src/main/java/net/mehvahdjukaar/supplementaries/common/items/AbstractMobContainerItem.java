@@ -140,7 +140,7 @@ public abstract class AbstractMobContainerItem extends BlockItem {
             if (living.isDeadOrDying()) return false;
         }
 
-        if (entity.getType().is(ModTags.CAPTURE_BLACKLIST)) return false;
+        if (entity.is(ModTags.CAPTURE_BLACKLIST)) return false;
 
         // If people want to catch these, so be it. All hardcoded checks are below the global config
         if (ForgeHelper.isMultipartEntity(entity)) return false;
@@ -195,18 +195,18 @@ public abstract class AbstractMobContainerItem extends BlockItem {
                     success = true;
                 }
             } else if (data instanceof MobContainer.MobData.Entity e) {
-                Entity entity = EntityType.loadEntityRecursive(e.getTag(), world, o -> o);
+                Entity entity = EntityType.loadEntityRecursive(e.getTag(), world, EntitySpawnReason.BUCKET, o -> o);
                 if (entity != null) {
 
                     success = true;
                     if (!world.isClientSide()) {
                         //anger entity
-                        if (!player.isCreative() && entity instanceof NeutralMob ang && !entity.getType().is(ModTags.NON_ANGERABLE)) {
+                        if (!player.isCreative() && entity instanceof NeutralMob ang && !entity.is(ModTags.NON_ANGERABLE)) {
                             ang.forgetCurrentTargetAndRefreshUniversalAnger();
-                            ang.setPersistentAngerTarget(player.getUUID());
+                            ang.setPersistentAngerTarget(EntityReference.of(player));
                             ang.setLastHurtByMob(player);
                         }
-                        entity.absMoveTo(v.x(), v.y(), v.z(), context.getRotation(), 0);
+                        entity.snapTo(v.x(), v.y(), v.z(), context.getRotation(), 0);
 
                         if (CommonConfigs.Functional.CAGE_PERSISTENT_MOBS.get() && entity instanceof Mob mob) {
                             mob.setPersistenceRequired();
@@ -264,8 +264,8 @@ public abstract class AbstractMobContainerItem extends BlockItem {
     }
 
     @ClientOnly
-    public void addPlacementTooltip(List<Component> tooltip) {
-        tooltip.add(Component.translatable("message.supplementaries.cage.tooltip",
+    public void addPlacementTooltip(Consumer<Component> tooltip) {
+        tooltip.accept(Component.translatable("message.supplementaries.cage.tooltip",
                         Minecraft.getInstance().options.keyShift.getTranslatedKeyMessage())
                 .withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
     }
@@ -277,7 +277,7 @@ public abstract class AbstractMobContainerItem extends BlockItem {
                     .filter((mob) -> mob != entity).map(
                             NeutralMob.class::cast).forEach((mob) -> {
                         mob.forgetCurrentTargetAndRefreshUniversalAnger();
-                        mob.setPersistentAngerTarget(player.getUUID());
+                        mob.setPersistentAngerTarget(EntityReference.of(player));
                         mob.setLastHurtByMob(player);
                     });
         }
@@ -341,13 +341,15 @@ public abstract class AbstractMobContainerItem extends BlockItem {
             this.angerNearbyEntities(entity, player);
 
             if (entity instanceof Mob mob) {
-                mob.dropLeash(true, !player.getAbilities().instabuild);
+                if(player.getAbilities().instabuild) mob.removeLeash();
+                //  else mob.dropLeash(true, false);
+                else mob.dropLeash();
             }
 
             entity.remove(Entity.RemovalReason.DISCARDED);
             return InteractionResult.CONSUME;
         } else if (!player.level().isClientSide() && entity instanceof LivingEntity) {
-            player.displayClientMessage(failedMessage, true);
+            MiscUtils.displayClientMessage(player, failedMessage, true);
         }
         this.playFailSound(player);
         return InteractionResult.PASS;

@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.items;
 
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.item.IFirstPersonAnimationProvider;
@@ -19,7 +20,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -51,7 +52,7 @@ public class BubbleBlowerItem extends Item implements IThirdPersonAnimationProvi
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         VibeChecker.assertSameLevel(level, player);
 
         ItemStack itemstack = player.getItemInHand(hand);
@@ -66,13 +67,13 @@ public class BubbleBlowerItem extends Item implements IThirdPersonAnimationProvi
 
             player.startUsingItem(hand);
 
-            return InteractionResultHolder.consume(itemstack);
+            return InteractionResult.CONSUME;
         }
-        return InteractionResultHolder.fail(itemstack);
+        return InteractionResult.FAIL;
     }
 
     //bubble block
-    private InteractionResultHolder<ItemStack> deployBubbleBlock(ItemStack stack, Level level, Player player, InteractionHand hand) {
+    private InteractionResult deployBubbleBlock(ItemStack stack, Level level, Player player, InteractionHand hand) {
         double reachDistance = player.getAttributeBaseValue(Attributes.BLOCK_INTERACTION_RANGE);
         if (!player.isCreative()) reachDistance = Math.min(2, reachDistance);
         HitResult result = player.pick(reachDistance, 1, true);
@@ -90,11 +91,11 @@ public class BubbleBlowerItem extends Item implements IThirdPersonAnimationProvi
 
                 // manual check as we are raytracing to find pos
                 if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos, hitResult.getDirection(), stack)) {
-                    return InteractionResultHolder.fail(stack);
+                    return InteractionResult.FAIL;
                 }
 
                 if (CompatHandler.FLAN && !FlanCompat.canPlace(player, pos)) {
-                    return InteractionResultHolder.fail(stack);
+                    return InteractionResult.FAIL;
                 }
 
                 BlockState bubble = ModRegistry.BUBBLE_BLOCK.get().defaultBlockState();
@@ -110,10 +111,10 @@ public class BubbleBlowerItem extends Item implements IThirdPersonAnimationProvi
                             Math.clamp(charges - CommonConfigs.Tools.BUBBLE_BLOWER_COST.get(), 0, this.getMaxCharges(stack)));
                 }
 
-                return InteractionResultHolder.success(stack);
+                return InteractionResult.SUCCESS;
             }
         }
-        return InteractionResultHolder.pass(stack);
+        return InteractionResult.PASS;
     }
 
     @Override
@@ -142,16 +143,6 @@ public class BubbleBlowerItem extends Item implements IThirdPersonAnimationProvi
 
     private int getMaxCharges(ItemStack stack) {
         return stack.getOrDefault(ModComponents.MAX_CHARGES.get(), 0);
-    }
-
-    @Override
-    public int getEnchantmentValue() {
-        return 0;
-    }
-
-    @Override
-    public boolean isEnchantable(ItemStack stack) {
-        return true;
     }
 
     @Override
@@ -231,29 +222,21 @@ public class BubbleBlowerItem extends Item implements IThirdPersonAnimationProvi
     }
 
     @Override
-    public <T extends LivingEntity> boolean poseLeftArm(ItemStack stack, HumanoidModel<T> model, T entity, HumanoidArm mainHand) {
-        if (entity.getUseItemRemainingTicks() > 0 && entity.getUseItem().getItem() == this) {
-            this.animateHands(model, entity, true);
-            return true;
-        }
-        return false;
+    public Result poseArm(ItemStack stack, HumanoidModel<?> model, HumanoidRenderState state, HumanoidArm arm) {
+        if (!state.isUsingItem || stack.getItem() != this) return Result.PASS;
+        this.animateHands(model, state, arm == HumanoidArm.LEFT);
+
+        return Result.HANDLED;
     }
 
-    @Override
-    public <T extends LivingEntity> boolean poseRightArm(ItemStack stack, HumanoidModel<T> model, T entity, HumanoidArm mainHand) {
-        if (entity.getUseItemRemainingTicks() > 0 && entity.getUseItem().getItem() == this) {
-            this.animateHands(model, entity, false);
-            return true;
-        }
-        return false;
-    }
 
-    public <T extends LivingEntity> void animateHands(HumanoidModel<T> model, T entity, boolean leftHand) {
+    private void animateHands(HumanoidModel<?> model, HumanoidRenderState state, boolean leftHand){
 
         ModelPart mainHand = leftHand ? model.leftArm : model.rightArm;
         int dir = (leftHand ? -1 : 1);
 
-        float cr = (entity.isCrouching() ? 0.3F : 0.0F);
+        //float cr = (entity.isCrouching() ? 0.3F : 0.0F);
+        float cr = (state.isCrouching ? 0.3F : 0.0F);
 
         float headXRot = MthUtils.wrapRad(model.head.xRot);
         float headYRot = MthUtils.wrapRad(model.head.yRot);
@@ -265,7 +248,7 @@ public class BubbleBlowerItem extends Item implements IThirdPersonAnimationProvi
         mainHand.yRot = Mth.clamp(-yaw * Mth.cos(pitch) + headYRot, -1.1f, 1.1f);//yaw;
         mainHand.zRot = -yaw * Mth.sin(pitch);
 
-        AnimationUtils.bobModelPart(mainHand, entity.tickCount, -dir);
+        AnimationUtils.bobModelPart(mainHand, state.ageInTicks, -dir);
     }
 
     @Override

@@ -7,10 +7,9 @@ import net.mehvahdjukaar.supplementaries.common.utils.SlotReference;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
@@ -36,7 +35,8 @@ import java.util.function.Consumer;
 public abstract class SelectableContainerItem<C extends SelectableContainerContent<M>,
         M extends SelectableContainerContent.Mut<C>> extends Item {
 
-    private static final int BAR_COLOR = Mth.color(0.4F, 0.4F, 1.0F);
+    private static final int BAR_COLOR = ARGB.colorFromFloat(1, 0.4F, 0.4F, 1.0F);
+
 
     public SelectableContainerItem(Properties properties) {
         super(properties);
@@ -125,12 +125,12 @@ public abstract class SelectableContainerItem<C extends SelectableContainerConte
 
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level pLevel, Player player, InteractionHand hand) {
+    public InteractionResult use(Level pLevel, Player player, InteractionHand hand) {
         ItemStack myStack = player.getItemInHand(hand);
         if (!myStack.is(this)) return super.use(pLevel, player, hand);
 
         var data = myStack.get(this.getComponentType());
-        if (data == null) return InteractionResultHolder.fail(myStack);
+        if (data == null) return InteractionResult.FAIL;
         var mutable = data.toMutable();
 
         InteractionHand otherHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
@@ -144,7 +144,7 @@ public abstract class SelectableContainerItem<C extends SelectableContainerConte
                 player.setItemInHand(otherHand, remaining);
 
                 myStack.set(this.getComponentType(), mutable.toImmutable());
-                return InteractionResultHolder.sidedSuccess(myStack, pLevel.isClientSide());
+                return InteractionResult.SUCCESS;
             }
         }
 
@@ -153,7 +153,7 @@ public abstract class SelectableContainerItem<C extends SelectableContainerConte
                 this.playInsertSound(player);
             }
             myStack.set(this.getComponentType(), mutable.toImmutable());
-            return InteractionResultHolder.sidedSuccess(myStack, pLevel.isClientSide());
+            return InteractionResult.SUCCESS;
         } else {
             //same as startUsingItem but client only so it does not slow
             if (pLevel.isClientSide()) {
@@ -163,7 +163,7 @@ public abstract class SelectableContainerItem<C extends SelectableContainerConte
             myStack.set(this.getComponentType(), mutable.toImmutable());
 
             player.startUsingItem(hand);
-            return InteractionResultHolder.consume(myStack);
+            return InteractionResult.CONSUME;
         }
     }
 
@@ -173,13 +173,13 @@ public abstract class SelectableContainerItem<C extends SelectableContainerConte
     }
 
     @Override
-    public void releaseUsing(ItemStack stack, Level level, LivingEntity livingEntity, int timeCharged) {
+    public boolean releaseUsing(ItemStack stack, Level level, LivingEntity livingEntity, int timeCharged) {
         if (level.isClientSide()) {
             SelectableContainerItemHud.getInstance().setUsingItem(SlotReference.EMPTY, livingEntity);
         }
         this.playInsertSound(livingEntity);
         livingEntity.swing(livingEntity.getUsedItemHand());
-        super.releaseUsing(stack, level, livingEntity, timeCharged);
+        return super.releaseUsing(stack, level, livingEntity, timeCharged);
     }
 
     @Override
@@ -227,7 +227,7 @@ public abstract class SelectableContainerItem<C extends SelectableContainerConte
     public void onDestroyed(ItemEntity pItemEntity) {
         var data = pItemEntity.getItem().get(this.getComponentType());
         if (data != null) {
-            ItemUtils.onContainerDestroyed(pItemEntity, data.getContentCopy());
+            ItemUtils.onContainerDestroyed(pItemEntity, data.getContentCopy().stream());
         }
     }
 

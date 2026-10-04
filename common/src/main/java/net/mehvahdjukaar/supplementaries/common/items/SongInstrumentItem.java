@@ -7,7 +7,7 @@ import net.mehvahdjukaar.supplementaries.common.utils.VibeChecker;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -33,13 +33,13 @@ public abstract class SongInstrumentItem extends Item {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         VibeChecker.assertSameLevel(level, player);
         player.startUsingItem(hand);
         if (!level.isClientSide()) {
             NetworkHelper.sendToAllClientPlayersTrackingEntityAndSelf(player, new ClientBoundFluteParrotsPacket(player, true));
         }
-        return InteractionResultHolder.consume(player.getItemInHand(hand));
+        return InteractionResult.CONSUME;
     }
 
     @Override
@@ -53,11 +53,12 @@ public abstract class SongInstrumentItem extends Item {
     }
 
     @Override
-    public void releaseUsing(ItemStack pStack, Level pLevel, LivingEntity entity, int pTimeCharged) {
+    public boolean releaseUsing(ItemStack pStack, Level pLevel, LivingEntity entity, int pTimeCharged) {
         SongsManager.clearCurrentlyPlaying(entity.getUUID());
         if (!pLevel.isClientSide()) {
             NetworkHelper.sendToAllClientPlayersTrackingEntity(entity, new ClientBoundFluteParrotsPacket(entity, false));
         }
+        return super.releaseUsing(pStack, pLevel, entity, pTimeCharged);
     }
 
     public float getPitch(int note) {

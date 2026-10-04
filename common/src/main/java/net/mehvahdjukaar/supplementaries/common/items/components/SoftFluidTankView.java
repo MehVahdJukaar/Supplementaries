@@ -13,7 +13,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.TooltipProvider;
-import net.minecraft.world.level.Level;
+
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.Objects;
 import java.util.function.Consumer;
@@ -59,12 +60,10 @@ public class SoftFluidTankView implements TooltipProvider {
         return this.inner.getFluidCount();
     }
 
-    public int getFlowingColor(Level level) {
-        return this.inner.getCachedFlowingColor(level, null);
-    }
-
-    public int getStillColor(Level level) {
-        return this.inner.getCachedStillColor(level, null);
+    //no copy, tint cache is on the tank
+    @ApiStatus.Internal
+    public SoftFluidTank getTankUnsafe() {
+        return inner;
     }
 
     public void apply(SoftFluidTank fluidHolder) {
@@ -86,7 +85,7 @@ public class SoftFluidTankView implements TooltipProvider {
 
             PotionContents contents = fluid.get(DataComponents.POTION_CONTENTS);
             if (contents != null) {
-                contents.addPotionTooltip(tooltipAdder, 1.0F, context.tickRate());
+                PotionContents.addPotionTooltip(contents.getAllEffects(), tooltipAdder, 1.0F, context.tickRate());
             }
         }
     }

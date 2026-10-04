@@ -1,5 +1,9 @@
 package net.mehvahdjukaar.supplementaries.common.items;
 
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.ConversionParams;
 import net.mehvahdjukaar.moonlight.api.misc.EventCalled;
 import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
@@ -20,7 +24,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -43,11 +46,12 @@ import net.minecraft.world.level.Level;
 public class SoapItem extends Item {
 
     public static final FoodProperties SOAP_FOOD = (new FoodProperties.Builder())
-            .nutrition(0).saturationModifier(0.1F).alwaysEdible().effect(
-                    new MobEffectInstance(MobEffects.POISON, 120, 2), 1).build();
+            .nutrition(0).saturationModifier(0.1F).alwaysEdible().build();
 
     public SoapItem(Properties pProperties) {
-        super(pProperties.food(SOAP_FOOD));
+        super(pProperties.food(SOAP_FOOD, Consumables.defaultFood()
+                .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.POISON, 120, 2)))
+                .build()));
     }
 
     public static boolean hasBeenEatenBefore(Player player, Level level) {
@@ -79,9 +83,11 @@ public class SoapItem extends Item {
             success = true;
         } else if (target instanceof WitherSkeleton s) {
 
-            var wither = s.convertTo(EntityType.SKELETON, true);
+            var wither = s.convertTo(EntityType.SKELETON, ConversionParams.single(s, true, true),
+                    EntitySpawnReason.CONVERSION, converted -> {
+                    });
             if (wither != null) {
-                wither.absRotateTo(target.getYRot(), target.getXRot());
+                wither.snapTo(wither.position(), target.getYRot(), target.getXRot());
                 target = wither;
                 success = true;
             }
@@ -133,7 +139,7 @@ public class SoapItem extends Item {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         VibeChecker.assertSameLevel(level, player);
         ItemStack stack = player.getItemInHand(hand);
         // clean self
@@ -141,17 +147,17 @@ public class SoapItem extends Item {
         if (slimedData.isSlimed()) {
             slimedData.clear(player);
             playEffectsAndConsume(stack, player, player);
-            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+            return InteractionResult.SUCCESS;
         }
         if (!hasBeenEatenBefore(player, level)) {
             if (player.canEat(true)) {
                 player.startUsingItem(hand);
-                return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+                return InteractionResult.SUCCESS;
             } else {
-                return InteractionResultHolder.fail(stack);
+                return InteractionResult.FAIL;
             }
         } else {
-            return InteractionResultHolder.pass(stack);
+            return InteractionResult.PASS;
         }
     }
 

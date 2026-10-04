@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.items;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.UseCooldown;
 import net.mehvahdjukaar.candlelight.api.ClientOnly;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.item.ILeftClickReact;
@@ -19,7 +21,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -46,8 +48,8 @@ public class LunchBoxItem extends SelectableContainerItem<LunchBaskedContent, Lu
     }
 
     @ClientOnly
-    private static void addClientTooltip(List<Component> list) {
-        list.add(Component.translatable("message.supplementaries.lunch_box.tooltip",
+    private static void addClientTooltip(Consumer<Component> list) {
+        list.accept(Component.translatable("message.supplementaries.lunch_box.tooltip",
                         Minecraft.getInstance().options.keyAttack.getTranslatedKeyMessage())
                 .withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
     }
@@ -95,24 +97,25 @@ public class LunchBoxItem extends SelectableContainerItem<LunchBaskedContent, Lu
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         VibeChecker.assertSameLevel(level, player);
         ItemStack basket = player.getItemInHand(hand);
         var data = basket.get(getComponentType());
         if (data != null && data.canEatFrom()) {
             ItemStack food = data.getSelected();
             if (food.isEmpty()) {
-                return InteractionResultHolder.fail(basket);
+                return InteractionResult.FAIL;
             }
             //needed when trying to eat food in hand then in basket
-            if (player.getCooldowns().isOnCooldown(food.getItem())) return InteractionResultHolder.fail(basket);
+            if (player.getCooldowns().isOnCooldown(food)) return InteractionResult.FAIL;
 
             player.setItemInHand(hand, food);
             Item foodItem = food.getItem();
             //takes care of instant uses. Normally doesn't happen with food but we never know
             var result = food.use(level, player, hand);
-            maybeAddCooldowns(player, foodItem);
-            ItemStack resItem = result.getObject();
+            maybeAddCooldowns(player, basket, food);
+            ItemStack resItem = result instanceof InteractionResult.Success s && s.heldItemTransformedTo() != null ?
+                    s.heldItemTransformedTo() : player.getItemInHand(hand);
 
             LunchBaskedContent.Mutable mutable = data.toMutable();
             boolean success = swapWithSelected(player, resItem, mutable, food);
@@ -122,7 +125,7 @@ public class LunchBoxItem extends SelectableContainerItem<LunchBaskedContent, Lu
             ((LivingEntityAccessor) player).setUseItem(basket);
             player.setItemInHand(hand, basket);
 
-            return new InteractionResultHolder<>(result.getResult(), basket);
+            return result instanceof InteractionResult.Success s ? s.heldItemTransformedTo(basket) : result;
         }
         return super.use(level, player, hand);
     }
@@ -144,11 +147,6 @@ public class LunchBoxItem extends SelectableContainerItem<LunchBaskedContent, Lu
         mutable.switchMode();
         stack.set(getComponentType(), mutable.toImmutable());
         return true;
-    }
-
-    @Override
-    public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
-        return false;
     }
 
     @Nullable
@@ -201,7 +199,7 @@ public class LunchBoxItem extends SelectableContainerItem<LunchBaskedContent, Lu
             ItemStack copy = selected.copyWithCount(1);
             ItemStack result = SuppPlatformStuff.finishUsingItem(copy, level, livingEntity);
             if (livingEntity instanceof Player p) {
-                maybeAddCooldowns(p, selItem);
+                maybeAddCooldowns(p, stack, selected);
             }
             //livingEntity.releaseUsingItem();
             boolean success = swapWithSelected(livingEntity, result, mutable, selected);
@@ -213,13 +211,12 @@ public class LunchBoxItem extends SelectableContainerItem<LunchBaskedContent, Lu
 
     }
 
-    private void maybeAddCooldowns(Player p, Item item) {
-
-        var foodCooldown = p.getCooldowns().cooldowns.get(item);
-        if (foodCooldown != null) {
+    private void maybeAddCooldowns(Player p, ItemStack basket, ItemStack food) {
+        UseCooldown cooldown = food.get(DataComponents.USE_COOLDOWN);
+        if (cooldown != null) {
             //just nice to have visual indication, technically a nerf as it applies to all food
-            // check
-            p.getCooldowns().addCooldown(this, foodCooldown.endTime() - foodCooldown.startTime());
+            //p.getCooldowns().addCooldown(this, foodCooldown.endTime() - foodCooldown.startTime());
+            p.getCooldowns().addCooldown(basket, cooldown.ticks());
         }
        /*
             ItemCooldowns cooldowns = p.getCooldowns();

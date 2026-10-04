@@ -22,7 +22,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -39,6 +38,7 @@ import java.util.List;
 
 import net.minecraft.world.item.component.TooltipDisplay;
 
+import java.util.ArrayList;
 import java.util.function.Consumer;
 
 public class JarItem extends AbstractMobContainerItem {
@@ -54,8 +54,8 @@ public class JarItem extends AbstractMobContainerItem {
         EntityType<?> type = e.getType();
         if (CommonConfigs.Functional.JAR_AUTO_DETECT.get() && this.canFitEntity(e) && !(e instanceof Monster))
             return true;
-        return type.is(ModTags.JAR_CATCHABLE) ||
-                (type.is(ModTags.JAR_BABY_CATCHABLE) && e instanceof LivingEntity le && le.isBaby()) ||
+        return e.is(ModTags.JAR_CATCHABLE) ||
+                (e.is(ModTags.JAR_BABY_CATCHABLE) && e instanceof LivingEntity le && le.isBaby()) ||
                 this.isBoat(e) || BucketHelper.isModdedFish(e);
     }
 
@@ -100,7 +100,7 @@ public class JarItem extends AbstractMobContainerItem {
     }
 
     @Override
-    public void addPlacementTooltip(List<Component> tooltip) {
+    public void addPlacementTooltip(Consumer<Component> tooltip) {
         if (captureEnabled())
             super.addPlacementTooltip(tooltip);
     }
@@ -111,15 +111,16 @@ public class JarItem extends AbstractMobContainerItem {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, context, display, tooltipComponents, tooltipFlag);
 
-        int len = tooltipComponents.size();
-        ItemsUtil.addShulkerLikeTooltips(stack, tooltipComponents);
+        List<Component> contents = new ArrayList<>();
+        ItemsUtil.addShulkerLikeTooltips(stack, contents::add);
 
         SoftFluidTankView tank = stack.get(ModComponents.SOFT_FLUID_CONTENT.get());
         if (tank != null) {
-            tank.addToTooltip(context, tooltipComponents, tooltipFlag, stack);
+            tank.addToTooltip(context, contents::add, tooltipFlag, stack);
         }
+        contents.forEach(tooltipComponents);
 
-        if (len == tooltipComponents.size() && !stack.has(DataComponents.BLOCK_ENTITY_DATA)) {
+        if (contents.isEmpty() && !stack.has(DataComponents.BLOCK_ENTITY_DATA)) {
             if (MiscUtils.showsHints(tooltipFlag)) {
                 tooltipComponents.accept(HINT);
             }
@@ -146,7 +147,7 @@ public class JarItem extends AbstractMobContainerItem {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         VibeChecker.assertSameLevel(level, player);
         if (this.getUseDuration(player.getItemInHand(hand), player) != 0) {
             return ItemUtils.startUsingInstantly(level, player, hand);

@@ -37,11 +37,6 @@ public class SignPostItem extends WoodBasedBlockItem {
         super(block, properties, wood);
     }
 
-    @Override
-    public String getDescriptionId() {
-        return getOrCreateDescriptionId();
-    }
-
     private AttachType getAttachType(BlockState state) {
         Block b = state.getBlock();
         if (b instanceof SignPostWallBlock) return AttachType.WAY_SIGN_WALL;

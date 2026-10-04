@@ -9,7 +9,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
@@ -35,7 +34,7 @@ public class LumiseneBucketItem extends BucketItem {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
+    public InteractionResult use(Level level, Player player, InteractionHand usedHand) {
         VibeChecker.assertSameLevel(level, player);
         ItemStack itemStack = player.getItemInHand(usedHand);
         // changed here
@@ -43,9 +42,9 @@ public class LumiseneBucketItem extends BucketItem {
         BlockHitResult blockHitResult = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
 
         if (blockHitResult.getType() == HitResult.Type.MISS) {
-            return InteractionResultHolder.pass(itemStack);
+            return InteractionResult.PASS;
         } else if (blockHitResult.getType() != HitResult.Type.BLOCK) {
-            return InteractionResultHolder.pass(itemStack);
+            return InteractionResult.PASS;
         } else {
             BlockPos hitPos = blockHitResult.getBlockPos();
             Direction direction = blockHitResult.getDirection();
@@ -62,13 +61,13 @@ public class LumiseneBucketItem extends BucketItem {
                     }
 
                     player.awardStat(Stats.ITEM_USED.get(this));
-                    return InteractionResultHolder.sidedSuccess(getEmptySuccessItem(itemStack, player), level.isClientSide());
+                    return InteractionResult.SUCCESS.heldItemTransformedTo(getEmptySuccessItem(itemStack, player));
                 } else {
-                    return InteractionResultHolder.fail(itemStack);
+                    return InteractionResult.FAIL;
                 }
 
             } else {
-                return InteractionResultHolder.fail(itemStack);
+                return InteractionResult.FAIL;
             }
         }
 

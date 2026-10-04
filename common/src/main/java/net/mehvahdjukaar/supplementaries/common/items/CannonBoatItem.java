@@ -46,7 +46,7 @@ public class CannonBoatItem extends WoodBasedItem {
                 for (Entity entity : list) {
                     AABB aABB = entity.getBoundingBox().inflate(entity.getPickRadius());
                     if (aABB.contains(vec32)) {
-                        return InteractionResultHolder.pass(itemStack);
+                        return InteractionResult.PASS;
                     }
                 }
             }

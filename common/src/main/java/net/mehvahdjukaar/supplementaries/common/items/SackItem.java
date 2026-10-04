@@ -50,7 +50,7 @@ public class SackItem extends BlockItem {
             ItemContainerContents contents = slotItem.get(DataComponents.CONTAINER);
             if (contents != null) {
                 //cant compare against EMPTY, a sack thats been emptied and reloaded gets a fresh instance
-                return contents.nonEmptyStream().findAny().isPresent() ? 1 : 0;
+                return contents.nonEmptyItems().iterator().hasNext() ? 1 : 0;
             } else {
                 return slotItem.getCount() / (float) slotItem.getMaxStackSize();
             }
@@ -100,7 +100,7 @@ public class SackItem extends BlockItem {
         var contents = stack.get(DataComponents.CONTAINER);
         if (contents != null) {
             stack.set(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
-            ItemUtils.onContainerDestroyed(pItemEntity, contents.nonEmptyItemsCopy());
+            ItemUtils.onContainerDestroyed(pItemEntity, contents.nonEmptyItemCopyStream());
         }
     }
 
@@ -123,7 +123,7 @@ public class SackItem extends BlockItem {
         if (quarkTooltips && !sbtTooltips) {
             if (!pStack.has(DataComponents.CONTAINER_LOOT)) {
                 var container = pStack.get(DataComponents.CONTAINER);
-                if (container != null && container.stream().anyMatch(s -> !s.isEmpty())) {
+                if (container != null && container.nonEmptyItems().iterator().hasNext()) {
                     return Optional.of(new InventoryViewTooltip(container, CommonConfigs.Functional.SACK_SLOTS.get()));
                 }
             }

@@ -10,7 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
@@ -39,16 +38,16 @@ public class LumiseneBucketItem extends BucketItem {
     // we override this JUST so we can place on water
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
+    public InteractionResult use(Level level, Player player, InteractionHand usedHand) {
         VibeChecker.assertSameLevel(level, player);
         ItemStack itemstack = player.getItemInHand(usedHand);
 
         // changed here
         BlockHitResult blockhitresult = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
         if (blockhitresult.getType() == HitResult.Type.MISS) {
-            return InteractionResultHolder.pass(itemstack);
+            return InteractionResult.PASS;
         } else if (blockhitresult.getType() != HitResult.Type.BLOCK) {
-            return InteractionResultHolder.pass(itemstack);
+            return InteractionResult.PASS;
         } else {
             BlockPos hitPos = blockhitresult.getBlockPos();
             Direction direction = blockhitresult.getDirection();
@@ -57,7 +56,7 @@ public class LumiseneBucketItem extends BucketItem {
 
 
             if (!level.mayInteract(player, hitPos) || !player.mayUseItemAt(above, direction, itemstack)) {
-                return InteractionResultHolder.fail(itemstack);
+                return InteractionResult.FAIL;
             } else {
                 BlockState blockstate = level.getBlockState(hitPos);
                 BlockPos blockpos2 = this.canBlockContainFluid(player, level, hitPos, blockstate) ? hitPos : above;
@@ -68,9 +67,9 @@ public class LumiseneBucketItem extends BucketItem {
                     }
 
                     player.awardStat(Stats.ITEM_USED.get(this));
-                    return InteractionResultHolder.sidedSuccess(getEmptySuccessItem(itemstack, player), level.isClientSide());
+                    return InteractionResult.SUCCESS.heldItemTransformedTo(getEmptySuccessItem(itemstack, player));
                 } else {
-                    return InteractionResultHolder.fail(itemstack);
+                    return InteractionResult.FAIL;
                 }
             }
         }

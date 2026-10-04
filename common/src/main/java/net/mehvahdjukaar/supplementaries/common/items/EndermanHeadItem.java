@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.Block;
 
 public class EndermanHeadItem extends StandingAndWallBlockItem {
     public EndermanHeadItem(Block block, Block block2, Properties properties) {
-        super(block, block2, properties, Direction.DOWN);
+        super(block, block2, Direction.DOWN, properties);
     }
 
     @VirtualOverride("neoforge")

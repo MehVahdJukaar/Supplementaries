@@ -1,45 +1,28 @@
 package net.mehvahdjukaar.supplementaries.common.items;
 
 import net.mehvahdjukaar.supplementaries.Supplementaries;
-import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.ArmorMaterial;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 
-import java.util.List;
 import java.util.Map;
 
 //forge only. don't bother for fabric
-public class ShulkerShellItem extends ArmorItem {
+public class ShulkerShellItem extends Item {
 
-    //hi hi he ha. registering in mixin phase lol. your fault neoforge for removing registry overrides
-    public static final Holder.Reference<ArmorMaterial> TURTLE_MATERIAL = Registry.registerForHolder(
-            BuiltInRegistries.ARMOR_MATERIAL, Supplementaries.res("shulker_shell"),
-            new ArmorMaterial(Map.of(
-                    ArmorItem.Type.BOOTS, 0,
-                    ArmorItem.Type.LEGGINGS, 0,
-                    ArmorItem.Type.CHESTPLATE, 0,
-                    ArmorItem.Type.HELMET, 0,
-                    ArmorItem.Type.BODY, 0),
-                    0,
-                    BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SHULKER_CLOSE),
-                    () -> Ingredient.EMPTY,
-                    List.of(new ArmorMaterial.Layer(Supplementaries.res("shulker_shell"))),
-                    1,
-                    0.2f
-            ));
+    private static final ArmorMaterial MATERIAL = new ArmorMaterial(0,
+            Map.of(ArmorType.HELMET, 0), 0,
+            BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SHULKER_CLOSE),
+            0, 0.2f, ItemTags.REPAIRS_TURTLE_HELMET, //filler
+            ResourceKey.create(EquipmentAssets.ROOT_ID, Supplementaries.res("shulker_shell")));
 
     public ShulkerShellItem(Properties properties) {
-        super(TURTLE_MATERIAL, Type.HELMET, properties);
+        // super(TURTLE_MATERIAL, Type.HELMET, properties);
+        super(properties.humanoidArmor(MATERIAL, ArmorType.HELMET));
     }
-
-    @Override
-    public boolean isEnchantable(ItemStack stack) {
-        return false;
-    }
-
 }

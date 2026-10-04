@@ -22,6 +22,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SignApplicator;
 import net.minecraft.world.item.component.WrittenBookContent;
+import net.minecraft.network.chat.FontDescription;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
@@ -87,10 +88,11 @@ public class AntiqueInkItem extends Item implements SignApplicator {
                     Component comp = page.raw();
                     Optional<Component> optional = page.filtered();
                     if (comp instanceof MutableComponent mc) {
-                        comp = mc.withStyle(mc.getStyle().withFont(ModTextures.ANTIQUABLE_FONT));
+                        // comp = mc.withStyle(s -> s.withFont(ModTextures.ANTIQUABLE_FONT));
+                        comp = mc.withStyle(mc.getStyle().withFont(new FontDescription.Resource(ModTextures.ANTIQUABLE_FONT)));
                     }
                     if (optional.isPresent() && optional.get() instanceof MutableComponent mc2) {
-                        optional = Optional.of(mc2.withStyle(mc2.getStyle().withFont(ModTextures.ANTIQUABLE_FONT)));
+                        optional = Optional.of(mc2.withStyle(mc2.getStyle().withFont(new FontDescription.Resource(ModTextures.ANTIQUABLE_FONT))));
                     }
                     newPages.add(new Filterable<>(comp, optional));
                 }
@@ -128,7 +130,7 @@ public class AntiqueInkItem extends Item implements SignApplicator {
     }
 
     @Override
-    public boolean tryApplyToSign(Level level, SignBlockEntity signBlockEntity, boolean front, Player player) {
+    public boolean tryApplyToSign(Level level, SignBlockEntity signBlockEntity, boolean front, ItemStack item, Player player) {
         return toggleAntiqueInkOnSigns(level, player, signBlockEntity.getBlockPos(), signBlockEntity, true);
     }
 }

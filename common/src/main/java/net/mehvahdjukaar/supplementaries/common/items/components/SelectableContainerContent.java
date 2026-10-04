@@ -105,7 +105,7 @@ public abstract class SelectableContainerContent<M extends SelectableContainerCo
     public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag tooltipFlag, DataComponentGetter components) {
         if (selectedItemCount != 0) {
             tooltipAdder.accept(Component.translatable("message.supplementaries.quiver.tooltip",
-                            getSelectedItem().getDescription(), selectedItemCount)
+                            getSelectedUnsafe().getHoverName(), selectedItemCount)
                     .withStyle(ChatFormatting.GRAY));
         }
 

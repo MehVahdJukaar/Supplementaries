@@ -19,7 +19,7 @@ public record BannerPatternTooltip(Holder<BannerPattern> pattern) implements Too
         var reg = level.registryAccess().lookupOrThrow(
                 Registries.BANNER_PATTERN
         );
-        Optional<Holder<BannerPattern>> bannerPatternHolder = reg.getTag(patternTag)
+        Optional<Holder<BannerPattern>> bannerPatternHolder = reg.get(patternTag)
                 .flatMap(n -> n.stream().findAny());
 
         return bannerPatternHolder.map(BannerPatternTooltip::new).orElse(null);

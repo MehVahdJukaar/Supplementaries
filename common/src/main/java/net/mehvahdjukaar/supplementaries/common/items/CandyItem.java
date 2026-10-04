@@ -12,6 +12,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -21,14 +22,15 @@ public class CandyItem extends Item {
     //TODO: use capability here
 
     private static final FoodProperties CANDIE_FOOD = (new FoodProperties.Builder())
-            .nutrition(1).saturationModifier(0.2F).fast().alwaysEdible().build();
+            .nutrition(1).saturationModifier(0.2F).alwaysEdible().build();
     private static final int SUGAR_PER_CANDY = 10 * 20;
     private static final int EFFECT_THRESHOLD = 80 * 20;
 
     private static final Object2IntMap<UUID> SWEET_TOOTH_COUNTER = PlatHelper.getPhysicalSide().isServer() ? new Object2IntOpenHashMap<>() : new Object2IntArrayMap<>();
 
     public CandyItem(Properties properties) {
-        super(properties.food(CANDIE_FOOD));
+        //super(properties.food(CANDIE_FOOD));
+        super(properties.food(CANDIE_FOOD, Consumables.defaultFood().consumeSeconds(0.8F).build()));
     }
 
     @ApiStatus.Internal
@@ -46,7 +48,7 @@ public class CandyItem extends Item {
             UUID id = entity.getUUID();
             int i = SWEET_TOOTH_COUNTER.mergeInt(id, amount, Integer::sum);
             if (i > EFFECT_THRESHOLD) {
-                entity.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 400));
+                entity.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 400));
             }
         }
     }

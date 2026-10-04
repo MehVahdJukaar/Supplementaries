@@ -30,7 +30,7 @@ public class BuntingItem extends StandingAndWallBlockItem implements IColored {
     private final DyeColor dyeColor;
 
     public BuntingItem(DyeColor color, Block block, Block wallBlock, Properties properties, Direction attachmentDirection) {
-        super(block, wallBlock, properties, attachmentDirection);
+        super(block, wallBlock, attachmentDirection, properties);
         this.dyeColor = color;
     }
 
@@ -55,7 +55,7 @@ public class BuntingItem extends StandingAndWallBlockItem implements IColored {
                 var ret = s.useItemOn(context.getItemInHand(), level, context.getPlayer(), context.getHand(), hit);
                 if (!ret.consumesAction()) {
                     level.setBlockAndUpdate(pos, state);
-                } else return ret.result();
+                } else return ret;
             }
         }
         return super.useOn(context);
