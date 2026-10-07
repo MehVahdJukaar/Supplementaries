@@ -20,11 +20,13 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Leashable;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.LeadItem;
 import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -38,6 +40,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -228,6 +231,11 @@ public abstract class AbstractRopeBlock extends WaterBlock implements IRopeConne
             }
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         } else if (stack.isEmpty()) {
+            //leading mobs wins over pulling the rope up
+            if (RopeBlock.canHoldLeashKnot(state) && !Leashable.leashableInArea(level, Vec3.atCenterOf(pos), l -> l.getLeashHolder() == player).isEmpty()) {
+                if (!level.isClientSide()) LeadItem.bindPlayerMobs(player, level, pos);
+                return InteractionResult.SUCCESS;
+            }
             if (hasConnection(Direction.UP, state)) {
                 if (findConnectedPulley(level, pos, player, 0, player.isShiftKeyDown() ? Rotation.COUNTERCLOCKWISE_90 : Rotation.CLOCKWISE_90)) {
                     return InteractionResult.SUCCESS;
