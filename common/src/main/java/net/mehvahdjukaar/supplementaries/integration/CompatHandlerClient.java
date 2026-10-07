@@ -18,6 +18,7 @@ public class CompatHandlerClient {
         if (CAVE_ENHANCEMENTS) CaveEnhancementsCompat.setupClient();
         if (QUARK) QuarkClientCompat.setupClient();
         if (FLYWHEEL) FlywheelCompat.setupClient();
+        if (POLYTONE) PolytoneCompat.setupClient();
 
     }
 
