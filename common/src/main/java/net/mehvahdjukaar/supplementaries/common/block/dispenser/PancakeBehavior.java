@@ -6,7 +6,7 @@ import net.mehvahdjukaar.supplementaries.common.block.blocks.PancakeBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.InteractionResultHolder;
+import net.mehvahdjukaar.moonlight.api.util.ItemStackResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.DispenserBlock;
@@ -19,7 +19,7 @@ class PancakeBehavior extends DispenserHelper.AdditionalDispenserBehavior {
     }
 
     @Override
-    protected InteractionResultHolder<ItemStack> customBehavior(BlockSource source, ItemStack stack) {
+    protected ItemStackResult customBehavior(BlockSource source, ItemStack stack) {
         //this.setSuccessful(false);
         ServerLevel level = source.level();
         BlockPos blockpos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
@@ -29,12 +29,12 @@ class PancakeBehavior extends DispenserHelper.AdditionalDispenserBehavior {
             ModBlockProperties.Topping topping = t.getFirst();
             if (topping != ModBlockProperties.Topping.NONE) {
                 if (PancakeBlock.setTopping(state, level, blockpos, topping)) {
-                    return InteractionResultHolder.consume(t.getSecond().getDefaultInstance());
+                    return ItemStackResult.success(t.getSecond().getDefaultInstance());
                 }
             }
-            return InteractionResultHolder.fail(stack);
+            return ItemStackResult.fail(stack);
         }
-        return InteractionResultHolder.pass(stack);
+        return ItemStackResult.pass(stack);
     }
 }
 

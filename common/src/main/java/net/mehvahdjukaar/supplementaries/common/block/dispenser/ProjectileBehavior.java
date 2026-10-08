@@ -8,7 +8,7 @@ import net.minecraft.core.Position;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionResultHolder;
+import net.mehvahdjukaar.moonlight.api.util.ItemStackResult;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -22,20 +22,20 @@ abstract class ProjectileBehavior extends DispenserHelper.AdditionalDispenserBeh
     }
 
     @Override
-    protected InteractionResultHolder<ItemStack> customBehavior(BlockSource source, ItemStack stack) {
+    protected ItemStackResult customBehavior(BlockSource source, ItemStack stack) {
         Level world = source.level();
         Position dispensePosition = DispenserBlock.getDispensePosition(source);
         Direction direction = source.state().getValue(DispenserBlock.FACING);
         BlockPos frontPos = source.pos().relative(direction);
         //this will make it so stuff can only shoot when no collision block is in front so we can run other behaviors too
         if (!world.getBlockState(frontPos).getCollisionShape(world, frontPos).isEmpty()) {
-            return InteractionResultHolder.fail(stack);
+            return ItemStackResult.fail(stack);
         }
         Projectile projectileEntity = this.getProjectileEntity(source, dispensePosition, stack);
         projectileEntity.shoot(direction.getStepX(), direction.getStepY() + 0.1F, direction.getStepZ(), this.getProjectileVelocity(), this.getProjectileInaccuracy());
         world.addFreshEntity(projectileEntity);
         stack.shrink(1);
-        return InteractionResultHolder.success(stack);
+        return ItemStackResult.success(stack);
     }
 
     @Override

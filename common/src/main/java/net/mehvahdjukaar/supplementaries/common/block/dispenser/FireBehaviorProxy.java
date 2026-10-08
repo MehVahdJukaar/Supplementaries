@@ -6,7 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.InteractionResultHolder;
+import net.mehvahdjukaar.moonlight.api.util.ItemStackResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.DispenserBlock;
@@ -28,7 +28,7 @@ public class FireBehaviorProxy extends DispenserHelper.AdditionalDispenserBehavi
     }
 
     @Override
-    protected InteractionResultHolder<ItemStack> customBehavior(BlockSource source, ItemStack stack) {
+    protected ItemStackResult customBehavior(BlockSource source, ItemStack stack) {
         ServerLevel level = source.level();
         Position position = DispenserBlock.getDispensePosition(source);
         Direction direction = source.state().getValue(DispenserBlock.FACING);
@@ -38,7 +38,7 @@ public class FireBehaviorProxy extends DispenserHelper.AdditionalDispenserBehavi
             stack.shrink(1);
         }
 
-        return InteractionResultHolder.success(stack);
+        return ItemStackResult.success(stack);
     }
 
     @Override

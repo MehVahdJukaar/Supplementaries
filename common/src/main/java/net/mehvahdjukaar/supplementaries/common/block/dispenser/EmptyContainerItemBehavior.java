@@ -6,7 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.world.InteractionResultHolder;
+import net.mehvahdjukaar.moonlight.api.util.ItemStackResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.DispenserBlock;
 
@@ -17,7 +17,7 @@ class EmptyContainerItemBehavior extends DispenserHelper.AdditionalDispenserBeha
     }
 
     @Override
-    protected InteractionResultHolder<ItemStack> customBehavior(BlockSource source, ItemStack stack) {
+    protected ItemStackResult customBehavior(BlockSource source, ItemStack stack) {
         if (stack.getItem() instanceof SelectableContainerItem<?, ?> bi) {
             boolean success = bi.modify(stack, data -> {
                 var extracted = data.tryRemovingOne();
@@ -35,9 +35,9 @@ class EmptyContainerItemBehavior extends DispenserHelper.AdditionalDispenserBeha
                 }
                 return false;
             });
-            if (success) return InteractionResultHolder.consume(stack);
+            if (success) return ItemStackResult.success(stack);
         }
-        return InteractionResultHolder.pass(stack);
+        return ItemStackResult.pass(stack);
     }
 
 

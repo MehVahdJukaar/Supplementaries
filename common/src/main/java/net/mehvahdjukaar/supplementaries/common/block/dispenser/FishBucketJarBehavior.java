@@ -5,7 +5,7 @@ import net.mehvahdjukaar.supplementaries.common.block.tiles.JarBlockTile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.InteractionResultHolder;
+import net.mehvahdjukaar.moonlight.api.util.ItemStackResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -18,7 +18,7 @@ class FishBucketJarBehavior extends DispenserHelper.AdditionalDispenserBehavior 
     }
 
     @Override
-    protected InteractionResultHolder<ItemStack> customBehavior(BlockSource source, ItemStack stack) {
+    protected ItemStackResult customBehavior(BlockSource source, ItemStack stack) {
         //this.setSuccessful(false);
         ServerLevel world = source.level();
         BlockPos blockpos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
@@ -26,12 +26,12 @@ class FishBucketJarBehavior extends DispenserHelper.AdditionalDispenserBehavior 
             if (tile.getSoftFluidTank().isEmpty() && tile.isEmpty()) {
                 if (tile.getMobContainer().interactWithBucket(stack, world, blockpos, null, null)) {
                     tile.setChanged();
-                    return InteractionResultHolder.success(new ItemStack(Items.BUCKET));
+                    return ItemStackResult.success(new ItemStack(Items.BUCKET));
                 }
             }
-            return InteractionResultHolder.fail(stack);
+            return ItemStackResult.fail(stack);
         }
-        return InteractionResultHolder.pass(stack);
+        return ItemStackResult.pass(stack);
     }
 }
 

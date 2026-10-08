@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
+import net.mehvahdjukaar.moonlight.api.util.ItemStackResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.DirectionalPlaceContext;
@@ -20,15 +20,15 @@ class GunpowderBehavior extends AdditionalDispenserBehavior {
     }
 
     @Override
-    protected InteractionResultHolder<ItemStack> customBehavior(BlockSource source, ItemStack stack) {
+    protected ItemStackResult customBehavior(BlockSource source, ItemStack stack) {
 
         Direction direction = source.state().getValue(DispenserBlock.FACING);
         BlockPos blockpos = source.pos().relative(direction);
         Direction direction1 = source.level().isEmptyBlock(blockpos.below()) ? direction : Direction.UP;
         InteractionResult result = ItemsUtil.place(new DirectionalPlaceContext(source.level(), blockpos, direction, stack, direction1),
                 ModRegistry.GUNPOWDER_BLOCK.get());
-        if (result.consumesAction()) return InteractionResultHolder.success(stack);
+        if (result.consumesAction()) return ItemStackResult.success(stack);
 
-        return InteractionResultHolder.fail(stack);
+        return ItemStackResult.fail(stack);
     }
 }

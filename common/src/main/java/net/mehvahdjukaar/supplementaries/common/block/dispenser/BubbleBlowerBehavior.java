@@ -13,7 +13,7 @@ import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionResultHolder;
+import net.mehvahdjukaar.moonlight.api.util.ItemStackResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -28,10 +28,10 @@ class BubbleBlowerBehavior extends DispenserHelper.AdditionalDispenserBehavior {
     }
 
     @Override
-    protected InteractionResultHolder<ItemStack> customBehavior(BlockSource source, ItemStack stack) {
+    protected ItemStackResult customBehavior(BlockSource source, ItemStack stack) {
         int charges = stack.getOrDefault(ModComponents.CHARGES.get(), 0);
         if (charges <= 0) {
-            return InteractionResultHolder.fail(stack);
+            return ItemStackResult.fail(stack);
         }
         int maxCharges = stack.getOrDefault(ModComponents.MAX_CHARGES.get(), 0);
 
@@ -43,13 +43,13 @@ class BubbleBlowerBehavior extends DispenserHelper.AdditionalDispenserBehavior {
             BlockPos pos = source.pos().relative(facing);
             BlockState existing = level.getBlockState(pos);
             if (!existing.canBeReplaced()) {
-                return InteractionResultHolder.fail(stack);
+                return ItemStackResult.fail(stack);
             }
             BlockState bubble = ModRegistry.BUBBLE_BLOCK.get().defaultBlockState();
             level.setBlockAndUpdate(pos, bubble);
             stack.set(ModComponents.CHARGES.get(),
                     Mth.clamp(charges - CommonConfigs.Tools.BUBBLE_BLOWER_COST.get(), 0, maxCharges));
-            return InteractionResultHolder.success(stack);
+            return ItemStackResult.success(stack);
         }
 
         // otherwise blow a small burst of bubbles out of the front face
@@ -58,7 +58,7 @@ class BubbleBlowerBehavior extends DispenserHelper.AdditionalDispenserBehavior {
         level.sendParticles(ModParticles.SUDS_PARTICLE_EMITTER.get(),
                 p.x, p.y, p.z, 0, dir.x, dir.y, dir.z, 1.0);
         stack.set(ModComponents.CHARGES.get(), charges - 1);
-        return InteractionResultHolder.success(stack);
+        return ItemStackResult.success(stack);
     }
 
     @Override

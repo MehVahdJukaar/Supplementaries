@@ -6,7 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.InteractionResultHolder;
+import net.mehvahdjukaar.moonlight.api.util.ItemStackResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -21,7 +21,7 @@ class BambooSpikesBehavior extends DispenserHelper.AdditionalDispenserBehavior {
     }
 
     @Override
-    protected InteractionResultHolder<ItemStack> customBehavior(BlockSource source, ItemStack stack) {
+    protected ItemStackResult customBehavior(BlockSource source, ItemStack stack) {
         //this.setSuccessful(false);
         ServerLevel world = source.level();
         BlockPos blockpos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
@@ -29,12 +29,12 @@ class BambooSpikesBehavior extends DispenserHelper.AdditionalDispenserBehavior {
         if (state.getBlock() instanceof BambooSpikesBlock) {
             if (BambooSpikesBlock.tryAddingPotion(state, world, blockpos,
                     stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY), null)) {
-                return InteractionResultHolder.success(new ItemStack(Items.GLASS_BOTTLE));
+                return ItemStackResult.success(new ItemStack(Items.GLASS_BOTTLE));
             }
-            return InteractionResultHolder.fail(stack);
+            return ItemStackResult.fail(stack);
         }
 
-        return InteractionResultHolder.pass(stack);
+        return ItemStackResult.pass(stack);
     }
 }
 

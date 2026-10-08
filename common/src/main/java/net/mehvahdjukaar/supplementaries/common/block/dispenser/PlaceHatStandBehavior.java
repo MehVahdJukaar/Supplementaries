@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.InteractionResultHolder;
+import net.mehvahdjukaar.moonlight.api.util.ItemStackResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.Item;
@@ -22,7 +22,7 @@ public class PlaceHatStandBehavior extends DispenserHelper.AdditionalDispenserBe
     }
 
     @Override
-    protected InteractionResultHolder<ItemStack> customBehavior(BlockSource blockSource, ItemStack itemStack) {
+    protected ItemStackResult customBehavior(BlockSource blockSource, ItemStack itemStack) {
         Direction direction = blockSource.state().getValue(DispenserBlock.FACING);
         BlockPos blockPos = blockSource.pos().relative(direction);
         ServerLevel serverLevel = blockSource.level();
@@ -34,6 +34,6 @@ public class PlaceHatStandBehavior extends DispenserHelper.AdditionalDispenserBe
             itemStack.shrink(1);
         }
 
-        return InteractionResultHolder.success(itemStack);
+        return ItemStackResult.success(itemStack);
     }
 }

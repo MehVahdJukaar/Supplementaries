@@ -8,7 +8,7 @@ import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
+import net.mehvahdjukaar.moonlight.api.util.ItemStackResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -24,7 +24,7 @@ class FakePlayerUseItemBehavior extends DispenserHelper.AdditionalDispenserBehav
     }
 
     @Override
-    protected InteractionResultHolder<ItemStack> customBehavior(BlockSource source, ItemStack stack) {
+    protected ItemStackResult customBehavior(BlockSource source, ItemStack stack) {
         ServerLevel level = source.level();
         Direction dir = source.state().getValue(DispenserBlock.FACING);
         BlockPos pos = source.pos().relative(dir);
@@ -35,7 +35,7 @@ class FakePlayerUseItemBehavior extends DispenserHelper.AdditionalDispenserBehav
                 new BlockHitResult(Vec3.atCenterOf(pos), dir, pos, false));
 
         var v = stack.useOn(context);
-        if (v.consumesAction()) return InteractionResultHolder.sidedSuccess(stack, false);
-        return InteractionResultHolder.fail(stack);
+        if (v.consumesAction()) return ItemStackResult.success(stack);
+        return ItemStackResult.fail(stack);
     }
 }

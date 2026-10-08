@@ -8,7 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.mehvahdjukaar.moonlight.api.util.ItemStackResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -22,7 +22,7 @@ class KeyBehavior extends DispenserHelper.AdditionalDispenserBehavior {
     }
 
     @Override
-    protected InteractionResultHolder<ItemStack> customBehavior(BlockSource source, ItemStack stack) {
+    protected ItemStackResult customBehavior(BlockSource source, ItemStack stack) {
         ServerLevel level = source.level();
         Direction dir = source.state().getValue(DispenserBlock.FACING);
         BlockPos pos = source.pos().relative(dir);
@@ -36,8 +36,8 @@ class KeyBehavior extends DispenserHelper.AdditionalDispenserBehavior {
             kt.getBlockState().useItemOn(stack, level, fp, InteractionHand.MAIN_HAND, blockHitResult);
             //var v = stack.useOn(context);
             //doesnt consume key
-            return InteractionResultHolder.consume(stack);
+            return ItemStackResult.success(stack);
         }
-        return InteractionResultHolder.pass(stack);
+        return ItemStackResult.pass(stack);
     }
 }

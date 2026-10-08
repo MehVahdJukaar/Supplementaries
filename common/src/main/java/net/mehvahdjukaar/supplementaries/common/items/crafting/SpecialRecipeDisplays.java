@@ -40,6 +40,15 @@ import java.util.*;
 
 public class SpecialRecipeDisplays {
 
+    //TODO: half of these dont show up in jei
+    private static final Recipe.CommonInfo DISPLAY_INFO = new Recipe.CommonInfo(false);
+
+    private static HolderSet<Item> itemTag(TagKey<Item> tag) {
+        //ugly. find better way
+        return Utils.hackyGetRegistryAccess().lookupOrThrow(Registries.ITEM).getOrThrow(tag);
+    }
+
+
     //TODO: hide when their recipes are hidden
 
     private static List<RecipeHolder<? extends CraftingRecipe>> createAntiqueMapRecipe() {
@@ -241,10 +250,11 @@ public class SpecialRecipeDisplays {
         tag.set(DataComponents.ITEM_NAME, c);
         output.set(DataComponents.LORE, new ItemLore(List.of(c)));
 
-        NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, Ingredient.of(Items.SLIME_BALL), Ingredient.of(tag));
+        List<Ingredient> inputs = List.of(Ingredient.of(Items.SLIME_BALL), Ingredient.of(tag.getItem()));
         Identifier id = Supplementaries.res("/item_lore_display");
-        ShapelessRecipe recipe = new ShapelessRecipe(group, CraftingBookCategory.MISC, output, inputs);
-        recipes.add(new RecipeHolder<>(id, recipe));
+        ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
+                ItemStackTemplate.fromNonEmptyStack(output), inputs);
+        recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), recipe));
 
         return recipes;
     }

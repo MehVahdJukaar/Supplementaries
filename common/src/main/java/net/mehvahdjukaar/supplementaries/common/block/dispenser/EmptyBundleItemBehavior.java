@@ -6,7 +6,7 @@ import net.minecraft.core.Position;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.world.InteractionResultHolder;
+import net.mehvahdjukaar.moonlight.api.util.ItemStackResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BundleContents;
@@ -19,7 +19,7 @@ class EmptyBundleItemBehavior extends DispenserHelper.AdditionalDispenserBehavio
     }
 
     @Override
-    protected InteractionResultHolder<ItemStack> customBehavior(BlockSource source, ItemStack stack) {
+    protected ItemStackResult customBehavior(BlockSource source, ItemStack stack) {
         BundleContents content = stack.get(DataComponents.BUNDLE_CONTENTS);
         if (content != null) {
             var mutable = new BundleContents.Mutable(content);
@@ -35,9 +35,9 @@ class EmptyBundleItemBehavior extends DispenserHelper.AdditionalDispenserBehavio
                     mutable.tryInsert(extracted);
                 }
                 stack.set(DataComponents.BUNDLE_CONTENTS, mutable.toImmutable());
-                return InteractionResultHolder.success(stack);
+                return ItemStackResult.success(stack);
             }
         }
-        return InteractionResultHolder.pass(stack);
+        return ItemStackResult.pass(stack);
     }
 }

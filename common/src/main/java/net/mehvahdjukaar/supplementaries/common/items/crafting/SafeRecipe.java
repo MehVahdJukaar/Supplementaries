@@ -12,11 +12,20 @@ import net.minecraft.world.level.Level;
 
 public class SafeRecipe extends CustomRecipe {
 
+    public static final MapCodec<SafeRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
+            Ingredient.CODEC.fieldOf("shulker").forGetter((recipe) -> recipe.requiredShulker),
+            Ingredient.CODEC.fieldOf("ingot").forGetter((recipe) -> recipe.requiredIngot)
+    ).apply(instance, SafeRecipe::new));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, SafeRecipe> STREAM_CODEC = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.requiredShulker,
+            Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.requiredIngot,
+            SafeRecipe::new);
+
     private final Ingredient requiredShulker;
     private final Ingredient requiredIngot;
 
-    public SafeRecipe(CraftingBookCategory category, Ingredient shulker, Ingredient ingot) {
-        super(category);
+    public SafeRecipe(Ingredient shulker, Ingredient ingot) {
         this.requiredShulker = shulker;
         this.requiredIngot = ingot;
     }
