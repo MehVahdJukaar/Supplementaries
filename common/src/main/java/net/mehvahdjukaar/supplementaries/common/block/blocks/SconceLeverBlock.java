@@ -73,13 +73,10 @@ public class SconceLeverBlock extends SconceWallBlock {
     }
 
     @Override
-    public void onRemove(BlockState state, Level worldIn, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (!isMoving && !state.is(newState.getBlock())) {
-            if (state.getValue(POWERED)) {
-                this.updateNeighbors(state, worldIn, pos);
-            }
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        if (!movedByPiston && (state.getValue(POWERED))) {
+            this.updateNeighbors(state, level, pos);
         }
-        super.onRemove(state, worldIn, pos, newState, isMoving);
     }
 
     @Override

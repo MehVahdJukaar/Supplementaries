@@ -151,12 +151,9 @@ public class CrankBlock extends WaterBlock {
     }
 
     @Override
-    public void onRemove(BlockState state, Level worldIn, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (!isMoving && !state.is(newState.getBlock())) {
-            if (state.getValue(POWER) != 0) {
-                this.updateNeighbors(state, worldIn, pos);
-            }
-            super.onRemove(state, worldIn, pos, newState, isMoving);
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        if (!movedByPiston && state.getValue(POWER) != 0) {
+            this.updateNeighbors(state, level, pos);
         }
     }
 

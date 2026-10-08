@@ -138,16 +138,14 @@ public class SpecialRecipeDisplays {
                 var n = BlocksColorAPI.getItemHolderSet(k);
                 if (n == null) continue;
 
-                Ingredient ing = n.unwrap().map(Ingredient::of, l ->
-                        Ingredient.of(l.stream().map(Holder::value)
-                                .map(Item::getDefaultInstance)));
-                NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY,
-                        ing, Ingredient.of(ModRegistry.SOAP.get()));
+                Ingredient ing = Ingredient.of(n);
+                List<Ingredient> inputs = List.of(ing, Ingredient.of(ModRegistry.SOAP.get()));
 
                 ItemStack output = out.getDefaultInstance();
                 Identifier id = Supplementaries.res("/soap_clean_" + k.replace(":", "_"));
-                ShapelessRecipe recipe = new ShapelessRecipe(group, CraftingBookCategory.MISC, output, inputs);
-                recipes.add(new RecipeHolder<>(id, recipe));
+                ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
+                        ItemStackTemplate.fromNonEmptyStack(output), inputs);
+                recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), recipe));
             }
         }
         return recipes;

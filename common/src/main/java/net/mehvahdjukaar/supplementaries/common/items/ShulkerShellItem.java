@@ -22,7 +22,6 @@ public class ShulkerShellItem extends Item {
             ResourceKey.create(EquipmentAssets.ROOT_ID, Supplementaries.res("shulker_shell")));
 
     public ShulkerShellItem(Properties properties) {
-        // super(TURTLE_MATERIAL, Type.HELMET, properties);
         super(properties.humanoidArmor(MATERIAL, ArmorType.HELMET));
     }
 }

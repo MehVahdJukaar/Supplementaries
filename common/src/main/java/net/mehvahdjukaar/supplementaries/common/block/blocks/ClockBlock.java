@@ -76,7 +76,6 @@ public class ClockBlock extends WaterBlock implements EntityBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (stack.is(this.asItem()) && !player.isSecondaryUseActive() && hitResult.getDirection() == state.getValue(FACING).getOpposite() && !state.getValue(TWO_FACED)) {
-            //return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
             return InteractionResult.PASS;
         }
         return InteractionResult.TRY_WITH_EMPTY_HAND;
@@ -140,13 +139,8 @@ public class ClockBlock extends WaterBlock implements EntityBlock {
     }
 
     @Override
-    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (state.getBlock() != newState.getBlock()) {
-            if (world.getBlockEntity(pos) instanceof ClockBlockTile) {
-                world.updateNeighbourForOutputSignal(pos, this);
-            }
-            super.onRemove(state, world, pos, newState, isMoving);
-        }
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        Containers.updateNeighboursAfterDestroy(state, level, pos);
     }
 
     @Override

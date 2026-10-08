@@ -73,7 +73,7 @@ public class AddChargeRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput inv, HolderLookup.Provider access) {
+    public ItemStack assemble(CraftingInput inv) {
         int newTotalCharges = 0;
         ItemStack arrow = null;
         for (int i = 0; i < inv.size(); ++i) {

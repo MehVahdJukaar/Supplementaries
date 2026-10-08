@@ -98,7 +98,7 @@ public class FlagFromBannerRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput inv, HolderLookup.Provider access) {
+    public ItemStack assemble(CraftingInput inv) {
         for (int i = 0; i < inv.size(); ++i) {
             ItemStack withPatterns = inv.getItem(i);
             if (!withPatterns.isEmpty()) {

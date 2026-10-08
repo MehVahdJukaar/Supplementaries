@@ -183,17 +183,13 @@ public class SpringLauncherHeadBlock extends DirectionalBlock {
     }
 
     @Override
-    public void onRemove(BlockState state, Level worldIn, BlockPos pos, BlockState newState, boolean isMoving) {
-        BlockState comp = ModRegistry.SPRING_LAUNCHER_ARM.get().defaultBlockState().setValue(SpringLauncherArmBlock.EXTENDING, false).setValue(FACING, state.getValue(FACING));
-        if ((state.getBlock() != newState.getBlock()) && (newState != comp)) {
-            super.onRemove(state, worldIn, pos, newState, isMoving);
-            Direction direction = state.getValue(FACING).getOpposite();
-            pos = pos.relative(direction);
-            BlockState blockstate = worldIn.getBlockState(pos);
-            if ((blockstate.getBlock() instanceof SpringLauncherBlock) && blockstate.getValue(BlockStateProperties.EXTENDED)) {
-                dropResources(blockstate, worldIn, pos);
-                worldIn.removeBlock(pos, false);
-            }
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        BlockPos basePos = pos.relative(state.getValue(FACING).getOpposite());
+
+        BlockState base = level.getBlockState(basePos);
+        if (base.getBlock() instanceof SpringLauncherBlock && base.getValue(BlockStateProperties.EXTENDED)) {
+            dropResources(base, level, basePos);
+            level.removeBlock(basePos, false);
         }
     }
 
