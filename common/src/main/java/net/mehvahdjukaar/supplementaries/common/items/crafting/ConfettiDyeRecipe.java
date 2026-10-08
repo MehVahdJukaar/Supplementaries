@@ -6,7 +6,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.mehvahdjukaar.supplementaries.common.items.components.ConfettiColors;
 import net.mehvahdjukaar.supplementaries.reg.ModComponents;
 import net.mehvahdjukaar.supplementaries.reg.ModRecipes;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -16,11 +15,20 @@ import net.minecraft.world.level.Level;
 
 public class ConfettiDyeRecipe extends CustomRecipe {
 
+    public static final MapCodec<ConfettiDyeRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
+            Ingredient.CODEC.fieldOf("ingredient").forGetter((recipe) -> recipe.confetti),
+            Codec.INT.fieldOf("max_colors").orElse(4).forGetter((recipe) -> recipe.maxColors)
+    ).apply(instance, ConfettiDyeRecipe::new));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, ConfettiDyeRecipe> STREAM_CODEC = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.confetti,
+            ByteBufCodecs.INT, recipe -> recipe.maxColors,
+            ConfettiDyeRecipe::new);
+
     private final int maxColors;
     private final Ingredient confetti;
 
-    public ConfettiDyeRecipe(CraftingBookCategory category, Ingredient confetti, int maxColors) {
-        super(category);
+    public ConfettiDyeRecipe(Ingredient confetti, int maxColors) {
         this.confetti = confetti;
         this.maxColors = maxColors;
     }
@@ -57,7 +65,7 @@ public class ConfettiDyeRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput inv, HolderLookup.Provider provider) {
+    public ItemStack assemble(CraftingInput inv) {
         ItemStack itemstack = ItemStack.EMPTY;
         int dyecolor = 0;
         for (int i = 0; i < inv.size(); ++i) {
@@ -81,43 +89,14 @@ public class ConfettiDyeRecipe extends CustomRecipe {
     }
 
     @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return width * height > 2;
-    }
-
-    @Override
-    public String getGroup() {
+    public String group() {
         return "confetti_dye";
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends CustomRecipe> getSerializer() {
         return ModRecipes.CONFETTI_DYE.get();
     }
 
-    public static class Serializer implements RecipeSerializer<ConfettiDyeRecipe> {
-
-        private static final MapCodec<ConfettiDyeRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
-                CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(CraftingRecipe::category),
-                Ingredient.CODEC.fieldOf("ingredient").forGetter((recipe) -> recipe.confetti),
-                Codec.INT.fieldOf("max_colors").orElse(4).forGetter((recipe) -> recipe.maxColors)
-        ).apply(instance, ConfettiDyeRecipe::new));
-
-        private static final StreamCodec<RegistryFriendlyByteBuf, ConfettiDyeRecipe> STREAM_CODEC = StreamCodec.composite(
-                CraftingBookCategory.STREAM_CODEC, CraftingRecipe::category,
-                Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.confetti,
-                ByteBufCodecs.INT, recipe -> recipe.maxColors,
-                ConfettiDyeRecipe::new);
-
-        @Override
-        public MapCodec<ConfettiDyeRecipe> codec() {
-            return CODEC;
-        }
-
-        @Override
-        public StreamCodec<RegistryFriendlyByteBuf, ConfettiDyeRecipe> streamCodec() {
-            return STREAM_CODEC;
-        }
-    }
 }
 

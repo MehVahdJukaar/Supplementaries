@@ -1,11 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.items.crafting;
 
-import net.mehvahdjukaar.supplementaries.Supplementaries;
-import net.minecraft.client.Minecraft;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -13,11 +9,9 @@ import java.util.function.Supplier;
 
 public class RecipeSpecialDisplayOutput<T extends Recipe<?>> {
 
-    private final RecipeManager manager;
     private final Consumer<List<RecipeHolder<T>>> consumer;
 
     private RecipeSpecialDisplayOutput(Consumer<List<RecipeHolder<T>>> consumer) {
-        this.manager = Minecraft.getInstance().level.getRecipeManager();
         this.consumer = consumer;
     }
 
@@ -25,9 +19,9 @@ public class RecipeSpecialDisplayOutput<T extends Recipe<?>> {
         return new RecipeSpecialDisplayOutput<>(consumer);
     }
 
+
+    //TODO: skip when real recipe is missing. cant check that on client
     public boolean add(String originalJson, Supplier<List<RecipeHolder<? extends T>>> recipes) {
-        Identifier id = originalJson.contains(":") ? Identifier.tryParse(originalJson) : Supplementaries.res(originalJson);
-        if (manager.byKey(id).isEmpty()) return false;
         consumer.accept((List) recipes.get());
         return true;
     }

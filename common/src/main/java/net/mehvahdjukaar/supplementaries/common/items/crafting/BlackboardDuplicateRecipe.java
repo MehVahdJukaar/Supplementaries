@@ -4,11 +4,9 @@ import net.mehvahdjukaar.moonlight.api.platform.ForgeHelper;
 import net.mehvahdjukaar.supplementaries.reg.ModComponents;
 import net.mehvahdjukaar.supplementaries.reg.ModRecipes;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -17,8 +15,7 @@ import net.minecraft.world.level.Level;
 import java.util.Optional;
 
 public class BlackboardDuplicateRecipe extends CustomRecipe {
-    public BlackboardDuplicateRecipe(CraftingBookCategory category) {
-        super(category);
+    public BlackboardDuplicateRecipe() {
     }
 
     private boolean isDrawnBlackboard(ItemStack stack) {
@@ -88,12 +85,7 @@ public class BlackboardDuplicateRecipe extends CustomRecipe {
     }
 
     @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return width * height >= 2;
-    }
-
-    @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends CustomRecipe> getSerializer() {
         return ModRecipes.BLACKBOARD_DUPLICATE.get();
     }
 

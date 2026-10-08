@@ -6,7 +6,6 @@ import net.mehvahdjukaar.supplementaries.common.items.PresentItem;
 import net.mehvahdjukaar.supplementaries.reg.ModComponents;
 import net.mehvahdjukaar.supplementaries.reg.ModRecipes;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -18,10 +17,17 @@ import net.minecraft.world.level.Level;
 
 public class TrappedPresentRecipe extends CustomRecipe {
 
+    public static final MapCodec<TrappedPresentRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
+            Ingredient.CODEC.fieldOf("ingredient").forGetter((recipe) -> recipe.tripwire)
+    ).apply(instance, TrappedPresentRecipe::new));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, TrappedPresentRecipe> STREAM_CODEC = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.tripwire,
+            TrappedPresentRecipe::new);
+
     private final Ingredient tripwire;
 
-    public TrappedPresentRecipe(CraftingBookCategory category, Ingredient tripwire) {
-        super(category);
+    public TrappedPresentRecipe(Ingredient tripwire) {
         this.tripwire = tripwire;
     }
 
@@ -57,7 +63,7 @@ public class TrappedPresentRecipe extends CustomRecipe {
 
     // we could have made this generic with codec but it's not worth it
     @Override
-    public ItemStack assemble(CraftingInput craftingContainer, HolderLookup.Provider registryAccess) {
+    public ItemStack assemble(CraftingInput craftingContainer) {
         ItemStack itemstack = ItemStack.EMPTY;
         DyeColor dyecolor = DyeColor.WHITE;
         for (int i = 0; i < craftingContainer.size(); ++i) {
@@ -78,36 +84,9 @@ public class TrappedPresentRecipe extends CustomRecipe {
     }
 
     @Override
-    public boolean canCraftInDimensions(int x, int y) {
-        return x * y >= 2;
-    }
-
-    @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends CustomRecipe> getSerializer() {
         return ModRecipes.TRAPPED_PRESENT.get();
     }
 
-    public static class Serializer implements RecipeSerializer<TrappedPresentRecipe> {
-
-        private static final MapCodec<TrappedPresentRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
-                CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(CraftingRecipe::category),
-                Ingredient.CODEC.fieldOf("ingredient").forGetter((recipe) -> recipe.tripwire)
-        ).apply(instance, TrappedPresentRecipe::new));
-
-        private static final StreamCodec<RegistryFriendlyByteBuf, TrappedPresentRecipe> STREAM_CODEC = StreamCodec.composite(
-                CraftingBookCategory.STREAM_CODEC, CraftingRecipe::category,
-                Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.tripwire,
-                TrappedPresentRecipe::new);
-
-        @Override
-        public MapCodec<TrappedPresentRecipe> codec() {
-            return CODEC;
-        }
-
-        @Override
-        public StreamCodec<RegistryFriendlyByteBuf, TrappedPresentRecipe> streamCodec() {
-            return STREAM_CODEC;
-        }
-    }
 }
 

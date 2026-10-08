@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.mehvahdjukaar.supplementaries.common.items.AntiqueInkItem;
 import net.mehvahdjukaar.supplementaries.reg.ModRecipes;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -18,12 +17,22 @@ import net.minecraft.world.level.Level;
 
 public class TatteredBookRecipe extends CustomRecipe {
 
+
+    public static final MapCodec<TatteredBookRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
+            Ingredient.CODEC.fieldOf("ingredient").forGetter((recipe) -> recipe.requiredInk),
+            Codec.BOOL.fieldOf("set_antique").forGetter((recipe) -> recipe.setAntique)
+    ).apply(instance, TatteredBookRecipe::new));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, TatteredBookRecipe> STREAM_CODEC = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.requiredInk,
+            ByteBufCodecs.BOOL, recipe -> recipe.setAntique,
+            TatteredBookRecipe::new);
+
     private final Ingredient requiredBook = Ingredient.of(Items.WRITTEN_BOOK);
     private final Ingredient requiredInk;
     private final boolean setAntique;
 
-    public TatteredBookRecipe(CraftingBookCategory category, Ingredient antiqueInk, boolean antique) {
-        super(category);
+    public TatteredBookRecipe(Ingredient antiqueInk, boolean antique) {
         this.requiredInk = antiqueInk;
         this.setAntique = antique;
     }
@@ -60,7 +69,7 @@ public class TatteredBookRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput inv, HolderLookup.Provider access) {
+    public ItemStack assemble(CraftingInput inv) {
         for (int i = 0; i < inv.size(); ++i) {
             ItemStack stack = inv.getItem(i);
             if (isValidBook(stack)) {
@@ -74,39 +83,8 @@ public class TatteredBookRecipe extends CustomRecipe {
     }
 
     @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return width * height >= 2;
-    }
-
-    @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends CustomRecipe> getSerializer() {
         return ModRecipes.ANTIQUE_BOOK.get();
-    }
-
-
-    public static class Serializer implements RecipeSerializer<TatteredBookRecipe> {
-
-        private static final MapCodec<TatteredBookRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
-                CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(CraftingRecipe::category),
-                Ingredient.CODEC.fieldOf("ingredient").forGetter((recipe) -> recipe.requiredInk),
-                Codec.BOOL.fieldOf("set_antique").forGetter((recipe) -> recipe.setAntique)
-        ).apply(instance, TatteredBookRecipe::new));
-
-        private static final StreamCodec<RegistryFriendlyByteBuf, TatteredBookRecipe> STREAM_CODEC = StreamCodec.composite(
-                CraftingBookCategory.STREAM_CODEC, CraftingRecipe::category,
-                Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.requiredInk,
-                ByteBufCodecs.BOOL, recipe -> recipe.setAntique,
-                TatteredBookRecipe::new);
-
-        @Override
-        public MapCodec<TatteredBookRecipe> codec() {
-            return CODEC;
-        }
-
-        @Override
-        public StreamCodec<RegistryFriendlyByteBuf, TatteredBookRecipe> streamCodec() {
-            return STREAM_CODEC;
-        }
     }
 
 }

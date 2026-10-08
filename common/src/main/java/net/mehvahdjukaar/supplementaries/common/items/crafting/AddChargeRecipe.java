@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.mehvahdjukaar.supplementaries.reg.ModComponents;
 import net.mehvahdjukaar.supplementaries.reg.ModRecipes;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -18,15 +17,30 @@ import net.minecraft.world.level.Level;
 
 public class AddChargeRecipe extends CustomRecipe {
 
+    public static final MapCodec<AddChargeRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
+            Ingredient.CODEC.fieldOf("ingredient").forGetter((recipe) -> recipe.targetItem),
+            Ingredient.CODEC.fieldOf("charge").forGetter((recipe) -> recipe.targetCharge),
+            BuiltInRegistries.ITEM.byNameCodec().fieldOf("result").forGetter((recipe) -> recipe.result),
+            Codec.INT.optionalFieldOf("charges_per_item", 1).forGetter((recipe) -> recipe.chargesPerItem),
+            Codec.BOOL.optionalFieldOf("can_overfill", false).forGetter((recipe) -> recipe.canOverflow)
+    ).apply(instance, AddChargeRecipe::new));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, AddChargeRecipe> STREAM_CODEC = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.targetItem,
+            Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.targetCharge,
+            ByteBufCodecs.registry(Registries.ITEM), recipe -> recipe.result,
+            ByteBufCodecs.VAR_INT, recipe -> recipe.chargesPerItem,
+            ByteBufCodecs.BOOL, recipe -> recipe.canOverflow,
+            AddChargeRecipe::new);
+
     private final Ingredient targetItem;
     private final Ingredient targetCharge;
     private final Item result;
     private final int chargesPerItem;
     private final boolean canOverflow;
 
-    public AddChargeRecipe(CraftingBookCategory category, Ingredient arrow, Ingredient rope, Item result,
+    public AddChargeRecipe(Ingredient arrow, Ingredient rope, Item result,
                            int chargesPerItem, boolean canOverflow) {
-        super(category);
         this.targetItem = arrow;
         this.targetCharge = rope;
         this.result = result;
@@ -79,43 +93,8 @@ public class AddChargeRecipe extends CustomRecipe {
     }
 
     @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return width * height >= 2;
-    }
-
-    @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends CustomRecipe> getSerializer() {
         return ModRecipes.ROPE_ARROW_ADD.get();
     }
 
-    public static class Serializer implements RecipeSerializer<AddChargeRecipe> {
-
-        private static final MapCodec<AddChargeRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
-                CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(CraftingRecipe::category),
-                Ingredient.CODEC.fieldOf("ingredient").forGetter((recipe) -> recipe.targetItem),
-                Ingredient.CODEC.fieldOf("charge").forGetter((recipe) -> recipe.targetCharge),
-                BuiltInRegistries.ITEM.byNameCodec().fieldOf("result").forGetter((recipe) -> recipe.result),
-                Codec.INT.optionalFieldOf("charges_per_item", 1).forGetter((recipe) -> recipe.chargesPerItem),
-                Codec.BOOL.optionalFieldOf("can_overfill", false).forGetter((recipe) -> recipe.canOverflow)
-        ).apply(instance, AddChargeRecipe::new));
-
-        private static final StreamCodec<RegistryFriendlyByteBuf, AddChargeRecipe> STREAM_CODEC = StreamCodec.composite(
-                CraftingBookCategory.STREAM_CODEC, CraftingRecipe::category,
-                Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.targetItem,
-                Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.targetCharge,
-                ByteBufCodecs.registry(Registries.ITEM), recipe -> recipe.result,
-                ByteBufCodecs.VAR_INT, recipe -> recipe.chargesPerItem,
-                ByteBufCodecs.BOOL, recipe -> recipe.canOverflow,
-                AddChargeRecipe::new);
-
-        @Override
-        public MapCodec<AddChargeRecipe> codec() {
-            return CODEC;
-        }
-
-        @Override
-        public StreamCodec<RegistryFriendlyByteBuf, AddChargeRecipe> streamCodec() {
-            return STREAM_CODEC;
-        }
-    }
 }

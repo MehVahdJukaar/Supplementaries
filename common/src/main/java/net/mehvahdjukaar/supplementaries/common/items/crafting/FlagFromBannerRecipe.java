@@ -22,8 +22,7 @@ import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import java.util.Optional;
 
 public class FlagFromBannerRecipe extends CustomRecipe {
-    public FlagFromBannerRecipe(CraftingBookCategory category) {
-        super(category);
+    public FlagFromBannerRecipe() {
     }
 
     private static int getMaxBannerPatterns() {
@@ -151,12 +150,8 @@ public class FlagFromBannerRecipe extends CustomRecipe {
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends CustomRecipe> getSerializer() {
         return ModRecipes.FLAG_FROM_BANNER.get();
     }
 
-    @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return width * height >= 2;
-    }
 }

@@ -7,7 +7,6 @@ import net.mehvahdjukaar.moonlight.api.set.BlocksColorAPI;
 import net.mehvahdjukaar.supplementaries.common.utils.SoapWashableHelper;
 import net.mehvahdjukaar.supplementaries.reg.ModComponents;
 import net.mehvahdjukaar.supplementaries.reg.ModRecipes;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -19,11 +18,20 @@ import net.minecraft.world.level.Level;
 
 public class SoapClearRecipe extends CustomRecipe {
 
+    public static final MapCodec<SoapClearRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
+            Ingredient.CODEC.fieldOf("ingredient").forGetter((recipe) -> recipe.soap),
+            Codec.INT.optionalFieldOf("dyed_items_amount", 1).forGetter((recipe) -> recipe.dyeAmount)
+    ).apply(instance, SoapClearRecipe::new));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, SoapClearRecipe> STREAM_CODEC = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.soap,
+            ByteBufCodecs.VAR_INT, recipe -> recipe.dyeAmount,
+            SoapClearRecipe::new);
+
     private final Ingredient soap;
     private final int dyeAmount;
 
-    public SoapClearRecipe(CraftingBookCategory category, Ingredient soap, int amount) {
-        super(category);
+    public SoapClearRecipe(Ingredient soap, int amount) {
         this.soap = soap;
         this.dyeAmount = amount;
     }
@@ -59,7 +67,7 @@ public class SoapClearRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput inv, HolderLookup.Provider provider) {
+    public ItemStack assemble(CraftingInput inv) {
         ItemStack toRecolor = ItemStack.EMPTY;
         for (int i = 0; i < inv.size(); ++i) {
             ItemStack stack = inv.getItem(i);
@@ -101,39 +109,10 @@ public class SoapClearRecipe extends CustomRecipe {
     }
 
     @Override
-    public boolean canCraftInDimensions(int x, int y) {
-        return x * y >= 2;
-    }
-
-    @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends CustomRecipe> getSerializer() {
         return ModRecipes.SOAP_CLEARING.get();
     }
 
 
-    public static class Serializer implements RecipeSerializer<SoapClearRecipe> {
-
-        private static final MapCodec<SoapClearRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
-                CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(CraftingRecipe::category),
-                Ingredient.CODEC.fieldOf("ingredient").forGetter((recipe) -> recipe.soap),
-                Codec.INT.optionalFieldOf("dyed_items_amount", 1).forGetter((recipe) -> recipe.dyeAmount)
-        ).apply(instance, SoapClearRecipe::new));
-
-        private static final StreamCodec<RegistryFriendlyByteBuf, SoapClearRecipe> STREAM_CODEC = StreamCodec.composite(
-                CraftingBookCategory.STREAM_CODEC, CraftingRecipe::category,
-                Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.soap,
-                ByteBufCodecs.VAR_INT, recipe -> recipe.dyeAmount,
-                SoapClearRecipe::new);
-
-        @Override
-        public MapCodec<SoapClearRecipe> codec() {
-            return CODEC;
-        }
-
-        @Override
-        public StreamCodec<RegistryFriendlyByteBuf, SoapClearRecipe> streamCodec() {
-            return STREAM_CODEC;
-        }
-    }
 }
 

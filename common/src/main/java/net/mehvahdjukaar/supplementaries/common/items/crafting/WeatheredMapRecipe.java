@@ -6,7 +6,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.mehvahdjukaar.supplementaries.common.items.AntiqueInkItem;
 import net.mehvahdjukaar.supplementaries.common.misc.map_data.WeatheredHandler;
 import net.mehvahdjukaar.supplementaries.reg.ModRecipes;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -21,12 +20,21 @@ import java.lang.ref.WeakReference;
 
 public class WeatheredMapRecipe extends CustomRecipe {
 
+    public static final MapCodec<WeatheredMapRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
+            Ingredient.CODEC.fieldOf("ingredient").forGetter((recipe) -> recipe.ink),
+            Codec.BOOL.optionalFieldOf("set_antique", false).forGetter((recipe) -> recipe.setAntique)
+    ).apply(instance, WeatheredMapRecipe::new));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, WeatheredMapRecipe> STREAM_CODEC = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.ink,
+            ByteBufCodecs.BOOL, recipe -> recipe.setAntique,
+            WeatheredMapRecipe::new);
+
     private static WeakReference<ServerLevel> lastLevelHack = null;
     private final Ingredient ink;
     private final boolean setAntique;
 
-    public WeatheredMapRecipe(CraftingBookCategory category, Ingredient ink, boolean setAntique) {
-        super(category);
+    public WeatheredMapRecipe(Ingredient ink, boolean setAntique) {
         this.ink = ink;
         this.setAntique = setAntique;
     }
@@ -69,7 +77,7 @@ public class WeatheredMapRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput inv, HolderLookup.Provider access) {
+    public ItemStack assemble(CraftingInput inv) {
         for (int i = 0; i < inv.size(); ++i) {
             ItemStack stack = inv.getItem(i);
             if (stack.getItem() instanceof MapItem) {
@@ -86,37 +94,8 @@ public class WeatheredMapRecipe extends CustomRecipe {
     }
 
     @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return width * height >= 2;
-    }
-
-    @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends CustomRecipe> getSerializer() {
         return ModRecipes.ANTIQUE_MAP.get();
     }
 
-    public static class Serializer implements RecipeSerializer<WeatheredMapRecipe> {
-
-        private static final MapCodec<WeatheredMapRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
-                CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(CraftingRecipe::category),
-                Ingredient.CODEC.fieldOf("ingredient").forGetter((recipe) -> recipe.ink),
-                Codec.BOOL.optionalFieldOf("set_antique", false).forGetter((recipe) -> recipe.setAntique)
-        ).apply(instance, WeatheredMapRecipe::new));
-
-        private static final StreamCodec<RegistryFriendlyByteBuf, WeatheredMapRecipe> STREAM_CODEC = StreamCodec.composite(
-                CraftingBookCategory.STREAM_CODEC, CraftingRecipe::category,
-                Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.ink,
-                ByteBufCodecs.BOOL, recipe -> recipe.setAntique,
-                WeatheredMapRecipe::new);
-
-        @Override
-        public MapCodec<WeatheredMapRecipe> codec() {
-            return CODEC;
-        }
-
-        @Override
-        public StreamCodec<RegistryFriendlyByteBuf, WeatheredMapRecipe> streamCodec() {
-            return STREAM_CODEC;
-        }
-    }
 }

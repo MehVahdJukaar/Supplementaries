@@ -21,11 +21,20 @@ import java.util.List;
 
 public class ItemLoreRecipe extends CustomRecipe {
 
+    public static final MapCodec<ItemLoreRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
+            Ingredient.CODEC.fieldOf("ingredient").forGetter((recipe) -> recipe.requiredIngredient),
+            Codec.BOOL.fieldOf("set_lore").forGetter((recipe) -> recipe.setLore)
+    ).apply(instance, ItemLoreRecipe::new));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, ItemLoreRecipe> STREAM_CODEC = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.requiredIngredient,
+            ByteBufCodecs.BOOL, recipe -> recipe.setLore,
+            ItemLoreRecipe::new);
+
     private final boolean setLore;
     private final Ingredient requiredIngredient;
 
-    public ItemLoreRecipe(CraftingBookCategory category, Ingredient ingredient, boolean setLore) {
-        super(category);
+    public ItemLoreRecipe(Ingredient ingredient, boolean setLore) {
         this.requiredIngredient = ingredient;
         this.setLore = setLore;
     }
@@ -54,7 +63,7 @@ public class ItemLoreRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput inv, HolderLookup.Provider provider) {
+    public ItemStack assemble(CraftingInput inv) {
         ItemStack itemstack = ItemStack.EMPTY;
         ItemStack nameTag = ItemStack.EMPTY;
         for (int i = 0; i < inv.size(); ++i) {
@@ -92,38 +101,9 @@ public class ItemLoreRecipe extends CustomRecipe {
     }
 
     @Override
-    public boolean canCraftInDimensions(int x, int y) {
-        return x * y >= 2;
-    }
-
-    @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends CustomRecipe> getSerializer() {
         return ModRecipes.ITEM_LORE.get();
     }
 
-    public static class Serializer implements RecipeSerializer<ItemLoreRecipe> {
-
-        private static final MapCodec<ItemLoreRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
-                CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC).forGetter(CraftingRecipe::category),
-                Ingredient.CODEC.fieldOf("ingredient").forGetter((recipe) -> recipe.requiredIngredient),
-                Codec.BOOL.fieldOf("set_lore").forGetter((recipe) -> recipe.setLore)
-        ).apply(instance, ItemLoreRecipe::new));
-
-        private static final StreamCodec<RegistryFriendlyByteBuf, ItemLoreRecipe> STREAM_CODEC = StreamCodec.composite(
-                CraftingBookCategory.STREAM_CODEC, CraftingRecipe::category,
-                Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.requiredIngredient,
-                ByteBufCodecs.BOOL, recipe -> recipe.setLore,
-                ItemLoreRecipe::new);
-
-        @Override
-        public MapCodec<ItemLoreRecipe> codec() {
-            return CODEC;
-        }
-
-        @Override
-        public StreamCodec<RegistryFriendlyByteBuf, ItemLoreRecipe> streamCodec() {
-            return STREAM_CODEC;
-        }
-    }
 }
 

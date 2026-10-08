@@ -24,12 +24,22 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import java.util.List;
 
 public class SusRecipe extends CustomRecipe {
+
+    public static final MapCodec<SusRecipe> CODEC = RecordCodecBuilder.mapCodec((i) -> i.group(
+            Ingredient.CODEC.fieldOf("ingredient").forGetter((arg) -> arg.ingredient),
+            ItemStack.CODEC.fieldOf("result").forGetter((arg) -> arg.result)
+    ).apply(i, SusRecipe::new));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, SusRecipe> STREAM_CODEC = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC, i -> i.ingredient,
+            ItemStack.STREAM_CODEC, i -> i.result,
+            SusRecipe::new
+    );
     private final Ingredient ingredient;
     private final ItemStack result;
 
 
-    public SusRecipe(CraftingBookCategory craftingBookCategory, Ingredient ingredient, ItemStack itemStack) {
-        super(craftingBookCategory);
+    public SusRecipe(Ingredient ingredient, ItemStack itemStack) {
         this.ingredient = ingredient;
         this.result = itemStack;
     }
@@ -58,7 +68,7 @@ public class SusRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput inv, HolderLookup.Provider provider) {
+    public ItemStack assemble(CraftingInput inv) {
         ItemStack gravel = null;
         ItemStack something = null;
 
@@ -75,9 +85,10 @@ public class SusRecipe extends CustomRecipe {
 
         if (BlockEntityType.BRUSHABLE_BLOCK.isValid(((BlockItem) result.getItem()).getBlock().defaultBlockState())) {
             CompoundTag nbt = new CompoundTag();
-            BlockEntity.addEntityType(nbt, BlockEntityType.BRUSHABLE_BLOCK);
-            nbt.put("item", something.copyWithCount(1).saveOptional(provider));
-            result.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(nbt));
+            RegistryOps<Tag> ops = Utils.hackyGetRegistryAccess().createSerializationContext(NbtOps.INSTANCE);
+            nbt.put("item", ItemStack.CODEC.encodeStart(ops, something.copyWithCount(1)).getOrThrow());
+
+            result.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(BlockEntityType.BRUSHABLE_BLOCK, nbt));
         } else {
             result.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(something.copyWithCount(1))));
         }
@@ -90,39 +101,8 @@ public class SusRecipe extends CustomRecipe {
     }
 
     @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return width * height >= 2;
-    }
-
-    @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends CustomRecipe> getSerializer() {
         return ModRecipes.SUS_CRAFTING.get();
     }
 
-    public static class Serializer implements RecipeSerializer<SusRecipe> {
-
-        public static final MapCodec<SusRecipe> CODEC = RecordCodecBuilder.mapCodec((i) -> i.group(
-                CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC)
-                        .forGetter(CustomRecipe::category),
-                Ingredient.CODEC.fieldOf("ingredient").forGetter((arg) -> arg.ingredient),
-                ItemStack.STRICT_CODEC.fieldOf("result").forGetter((arg) -> arg.result)
-        ).apply(i, SusRecipe::new));
-
-        public static final StreamCodec<RegistryFriendlyByteBuf, SusRecipe> STREAM_CODEC = StreamCodec.composite(
-                CraftingBookCategory.STREAM_CODEC, CustomRecipe::category,
-                Ingredient.CONTENTS_STREAM_CODEC, i -> i.ingredient,
-                ItemStack.STREAM_CODEC, i -> i.result,
-                SusRecipe::new
-        );
-
-        @Override
-        public MapCodec<SusRecipe> codec() {
-            return CODEC;
-        }
-
-        @Override
-        public StreamCodec<RegistryFriendlyByteBuf, SusRecipe> streamCodec() {
-            return STREAM_CODEC;
-        }
-    }
 }

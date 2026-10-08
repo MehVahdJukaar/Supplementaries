@@ -4,20 +4,17 @@ import net.mehvahdjukaar.supplementaries.common.items.BambooSpikesTippedItem;
 import net.mehvahdjukaar.supplementaries.reg.ModComponents;
 import net.mehvahdjukaar.supplementaries.reg.ModRecipes;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
 public class TippedBambooSpikesRecipe extends CustomRecipe {
-    public TippedBambooSpikesRecipe(CraftingBookCategory category) {
-        super(category);
+    public TippedBambooSpikesRecipe() {
     }
 
     private boolean isEmptySpike(ItemStack stack) {
@@ -54,7 +51,7 @@ public class TippedBambooSpikesRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput inv, HolderLookup.Provider provider) {
+    public ItemStack assemble(CraftingInput inv) {
         PotionContents potion = PotionContents.EMPTY;
         for (int i = 0; i < inv.size(); ++i) {
             PotionContents p = inv.getItem(i).getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
@@ -70,12 +67,7 @@ public class TippedBambooSpikesRecipe extends CustomRecipe {
     }
 
     @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return width * height >= 2;
-    }
-
-    @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends CustomRecipe> getSerializer() {
         return ModRecipes.BAMBOO_SPIKES_TIPPED.get();
     }
 
