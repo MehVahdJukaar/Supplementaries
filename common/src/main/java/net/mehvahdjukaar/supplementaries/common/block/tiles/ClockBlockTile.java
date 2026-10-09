@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.block.tiles;
 
+import net.minecraft.server.level.ServerLevel;
 import net.mehvahdjukaar.moonlight.api.util.math.MthUtils;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.ClockBlock;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
@@ -47,8 +48,7 @@ public class ClockBlockTile extends BlockEntity {
 
     public static void tick(Level level, BlockPos pPos, BlockState pState, ClockBlockTile tile) {
         int dayTime = (int) (level.getDefaultClockTime() % 24000);
-        int time = level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT) ?
-                dayTime : (int) (level.getGameTime() % 24000);
+        int time = dayTime;
 
         boolean canReadTime = ClockBlock.canReadTime(level);
 
@@ -149,7 +149,7 @@ public class ClockBlockTile extends BlockEntity {
 
         //server
         if (!level.isClientSide()) {
-            if (level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT)) {
+            if (level instanceof ServerLevel serverLevel && serverLevel.getGameRules().get(GameRules.ADVANCE_TIME)) {
                 if (hour != state.getValue(ClockBlock.HOUR)) {
                     //if they are sent to the client the animation gets broken. Side effect is that you can't see hour with f3
                     level.setBlock(pos, state.setValue(ClockBlock.HOUR, hour), 3);

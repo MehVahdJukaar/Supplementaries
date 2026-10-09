@@ -28,7 +28,7 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.minecraft.util.random.WeightedEntry;
+import net.minecraft.util.random.Weighted;
 import net.minecraft.util.random.WeightedRandom;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -47,7 +47,7 @@ import java.util.*;
 public class SongsManager extends SimpleJsonResourceReloadListener {
 
     private static final Map<String, Song> SONGS = new LinkedHashMap<>();
-    private static final List<WeightedEntry.Wrapper<String>> SONG_WEIGHTED_LIST = new ArrayList<>();
+    private static final List<Weighted<String>> SONG_WEIGHTED_LIST = new ArrayList<>();
     private static final List<String> CAROLS = List.of("carol of the bells", "merry xmas", "jingle bells");
 
     //randomly selected currently playing songs
@@ -69,7 +69,7 @@ public class SongsManager extends SimpleJsonResourceReloadListener {
     private static void addSong(Song song) {
         SONGS.put(song.getName(), song);
         int weight = song.getWeight();
-        if (weight > 0) SONG_WEIGHTED_LIST.add(WeightedEntry.wrap(song.getName(), weight));
+        if (weight > 0) SONG_WEIGHTED_LIST.add(new Weighted<>(song.getName(), weight));
     }
 
     public static void acceptClientSongs(List<Song> songs) {
@@ -95,8 +95,8 @@ public class SongsManager extends SimpleJsonResourceReloadListener {
         if (MiscUtils.getFestivity().isChristmas() && random.nextFloat() > 0.8) {
             return CAROLS.get(random.nextInt(CAROLS.size()));
         }
-        Optional<WeightedEntry.Wrapper<String>> song = WeightedRandom.getRandomItem(random, SONG_WEIGHTED_LIST);
-        return song.map(WeightedEntry.Wrapper::data).orElse("");
+        Optional<Weighted<String>> song = WeightedRandom.getRandomItem(random, SONG_WEIGHTED_LIST, Weighted::weight);
+        return song.map(Weighted::value).orElse("");
     }
 
     //called on server only

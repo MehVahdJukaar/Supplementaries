@@ -300,7 +300,7 @@ public class NoticeBoardBlockTile extends ItemDisplayTile implements Nameable, I
         BlockState state = this.getBlockState();
         if (player.isShiftKeyDown() && !this.isEmpty() && player.getItemInHand(handIn).isEmpty()) {
             ItemStack it = this.removeItemNoUpdate(0);
-            BlockPos newPos = worldPosition.offset(state.getValue(NoticeBoardBlock.FACING).getNormal());
+            BlockPos newPos = worldPosition.offset(state.getValue(NoticeBoardBlock.FACING).getUnitVec3i());
             ItemEntity drop = new ItemEntity(level, newPos.getX() + 0.5, newPos.getY() + 0.5, newPos.getZ() + 0.5, it);
             drop.setDefaultPickUpDelay();
             level.addFreshEntity(drop);

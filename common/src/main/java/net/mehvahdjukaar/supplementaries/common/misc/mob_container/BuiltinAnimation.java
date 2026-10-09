@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.misc.mob_container;
 
+import net.minecraft.server.level.ServerLevel;
 import com.mojang.serialization.Codec;
 import net.mehvahdjukaar.moonlight.api.util.codec.CodecUtils;
 import net.minecraft.core.BlockPos;
@@ -139,9 +140,9 @@ public abstract class BuiltinAnimation<T extends Entity> {
         @Override
         public void tick(M mob, Level world, BlockPos pos) {
             RandomSource rand = world.getRandom();
-            if (!world.isClientSide()) {
+            if (world instanceof ServerLevel serverLevel) {
                 if (--mob.eggTime <= 0) {
-                    mob.spawnAtLocation(Items.EGG);
+                    mob.spawnAtLocation(serverLevel, Items.EGG);
                     mob.eggTime = rand.nextInt(6000) + 6000;
                 }
             } else {

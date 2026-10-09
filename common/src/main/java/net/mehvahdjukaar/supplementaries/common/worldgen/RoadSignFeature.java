@@ -177,19 +177,19 @@ public class RoadSignFeature extends Feature<RoadSignFeature.Config> {
 
                 //stone
                 if (rand.nextFloat() < r.stoneChance && Mth.degreesDifferenceAbs(tile.getPointingYaw(true) + 180, yaw) > 70) {
-                    BlockPos stonePos = pos.below().offset(backDir.getNormal());
+                    BlockPos stonePos = pos.below().offset(backDir.getUnitVec3i());
                     if (rand.nextBoolean()) {
                         level.setBlock(stonePos, c.stoneSlab, 2);
                     } else {
                         level.setBlock(stonePos, c.stoneStairs.setValue(StairBlock.FACING, sideDir), 2);
                     }
-                    stonePos = stonePos.offset(sideDir.getNormal());
+                    stonePos = stonePos.offset(sideDir.getUnitVec3i());
                     level.setBlock(stonePos, c.stone, 2);
                     if (rand.nextFloat() < r.stoneLanternChance) {
                         level.setBlock(stonePos.above(), hasFirefly ? c.lanternDown : c.lanternDown, 3);
                         hasGroundLantern = true;
                     }
-                    stonePos = stonePos.offset(sideDir.getNormal());
+                    stonePos = stonePos.offset(sideDir.getUnitVec3i());
                     if (!RoadSignFeature.isNotSolid(level, stonePos.below())) {
                         if (rand.nextBoolean()) {
                             level.setBlock(stonePos, c.stoneSlab, 2);

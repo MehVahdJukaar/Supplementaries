@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.block.tiles;
 
+import net.minecraft.network.chat.FontDescription;
 import net.mehvahdjukaar.moonlight.api.block.IOneUserInteractable;
 import net.mehvahdjukaar.moonlight.api.client.IScreenProvider;
 import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
@@ -150,7 +151,7 @@ public class SpeakerBlockTile extends BlockEntity implements Nameable, IOneUserI
             level.blockEvent(pos, this.getBlockState().getBlock(), 0, 0);
 
             Style style = !state.getValue(SpeakerBlock.ANTIQUE) ? Style.EMPTY.applyFormats(ChatFormatting.ITALIC) :
-                    Style.EMPTY.withFont(ModTextures.ANTIQUABLE_FONT).applyFormats(ChatFormatting.ITALIC);
+                    Style.EMPTY.withFont(new FontDescription.Resource(ModTextures.ANTIQUABLE_FONT)).applyFormats(ChatFormatting.ITALIC);
 
             String name = this.getName().getString();
             String s = "";

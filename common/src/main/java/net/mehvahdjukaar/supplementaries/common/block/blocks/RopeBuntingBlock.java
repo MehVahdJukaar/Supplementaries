@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.server.level.ServerLevel;
 import com.google.common.collect.Maps;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
@@ -305,7 +306,7 @@ public class RopeBuntingBlock extends AbstractRopeBlock implements EntityBlock, 
     }
 
     public void popItem(Level level, BlockPos pos, ItemStack stack, Direction dir) {
-        if (!level.isClientSide() && !stack.isEmpty() && level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS)) {
+        if (!stack.isEmpty() && level instanceof ServerLevel serverLevel && serverLevel.getGameRules().get(GameRules.BLOCK_DROPS)) {
             double h = EntityType.ITEM.getHeight() / 2.0 + 0.25;
             var step = dir.step().mul(0.25f);
             double x = step.x + pos.getX() + 0.5;

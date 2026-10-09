@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.events;
 
 
+import net.minecraft.server.level.ServerLevel;
 import com.google.common.base.Preconditions;
 import net.mehvahdjukaar.moonlight.api.events.IFireConsumeBlockEvent;
 import net.mehvahdjukaar.moonlight.api.misc.EventCalled;
@@ -229,13 +230,14 @@ public class ServerEvents {
     @EventCalled
     public static void onLivingDeath(LivingEntity entity, DamageSource source) {
         Entity sourceEntity = source.getEntity();
-        if (sourceEntity instanceof Creeper creeper && creeper.canDropMobsSkull()) {
+        if (sourceEntity instanceof Creeper creeper && creeper.canDropMobsSkull()
+                && entity.level() instanceof ServerLevel serverLevel) {
             if (entity instanceof EnderMan && CommonConfigs.Redstone.ENDERMAN_HEAD_DROP.get()) {
                 creeper.increaseDroppedSkulls();
-                entity.spawnAtLocation(ModRegistry.ENDERMAN_SKULL_ITEM.get());
+                entity.spawnAtLocation(serverLevel, ModRegistry.ENDERMAN_SKULL_ITEM.get());
             } else if (entity instanceof Spider && CommonConfigs.Building.SPIDER_HEAD_ENABLED.get()) {
                 creeper.increaseDroppedSkulls();
-                entity.spawnAtLocation(ModRegistry.SPIDER_SKULL_ITEM.get());
+                entity.spawnAtLocation(serverLevel, ModRegistry.SPIDER_SKULL_ITEM.get());
             }
         }
     }

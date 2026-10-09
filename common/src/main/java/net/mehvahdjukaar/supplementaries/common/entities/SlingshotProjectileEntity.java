@@ -207,13 +207,13 @@ public class SlingshotProjectileEntity extends ImprovedProjectileEntity {
 
         if (!success) {
             //buckets
-            if (item instanceof DispensibleContainerItem dc && item.hasCraftingRemainingItem()) {
-                Item craftingRemainingItem = stack.getItem().getCraftingRemainingItem();
+            if (item instanceof DispensibleContainerItem dc && item.getCraftingRemainder() != null) {
+                ItemStackTemplate craftingRemainingItem = item.getCraftingRemainder();
                 SuppPlatformStuff.dispenseContent(dc, stack, hit, level, player);
                 dc.checkExtraContent(player, level, stack, hit.getBlockPos());
                 if (craftingRemainingItem != null) {
                     //dispenser path leaves the full bucket in hand, swap it or we dupe it below
-                    player.setItemInHand(InteractionHand.MAIN_HAND, craftingRemainingItem.getDefaultInstance());
+                    player.setItemInHand(InteractionHand.MAIN_HAND, craftingRemainingItem.create());
                 } else success = true;
             }
         }

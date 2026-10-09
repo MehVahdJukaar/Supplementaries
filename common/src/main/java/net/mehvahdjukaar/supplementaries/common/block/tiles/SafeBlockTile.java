@@ -102,8 +102,8 @@ public class SafeBlockTile extends OpenableContainerBlockTile implements IOwnerP
             }
             if (player instanceof ServerPlayer sp) {
                 PlatHelper.openCustomMenu(sp, this);
+                PiglinAi.angerNearbyPiglins(sp.level(), player, true);
             }
-            PiglinAi.angerNearbyPiglins(player, true);
         }
 
         return true;
@@ -198,7 +198,7 @@ public class SafeBlockTile extends OpenableContainerBlockTile implements IOwnerP
 
     @Override
     protected void playOpenSound(BlockState state) {
-        Vec3i vec3i = state.getValue(SafeBlock.FACING).getNormal();
+        Vec3i vec3i = state.getValue(SafeBlock.FACING).getUnitVec3i();
         double d0 = (double) this.worldPosition.getX() + 0.5D + vec3i.getX() / 2.0D;
         double d1 = (double) this.worldPosition.getY() + 0.5D + vec3i.getY() / 2.0D;
         double d2 = (double) this.worldPosition.getZ() + 0.5D + vec3i.getZ() / 2.0D;
@@ -207,7 +207,7 @@ public class SafeBlockTile extends OpenableContainerBlockTile implements IOwnerP
 
     @Override
     protected void playCloseSound(BlockState state) {
-        Vec3i vec3i = state.getValue(SafeBlock.FACING).getNormal();
+        Vec3i vec3i = state.getValue(SafeBlock.FACING).getUnitVec3i();
         double d0 = (double) this.worldPosition.getX() + 0.5D + vec3i.getX() / 2.0D;
         double d1 = (double) this.worldPosition.getY() + 0.5D + vec3i.getY() / 2.0D;
         double d2 = (double) this.worldPosition.getZ() + 0.5D + vec3i.getZ() / 2.0D;

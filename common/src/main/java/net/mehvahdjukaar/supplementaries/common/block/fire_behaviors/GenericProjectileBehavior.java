@@ -14,7 +14,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.ThrownPotion;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThrownPotion;
 import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileItem;
@@ -109,7 +109,7 @@ public class GenericProjectileBehavior implements IBallisticBehavior {
             var p = ti.asProjectile(fakeLevel, Vec3.ZERO, projectile, Direction.UP);
             float power = config.power();
             //hardcoded bs for potions since hand throw and dispenser throw are so different
-            if (p instanceof ThrownPotion) {
+            if (p instanceof AbstractThrownPotion) {
                 power *= 0.75f;
             }
             p.shoot(0, 1, 0, power, config.uncertainty());

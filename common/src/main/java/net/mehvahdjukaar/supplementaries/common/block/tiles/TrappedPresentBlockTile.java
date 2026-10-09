@@ -95,7 +95,7 @@ public class TrappedPresentBlockTile extends AbstractPresentBlockTile {
             if (this.canOpen(player)) {
                 if (player instanceof ServerPlayer serverPlayer) {
                     PlatHelper.openCustomMenu(serverPlayer, this);
-                    PiglinAi.angerNearbyPiglins(player, true);
+                    PiglinAi.angerNearbyPiglins(serverPlayer.level(), player, true);
                 }
             } else {
                 //boom!

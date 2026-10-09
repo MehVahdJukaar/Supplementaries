@@ -123,7 +123,7 @@ public class RotationTrailParticle extends SimpleAnimatedParticle {
 
             float radAngle = (float) (initialAngle * Mth.DEG_TO_RAD);
 
-            Vec3 axis = MthUtils.V3itoV3(dir.getNormal());
+            Vec3 axis = MthUtils.V3itoV3(dir.getUnitVec3i());
 
             Vec3 rot = new Vec3(radius, 0, 0).yRot(radAngle);
             Vec3 newPos = MthUtils.changeBasisN(axis, rot).add(center);

@@ -291,7 +291,7 @@ public class MineshaftElevatorPiece extends MineshaftPieces.MineShaftPiece {
                     return false;
                 }
 
-                canKeepGoingUp = j <= 50 && canBeReplaced && mutableBlockPos.getY() < level.getMaxBuildHeight() - 1;
+                canKeepGoingUp = j <= 50 && canBeReplaced && mutableBlockPos.getY() < level.getMaxY();
             }
         }
         return false;

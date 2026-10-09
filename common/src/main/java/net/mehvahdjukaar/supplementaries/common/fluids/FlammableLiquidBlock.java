@@ -355,7 +355,7 @@ public class FlammableLiquidBlock extends FiniteLiquidBlock implements ILightabl
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         int age = state.getValue(AGE);
         FireStage stage = FireStage.fromAge(age);
-        boolean fireTickOn = level.getGameRules().getBoolean(GameRules.RULE_DOFIRETICK);
+        boolean fireTickOn =  level.canSpreadFireAround(pos);
 
         if (stage == FireStage.OFF) {
             // lights up from neighbors

@@ -52,7 +52,7 @@ public class SpawnEntityWithPassengersFeature extends Feature<SpawnEntityWithPas
         if (boat instanceof ContainerEntity cb && config.data.lootTable.isPresent()) {
             cb.setLootTable(ResourceKey.create(Registries.LOOT_TABLE, config.data.lootTable.get()));
         }
-        boat.moveTo(blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5,
+        boat.snapTo(blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5,
                 360 * context.random().nextFloat(), 0);
 
 

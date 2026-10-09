@@ -34,7 +34,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class FlintBlock extends Block implements IPistonMotionReact {
     private static final Long2ObjectMap<Direction> BY_NORMAL = Arrays.stream(Direction.values())
-            .collect(Collectors.toMap((direction) -> new BlockPos(direction.getNormal()).asLong(),
+            .collect(Collectors.toMap((direction) -> new BlockPos(direction.getUnitVec3i()).asLong(),
                     (direction) -> direction, (direction, direction2) -> {
                         throw new IllegalArgumentException("Duplicate keys");
                     }, Long2ObjectOpenHashMap::new));

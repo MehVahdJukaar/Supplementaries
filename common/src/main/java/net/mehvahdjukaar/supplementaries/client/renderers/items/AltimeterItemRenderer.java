@@ -67,7 +67,7 @@ public class AltimeterItemRenderer extends ItemStackRenderer {
 
     private static double calculateDepthIndex(@Nullable ClientLevel level, int textureH) {
         int min = level == null ? -64 : level.getMinY();
-        int max = level == null ? 312 : level.getMaxBuildHeight();
+        int max = level == null ? 312 : level.getMaxY();
 
         LocalPlayer player = Minecraft.getInstance().player;
         double depth = player == null ? 64 : player.position().y;

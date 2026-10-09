@@ -23,6 +23,7 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.monster.Slime;
@@ -244,7 +245,7 @@ public class UrnBlock extends FallingBlock implements EntityBlock, SimpleWaterlo
         super.spawnAfterBreak(state, level, pos, stack, bl);
         if (!state.getValue(TREASURE)) return;
         if (level.getRandom().nextFloat() < CommonConfigs.Functional.URN_ENTITY_SPAWN_CHANCE.get() &&
-                level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS) &&
+                level.getGameRules().get(GameRules.BLOCK_DROPS) &&
                 !EnchantmentHelper.hasTag(stack, EnchantmentTags.PREVENTS_INFESTED_SPAWNS)) {
             List<EntityType<?>> list = new ArrayList<>();
             for (var e : BuiltInRegistries.ENTITY_TYPE.getTagOrEmpty(ModTags.URN_SPAWN)) {
@@ -253,10 +254,11 @@ public class UrnBlock extends FallingBlock implements EntityBlock, SimpleWaterlo
 
             if (!list.isEmpty()) {
                 var e = list.get(level.getRandom().nextInt(list.size()));
-                Entity entity = e.create(level);
+                // Entity entity = e.create(level);
+                Entity entity = e.create(level, EntitySpawnReason.TRIGGERED);
                 if (entity != null) {
                     if (entity instanceof Slime slime) slime.setSize(0, true);
-                    entity.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0.0F, 0.0F);
+                    entity.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0.0F, 0.0F);
                     level.addFreshEntity(entity);
                 }
             }

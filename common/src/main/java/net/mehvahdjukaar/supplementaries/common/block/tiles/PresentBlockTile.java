@@ -133,7 +133,7 @@ public class PresentBlockTile extends AbstractPresentBlockTile {
                 if (player instanceof ServerPlayer serverPlayer) {
                     //we open directly as its a container and can open contains this logic
                     PlatHelper.openCustomMenu(serverPlayer, this);
-                    PiglinAi.angerNearbyPiglins(player, true);
+                    PiglinAi.angerNearbyPiglins(serverPlayer.level(), player, true);
                 }
                 return InteractionResult.SUCCESS;
             }

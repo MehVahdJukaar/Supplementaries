@@ -237,7 +237,7 @@ public abstract class AbstractRopeBlock extends WaterBlock implements IRopeConne
                 if (level.getBlockState(pos.below()).is(this)
                         || level.getBlockState(pos.above()).is(this)) {
                     if (InstantPulleyMover.removeRopeDown(pos.below(), level, this)) {
-                        level.playSound(player, pos, SoundEvents.LEASH_KNOT_PLACE, SoundSource.BLOCKS, 1, 0.6f);
+                        level.playSound(player, pos, SoundEvents.LEAD_TIED, SoundSource.BLOCKS, 1, 0.6f);
                         if (!player.getAbilities().instabuild) {
                             Utils.addItemOrDrop(player, new ItemStack(this), InvPlacer.handOrExistingOrAnyAvoidEmptyHand(hand));
                         }
@@ -268,7 +268,7 @@ public abstract class AbstractRopeBlock extends WaterBlock implements IRopeConne
         if (entityIn instanceof Arrow && !worldIn.isClientSide()) {
             worldIn.destroyBlock(pos, true, entityIn);
             //TODO: add proper sound event
-            worldIn.playSound(null, pos, SoundEvents.LEASH_KNOT_BREAK, SoundSource.BLOCKS, 1, 1);
+            worldIn.playSound(null, pos, SoundEvents.LEAD_UNTIED, SoundSource.BLOCKS, 1, 1);
         }
     }
 

@@ -140,7 +140,7 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
         super.handleEntityEvent(id);
         var particleData = ClientConfigs.Items.CANNONBALL_3D.get() ?
                 new BlockParticleOption(ParticleTypes.BLOCK, ModRegistry.CANNONBALL.get().defaultBlockState()) :
-                new ItemParticleOption(ParticleTypes.ITEM, this.getItem());
+                new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(this.getItem()));
 
         //TODO use block particles with config, spawn more and maybe use send particles insteaed
         if (id == 3) {

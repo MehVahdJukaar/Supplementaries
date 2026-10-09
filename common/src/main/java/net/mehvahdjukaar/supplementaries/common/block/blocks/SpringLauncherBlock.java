@@ -103,7 +103,7 @@ public class SpringLauncherBlock extends Block {
         if (!level.isClientSide()) {
             Direction direction = state.getValue(FACING);
             boolean isPowered = this.shouldBeExtended(level, pos, direction);
-            BlockPos offset = pos.offset(direction.getNormal());
+            BlockPos offset = pos.offset(direction.getUnitVec3i());
             if (isPowered && !state.getValue(EXTENDED)) {
                 //falling block hacks
                 if (direction == Direction.UP) {

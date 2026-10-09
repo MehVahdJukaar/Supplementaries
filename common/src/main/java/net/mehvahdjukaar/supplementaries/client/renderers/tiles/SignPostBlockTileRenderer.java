@@ -132,7 +132,7 @@ public class SignPostBlockTileRenderer implements BlockEntityRenderer<SignPostBl
 
             if (up) {
 
-                if (!lod.isPlaneCulled(signUp.getNormal(), offset, 0)) {
+                if (!lod.isPlaneCulled(signUp.getUnitVec3i(), offset, 0)) {
                     var v = new Vector3f(1, 0, 0);
                     v.rotateY(signUp.yaw() * Mth.DEG_TO_RAD);
                     var textProperties = tile.getTextHolder(0).computeRenderProperties(combinedLightIn, v, lod::isVeryNear);
@@ -142,7 +142,7 @@ public class SignPostBlockTileRenderer implements BlockEntityRenderer<SignPostBl
             }
 
             if (down) {
-                if (!lod.isPlaneCulled(signDown.getNormal(), offset, 0)) {
+                if (!lod.isPlaneCulled(signDown.getUnitVec3i(), offset, 0)) {
 
                     Vector3f normalVector = new Vector3f(1, 0, 0);
                     normalVector.rotateY(signUp.yaw() * Mth.DEG_TO_RAD);

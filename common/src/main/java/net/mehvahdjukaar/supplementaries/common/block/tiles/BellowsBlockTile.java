@@ -187,7 +187,7 @@ public class BellowsBlockTile extends BlockEntity {
             if (!this.inLineOfSight(gap, facing, level)) continue;
 
             double velocity = baseVelocity * Math.max(0, (range - gap) / range);
-            Vec3 blowDir = transform.directionToEntitySpace(Vec3.atLowerCornerOf(facing.getNormal()));
+            Vec3 blowDir = transform.directionToEntitySpace(Vec3.atLowerCornerOf(facing.getUnitVec3i()));
 
             if (Math.abs(entity.getDeltaMovement().dot(blowDir)) < maxVelocity) {
                 entity.push(blowDir.x * velocity, blowDir.y * velocity, blowDir.z * velocity);

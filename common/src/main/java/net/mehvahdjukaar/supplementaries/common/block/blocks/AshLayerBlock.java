@@ -27,7 +27,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.ThrownPotion;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThrownPotion;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -186,7 +186,7 @@ public class AshLayerBlock extends ColoredFallingBlock implements ISimpleBrushab
     @Override
     public void onProjectileHit(Level level, BlockState state, BlockHitResult pHit, Projectile projectile) {
         BlockPos pos = pHit.getBlockPos();
-        if (projectile instanceof ThrownPotion potion && potion.getItem()
+        if (projectile instanceof AbstractThrownPotion potion && potion.getItem()
                 .getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).is(Potions.WATER)) {
             Entity entity = projectile.getOwner();
             boolean flag = entity == null || entity instanceof Player || PlatHelper.isMobGriefingOn(level, entity);

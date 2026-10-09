@@ -186,7 +186,7 @@ public class CreateCompat {
     }
 
     public static Rotation isClockWise(UnaryOperator<Vec3> rot, Direction dir) {
-        Vec3 v = MthUtils.V3itoV3(dir.getNormal());
+        Vec3 v = MthUtils.V3itoV3(dir.getUnitVec3i());
         Vec3 v2 = rot.apply(v);
         var dot = v2.dot(new Vec3(0, 1, 0)); //??
         if (dot > 0) return Rotation.CLOCKWISE_90;

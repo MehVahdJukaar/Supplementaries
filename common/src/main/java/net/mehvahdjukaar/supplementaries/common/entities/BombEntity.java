@@ -148,7 +148,7 @@ public class BombEntity extends ImprovedProjectileEntity implements IExtraClient
 
     private void spawnBreakParticles() {
         for (int i = 0; i < 8; ++i) {
-            this.level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, getItem()),
+            this.level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(getItem())),
                     this.getX(), this.getY(), this.getZ(), 0.0D, 0.0D, 0.0D);
         }
     }

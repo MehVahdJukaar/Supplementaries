@@ -62,7 +62,7 @@ public class SpawnMobBehavior implements IFireItemBehavior {
             }
 
             entity.setPos(firePos.x(), firePos.y(), firePos.z());
-            entity.moveTo(firePos.x(), firePos.y(), firePos.z(), Mth.wrapDegrees(serverLevel.getRandom().nextFloat() * 360.0F), 0.0F);
+            entity.snapTo(firePos.x(), firePos.y(), firePos.z(), Mth.wrapDegrees(serverLevel.getRandom().nextFloat() * 360.0F), 0.0F);
 
             entity.setDeltaMovement(direction.scale(power));
             entity.hasImpulse = true;

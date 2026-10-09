@@ -27,7 +27,7 @@ public class BambooSpikesBehavior implements MovementBehaviour {
 
     //from VecHelper since i cant find where that class is from
     public static boolean isVecPointingTowards(Vec3 vec, Direction direction) {
-        return Vec3.atLowerCornerOf(direction.getNormal()).dot(vec.normalize()) > 0.125;
+        return Vec3.atLowerCornerOf(direction.getUnitVec3i()).dot(vec.normalize()) > 0.125;
     }
 
     @Override

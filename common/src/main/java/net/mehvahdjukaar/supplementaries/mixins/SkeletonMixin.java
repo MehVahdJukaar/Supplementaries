@@ -57,7 +57,7 @@ public abstract class SkeletonMixin extends AbstractSkeleton implements IQuiverE
                 boolean alwaysDrop = dropChance > 1.0F;
                 if (!EnchantmentHelper.has(itemStack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)
                         && (hitByPlayer || alwaysDrop) && this.random.nextFloat() < dropChance) {
-                    this.spawnAtLocation(itemStack);
+                    this.spawnAtLocation(serverLevel, itemStack);
                     this.supplementaries$quiver = ItemStack.EMPTY;
                 }
             }

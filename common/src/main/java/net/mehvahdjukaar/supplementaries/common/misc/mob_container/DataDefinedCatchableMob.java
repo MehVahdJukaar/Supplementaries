@@ -214,7 +214,7 @@ public final class DataDefinedCatchableMob implements ICatchableMob {
 
                 var l = lootTable.getRandomItems(builder.create(LootContextParamSets.GIFT));
                 for (var o : l) {
-                    entity.spawnAtLocation(o);
+                    entity.spawnAtLocation(serverLevel, o);
                 }
                 //ItemsUtil.addToInventory(serverLevel, pos.below(), );
             }

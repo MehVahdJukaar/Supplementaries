@@ -46,7 +46,7 @@ public class FlammableEffect extends MobEffect {
         }
         FireBlock delegate = (FireBlock) Blocks.FIRE;
 
-        if (level.getGameRules().getBoolean(GameRules.RULE_DOFIRETICK)) {
+        if (level.canSpreadFireAround(pLivingEntity.blockPosition())) {
             var positions = BlockPos.betweenClosedStream(pLivingEntity.getBoundingBox())
                     .map(BlockPos::immutable).distinct().collect(Collectors.toCollection(ArrayList::new));
             Collections.shuffle(positions);

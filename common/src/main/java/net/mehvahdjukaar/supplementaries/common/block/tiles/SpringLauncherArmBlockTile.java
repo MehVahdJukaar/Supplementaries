@@ -56,7 +56,7 @@ public class SpringLauncherArmBlockTile extends BlockEntity {
             this.offset = 0;
             this.prevOffset = 0;
         }
-        Vec3i v = dir.getNormal();
+        Vec3i v = dir.getUnitVec3i();
         this.dx = v.getX();
         this.dy = v.getY();
         this.dz = v.getZ();
