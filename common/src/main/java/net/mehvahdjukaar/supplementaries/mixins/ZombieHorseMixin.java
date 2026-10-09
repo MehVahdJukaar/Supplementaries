@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.mixins;
 
+import net.minecraft.server.level.ServerLevel;
 import net.mehvahdjukaar.moonlight.api.misc.OptionalMixin;
 import net.mehvahdjukaar.moonlight.api.platform.ForgeHelper;
 import net.mehvahdjukaar.supplementaries.common.block.IConvertableHorse;
@@ -106,8 +107,8 @@ public abstract class ZombieHorseMixin extends AbstractHorse implements IConvert
                         newHorse.getSlot(slot.getIndex() + 300).set(itemstack);
                     } else {
                         double d0 = this.getEquipmentDropChance(slot);
-                        if (d0 > 1.0D) {
-                            this.spawnAtLocation(itemstack);
+                        if (d0 > 1.0D && this.level() instanceof ServerLevel serverLevel) {
+                            this.spawnAtLocation(serverLevel, itemstack);
                         }
                     }
                 }

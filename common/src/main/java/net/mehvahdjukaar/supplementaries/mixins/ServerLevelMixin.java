@@ -71,7 +71,7 @@ public abstract class ServerLevelMixin extends Level implements ILevelEventRedir
                                        @Local(ordinal = 1) BlockPos blockPos) {
 
         if (this.random.nextFloat() < 0.5 && CommonConfigs.Tweaks.BAD_LUCK_LIGHTNING.get()) {
-            AABB aabb = (AABB.encapsulatingFullBlocks(blockPos, new BlockPos(blockPos.getX(), this.getMaxBuildHeight(), blockPos.getZ()))).inflate(16.0);
+            AABB aabb = (AABB.encapsulatingFullBlocks(blockPos, new BlockPos(blockPos.getX(), this.getMaxY(), blockPos.getZ()))).inflate(16.0);
             List<LivingEntity> l = this.getEntitiesOfClass(LivingEntity.class, aabb, (e) ->
                     e != null && e.isAlive() && this.canSeeSky(e.blockPosition()) && (
                             e.hasEffect(MobEffects.UNLUCK) ||

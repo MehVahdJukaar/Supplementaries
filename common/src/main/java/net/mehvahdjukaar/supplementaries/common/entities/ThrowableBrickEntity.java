@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.entities;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import com.mojang.authlib.GameProfile;
 import net.mehvahdjukaar.moonlight.api.entity.ImprovedProjectileEntity;
 import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
@@ -63,7 +64,7 @@ public class ThrowableBrickEntity extends ImprovedProjectileEntity {
 
     private ParticleOptions makeParticle() {
         ItemStack itemstack = this.getItem();
-        return itemstack.isEmpty() ? new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(this.getDefaultItem())) : new ItemParticleOption(ParticleTypes.ITEM, itemstack);
+        return itemstack.isEmpty() ? new ItemParticleOption(ParticleTypes.ITEM, this.getDefaultItem()) : new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(itemstack));
     }
 
     @Override
@@ -92,7 +93,7 @@ public class ThrowableBrickEntity extends ImprovedProjectileEntity {
                     return;
                 }
             }
-            if (!(entity instanceof Mob) || level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) || PlatHelper.isMobGriefingOn(level, this)) {
+            if (!(entity instanceof Mob) || PlatHelper.isMobGriefingOn(level, this)) {
                 var p = FakePlayerManager.get(BRICK_PLAYER, level);
                 p.setItemInHand(InteractionHand.MAIN_HAND, Items.IRON_PICKAXE.getDefaultInstance());
                 if (level.getBlockState(pos).is(ModTags.BRICK_BREAKABLE_POTS)) {

@@ -1,5 +1,8 @@
 package net.mehvahdjukaar.supplementaries.common.entities;
 
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownSplashPotion;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownLingeringPotion;
 import com.google.common.base.Suppliers;
 import net.mehvahdjukaar.moonlight.api.entity.ImprovedProjectileEntity;
 import net.mehvahdjukaar.moonlight.api.entity.ParticleTrailEmitter;
@@ -33,6 +36,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
+import net.minecraft.world.entity.projectile.hurtingprojectile.*;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -164,7 +169,7 @@ public class SlingshotProjectileEntity extends ImprovedProjectileEntity {
             }
         }
 
-        if (stack.is(ModTags.SLINGSHOT_DAMAGEABLE)) {
+        if (stack.is(ModTags.SLINGSHOT_DAMAGEABLE) && this.level() instanceof ServerLevel serverLevel) {
             //TODO: finish this
             float speed = (float) this.getDeltaMovement().length();
             double baseDamage = CommonConfigs.Tools.SLINGSHOT_DAMAGEABLE_DAMAGE.get();
@@ -173,7 +178,7 @@ public class SlingshotProjectileEntity extends ImprovedProjectileEntity {
             entityRayTraceResult.getEntity().hurt(ModDamageSources.slingshot(
                     level(), this, this.getOwner()), damage);
 
-            this.kill();
+            this.kill(serverLevel);
         }
     }
 
@@ -250,9 +255,10 @@ public class SlingshotProjectileEntity extends ImprovedProjectileEntity {
             Item item = this.getItem().getItem();
             Level level = level();
             if (item instanceof ThrowablePotionItem) {
-                var p = new ThrownPotion(level, le);
+                var p = item == Items.LINGERING_POTION ?
+                        new ThrownLingeringPotion(level, le, this.getItem()) :
+                        new ThrownSplashPotion(level,le, this.getItem());
                 p.setPos(this.getX(), this.getY(), this.getZ());
-                p.setItem(this.getItem());
                 ent = p;
             } else if (item == Items.FIRE_CHARGE) {
                 var p = new SmallFireball(level, le, Vec3.ZERO);
@@ -260,9 +266,8 @@ public class SlingshotProjectileEntity extends ImprovedProjectileEntity {
                 p.setItem(this.getItem());
                 ent = p;
             } else if (item instanceof SnowballItem) {
-                var s = new Snowball(level, le);
+                var s = new Snowball(level, le, this.getItem());
                 s.setPos(this.getX(), this.getY(), this.getZ());
-                s.setItem(this.getItem());
                 ent = s;
             } else if (item instanceof BombItem bi) {
                 var s = new BombEntity(level, le, bi.getType());
@@ -270,9 +275,8 @@ public class SlingshotProjectileEntity extends ImprovedProjectileEntity {
                 s.setItem(this.getItem());
                 ent = s;
             } else if (item instanceof EnderpearlItem) {
-                var s = new ThrownEnderpearl(level, le);
+                var s = new ThrownEnderpearl(level, le, this.getItem());
                 s.setPos(this.getX(), this.getY(), this.getZ());
-                s.setItem(this.getItem());
                 ent = s;
             }
 
@@ -349,7 +353,9 @@ public class SlingshotProjectileEntity extends ImprovedProjectileEntity {
     }
 
     private void dropMyItemOnGround() {
-        this.spawnAtLocation(this.getItem(), 0.1f);
+        if (this.level() instanceof ServerLevel serverLevel) {
+            this.spawnAtLocation(serverLevel, this.getItem(), 0.1f);
+        }
     }
 
     @Override

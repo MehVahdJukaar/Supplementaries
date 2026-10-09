@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.entities;
 
+import net.minecraft.server.level.ServerLevel;
 import net.mehvahdjukaar.moonlight.api.entity.ImprovedFallingBlockEntity;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.UrnBlock;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.UrnBlockTile;
@@ -82,7 +83,7 @@ public class FallingUrnEntity extends ImprovedFallingBlockEntity {
     }
 
     @Override
-    public boolean hurt(DamageSource pSource, float pAmount) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         this.shatter();
         this.discard();
         return true;

@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.entities;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import net.mehvahdjukaar.moonlight.api.entity.ImprovedProjectileEntity;
 import net.mehvahdjukaar.moonlight.api.platform.ForgeHelper;
 import net.mehvahdjukaar.moonlight.api.platform.network.Message;
@@ -346,8 +347,9 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
 
     private void maybeDropDisc(LivingEntity le) {
         if (!le.isAlive() && CommonConfigs.Functional.PIRATE_DISC_ENABLED.get() && this.getOwner() instanceof Player) {
-            if (((LivingEntityAccessor) le).invokeShouldDropLoot() && this.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
-                le.spawnAtLocation(ModRegistry.PIRATE_DISC.get());
+            if (((LivingEntityAccessor) le).invokeShouldDropLoot() && this.level() instanceof ServerLevel serverLevel
+                    && serverLevel.getGameRules().get(GameRules.MOB_DROPS)) {
+                le.spawnAtLocation(serverLevel, ModRegistry.PIRATE_DISC.get());
                 // we cant use global loot modifiers because we dont have access to damage value there
             }
         }
@@ -378,9 +380,8 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         //TODO: kill on fire damage
-        return super.hurt(source, amount);
+        return super.hurtServer(level, source, amount);
     }
 }

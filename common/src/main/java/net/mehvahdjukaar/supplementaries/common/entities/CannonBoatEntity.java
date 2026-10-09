@@ -154,7 +154,9 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
         this.destroy(this.getDropItem());
         this.chestVehicleDestroyed(source, this.level(), this);
         ItemStack bannerItem = this.getBannerItem();
-        if (!bannerItem.isEmpty()) this.spawnAtLocation(bannerItem);
+        if (!bannerItem.isEmpty() && this.level() instanceof ServerLevel serverLevel) {
+            this.spawnAtLocation(serverLevel, bannerItem);
+        }
     }
 
     @Override

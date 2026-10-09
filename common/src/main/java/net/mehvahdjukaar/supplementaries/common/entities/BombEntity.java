@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.entities;
 
+import java.util.List;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.mehvahdjukaar.moonlight.api.entity.IExtraClientSpawnData;
 import net.mehvahdjukaar.moonlight.api.entity.ImprovedProjectileEntity;
 import net.mehvahdjukaar.moonlight.api.entity.ParticleTrailEmitter;
@@ -49,8 +51,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 public class BombEntity extends ImprovedProjectileEntity implements IExtraClientSpawnData {
 
     // overrides in the bomb item models: the lit fuse animation while flying, and the smaller shard sprite
-    public static final int PROJECTILE_MODEL_DATA = 1;
-    public static final int BABY_MODEL_DATA = 2;
+    public static final float PROJECTILE_MODEL_DATA = 1;
+    public static final float BABY_MODEL_DATA = 2;
     // speed the baby bombs of a blue bomb are flung out at. Low so they land close to the parent
     private static final float CLUSTER_SPEED = 0.25f;
     private static final float CLUSTER_INACCURACY = 1.5f;
@@ -341,7 +343,7 @@ public class BombEntity extends ImprovedProjectileEntity implements IExtraClient
 
     // shoots the babies out along the face we hit, else half the cluster ends up buried in it
     private void spawnCluster(ServerLevel level, Vec3 center, int count) {
-        Vec3 normal = Vec3.atLowerCornerOf(this.hitFace.getNormal());
+        Vec3 normal = Vec3.atLowerCornerOf(this.hitFace.getUnitVec3i());
         Vec3 helper = Math.abs(normal.y) > 0.5 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
         Vec3 right = normal.cross(helper).normalize();
         Vec3 up = normal.cross(right);
@@ -402,7 +404,8 @@ public class BombEntity extends ImprovedProjectileEntity implements IExtraClient
         public ItemStack createDisplayStack() {
             ItemStack stack = new ItemStack(getItem());
             stack.set(DataComponents.CUSTOM_MODEL_DATA,
-                    new CustomModelData(this == BLUE_BABY ? BABY_MODEL_DATA : PROJECTILE_MODEL_DATA));
+                    new CustomModelData(List.of(this == BLUE_BABY ? BABY_MODEL_DATA : PROJECTILE_MODEL_DATA),
+                            List.of(), List.of(),List.of()));
             return stack;
         }
 

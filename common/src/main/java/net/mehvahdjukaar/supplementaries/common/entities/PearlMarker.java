@@ -132,7 +132,7 @@ public class PearlMarker extends Entity {
     }
 
     @Override
-    public boolean hurt(DamageSource pSource, float pAmount) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         return false;
     }
 
@@ -147,7 +147,7 @@ public class PearlMarker extends Entity {
     }
 
     @Override
-    public void kill() {
+    public void kill(ServerLevel level) {
         this.discard();
     }
 
@@ -210,9 +210,9 @@ public class PearlMarker extends Entity {
     }
 
     @Override
-    public void moveTo(double x, double y, double z, float yRot, float xRot) {
+    public void snapTo(double x, double y, double z, float yRot, float xRot) {
         if (event == null) {
-            super.moveTo(x, y, z, yRot, xRot);
+            super.snapTo(x, y, z, yRot, xRot);
             return;
         }
         var trace = event.getSecond();
@@ -248,7 +248,7 @@ public class PearlMarker extends Entity {
                         new ClientBoundParticlePacket(fromPos.getCenter(),
                                 ClientBoundParticlePacket.Kind.PEARL_TELEPORT, toPos.getCenter()));
 
-                super.moveTo(toPos.getX() + 0.5, toPos.getY() + 0.5 - this.getBbHeight() / 2f, toPos.getZ() + 0.5,
+                super.snapTo(toPos.getX() + 0.5, toPos.getY() + 0.5 - this.getBbHeight() / 2f, toPos.getZ() + 0.5,
                         yRot, xRot);
             }
         }
@@ -256,12 +256,6 @@ public class PearlMarker extends Entity {
         this.removePearl(pearl);
         pearl.discard();
         event = null;
-    }
-
-    @Override
-    public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
-        super.lerpTo(x, y, z, yRot, xRot, steps);
-        this.setPos(x, y, z);
     }
 
 }

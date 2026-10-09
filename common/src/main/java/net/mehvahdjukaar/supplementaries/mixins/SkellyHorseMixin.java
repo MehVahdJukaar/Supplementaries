@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.mixins;
 
+import net.minecraft.server.level.ServerLevel;
 import net.mehvahdjukaar.moonlight.api.platform.ForgeHelper;
 import net.mehvahdjukaar.supplementaries.common.block.IConvertableHorse;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
@@ -62,7 +63,6 @@ public abstract class SkellyHorseMixin extends AbstractHorse implements IConvert
             if (stack.getItem() == Items.ROTTEN_FLESH && supplementaries$fleshCount < CommonConfigs.Tweaks.ZOMBIE_HORSE_COST.get()) {
                 this.supp$feedRottenFlesh(player, hand, stack);
                 cir.cancel();
-                // cir.setReturnValue(InteractionResult.sidedSuccess(player.level().isClientSide()));
                 cir.setReturnValue(InteractionResult.SUCCESS);
             }
         }
@@ -126,8 +126,8 @@ public abstract class SkellyHorseMixin extends AbstractHorse implements IConvert
                         newHorse.getSlot(slot.getIndex() + 300).set(itemstack);
                     } else {
                         double d0 = this.getEquipmentDropChance(slot);
-                        if (d0 > 1.0D) {
-                            this.spawnAtLocation(itemstack);
+                        if(d0 > 1.0D && this.level() instanceof ServerLevel serverLevel) {
+                            this.spawnAtLocation(serverLevel, itemstack);
                         }
                     }
                 }

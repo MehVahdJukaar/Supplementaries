@@ -111,7 +111,6 @@ public class WrenchItem extends Item {
             if (level.isClientSide())
                 playTurningEffects(entity.getOnPos().above(), shiftDown, Direction.UP, level, player);
 
-            // stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(pUsedHand));
             stack.hurtAndBreak(1, player, pUsedHand.asEquipmentSlot());
             return InteractionResult.SUCCESS;
         }

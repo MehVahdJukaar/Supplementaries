@@ -65,7 +65,7 @@ public class RopeArrowEntity extends AbstractArrow {
         int newCharges = this.getCharges() - amount;
         getPickupItemStackOrigin().set(ModComponents.CHARGES.get(), newCharges);
         //TODO: actual sound event here
-        this.level().playSound(null, this.prevPlacedPos, SoundEvents.LEASH_KNOT_PLACE, SoundSource.BLOCKS, 0.2f, 1.7f);
+        this.level().playSound(null, this.prevPlacedPos, SoundEvents.LEAD_TIED, SoundSource.BLOCKS, 0.2f, 1.7f);
     }
 
     @Override

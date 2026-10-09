@@ -295,16 +295,13 @@ public class HatStandEntity extends LivingEntity {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if (this.level().isClientSide() && source.getDirectEntity() instanceof Projectile) {
-            swingAnimation.hitByEntity(source.getDirectEntity());
-        }
-        if ((this.level() instanceof ServerLevel sl) && !this.isRemoved()) {
+    public boolean hurtServer(ServerLevel sl, DamageSource source, float amount) {
+        if (!this.isRemoved()) {
 
             if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
                 this.dismantle(sl, source);
                 return false;
-            } else if (!this.isInvulnerableTo(source) && !this.invisible) {
+            } else if (!this.isInvulnerableTo(sl, source) && !this.invisible) {
                 if (source.is(DamageTypeTags.IS_EXPLOSION)) {
                     this.dismantle(sl, source);
                     return false;
@@ -471,16 +468,16 @@ public class HatStandEntity extends LivingEntity {
     @Override
     protected void dropAllDeathLoot(ServerLevel serverLevel, DamageSource damageSource) {
         super.dropAllDeathLoot(serverLevel, damageSource);
-        this.spawnAtLocation(this.getPickResult(), 1);
+        this.spawnAtLocation(serverLevel, this.getPickResult(), 1);
     }
 
     @Override
-    protected void dropEquipment() {
-        super.dropEquipment();
+    protected void dropEquipment(ServerLevel level) {
+        super.dropEquipment(level);
         ItemStack itemStack;
         itemStack = this.helmet.getFirst();
         if (!itemStack.isEmpty()) {
-            this.spawnAtLocation(itemStack, 1);
+            this.spawnAtLocation(level, itemStack, 1);
             this.helmet.set(0, ItemStack.EMPTY);
         }
     }

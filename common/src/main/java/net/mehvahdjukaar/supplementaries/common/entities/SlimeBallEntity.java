@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.entities;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import net.mehvahdjukaar.moonlight.api.entity.ImprovedProjectileEntity;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.AwningBlock;
 import net.mehvahdjukaar.supplementaries.common.block.fire_behaviors.ProjectileStats;
@@ -119,7 +120,8 @@ public class SlimeBallEntity extends ImprovedProjectileEntity {
     @Override
     public void handleEntityEvent(byte id) {
         if (id == 3) {
-            ParticleOptions particleOptions = new ItemParticleOption(ParticleTypes.ITEM, this.getItem());
+            //ParticleOptions particleOptions = new ItemParticleOption(ParticleTypes.ITEM, this.getItem());
+            ParticleOptions particleOptions = new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(this.getItem()));
 
             for (int i = 0; i < 8; ++i) {
                 this.level().addParticle(particleOptions, this.getX(), this.getY(), this.getZ(),

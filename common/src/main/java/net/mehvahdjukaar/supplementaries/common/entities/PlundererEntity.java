@@ -325,7 +325,7 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
         if (level.getRandom().nextFloat() < PARROT_CHANE) {
             Parrot parrot = EntityType.PARROT.create(this.level());
             if (parrot != null) {
-                parrot.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
+                parrot.snapTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
                 parrot.finalizeSpawn(level, difficulty, spawnType, null);
 
                 this.setEntityOnShoulder(parrot);
@@ -402,9 +402,9 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-        boolean didHurt = super.hurt(source, amount);
-        if (didHurt && !this.level().isClientSide()) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        boolean didHurt = super.hurtServer(level, source, amount);
+        if (didHurt) {
             this.removeEntitiesOnShoulder();
         }
         return didHurt;

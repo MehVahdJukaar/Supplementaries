@@ -126,7 +126,7 @@ public class BoatPathNavigation extends PathNavigation {
             p.move(Direction.DOWN);
         }
         if (!chunk.getFluidState(p).is(FluidTags.WATER)) return pos;
-        while (p.getY() < this.level.getMaxBuildHeight() && chunk.getFluidState(p.above()).is(FluidTags.WATER)) {
+        while (p.getY() < this.level.getMaxY() && chunk.getFluidState(p.above()).is(FluidTags.WATER)) {
             p.move(Direction.UP);
         }
         return p.immutable();
