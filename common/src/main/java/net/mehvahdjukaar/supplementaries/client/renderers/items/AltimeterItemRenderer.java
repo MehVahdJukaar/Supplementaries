@@ -47,7 +47,7 @@ public class AltimeterItemRenderer extends ItemStackRenderer {
     public static Map<ResourceKey<Level>, Pair<TextureAtlasSprite, Int2ObjectMap<BakedModel>>> getModelCache() {
         if (MODEL_CACHE.isEmpty()) {
             List<Identifier> resourceLocations = new ArrayList<>(ClientConfigs.Items.DEPTH_METER_DIMENSIONS.get());
-            resourceLocations.add(Level.OVERWORLD.location());
+            resourceLocations.add(Level.OVERWORLD.identifier());
             for (var d : resourceLocations) {
                 ResourceKey<Level> res = ResourceKey.create(Registries.DIMENSION, d);
                 TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(

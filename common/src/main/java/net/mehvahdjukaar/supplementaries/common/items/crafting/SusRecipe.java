@@ -1,11 +1,15 @@
 package net.mehvahdjukaar.supplementaries.common.items.crafting;
 
+import net.minecraft.world.item.component.TypedEntityData;
+import net.minecraft.resources.RegistryOps;
+import net.minecraft.nbt.Tag;
+import net.minecraft.nbt.NbtOps;
+import net.mehvahdjukaar.moonlight.api.util.Utils;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import net.mehvahdjukaar.supplementaries.reg.ModRecipes;
 import net.mehvahdjukaar.supplementaries.reg.ModTags;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;

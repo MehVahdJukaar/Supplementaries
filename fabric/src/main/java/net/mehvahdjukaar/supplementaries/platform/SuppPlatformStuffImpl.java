@@ -20,7 +20,6 @@ import net.minecraft.stats.Stats;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -146,7 +145,8 @@ public class SuppPlatformStuffImpl {
         ((FireBlockAccessor) Blocks.FIRE).invokeCheckBurnOut(level, pos, chance, random, age);
     }
 
-    public static InteractionResultHolder<ItemStack> fireItemRightClickEvent(Player player, InteractionHand hand) {
+
+    public static InteractionResult fireItemRightClickEvent(Player player, InteractionHand hand) {
         return UseItemCallback.EVENT.invoker().interact(player, player.level(), hand);
     }
 

@@ -76,7 +76,7 @@ public class ModFluids {
                         .food(new FoodProperties.Builder()
                                         .nutrition(0).saturationModifier(0).alwaysEdible()
                                         .build(),
-                                Consumables.defaultFood()
+                                Consumables.defaultDrink()
                                         .onConsume(new ApplyStatusEffectsConsumeEffect(List.of(
                                                 new MobEffectInstance(MobEffects.GLOWING, CommonConfigs.Functional.GLOWING_DURATION.get(), 0),
                                                 new MobEffectInstance(ModRegistry.FLAMMABLE, CommonConfigs.Functional.FLAMMABLE_DURATION.get(), 0))))

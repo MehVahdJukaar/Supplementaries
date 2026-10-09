@@ -65,7 +65,7 @@ public abstract class FenceMimicBlock extends MimicBlock implements SimpleWaterl
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.ENTITYBLOCK_ANIMATED;
+        return RenderShape.INVISIBLE;
     }
 
     @Override

@@ -110,7 +110,7 @@ public class ModServerDynamicResources extends DynamicServerResourceProvider {
 
                     if (CommonConfigs.Building.BARNACLES_ENABLED.get()) {
                         builder.addTag(BiomeTags.IS_OCEAN);
-                        builder.add(Biomes.STONY_SHORE.location());
+                        builder.add(Biomes.STONY_SHORE.identifier());
                         builder.addTag(BiomeTags.IS_BEACH);
                     }
                     sink.addTag(builder, Registries.BIOME);
@@ -133,7 +133,7 @@ public class ModServerDynamicResources extends DynamicServerResourceProvider {
                     SimpleTagBuilder builder = SimpleTagBuilder.of(ModTags.HAS_BASALT_ASH);
 
                     if (CommonConfigs.Building.BASALT_ASH_ENABLED.get()) {
-                        builder.add(Biomes.BASALT_DELTAS.location());
+                        builder.add(Biomes.BASALT_DELTAS.identifier());
                         builder.addOptionalElement(Identifier.parse("incendium:volcanic_deltas"));
                     }
                     sink.addTag(builder, Registries.BIOME);

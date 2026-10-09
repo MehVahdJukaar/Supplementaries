@@ -30,7 +30,7 @@ public abstract class SlimeMixin extends LivingEntity {
     @Inject(method = "dealDamage", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/monster/Slime;playSound(Lnet/minecraft/sounds/SoundEvent;FF)V"))
     public void supp$applySlimedEffect(LivingEntity livingEntity, CallbackInfo ci) {
         if (!CommonConfigs.Tweaks.SLIMED_EFFECT.get()) return;
-        if (this.getType().is(ModTags.CAN_SLIME)) {
+        if (this.is(ModTags.CAN_SLIME)) {
             SlimedData slimedData = ModData.SLIMED_DATA.getOrCreate(livingEntity);
             double chance = this.getSize() * CommonConfigs.Tweaks.SLIMED_PER_SIZE.get();
             if (livingEntity.getRandom().nextDouble() < chance) {

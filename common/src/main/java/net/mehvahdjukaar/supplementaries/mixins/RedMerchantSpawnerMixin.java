@@ -110,7 +110,7 @@ public abstract class RedMerchantSpawnerMixin {
             i = world.getChunkAt(pos).getInhabitedTime();
         }
         //goes from 1.5 to 4 on normal
-        DifficultyInstance instance = new DifficultyInstance(Difficulty.NORMAL, world.getDayTime(), i, f);
+        DifficultyInstance instance = new DifficultyInstance(Difficulty.NORMAL, world.getDefaultClockTime(), i, f);
         float diff = instance.getEffectiveDifficulty();
         diff -= 1.5F;
         //from 0 to 10

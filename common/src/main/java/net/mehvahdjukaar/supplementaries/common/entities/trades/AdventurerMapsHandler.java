@@ -72,7 +72,7 @@ public class AdventurerMapsHandler {
         if (decoration == null) {
             var type =
                     MapDataRegistry.getDecorationFoStructure(level, structure);
-            decoration = type.unwrapKey().orElseThrow().location();
+            decoration = type.unwrapKey().orElseThrow().identifier();
             if (color == 0) {
                 color = type.value().getDefaultMapColor();
             }

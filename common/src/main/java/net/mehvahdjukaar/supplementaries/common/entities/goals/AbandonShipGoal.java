@@ -32,9 +32,9 @@ public class AbandonShipGoal extends Goal {
     @Override
     public boolean canUse() {
         Entity vehicle = this.mob.getVehicle();
-        if (vehicle != null && vehicle.getType().is(ModTags.CAN_DISMOUNT_FROM)) {
+        if (vehicle != null && vehicle.is(ModTags.CAN_DISMOUNT_FROM)) {
             LivingEntity captain = vehicle.getControllingPassenger();
-            if (captain != null && captain != this.mob && captain.getType().is(ModTags.CAN_STEER_BOAT)) {
+            if ((captain != null && captain != this.mob) && captain.is(ModTags.CAN_STEER_BOAT)) {
                 //my captain my captain
                 return false;
             }

@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.block.tiles;
 
+import net.mehvahdjukaar.moonlight.api.fluids.client.SoftFluidColors;
 import net.mehvahdjukaar.moonlight.api.client.model.ExtraModelData;
 import net.mehvahdjukaar.moonlight.api.client.model.IExtraModelDataProvider;
 import net.mehvahdjukaar.moonlight.api.client.model.ModelDataKey;
@@ -81,7 +82,7 @@ public class FaucetBlockTile extends BlockEntity implements IExtraModelDataProvi
     @Override
     public void addExtraModelData(ExtraModelData.Builder builder) {
         if (level != null && !tempFluidHolder.isEmpty()) {
-            int color = tempFluidHolder.getCachedFlowingColor(level, worldPosition);
+            int color = SoftFluidColors.getCachedFlowingColor(tempFluidHolder, level, worldPosition);
             builder.with(FLUID, tempFluidHolder.getFluid().getHolder().unwrapKey().orElseThrow());
             builder.with(FLUID_COLOR, color);
         }

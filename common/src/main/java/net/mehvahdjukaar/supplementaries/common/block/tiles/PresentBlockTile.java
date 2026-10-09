@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.tiles;
 
 
+import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.PresentBlock;
 import net.mehvahdjukaar.supplementaries.common.inventories.PresentContainerMenu;
@@ -136,7 +137,7 @@ public class PresentBlockTile extends AbstractPresentBlockTile {
                 }
                 return InteractionResult.SUCCESS;
             }
-            player.displayClientMessage(Component.translatable("message.supplementaries.present.info", this.recipient), true);
+            MiscUtils.displayClientMessage(player, Component.translatable("message.supplementaries.present.info", recipient), true);
             return InteractionResult.FAIL;
         }
         return InteractionResult.PASS;

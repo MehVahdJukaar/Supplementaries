@@ -125,7 +125,7 @@ public class ClientConfigs {
             DEPTH_METER_CLICK = builder.comment("Click action for depth meter which displays current depth")
                     .define("click_action", true);
             DEPTH_METER_DIMENSIONS = builder.comment("Allows depth meter to have unique textures per each dimension. Add more dimensions IDs and a matching texture in the correct path replacing ':' with '_'")
-                    .defineObjectList("extra_dimension_textures", () -> List.of(Level.NETHER.location(), Level.END.location()), Identifier.CODEC);
+                    .defineObjectList("extra_dimension_textures", () -> List.of(Level.NETHER.identifier(), Level.END.identifier()), Identifier.CODEC);
             DEPTH_METER_STEP_MULT = builder.comment("Increasing this to be more than 1 will result in delth meter display image to be shown in float amounts instead of pixel perfect ones")
                     .define("texture_precision_multiplier", 1, 1, 10);
             builder.pop();

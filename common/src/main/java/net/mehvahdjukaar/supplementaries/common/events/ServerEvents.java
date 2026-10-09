@@ -42,7 +42,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -113,13 +112,13 @@ public class ServerEvents {
     }
 
     @EventCalled
-    public static InteractionResultHolder<ItemStack> onUseItem(Player player, Level level, InteractionHand hand) {
+    public static InteractionResult onUseItem(Player player, Level level, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
 
         if (!player.isSpectator()) {
             return InteractEventsHandler.onItemUse(player, level, hand, stack);
         }
-        return InteractionResultHolder.pass(stack);
+        return InteractionResult.PASS;
     }
 
 
@@ -217,11 +216,11 @@ public class ServerEvents {
             return;
         }
         if (CommonConfigs.Functional.CANNON_BOAT_ENABLED.get() && CommonConfigs.Tweaks.USE_CANNON_BOAT.get()) {
-            if (entity.getType().is(ModTags.CAN_SHOOT_CANNON_BOAT) && !(entity instanceof PlundererEntity)) {
+            if (entity.is(ModTags.CAN_SHOOT_CANNON_BOAT) && !(entity instanceof PlundererEntity)) {
                 entity.goalSelector.addGoal(1, new UseCannonBoatGoal(entity));
             }
         }
-        if (CommonConfigs.Tweaks.DISMOUNT_BOAT.get() && entity.getType().is(ModTags.BOAT_DISMOUNT) && !(entity instanceof PlundererEntity)) {
+        if (CommonConfigs.Tweaks.DISMOUNT_BOAT.get() && entity.is(ModTags.BOAT_DISMOUNT) && !(entity instanceof PlundererEntity)) {
             entity.goalSelector.addGoal(3, new AbandonShipGoal(entity));
         }
     }

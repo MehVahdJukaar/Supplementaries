@@ -12,7 +12,7 @@ public class IAmTheCaptainGoal extends Goal {
 
     public IAmTheCaptainGoal(Mob mob) {
         this.mob = mob;
-        Preconditions.checkArgument(mob.getType().is(ModTags.CAN_STEER_BOAT));
+        Preconditions.checkArgument(mob.is(ModTags.CAN_STEER_BOAT));
     }
 
     @Override
@@ -21,7 +21,7 @@ public class IAmTheCaptainGoal extends Goal {
             LivingEntity captain = b.getControllingPassenger();
             if (captain == null || captain == this.mob) return false;
             // someone who cant steer took the front seat
-            return !captain.getType().is(ModTags.CAN_STEER_BOAT);
+            return !captain.is(ModTags.CAN_STEER_BOAT);
         }
         return false;
     }

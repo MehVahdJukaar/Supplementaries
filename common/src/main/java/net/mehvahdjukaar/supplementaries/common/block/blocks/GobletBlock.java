@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
 
+import net.mehvahdjukaar.moonlight.api.fluids.client.SoftFluidColors;
 import net.mehvahdjukaar.moonlight.api.block.WaterBlock;
 import net.mehvahdjukaar.moonlight.api.fluids.MLBuiltinSoftFluids;
 import net.mehvahdjukaar.moonlight.api.fluids.SoftFluidTank;
@@ -115,7 +116,7 @@ public class GobletBlock extends WaterBlock implements EntityBlock {
             if (world.getBlockEntity(pos) instanceof GobletBlockTile tile) {
                 SoftFluidTank tank = tile.getSoftFluidTank();
                 if (tank.getFluid().is(MLBuiltinSoftFluids.POTION)) {
-                    int color = tank.getCachedStillColor(world, pos);
+                    int color = SoftFluidColors.getCachedStillColor(tank, world, pos);
 
                     world.addParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, color),
                             pos.getX() + 0.3125 + random.nextFloat() * 0.375, pos.getY() + 0.5625, pos.getZ() + 0.3125 + random.nextFloat() * 0.375,

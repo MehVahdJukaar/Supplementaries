@@ -215,7 +215,7 @@ public class ModBlockProperties {
             if (stack.is(MLBuiltinSoftFluids.HONEY)) {
                 return HONEY;
             }
-            String name = stack.getHolder().unwrapKey().orElseThrow().location().getPath();
+            String name = stack.getHolder().unwrapKey().orElseThrow().identifier().getPath();
             if (name.contains("jam")) {
                 return JAM;
             }

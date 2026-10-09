@@ -117,7 +117,7 @@ public class FrameBlockTile extends MimicBlockTile {
                 }
                 level.playSound(player, pos, this.getBlockState().getSoundType().getBreakSound(),
                         SoundSource.BLOCKS, 1, 1);
-                stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+                stack.hurtAndBreak(1, player, hand.asEquipmentSlot());
                 level.setBlockAndUpdate(pos, held);
                 return InteractionResult.SUCCESS;
             }

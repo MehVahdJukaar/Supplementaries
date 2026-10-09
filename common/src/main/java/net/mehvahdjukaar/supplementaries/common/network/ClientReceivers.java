@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.network;
 
+import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.datafixers.util.Either;
 import net.mehvahdjukaar.moonlight.api.client.util.ParticleUtil;
@@ -87,7 +88,7 @@ public class ClientReceivers {
             gui.resetTitleTimes();
             gui.setTitle(str);
         } else {
-            withPlayerDo((p) -> p.displayClientMessage(str, mode == SpeakerBlockTile.Mode.STATUS_MESSAGE));
+            withPlayerDo((p) -> MiscUtils.displayClientMessage(p, str, mode == SpeakerBlockTile.Mode.STATUS_MESSAGE));
         }
     }
 
@@ -358,7 +359,7 @@ public class ClientReceivers {
                 if (hours == 0) hours = 12;
             }
             String text = ob + hours + br + ":" + ob + String.format("%02d", minutes) + br + postfix;
-            p.displayClientMessage(Component.literal(text), true);
+            MiscUtils.displayClientMessage(p, Component.literal(text), true);
         });
     }
 

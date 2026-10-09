@@ -21,22 +21,22 @@ public class LootTablesInjects {
     private static final boolean RS = CompatHandler.REPURPOSED_STRUCTURES;
 
     //TODO: find out how to register these so the don't throw errors or use glm
-    private static final String FISHING_TREASURE = BuiltInLootTables.FISHING_TREASURE.location().toString();
-    private static final String MANSION = BuiltInLootTables.WOODLAND_MANSION.location().toString();
+    private static final String FISHING_TREASURE = BuiltInLootTables.FISHING_TREASURE.identifier().toString();
+    private static final String MANSION = BuiltInLootTables.WOODLAND_MANSION.identifier().toString();
     private static final Pattern RS_SHIPWRECK = Pattern.compile("repurposed_structures:chests/shipwreck/\\w*/treasure_chest");
-    private static final String SHIPWRECK_TREASURE = BuiltInLootTables.SHIPWRECK_TREASURE.location().toString();
+    private static final String SHIPWRECK_TREASURE = BuiltInLootTables.SHIPWRECK_TREASURE.identifier().toString();
     private static final Pattern RS_SHIPWRECK_STORAGE = Pattern.compile("repurposed_structures:chests/shipwreck/\\w*/supply_chest");
-    private static final String SHIPWRECK_SUPPLY = BuiltInLootTables.SHIPWRECK_SUPPLY.location().toString();
-    private static final String ABANDONED_MINESHAFT = BuiltInLootTables.ABANDONED_MINESHAFT.location().toString();
-    private static final String PILLAGER_OUTPOST = BuiltInLootTables.PILLAGER_OUTPOST.location().toString();
-    private static final String DUNGEON = BuiltInLootTables.SIMPLE_DUNGEON.location().toString();
+    private static final String SHIPWRECK_SUPPLY = BuiltInLootTables.SHIPWRECK_SUPPLY.identifier().toString();
+    private static final String ABANDONED_MINESHAFT = BuiltInLootTables.ABANDONED_MINESHAFT.identifier().toString();
+    private static final String PILLAGER_OUTPOST = BuiltInLootTables.PILLAGER_OUTPOST.identifier().toString();
+    private static final String DUNGEON = BuiltInLootTables.SIMPLE_DUNGEON.identifier().toString();
     private static final Pattern RS_TEMPLE = Pattern.compile("repurposed_structures:chests/temple/\\w*_chest");
-    private static final String JUNGLE_TEMPLE = BuiltInLootTables.JUNGLE_TEMPLE.location().toString();
+    private static final String JUNGLE_TEMPLE = BuiltInLootTables.JUNGLE_TEMPLE.identifier().toString();
     private static final Pattern RS_TEMPLE_DISPENSER = Pattern.compile("repurposed_structures:chests/temple/\\w*_dispenser");
-    private static final String JUNGLE_TEMPLE_DISPENSER = BuiltInLootTables.JUNGLE_TEMPLE_DISPENSER.location().toString();
-    private static final String STRONGHOLD_CROSSING = BuiltInLootTables.STRONGHOLD_CROSSING.location().toString();
-    private static final String NETHER_BRIDGE = BuiltInLootTables.NETHER_BRIDGE.location().toString();
-    private static final String END_CITY_TREASURE = BuiltInLootTables.END_CITY_TREASURE.location().toString();
+    private static final String JUNGLE_TEMPLE_DISPENSER = BuiltInLootTables.JUNGLE_TEMPLE_DISPENSER.identifier().toString();
+    private static final String STRONGHOLD_CROSSING = BuiltInLootTables.STRONGHOLD_CROSSING.identifier().toString();
+    private static final String NETHER_BRIDGE = BuiltInLootTables.NETHER_BRIDGE.identifier().toString();
+    private static final String END_CITY_TREASURE = BuiltInLootTables.END_CITY_TREASURE.identifier().toString();
 
     public static void init() {
         RegHelper.addLootTableInjects(LootTablesInjects::injectLootPools);

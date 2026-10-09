@@ -1,6 +1,12 @@
 package net.mehvahdjukaar.supplementaries.common.utils;
 
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.util.ProblemReporter;
 import com.google.common.base.Suppliers;
+import net.mehvahdjukaar.candlelight.api.ClientOnly;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
@@ -10,14 +16,17 @@ import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.mehvahdjukaar.supplementaries.integration.TetraCompat;
 import net.mehvahdjukaar.supplementaries.reg.ModTags;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -37,6 +46,23 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class MiscUtils {
+
+    public static void displayClientMessage(Player player, Component message, boolean actionBar) {
+        if (player instanceof ServerPlayer sp) {
+            sp.sendSystemMessage(message, actionBar);
+        } else if (actionBar) {
+            setOverlayMessage(message);
+        } else {
+            player.sendSystemMessage(message);
+        }
+    }
+
+
+    @ClientOnly
+    private static void setOverlayMessage(Component message) {
+        Minecraft.getInstance().gui.setOverlayMessage(message, false);
+    }
+
 
     public static final Codec<Long> LONG_STRING_CODEC = Codec.STRING.xmap(Long::parseLong, String::valueOf);
 
@@ -58,10 +84,12 @@ public class MiscUtils {
 
     @Nullable
     public static Entity cloneEntity(Entity entity, ServerLevel level) {
-        CompoundTag c = new CompoundTag();
-        entity.save(c);
-        var opt = EntityType.create(c, level); // create new to reset level properly
-        return opt.orElse(null);
+        TagValueOutput out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess());
+
+        entity.save(out);
+        // create new to reset level properly
+        return EntityType.create(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), out.buildResult()),
+                level, EntitySpawnReason.LOAD).orElse(null);
     }
 
     public static Component truncateComponent(Component message, int maxLength) {
@@ -82,13 +110,15 @@ public class MiscUtils {
     public static boolean isSword(Item i) {
         if (i.builtInRegistryHolder().is(ModTags.STATUE_SWORDS)) return true;
         if (CompatHandler.TETRA && TetraCompat.isTetraSword(i)) return true;
-        return i instanceof SwordItem;
+        //return i instanceof SwordItem;
+        return i.builtInRegistryHolder().is(ItemTags.SWORDS);
     }
 
     public static boolean isTool(Item i) {
         if (i.builtInRegistryHolder().is(ModTags.STATUE_TOOLS)) return true;
         if (CompatHandler.TETRA && TetraCompat.isTetraTool(i)) return true;
-        return i instanceof DiggerItem || i instanceof TridentItem;
+        return i.builtInRegistryHolder().is(ItemTags.MINING_ENCHANTABLE) ||
+                i.builtInRegistryHolder().is(ItemTags.TRIDENT_ENCHANTABLE);
     }
 
     public static boolean isAllowedInShulker(ItemStack stack, Level level) {
@@ -113,7 +143,7 @@ public class MiscUtils {
     public static void scheduleTickOverridingExisting(ServerLevel level, BlockPos pos, Block block, int delay) {
         var tick = new ScheduledTick<>(block, pos, level.getGameTime() + (long) delay, level.nextSubTickCount());
 
-        long l = ChunkPos.asLong(tick.pos());
+        long l = ChunkPos.pack(tick.pos());
 
         var container = level.getBlockTicks().allContainers.get(l);
         container.removeIf(t -> t.pos().equals(tick.pos()) && t.type() == tick.type());

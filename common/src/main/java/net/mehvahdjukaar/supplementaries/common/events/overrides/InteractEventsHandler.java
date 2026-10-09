@@ -16,7 +16,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -192,7 +191,7 @@ public class InteractEventsHandler {
     }
 
     //item clicked overrides
-    public static InteractionResultHolder<ItemStack> onItemUse(
+    public static InteractionResult onItemUse(
             Player player, Level level, InteractionHand hand, ItemStack stack) {
         Item item = stack.getItem();
 
@@ -200,13 +199,14 @@ public class InteractEventsHandler {
         if (override != null && override.isEnabled()) {
             var ret = override.tryPerformingAction(level, player, hand, stack, null);
             return switch (ret) {
-                case CONSUME -> InteractionResultHolder.consume(stack);
-                case SUCCESS -> InteractionResultHolder.success(stack);
-                case FAIL -> InteractionResultHolder.fail(stack);
-                default -> InteractionResultHolder.pass(stack);
+                case CONSUME -> InteractionResult.CONSUME;
+                case SUCCESS -> InteractionResult.SUCCESS;
+                case FAIL -> InteractionResult.FAIL;
+
+                default -> InteractionResult.PASS;
             };
         }
-        return InteractionResultHolder.pass(stack);
+        return InteractionResult.PASS;
     }
 
     public static void addOverrideTooltips(ItemStack itemStack, TooltipFlag tooltipFlag, List<Component> components) {

@@ -252,7 +252,7 @@ public class AwningBlock extends WaterBlock implements IColored {
 
     @Override
     public void updateEntityAfterFallOn(BlockGetter level, Entity entity) {
-        if (entity.isSuppressingBounce() || entity.getType().is(ModTags.AWNING_BLACKLIST)) {
+        if (entity.isSuppressingBounce() || entity.is(ModTags.AWNING_BLACKLIST)) {
             super.updateEntityAfterFallOn(level, entity);
         } else {
         }
@@ -260,7 +260,7 @@ public class AwningBlock extends WaterBlock implements IColored {
 
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-        if (!entity.isSuppressingBounce() && !entity.getType().is(ModTags.AWNING_BLACKLIST)) {
+        if (!entity.isSuppressingBounce() && !entity.is(ModTags.AWNING_BLACKLIST)) {
             Vec3 movement = entity.getDeltaMovement();
             if (movement.y < -0.32f) { //for step height when falling from another awning
                 Vector3f normal = getNormalVector(state);

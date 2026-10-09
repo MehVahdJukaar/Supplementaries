@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.minecraft.server.level.ServerLevel;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.SusGravelBricksTile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Containers;
@@ -22,8 +23,7 @@ public class SusGravelBricksBlock extends GravelBricksBlock implements EntityBlo
     }
 
     @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-        Containers.dropContentsOnDestroy(state, newState, level, pos);
-        super.onRemove(state, level, pos, newState, isMoving);
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        Containers.updateNeighboursAfterDestroy(state, level, pos);
     }
 }

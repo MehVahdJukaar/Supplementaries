@@ -30,9 +30,9 @@ public class AddCageMobCommand implements Command<CommandSourceStack> {
     public int run(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         Holder.Reference<EntityType<?>> id = ResourceArgument.getSummonableEntityType(context, "entity");
 
-        CapturedMobHandler.getInstance(context.getSource().getLevel()).addCommandMob(id.key().location().toString());
+        CapturedMobHandler.getInstance(context.getSource().getLevel()).addCommandMob(id.key().identifier().toString());
         context.getSource().sendSuccess(() ->
-                Component.translatable("commands.supplementaries.cage", id.key().location()), false);
+                Component.translatable("commands.supplementaries.cage", id.key().identifier()), false);
         return 0;
     }
 }

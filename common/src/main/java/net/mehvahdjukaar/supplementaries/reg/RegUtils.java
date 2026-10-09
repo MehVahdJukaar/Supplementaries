@@ -273,7 +273,7 @@ public class RegUtils {
         for (WoodType wood : WoodTypeRegistry.INSTANCE) {
             String name = wood.getVariantId(ModConstants.WAY_SIGN_NAME);
             SignPostItem item = new SignPostItem(ModRegistry.WAY_SIGN_WALL.get(),
-                    new Item.Properties().stacksTo(16), wood);
+                    new Item.Properties().stacksTo(16).useItemDescriptionPrefix(), wood);
             wood.addChild("supplementaries:way_sign", item);
             event.register(Supplementaries.res(name), item);
             ModRegistry.WAY_SIGN_ITEMS.put(wood, item);

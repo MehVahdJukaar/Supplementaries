@@ -40,7 +40,7 @@ public abstract class SelfWrenchMixin extends Item {
 
             WrenchItem.playTurningEffects(hangingEntity.getPos(), shiftDown, Direction.UP, player.level(), player);
 
-            stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
+            stack.hurtAndBreak(1, player, player.getUsedItemHand().asEquipmentSlot());
             return true;
 
         } else if (entity instanceof LivingEntity armorStand) {

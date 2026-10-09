@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.supplementaries.integration.framedblocks;
 
 /*
+import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.SignPostBlockTile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -71,10 +72,10 @@ public class FramedSignPost {
         if (block instanceof IFramedBlock) {
             return false;
         } else if (state.is(Utils.BLACKLIST)) {
-            player.displayClientMessage(MSG_BLACKLISTED, true);
+            MiscUtils.displayClientMessage(player, MSG_BLACKLISTED, true);
             return false;
         } else if (state.hasBlockEntity()) {
-            player.displayClientMessage(MSG_BLOCK_ENTITY, true);
+            MiscUtils.displayClientMessage(player, MSG_BLOCK_ENTITY, true);
             return false;
         } else {
             return state.isSolidRender(level, pos) || state.is(Utils.FRAMEABLE);

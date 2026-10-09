@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.items;
 
 
+import net.mehvahdjukaar.moonlight.api.fluids.client.SoftFluidColors;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.mehvahdjukaar.supplementaries.client.renderers.tiles.JarBlockTileRenderer;
 import net.mehvahdjukaar.supplementaries.common.items.components.SoftFluidTankView;
@@ -33,7 +34,7 @@ public class JarItemRenderer extends CageItemRenderer {
         if (fluidContent != null && !fluidContent.isEmpty()) {
             int count = fluidContent.getCount();
             if (count != 0) {
-                int color = fluidContent.getFlowingColor(Minecraft.getInstance().level);
+                int color = SoftFluidColors.getCachedFlowingColor(fluidContent.getTankUnsafe(), Minecraft.getInstance().level, null);
                 renderFluid(getVisualHeight(count, 1), color, 0, fluidContent.getFluid().getStillTexture(),
                         poseStack, buffer, light, overlay);
             }

@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.minecraft.world.Containers;
+import net.minecraft.server.level.ServerLevel;
 import net.mehvahdjukaar.moonlight.api.block.WaterBlock;
 import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
@@ -65,11 +67,11 @@ public class ClockBlock extends WaterBlock implements EntityBlock {
         if (player instanceof ServerPlayer sp)
             NetworkHelper.sendToClientPlayer(sp,
                     new ClientBoundDisplayClockTimePacket(
-                            world.getDayTime(), !canReadTime(world)));
+                            world.getDefaultClockTime(), !canReadTime(world)));
     }
 
     public static boolean canReadTime(Level level) {
-        boolean naturalDim = (level.dimensionType().natural() || CommonConfigs.Tweaks.COMPASS_WORKS_IN_UNNATURAL_DIMENSIONS.get());
+        boolean naturalDim = (level.dimensionType().defaultClock().isPresent() || CommonConfigs.Tweaks.COMPASS_WORKS_IN_UNNATURAL_DIMENSIONS.get());
         return naturalDim ^ MiscUtils.getFestivity().isAprilsFool();
     }
 
@@ -107,7 +109,7 @@ public class ClockBlock extends WaterBlock implements EntityBlock {
             return oldState.setValue(TWO_FACED, true);
         } else {
             return super.getStateForPlacement(context)
-                    .setValue(HOUR, ClockBlockTile.calculateHour((int) (level.getDayTime() % 24000)))
+                    .setValue(HOUR, ClockBlockTile.calculateHour((int) (level.getDefaultClockTime() % 24000)))
                     .setValue(FACING, context.getHorizontalDirection().getOpposite());
         }
     }
@@ -156,7 +158,7 @@ public class ClockBlock extends WaterBlock implements EntityBlock {
 
     @Override
     public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos) {
-        if (world.dimensionType().natural()) {
+        if (world.dimensionType().defaultClock().isPresent()) {
             if (world.getBlockEntity(pos) instanceof ClockBlockTile tile) {
                 return tile.getPower();
             }

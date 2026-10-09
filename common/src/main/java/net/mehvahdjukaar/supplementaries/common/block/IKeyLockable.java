@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.block;
 
+import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.KeyLockableTile;
 import net.mehvahdjukaar.supplementaries.common.items.KeyItem;
 import net.mehvahdjukaar.supplementaries.common.utils.ItemsUtil;
@@ -46,7 +47,7 @@ public interface IKeyLockable {
 
     //TODO: add custom sounds
     default void onPasswordCleared(Player player, BlockPos pos) {
-        player.displayClientMessage(Component.translatable("message.supplementaries.safe.cleared"), true);
+        MiscUtils.displayClientMessage(player, Component.translatable("message.supplementaries.safe.cleared"), true);
         player.level().playSound(null, pos,
                 SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 0.5F, 1.5F);
     }
@@ -61,7 +62,7 @@ public interface IKeyLockable {
         if (shouldShowPassword()) {
             message = Component.translatable("message.supplementaries.safe.assigned_key", newKey);
         } else message = Component.translatable("message.supplementaries.safe.assigned_key_generic");
-        player.displayClientMessage(message, true);
+        MiscUtils.displayClientMessage(player, message, true);
         level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
                 SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 0.5F, 1.5F);
     }
@@ -86,9 +87,9 @@ public interface IKeyLockable {
 
         public void sendMessage(Player player, String translName) {
             if (this == INCORRECT_KEY) {
-                player.displayClientMessage(Component.translatable("message.supplementaries.safe.incorrect_key"), true);
+                MiscUtils.displayClientMessage(player, Component.translatable("message.supplementaries.safe.incorrect_key"), true);
             } else if (this == NO_KEY) {
-                player.displayClientMessage(Component.translatable("message.supplementaries." + translName + ".locked"), true);
+                MiscUtils.displayClientMessage(player, Component.translatable("message.supplementaries." + translName + ".locked"), true);
             }
         }
     }

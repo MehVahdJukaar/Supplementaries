@@ -23,8 +23,8 @@ public class ClockDisplaySource extends SingleLineDisplaySource {
         if (level instanceof ServerLevel sLevel) {
             if (context.getSourceBlockEntity() instanceof ClockBlockTile tile) {
                 boolean c12 = context.sourceConfig().getInt("Cycle") == 0;
-                boolean isNatural = sLevel.dimensionType().natural();
-                int dayTime = (int) (sLevel.getDayTime() % 24000L);
+                boolean isNatural = sLevel.dimensionType().defaultClock().isPresent();
+                int dayTime = (int) (sLevel.getDefaultClockTime() % 24000L);
                 int hours = (dayTime / 1000 + 6) % 24;
                 int minutes = dayTime % 1000 * 60 / 1000;
                 MutableComponent suffix = Component.translatable("create.generic.daytime." + (hours > 11 ? "pm" : "am"));

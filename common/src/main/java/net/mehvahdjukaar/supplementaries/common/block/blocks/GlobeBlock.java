@@ -72,11 +72,11 @@ public class GlobeBlock extends WaterBlock implements EntityBlock, IWashable {
 
         String x = String.valueOf(pp.x());
         String z = String.valueOf(pp.z());
-        if (!level.dimensionType().natural() && !CommonConfigs.Tweaks.COMPASS_WORKS_IN_UNNATURAL_DIMENSIONS.get()) {
+        if (!level.dimensionType().defaultClock().isPresent() && !CommonConfigs.Tweaks.COMPASS_WORKS_IN_UNNATURAL_DIMENSIONS.get()) {
             x = ChatFormatting.OBFUSCATED + x + ChatFormatting.RESET;
             z = ChatFormatting.OBFUSCATED + z + ChatFormatting.RESET;
         }
-        player.displayClientMessage(Component.translatable("message.supplementaries.compass", x, z), true);
+        MiscUtils.displayClientMessage(player, Component.translatable("message.supplementaries.compass", x, z), true);
     }
 
     @Override

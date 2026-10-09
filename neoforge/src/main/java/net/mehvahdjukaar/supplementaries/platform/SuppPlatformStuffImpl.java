@@ -22,7 +22,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -180,10 +179,9 @@ public class SuppPlatformStuffImpl {
     }
 
 
-    public static InteractionResultHolder<ItemStack> fireItemRightClickEvent(Player player, InteractionHand hand) {
+    public static InteractionResult fireItemRightClickEvent(Player player, InteractionHand hand) {
         var r = CommonHooks.onItemRightClick(player, hand);
-        if (r == null) r = InteractionResult.PASS;
-        return new InteractionResultHolder<>(r, player.getItemInHand(hand));
+        return r == null ? InteractionResult.PASS : r;
     }
 
     public static void dispenseContent(DispensibleContainerItem dc, ItemStack stack, BlockHitResult hit, Level level, @Nullable Player player) {

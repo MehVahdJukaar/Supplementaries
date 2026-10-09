@@ -54,7 +54,7 @@ public class GlobeManager {
     }
 
     private static String getTextureIdPerDimension(Level level, boolean sepia) {
-        String id = level.dimension().location().getPath();
+        String id = level.dimension().identifier().getPath();
         if (sepia) id = id + "_sepia";
         return id;
     }
@@ -216,8 +216,8 @@ public class GlobeManager {
         private final boolean sepiaColored;
 
         private TextureInstance(Level world, boolean sepia) {
-            this(world.dimension().location(), ModData.GLOBE_DATA.getData(world), sepia,
-                    "globe/" + world.dimension().location().toString().replace(":", "_"));
+            this(world.dimension().identifier(), ModData.GLOBE_DATA.getData(world), sepia,
+                    "globe/" + world.dimension().identifier().toString().replace(":", "_"));
         }
 
         private TextureInstance(Identifier palette, @Nullable GlobeData data, boolean sepia, String name) {

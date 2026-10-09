@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.mehvahdjukaar.moonlight.api.fluids.client.SoftFluidColors;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.block.WaterBlock;
 import net.mehvahdjukaar.moonlight.api.fluids.FluidsHelper;
@@ -223,7 +224,7 @@ public class FaucetBlock extends WaterBlock implements EntityBlock {
     //only client
     public int getTileParticleColor(BlockPos pos, Level world) {
         if (world.getBlockEntity(pos) instanceof FaucetBlockTile te)
-            return te.tempFluidHolder.getCachedParticleColor(world, pos);
+            return SoftFluidColors.getCachedParticleColor(te.tempFluidHolder, world, pos);
         return 0x423cf7;
     }
 

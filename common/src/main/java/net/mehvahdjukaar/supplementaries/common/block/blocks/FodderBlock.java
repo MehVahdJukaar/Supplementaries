@@ -151,7 +151,7 @@ public class FodderBlock extends WaterBlock {
                 } else {
                     level.destroyBlock(pos, false);
                 }
-                stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+                stack.hurtAndBreak(1, player, hand.asEquipmentSlot());
             }
             return InteractionResult.SUCCESS;
         }

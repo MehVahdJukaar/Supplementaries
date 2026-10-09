@@ -82,7 +82,7 @@ public class SafeBlockTile extends OpenableContainerBlockTile implements IOwnerP
                     this.setOwner(owner);
                 }
                 if (!owner.equals(player.getUUID())) {
-                    player.displayClientMessage(Component.translatable("message.supplementaries.safe.owner", this.ownerName), true);
+                    MiscUtils.displayClientMessage(player, Component.translatable("message.supplementaries.safe.owner", this.ownerName), true);
                     if (!player.isCreative()) {
                         return true;
                     }
@@ -121,7 +121,7 @@ public class SafeBlockTile extends OpenableContainerBlockTile implements IOwnerP
         if (CommonConfigs.Functional.SAFE_SIMPLE.get()) {
             if (this.isNotOwnedBy(player)) {
                 if (feedbackMessage) {
-                    player.displayClientMessage(Component.translatable("message.supplementaries.safe.owner", this.ownerName), true);
+                    MiscUtils.displayClientMessage(player, Component.translatable("message.supplementaries.safe.owner", this.ownerName), true);
                 }
                 return false;
             }

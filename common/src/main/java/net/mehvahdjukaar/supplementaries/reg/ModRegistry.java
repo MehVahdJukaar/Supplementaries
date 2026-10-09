@@ -134,12 +134,13 @@ public class ModRegistry {
                     .forceSolidOff()
             .noOcclusion());
 
-    public static final Supplier<Item> CONFETTI_POPPER = regItem(CONFETTI_POPPER_NAME, p -> new ConfettiPopperItem(CONFETTI_LITTER.get(), p), new Item.Properties());
+    public static final Supplier<Item> CONFETTI_POPPER = regItem(CONFETTI_POPPER_NAME, p -> new ConfettiPopperItem(CONFETTI_LITTER.get(), p), new Item.Properties().useItemDescriptionPrefix());
 
     //flute
     public static final Supplier<Item> FLUTE_ITEM = regItem(FLUTE_NAME, p -> new FluteItem(p), new Item.Properties()
             .stacksTo(1)
-            .durability(64));
+            .durability(64)
+            .repairable(Items.BAMBOO));
 
     //key
     public static final Supplier<KeyItem> KEY_ITEM = regItem(KEY_NAME, p -> new KeyItem(p), new Item.Properties());
@@ -162,7 +163,8 @@ public class ModRegistry {
                                     -2f, AttributeModifier.Operation.ADD_VALUE),
                             EquipmentSlotGroup.MAINHAND)
                     .build())
-            .durability(200));
+            .durability(200)
+            .repairable(Items.COPPER_INGOT));
 
     //quiver
     public static final Supplier<QuiverItem> QUIVER_ITEM = regItem(QUIVER_NAME, p -> new QuiverItem(p), () -> new Item.Properties()

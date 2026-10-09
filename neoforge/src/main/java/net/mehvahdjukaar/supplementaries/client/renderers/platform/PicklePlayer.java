@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.platform;
 
 
+import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.client.renderers.entities.funny.JarredRenderer;
@@ -43,7 +44,7 @@ public class PicklePlayer {
         if (m.startsWith("/jarman")) {
             jarvis = !jarvis;
             if (jarvis) {
-                Minecraft.getInstance().player.displayClientMessage(
+                MiscUtils.displayClientMessage(Minecraft.getInstance().player,
                         Component.literal("I am Jarman"), true);
             }
             return true;
@@ -55,7 +56,7 @@ public class PicklePlayer {
                 boolean turnOn = !PickleData.isActive(id);
 
                 if (turnOn && pick) {
-                    Minecraft.getInstance().player.displayClientMessage(
+                    MiscUtils.displayClientMessage(Minecraft.getInstance().player,
                             Component.literal("I turned myself into a pickle!"), true);
                 }
                 PickleData.set(id, turnOn, jar);

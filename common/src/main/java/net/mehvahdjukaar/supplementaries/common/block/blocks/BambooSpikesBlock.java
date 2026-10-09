@@ -178,12 +178,12 @@ public class BambooSpikesBlock extends WaterBlock implements ISoftFluidConsumer,
 
     @VirtualOverride("neoforge")
     public @Nullable PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
-        return PathType.DAMAGE_OTHER;
+        return PathType.DAMAGING;
     }
 
     @VirtualOverride("neoforge")
     public @Nullable PathType getAdjacentBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob, PathType originalType) {
-        return PathType.DAMAGE_OTHER;
+        return PathType.DAMAGING;
     }
 
     @Override

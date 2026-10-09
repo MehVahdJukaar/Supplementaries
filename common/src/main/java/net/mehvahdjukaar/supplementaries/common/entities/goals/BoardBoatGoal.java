@@ -55,7 +55,7 @@ public class BoardBoatGoal extends Goal {
     private boolean isBoardable(Boat boat) {
         if (needsCaptain) {
             LivingEntity captain = boat.getControllingPassenger();
-            if (captain == null || !captain.getType().is(ModTags.CAN_STEER_BOAT)) return false;
+            if (captain == null || !captain.is(ModTags.CAN_STEER_BOAT)) return false;
         }
         return hasFreeSeat(boat);
     }

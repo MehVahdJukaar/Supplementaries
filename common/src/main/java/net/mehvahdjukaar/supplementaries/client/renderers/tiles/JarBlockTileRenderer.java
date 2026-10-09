@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.tiles;
 
+import net.mehvahdjukaar.moonlight.api.fluids.client.SoftFluidColors;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -143,7 +144,7 @@ public class JarBlockTileRenderer extends CageBlockTileRenderer<JarBlockTile> {
         SoftFluidTank tank = tile.getSoftFluidTank();
         if (!USE_MODEL && !tank.isEmpty()) {
             SoftFluid fluid = tank.getFluidValue();
-            renderFluid(tank.getHeight(1), tank.getCachedStillColor(tile.getLevel(), tile.getBlockPos()),
+            renderFluid(tank.getHeight(1), SoftFluidColors.getCachedStillColor(tank, tile.getLevel(), tile.getBlockPos()),
                     fluid.getEmissivity(), fluid.getStillTexture(),
                     poseStack, bufferIn, combinedLightIn, combinedOverlayIn);
         }

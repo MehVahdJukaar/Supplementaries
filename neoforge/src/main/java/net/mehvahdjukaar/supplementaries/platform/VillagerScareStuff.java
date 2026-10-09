@@ -59,7 +59,7 @@ public class VillagerScareStuff {
                     pos.distToCenterSqr(livingEntity.position()) <= DESIRED_DISTANCE * DESIRED_DISTANCE).isPresent();
             if (!isFarAway) {
                 nearestNoteblock.erase();
-                livingEntity.getBrain().updateActivityFromSchedule(level.getDayTime(), level.getGameTime());
+                livingEntity.getBrain().updateActivityFromSchedule(level.getDefaultClockTime(), level.getGameTime());
             }
             return true;
         })));

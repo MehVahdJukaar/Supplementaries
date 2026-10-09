@@ -46,7 +46,7 @@ public class ClockBlockTile extends BlockEntity {
     }
 
     public static void tick(Level level, BlockPos pPos, BlockState pState, ClockBlockTile tile) {
-        int dayTime = (int) (level.getDayTime() % 24000);
+        int dayTime = (int) (level.getDefaultClockTime() % 24000);
         int time = level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT) ?
                 dayTime : (int) (level.getGameTime() % 24000);
 
@@ -142,7 +142,7 @@ public class ClockBlockTile extends BlockEntity {
         BlockState state = this.getBlockState();
         Level level = this.level;
         BlockPos pos = this.worldPosition;
-        int time = (int) (level.getDayTime() % 24000);
+        int time = (int) (level.getDefaultClockTime() % 24000);
         //minute here are 1 rl second -> 50m in a minecraft hour
         int minute = calculateMinute(time);
         int hour = calculateHour(time);

@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.color;
 
+import net.mehvahdjukaar.moonlight.api.fluids.client.SoftFluidColors;
 import net.mehvahdjukaar.moonlight.api.block.ISoftFluidTankProvider;
 import net.mehvahdjukaar.supplementaries.common.items.components.SoftFluidTankView;
 import net.mehvahdjukaar.supplementaries.reg.ModComponents;
@@ -21,7 +22,8 @@ public record FluidColor(boolean flowing) implements BlockColor, ItemColor {
             if (level.getBlockEntity(pos) instanceof ISoftFluidTankProvider bh) {
                 if (tint == 1) {
                     var tank = bh.getSoftFluidTank();
-                    return flowing ? tank.getCachedFlowingColor(level, pos) : tank.getCachedStillColor(level, pos);
+                    //temp
+                    return flowing ? SoftFluidColors.getCachedFlowingColor(tank, level, pos) : SoftFluidColors.getCachedStillColor(tank, level, pos);
                 }
             }
         }
@@ -33,7 +35,9 @@ public record FluidColor(boolean flowing) implements BlockColor, ItemColor {
         SoftFluidTankView tank = itemStack.get(ModComponents.SOFT_FLUID_CONTENT.get());
         Level level = Minecraft.getInstance().level;
         if (tank != null && level != null) {
-            return flowing ? tank.getFlowingColor(level) : tank.getStillColor(level);
+            var inner = tank.getTankUnsafe();
+            return flowing ? SoftFluidColors.getCachedFlowingColor(inner, level,  null) :
+                    SoftFluidColors.getCachedStillColor(inner,  level, null);
         }
         return 0;
     }

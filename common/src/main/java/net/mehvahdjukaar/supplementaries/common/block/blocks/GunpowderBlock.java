@@ -340,15 +340,12 @@ public class GunpowderBlock extends LightUpBlock {
     }
 
     @Override
-    public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (!isMoving && !state.is(newState.getBlock())) {
-            super.onRemove(state, world, pos, newState, isMoving);
-            if (!world.isClientSide()) {
-                for (Direction direction : Direction.values()) {
-                    world.updateNeighborsAt(pos.relative(direction), this);
-                }
-                this.updateNeighborsOfNeighboringWires(world, pos);
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        if (!movedByPiston) {
+            for (Direction direction : Direction.values()) {
+                level.updateNeighborsAt(pos.relative(direction), this);
             }
+            this.updateNeighborsOfNeighboringWires(level, pos);
         }
     }
 
