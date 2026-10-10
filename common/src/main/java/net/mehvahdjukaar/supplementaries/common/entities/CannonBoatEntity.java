@@ -1,6 +1,8 @@
 package net.mehvahdjukaar.supplementaries.common.entities;
 
 
+import net.minecraft.world.entity.ContainerUser;
+import net.minecraft.server.level.ServerLevel;
 import net.mehvahdjukaar.candlelight.api.ClientOnly;
 import net.mehvahdjukaar.moonlight.api.block.IOneUserInteractable;
 import net.mehvahdjukaar.moonlight.api.entity.IControllableVehicle;
@@ -70,7 +72,7 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
     private final CannonBlockTile cannon;
 
     public CannonBoatEntity(EntityType<CannonBoatEntity> entityType, Level level) {
-        super(entityType, level);
+        super(entityType, level, () -> ModRegistry.CANNON_BOAT_ITEMS.get(VanillaWoodTypes.OAK));
         this.cannon = new CannonBlockTile(BlockPos.ZERO, ModRegistry.CANNON.get()
                 .defaultBlockState().setValue(CannonBlock.FACING, Direction.UP));
         this.cannon.setReferenceFrame(new BoatReferenceFrame(this));
@@ -120,7 +122,6 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
 
     public void setWoodType(WoodType type) {
         this.entityData.set(DATA_WOOD_TYPE, type);
-        this.setVariant(type.toVanillaBoatOrOak());
     }
 
     @Override
@@ -150,12 +151,12 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
     }
 
     @Override
-    public void destroy(DamageSource source) {
-        this.destroy(this.getDropItem());
-        this.chestVehicleDestroyed(source, this.level(), this);
+    public void destroy(ServerLevel level, DamageSource source) {
+        super.destroy(level, source);
+        this.chestVehicleDestroyed(source, level, this);
         ItemStack bannerItem = this.getBannerItem();
-        if (!bannerItem.isEmpty() && this.level() instanceof ServerLevel serverLevel) {
-            this.spawnAtLocation(serverLevel, bannerItem);
+        if (!bannerItem.isEmpty()) {
+            this.spawnAtLocation(level, bannerItem);
         }
     }
 
@@ -168,11 +169,11 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
     }
 
     @Override
-    public InteractionResult interact(Player player, InteractionHand hand) {
+    public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
         InteractionResult interactionResult;
         if (!player.isSecondaryUseActive()) {
 
-            interactionResult = super.interact(player, hand);
+            interactionResult = super.interact(player, hand, location);
             if (interactionResult != InteractionResult.PASS) {
                 return interactionResult;
             }
@@ -193,7 +194,9 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
             interactionResult = this.interactWithContainerVehicle(player);
             if (interactionResult.consumesAction()) {
                 this.gameEvent(GameEvent.CONTAINER_OPEN, player);
-                PiglinAi.angerNearbyPiglins(player, true);
+                if (player instanceof ServerPlayer sp) {
+                    PiglinAi.angerNearbyPiglins(sp.level(), player, true);
+                }
             }
 
             return interactionResult;
@@ -209,8 +212,7 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
         return InteractionResult.CONSUME;
     }
 
-    @Override
-    public Item getDropItem() {
+    public Item getBoatItem() {
         return ModRegistry.CANNON_BOAT_ITEMS.get(this.getWoodType());
     }
 
@@ -281,22 +283,23 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
     }
 
     @Nullable
-    public ResourceKey<LootTable> getLootTable() {
+    @Override
+    public ResourceKey<LootTable> getContainerLootTable() {
         return cannon.getLootTable();
     }
 
     @Override
-    public void setLootTable(@Nullable ResourceKey<LootTable> lootTable) {
+    public void setContainerLootTable(@Nullable ResourceKey<LootTable> lootTable) {
         this.cannon.setLootTable(lootTable);
     }
 
     @Override
-    public long getLootTableSeed() {
+    public long getContainerLootTableSeed() {
         return cannon.getLootTableSeed();
     }
 
     @Override
-    public void setLootTableSeed(long lootTableSeed) {
+    public void setContainerLootTableSeed(long lootTableSeed) {
         this.cannon.setLootTableSeed(lootTableSeed);
     }
 
@@ -311,8 +314,8 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
     }
 
     @Override
-    public void stopOpen(Player player) {
-        this.cannon.stopOpen(player);
+    public void stopOpen(ContainerUser containerUser) {
+        this.cannon.stopOpen(containerUser);
     }
 
     public CannonBlockTile getInternalCannon() {

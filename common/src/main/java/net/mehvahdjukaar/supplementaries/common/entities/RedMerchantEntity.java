@@ -28,6 +28,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.*;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.raid.Raider;
@@ -74,7 +75,7 @@ public class RedMerchantEntity extends AbstractVillager implements RangedAttackM
         this.goalSelector.addGoal(2, new EquipAndRangeAttackGoal(this, 0.35D, 60, 10, 20, 15, new ItemStack(ModRegistry.BOMB_ITEM.get())));
 
         this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Mob.class, 8, true, false,
-                (mob) -> (mob instanceof Raider || mob instanceof Zombie || mob instanceof Zoglin)));
+                (mob, level) -> (mob instanceof Raider || mob instanceof Zombie || mob instanceof Zoglin)));
 
         this.goalSelector.addGoal(3, new TradeWithPlayerGoal(this));
         this.goalSelector.addGoal(3, new LookAtTradingPlayerGoal(this));
@@ -126,9 +127,10 @@ public class RedMerchantEntity extends AbstractVillager implements RangedAttackM
     }
 
     @Override
-    public void updateTrades() {
-        MerchantOffers merchantoffers = this.getOffers();
-        this.addOffersFromItemListings(merchantoffers, ModVillagerTrades.getRedMerchantTrades(this.registryAccess()), 7);
+    protected void updateTrades(ServerLevel level) {
+        //TODO: trades. datapack TradeSets??
+        //MerchantOffers merchantoffers = this.getOffers();
+        //this.addOffersFromItemListings(merchantoffers, ModVillagerTrades.getRedMerchantTrades(this.registryAccess()), 7);
     }
 
     @Override
@@ -190,12 +192,6 @@ public class RedMerchantEntity extends AbstractVillager implements RangedAttackM
     @Override
     protected SoundEvent getDeathSound() {
         return SoundEvents.WANDERING_TRADER_DEATH;
-    }
-
-    @Override
-    protected SoundEvent getDrinkingSound(ItemStack stack) {
-        Item item = stack.getItem();
-        return item == Items.MILK_BUCKET ? SoundEvents.WANDERING_TRADER_DRINK_MILK : SoundEvents.WANDERING_TRADER_DRINK_POTION;
     }
 
     @Override

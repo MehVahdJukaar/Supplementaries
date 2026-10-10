@@ -1,5 +1,10 @@
 package net.mehvahdjukaar.supplementaries.common.entities;
 
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.util.ProblemReporter;
+import net.mehvahdjukaar.supplementaries.reg.ModEntities;
 import net.mehvahdjukaar.supplementaries.common.entities.controllers.BoatMoveController;
 import net.mehvahdjukaar.supplementaries.common.entities.controllers.BoatPathNavigation;
 import net.mehvahdjukaar.supplementaries.common.entities.controllers.LookControlWithSpyglass;
@@ -56,8 +61,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 public class PlundererEntity extends AbstractIllager implements InventoryCarrier, ISpyglassMob {
     protected static final EntityDataAccessor<Boolean> USING_SPYGLASS =
             SynchedEntityData.defineId(PlundererEntity.class, EntityDataSerializers.BOOLEAN);
-    protected static final EntityDataAccessor<CompoundTag> DATA_SHOULDER_LEFT = SynchedEntityData.defineId(PlundererEntity.class, EntityDataSerializers.COMPOUND_TAG);
-    protected static final EntityDataAccessor<CompoundTag> DATA_SHOULDER_RIGHT = SynchedEntityData.defineId(PlundererEntity.class, EntityDataSerializers.COMPOUND_TAG);
+    protected static final EntityDataAccessor<CompoundTag> DATA_SHOULDER_LEFT = SynchedEntityData.defineId(PlundererEntity.class, ModEntities.COMPOUND_TAG_SERIALIZER.get());
+    protected static final EntityDataAccessor<CompoundTag> DATA_SHOULDER_RIGHT = SynchedEntityData.defineId(PlundererEntity.class, ModEntities.COMPOUND_TAG_SERIALIZER.get());
     private static final float PARROT_CHANE = 0.2f;
     private static final int INVENTORY_SIZE = 5;
     private static final int SLOT_OFFSET = 300;
@@ -148,9 +153,9 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
     }
 
     @Override
-    protected void customServerAiStep() {
+    protected void customServerAiStep(ServerLevel level) {
         updateBoatControls();
-        super.customServerAiStep();
+        super.customServerAiStep(level);
     }
 
     private void updateBoatControls() {
@@ -284,7 +289,8 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
     @Override
     public SlotAccess getSlot(int slot) {
         int i = slot - SLOT_OFFSET;
-        return i >= 0 && i < this.inventory.getContainerSize() ? SlotAccess.forContainer(this.inventory, i) : super.getSlot(slot);
+        if (i < 0 || i >= this.inventory.getContainerSize()) return super.getSlot(slot);
+        return SlotAccess.of(() -> this.inventory.getItem(i), stack -> this.inventory.setItem(i, stack));
     }
 
     //TODO: add this
@@ -323,7 +329,7 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
         this.populateDefaultEquipmentEnchantments(level, randomSource, difficulty);
         spawnGroupData = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
         if (level.getRandom().nextFloat() < PARROT_CHANE) {
-            Parrot parrot = EntityType.PARROT.create(this.level());
+            Parrot parrot = EntityType.PARROT.create(this.level(), EntitySpawnReason.NATURAL);
             if (parrot != null) {
                 parrot.snapTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
                 parrot.finalizeSpawn(level, difficulty, spawnType, null);
@@ -352,8 +358,9 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
     }
 
     public boolean setEntityOnShoulder(LivingEntity parrot) {
-        CompoundTag compoundTag = new CompoundTag();
-        parrot.saveAsPassenger(compoundTag);
+        TagValueOutput out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, parrot.registryAccess());
+        parrot.saveAsPassenger(out);
+        CompoundTag compoundTag = out.buildResult();
         float leftChance = this.getMainArm() == HumanoidArm.RIGHT ? 0.8f : 0.2f;
         if (this.setEntityOnShoulder(compoundTag, this.random.nextFloat() < leftChance)) {
             parrot.discard();
@@ -422,11 +429,14 @@ public class PlundererEntity extends AbstractIllager implements InventoryCarrier
 
     private void respawnEntityOnShoulder(CompoundTag entityCompound) {
         if (!this.level().isClientSide() && !entityCompound.isEmpty()) {
-            EntityType.create(entityCompound, this.level()).ifPresent((entity) -> {
-                LivingEntityTamable tamable = ModData.LIVING_TAMABLE.getOrCreate((LivingEntity) entity);
-                tamable.setOwner(this);
+            ServerLevel serverLevel = (ServerLevel) this.level();
+            var input = TagValueInput.create(ProblemReporter.DISCARDING, serverLevel.registryAccess(), entityCompound);
+            EntityType.create(input, serverLevel, EntitySpawnReason.LOAD).ifPresent((entity) -> {
+                if (entity instanceof LivingEntity living) {
+                    ModData.LIVING_TAMABLE.getOrCreate(living).setOwner(this);
+                }
                 entity.setPos(this.getX(), this.getY() + 0.699999988079071, this.getZ());
-                ((ServerLevel) this.level()).addWithUUID(entity);
+                serverLevel.addWithUUID(entity);
             });
         }
 

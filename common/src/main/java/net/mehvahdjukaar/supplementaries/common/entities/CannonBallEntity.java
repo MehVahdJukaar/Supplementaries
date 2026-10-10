@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.entities;
 
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.mehvahdjukaar.moonlight.api.entity.ImprovedProjectileEntity;
 import net.mehvahdjukaar.moonlight.api.platform.ForgeHelper;
@@ -69,9 +70,9 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
     }
 
     @Override
-    public void addAdditionalSaveData(@NotNull CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt("bounces", this.bounces);
+    public void addAdditionalSaveData(@NotNull ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putInt("bounces", this.bounces);
     }
 
     @Override
@@ -183,7 +184,6 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
             //similar to level explode
             Float exploded = explodeWithCannonball(level(), loc, pos, maxAmount, (float) radius, wl, movement);
             if (exploded == null) return;
-            this.hasImpulse = true;
 
             if (this.getDeltaMovement().lengthSqr() < (0.2 * 0.2) || exploded == 0) {
                 this.playSound(ModSounds.CANNONBALL_BREAK.get(), 1.0F, 1.5F);
@@ -251,7 +251,6 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
         if (shouldBounce) {
             Vec3 newVel = new Vec3(velocity.toVector3f().reflect(surfaceNormal));
             this.setDeltaMovement(newVel);
-            this.hasImpulse = true;
 
             double missingDistance = velocity.subtract(this.position().subtract(new Vec3(xo, yo, zo))).length();
             this.setPos(this.position().add(newVel.normalize().scale(missingDistance)));
@@ -310,7 +309,7 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
             double dmgMult = CommonConfigs.Functional.CANNONBALL_POWER_SCALING.get();
             float amount = (float) (lostEnergy * dmgMult);
             float oldHealth = le.getHealth();
-            if (le.hurt(ModDamageSources.cannonBallExplosion(level(), this, this.getOwner()), amount)) {
+            if (le.hurtOrSimulate(ModDamageSources.cannonBallExplosion(level(), this, this.getOwner()), amount)) {
                 elasticity = Mth.sqrt(1 - lossFactor);
             }
             if (!level().isClientSide() && le instanceof Creeper && oldHealth >= le.getMaxHealth()) {
@@ -332,7 +331,6 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
         // Apply new velocities
         this.setDeltaMovement(new Vec3(v1f));
         target.setDeltaMovement(new Vec3(v2f));
-        this.hasImpulse = true;
 
         // Calculate final momentum
         Vector3f finalMomentum = v1f.mul(m1, new Vector3f()).add(v2f.mul(m2, new Vector3f()));
@@ -369,7 +367,7 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
     }
 
     @Override
-    public boolean canBeCollidedWith() {
+    public boolean canBeCollidedWith(@Nullable Entity other) {
         //solid! needed so collisions wont be called multiple times
         return false;
     }

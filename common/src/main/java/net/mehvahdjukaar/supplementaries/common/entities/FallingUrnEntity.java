@@ -45,13 +45,13 @@ public class FallingUrnEntity extends ImprovedFallingBlockEntity {
 
     @Nullable
     @Override
-    public ItemEntity spawnAtLocation(ItemLike pItem) {
+    public ItemEntity spawnAtLocation(ServerLevel level, ItemLike pItem) {
         this.shatter();
         return null;
     }
 
     @Override
-    public boolean causeFallDamage(float height, float amount, DamageSource source) {
+    public boolean causeFallDamage(double height, float amount, DamageSource source) {
         boolean r = super.causeFallDamage(height, amount, source);
         if (this.getDeltaMovement().lengthSqr() > 0.5 * 0.5) {
             this.shatter();
@@ -82,11 +82,11 @@ public class FallingUrnEntity extends ImprovedFallingBlockEntity {
         UrnBlock.spawnExtraBrokenParticles(state, pos, level);
     }
 
+    //hurtServer is final
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public void markHurt() {
         this.shatter();
         this.discard();
-        return true;
     }
 
 }

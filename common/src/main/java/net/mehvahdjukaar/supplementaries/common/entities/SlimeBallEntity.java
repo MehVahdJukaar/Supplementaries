@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.entities;
 
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.mehvahdjukaar.moonlight.api.entity.ImprovedProjectileEntity;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.AwningBlock;
@@ -51,9 +52,9 @@ public class SlimeBallEntity extends ImprovedProjectileEntity {
     }
 
     @Override
-    public void addAdditionalSaveData(@NotNull CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt("bounces", this.bounces);
+    public void addAdditionalSaveData(@NotNull ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putInt("bounces", this.bounces);
     }
 
     @Override
@@ -104,7 +105,6 @@ public class SlimeBallEntity extends ImprovedProjectileEntity {
         //this.setPos(this.position().add(surfaceNormal.x * 0.1f, surfaceNormal.y * 0.1f, surfaceNormal.z * 0.1f));
 
         if (!level().isClientSide()) {
-            this.hasImpulse = true;
             addParticleEffects();
             this.playSound(ModSounds.SLIMEBALL_LAND.get(), 1.5f, 1);
             if (bounces > 3) {
@@ -154,7 +154,6 @@ public class SlimeBallEntity extends ImprovedProjectileEntity {
             entity.hurt(this.damageSources().thrown(this, this.getOwner()), 0);
         } else {
             //somehow allows entity event to be received before entity is broken
-            this.hasImpulse = true;
             addParticleEffects();
         }
         this.discard();

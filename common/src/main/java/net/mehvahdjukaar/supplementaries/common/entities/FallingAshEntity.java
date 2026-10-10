@@ -6,7 +6,6 @@ import net.mehvahdjukaar.supplementaries.reg.ModEntities;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
@@ -57,7 +56,7 @@ public class FallingAshEntity extends ImprovedFallingBlockEntity {
 
     @Nullable
     @Override
-    public ItemEntity spawnAtLocation(ItemLike pItem) {
+    public ItemEntity spawnAtLocation(ServerLevel level, ItemLike pItem) {
         this.dropBlockContent(this.getBlockState(), this.blockPosition());
         return null;
     }
@@ -134,8 +133,7 @@ public class FallingAshEntity extends ImprovedFallingBlockEntity {
                         }
 
                         if (level.setBlock(pos, blockState, 3)) {
-                            sl.getChunkSource().chunkMap.broadcast(this,
-                                    new ClientboundBlockUpdatePacket(pos, level.getBlockState(pos)));
+                            sl.getChunkSource().blockChanged(pos);
 
                             if (block instanceof Fallable fallable) {
                                 fallable.onLand(level, pos, blockState, onState, this);
@@ -147,8 +145,7 @@ public class FallingAshEntity extends ImprovedFallingBlockEntity {
                                 blockState = blockState.setValue(AshLayerBlock.LAYERS, remaining);
                                 if (level.getBlockState(above).canBeReplaced()) {
                                     if (!level.setBlock(above, blockState, 3)) {
-                                        sl.getChunkSource().chunkMap.broadcast(this,
-                                                new ClientboundBlockUpdatePacket(above, level.getBlockState(above)));
+                                        sl.getChunkSource().blockChanged(above);
                                         this.dropBlockContent(blockState, pos);
                                     }
                                 }

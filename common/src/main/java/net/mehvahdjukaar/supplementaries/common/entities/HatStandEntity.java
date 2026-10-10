@@ -55,7 +55,6 @@ public class HatStandEntity extends LivingEntity {
     private static final Rotations DEFAULT_HEAD_POSE = new Rotations(0.0F, 0.0F, 0.0F);
     public final SwingAnimation swingAnimation;
     public final AnimationState skibidiAnimation;
-    private final NonNullList<ItemStack> helmet = NonNullList.withSize(1, ItemStack.EMPTY);
     private final int tickOffset;
     /**
      * After punching the stand, the cooldown before you can punch it again without breaking it.
@@ -114,42 +113,8 @@ public class HatStandEntity extends LivingEntity {
     }
 
     @Override
-    public Iterable<ItemStack> getArmorSlots() {
-        return this.helmet;
-    }
-
-    @Override
-    public Iterable<ItemStack> getHandSlots() {
-        return List.of();
-    }
-
-    @Override
-    public ItemStack getItemBySlot(EquipmentSlot slot) {
-        if (Objects.requireNonNull(slot) == EquipmentSlot.HEAD) {
-            return this.helmet.getFirst();
-        }
-        return ItemStack.EMPTY;
-    }
-
-    @Override
-    public void setItemSlot(EquipmentSlot slot, ItemStack stack) {
-        this.verifyEquippedItem(stack);
-        if (slot == EquipmentSlot.HEAD) {
-            this.onEquipItem(slot, this.helmet.set(0, stack), stack);
-        }
-    }
-
-    @Override
-    public boolean canTakeItem(ItemStack stack) {
-        EquipmentSlot equipmentSlot = getEquipmentSlotForItem(stack);
-        return this.getItemBySlot(equipmentSlot).isEmpty();
-    }
-
-    @Override
     public void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
-        ItemStack stack = this.helmet.getFirst();
-        if (!stack.isEmpty()) output.store("Helmet", ItemStack.CODEC, stack);
         output.putBoolean("Invisible", this.isInvisible());
         output.putBoolean("NoBasePlate", this.isNoBasePlate());
         output.putBoolean("DisabledSlots", this.slotsDisabled);
@@ -161,7 +126,7 @@ public class HatStandEntity extends LivingEntity {
     @Override
     public void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
-        this.helmet.set(0, input.read("Helmet", ItemStack.CODEC).orElse(ItemStack.EMPTY));
+        input.read("Helmet", ItemStack.CODEC).ifPresent(h -> this.setItemSlot(EquipmentSlot.HEAD, h)); //old saves
         this.setInvisible(input.getBooleanOr("Invisible", false));
         this.setNoBasePlate(input.getBooleanOr("NoBasePlate", false));
         this.slotsDisabled = input.getBooleanOr("DisabledSlots", false);
@@ -228,7 +193,7 @@ public class HatStandEntity extends LivingEntity {
     }
 
     @Override
-    public InteractionResult interactAt(Player player, Vec3 vec, InteractionHand hand) {
+    public InteractionResult interact(Player player, InteractionHand hand, Vec3 vec) {
         ItemStack itemStack = player.getItemInHand(hand);
         if (!itemStack.is(Items.NAME_TAG)) {
             boolean isClientSide = player.level().isClientSide();
@@ -394,10 +359,9 @@ public class HatStandEntity extends LivingEntity {
     }
 
     @Override
-    protected float tickHeadTurn(float yRot, float animStep) {
+    protected void tickHeadTurn(float yRot) {
         this.yBodyRotO = this.yRotO;
         this.yBodyRot = this.getYRot();
-        return 0.0F;
     }
 
     @Override
@@ -475,10 +439,11 @@ public class HatStandEntity extends LivingEntity {
     protected void dropEquipment(ServerLevel level) {
         super.dropEquipment(level);
         ItemStack itemStack;
-        itemStack = this.helmet.getFirst();
+        itemStack = this.getItemBySlot(EquipmentSlot.HEAD);
         if (!itemStack.isEmpty()) {
             this.spawnAtLocation(level, itemStack, 1);
-            this.helmet.set(0, ItemStack.EMPTY);
+            //this.helmet.set(0, ItemStack.EMPTY);
+            this.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         }
     }
 
@@ -487,10 +452,8 @@ public class HatStandEntity extends LivingEntity {
     }
 
     @Override
-    public void kill() {
-        if (level() instanceof ServerLevel sl) {
-            dismantle(sl, sl.damageSources().generic());
-        }
+    public void kill(ServerLevel level) {
+        dismantle(level, level.damageSources().generic());
     }
 
     @Override

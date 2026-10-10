@@ -3,7 +3,6 @@ package net.mehvahdjukaar.supplementaries.common.entities.controllers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
-import net.minecraft.network.protocol.game.DebugPackets;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
@@ -19,6 +18,11 @@ import java.util.Set;
 
 // All positions refer to the boat, not the rider sitting in it
 public class BoatPathNavigation extends PathNavigation {
+
+    @Override
+    public boolean canNavigateGround() {
+        return false;
+    }
 
     // boats cover ground fast and mobs have short follow ranges
     private static final float MIN_FOLLOW_RANGE = 24;
@@ -68,7 +72,6 @@ public class BoatPathNavigation extends PathNavigation {
         if (this.canUpdatePath()) {
             this.followThePath();
         }
-        DebugPackets.sendPathFindingPacket(this.level, this.mob, this.path, this.maxDistanceToWaypoint);
         if (!this.isDone()) {
             Vec3 wanted = getNextWaypoint();
             this.mob.getMoveControl().setWantedPosition(wanted.x, this.getGroundY(wanted), wanted.z, this.speedModifier);

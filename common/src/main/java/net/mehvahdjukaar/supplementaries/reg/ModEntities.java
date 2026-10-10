@@ -8,6 +8,10 @@ import net.mehvahdjukaar.moonlight.api.platform.RegHelper;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.common.entities.*;
 import net.mehvahdjukaar.supplementaries.common.entities.dispenser_minecart.DispenserMinecartEntity;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 
@@ -103,6 +107,10 @@ public class ModEntities {
     public static final RegSupplier<? extends PoiType> USABLE_CANNON = RegHelper.registerPOI(
             Supplementaries.res("cannon"), 1, 1, ModRegistry.CANNON);
 
+    public static final Supplier<EntityDataSerializer<CompoundTag>> COMPOUND_TAG_SERIALIZER =
+            RegHelper.registerEntityDataSerializer(Supplementaries.res("compound_tag"),
+                    () -> EntityDataSerializer.forValueType(ByteBufCodecs.COMPOUND_TAG.cast()));
+
     //attachments
 
     public static void init() {
@@ -137,9 +145,9 @@ public class ModEntities {
     public static <T extends Entity> Supplier<EntityType<T>> regEntity(
             String name, EntityType.EntityFactory<T> factory, MobCategory category, float width, float height,
             int clientTrackingRange, boolean velocityUpdates, int updateInterval) {
-        return RegHelper.registerEntityType(Supplementaries.res(name), () ->
-                PlatHelper.newEntityType(name, factory, category, width, height,
-                        clientTrackingRange, velocityUpdates, updateInterval));
+        // velocity update flag is loader specific
+        return RegHelper.register(Supplementaries.res(name), () -> PlatHelper.newEntityType(name, factory, category,
+                width, height, clientTrackingRange, velocityUpdates, updateInterval), Registries.ENTITY_TYPE);
     }
 
 
