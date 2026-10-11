@@ -24,6 +24,8 @@ import org.jetbrains.annotations.NotNull;
 import net.minecraft.network.chat.ComponentSerialization;
 
 public class GlobeBlockTile extends BlockEntity implements Nameable {
+    public static final int SPIN_EVENT = 1;
+    public static final int SHEAR_EVENT = 2;
 
     private final boolean sepia;
 
@@ -138,14 +140,14 @@ public class GlobeBlockTile extends BlockEntity implements Nameable {
 
     @Override
     public boolean triggerEvent(int id, int type) {
-        if (id == 1) {
+        if (id == SPIN_EVENT) {
             this.spin();
             this.level.playSound(null, this.worldPosition,
                     ModSounds.GLOBE_SPIN.get(),
                     SoundSource.BLOCKS, 0.65f,
                     MthUtils.nextWeighted(level.getRandom(), 0.2f) + 0.9f);
             return true;
-        } else if (id == 2) {
+        } else if (id == SHEAR_EVENT) {
             level.addDestroyBlockEffect(worldPosition, getBlockState());
             return true;
         } else {
