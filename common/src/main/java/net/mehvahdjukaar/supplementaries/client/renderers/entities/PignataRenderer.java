@@ -58,7 +58,7 @@ public class PignataRenderer extends EntityRenderer<PignataEntity, PignataRender
 
     public static class State extends EntityRenderState {
         public @Nullable Vec3 followOffset;
-        public boolean fromFeet;
+        public float pivotY;
         public float swingX;
         public float swingZ;
         public float yRot;
@@ -73,7 +73,7 @@ public class PignataRenderer extends EntityRenderer<PignataEntity, PignataRender
     public void extractRenderState(PignataEntity entity, State state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
         state.followOffset = entity.getMovingAnchorRenderOffset(partialTicks);
-        state.fromFeet = entity.isSwingingFromFeet();
+        state.pivotY = entity.getSwingPivotY(partialTicks);
         state.swingX = entity.getSwingX(partialTicks);
         state.swingZ = entity.getSwingZ(partialTicks);
         state.yRot = entity.getYRot(partialTicks);
@@ -87,12 +87,10 @@ public class PignataRenderer extends EntityRenderer<PignataEntity, PignataRender
         Vec3 followOffset = state.followOffset;
         if (followOffset != null) poseStack.translate(followOffset.x, followOffset.y, followOffset.z);
 
-        boolean fromFeet = state.fromFeet;
-        float pivotY = fromFeet ? 0 : state.boundingBoxHeight;
-        float sign = fromFeet ? -1 : 1;
+        float pivotY = state.pivotY;
         poseStack.translate(0, pivotY, 0);
-        poseStack.mulPose(Axis.ZP.rotation(sign * state.swingX));
-        poseStack.mulPose(Axis.XP.rotation(-sign * state.swingZ));
+        poseStack.mulPose(Axis.ZP.rotation(state.swingX));
+        poseStack.mulPose(Axis.XP.rotation(-state.swingZ));
         poseStack.translate(0, -pivotY, 0);
 
         poseStack.mulPose(Axis.YP.rotationDegrees(-state.yRot));
