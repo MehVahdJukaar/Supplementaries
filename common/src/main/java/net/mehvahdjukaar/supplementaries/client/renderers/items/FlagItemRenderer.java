@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.items;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
@@ -31,7 +32,10 @@ public class FlagItemRenderer implements SpecialModelRenderer<FlagItemRenderer.F
     private final SpriteGetter sprites;
 
 
-    public FlagItemRenderer(BakingContext context) {
+    private final boolean held;
+
+    public FlagItemRenderer(BakingContext context, boolean held) {
+        this.held = held;
         this.bannerModel = new FlagBlockTileRenderer.FlagBannerModel(context.entityModelSet().bakeLayer(ModelLayers.STANDING_BANNER_FLAG));
         sprites = context.sprites();
     }
@@ -47,6 +51,14 @@ public class FlagItemRenderer implements SpecialModelRenderer<FlagItemRenderer.F
         }
         matrixStackIn.pushPose();
         matrixStackIn.translate(-0.71875, 0, 0);
+        if (this.held) {
+            matrixStackIn.translate(0.5, 0, 0.5);
+            matrixStackIn.scale(2, 2, 2);
+            matrixStackIn.translate(-0.5, -0.4, -0.5);
+            RenderUtil.submitBlockModel(matrixStackIn, collector, RenderUtil.getBlockModel(state), null, null, state,
+                    RandomSource.create(), true, combinedLightIn, combinedOverlayIn);
+            matrixStackIn.translate(0, 1, 0);
+        }
         RenderUtil.submitBlockModel(matrixStackIn, collector, RenderUtil.getBlockModel(state), null, null, state,
                 RandomSource.create(), true, combinedLightIn, combinedOverlayIn);
         matrixStackIn.translate(0.5 + 0.0625, 0, 0.5);
@@ -77,13 +89,14 @@ public class FlagItemRenderer implements SpecialModelRenderer<FlagItemRenderer.F
         return null;
     }
 
-    public record Unbaked() implements SpecialModelRenderer.Unbaked<Flag> {
+    public record Unbaked(boolean held) implements SpecialModelRenderer.Unbaked<Flag> {
 
-        public static final MapCodec<Unbaked> CODEC = MapCodec.unit(new Unbaked());
+        public static final MapCodec<Unbaked> CODEC = Codec.BOOL.optionalFieldOf("held", false)
+                .xmap(Unbaked::new, Unbaked::held);
 
         @Override
         public SpecialModelRenderer<Flag> bake(BakingContext context) {
-            return new FlagItemRenderer(context);
+            return new FlagItemRenderer(context, this.held);
         }
 
         @Override

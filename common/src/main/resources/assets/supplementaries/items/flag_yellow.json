@@ -1,9 +1,29 @@
 {
   "model": {
-    "type": "minecraft:special",
-    "base": "supplementaries:item/flag_yellow",
-    "model": {
-      "type": "supplementaries:flag"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "thirdperson_righthand",
+          "thirdperson_lefthand"
+        ],
+        "model": {
+          "type": "minecraft:special",
+          "base": "supplementaries:item/flag_yellow",
+          "model": {
+            "type": "supplementaries:flag",
+            "held": true
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "supplementaries:item/flag_yellow",
+      "model": {
+        "type": "supplementaries:flag"
+      }
     }
   }
 }

@@ -1,9 +1,6 @@
 {
   "model": {
-    "type": "minecraft:special",
-    "base": "supplementaries:item/pignata",
-    "model": {
-      "type": "supplementaries:pignata"
-    }
+    "type": "minecraft:model",
+    "model": "supplementaries:item/pignata"
   }
 }

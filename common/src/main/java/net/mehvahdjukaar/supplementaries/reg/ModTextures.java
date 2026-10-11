@@ -42,6 +42,7 @@ public class ModTextures {
     public static final Identifier GLOBE_SUN_TEXTURE = Supplementaries.res("textures/entity/globes/globe_sun.png");
     public static final Identifier GLOBE_SHEARED_TEXTURE = Supplementaries.res("textures/entity/globes/globe_sheared.png");
     public static final Identifier GLOBE_SHEARED_SEPIA_TEXTURE = Supplementaries.res("textures/entity/globes/globe_sheared_sepia.png");
+    public static final Identifier PIGNATA_TEXTURE = Supplementaries.res("textures/entity/pignata.png");
     public static final Identifier PARTY_CREEPER = Supplementaries.res("textures/item/party_hat.png");
     public static final Identifier ENDERMAN_HEAD = Supplementaries.res("textures/entity/enderman_head.png");
     public static final Identifier ENDERMAN_HEAD_EYES = Supplementaries.res("textures/entity/enderman_head_eyes.png");

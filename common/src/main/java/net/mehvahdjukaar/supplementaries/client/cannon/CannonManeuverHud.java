@@ -16,12 +16,12 @@ import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-public class CannonChargeHud {
+public class CannonManeuverHud {
 
-    public static final CannonChargeHud INSTANCE = new CannonChargeHud();
+    public static final CannonManeuverHud INSTANCE = new CannonManeuverHud();
     protected final Minecraft mc;
 
-    protected CannonChargeHud() {
+    protected CannonManeuverHud() {
         this.mc = Minecraft.getInstance();
     }
 
@@ -77,7 +77,7 @@ public class CannonChargeHud {
     public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
         if (mc.options.hideGui) return;
 
-        if (mc.options.getCameraType().isFirstPerson() && CannonBlockTile.riddenBy(mc.player) != null) {
+        if (CannonBlockTile.riddenBy(mc.player) != null) {
             renderBarrelOverlay(graphics);
         }
 

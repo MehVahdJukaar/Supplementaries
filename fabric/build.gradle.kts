@@ -27,7 +27,7 @@ dependencies {
         exclude(group = "dev.ryanhcode.sable-companion")
     }
     modRuntimeOnly("net.mehvahdjukaar:codecui-fabric:${codecui_version}")
-    modImplementation("net.mehvahdjukaar:polytone-fabric:${polytone_version}")
+    modCompileOnly("net.mehvahdjukaar:polytone-fabric:${polytone_version}")
 
     include("com.github.bawnorton.mixinsquared:mixinsquared-fabric:${mixin_squared_version}")
     implementation("com.github.bawnorton.mixinsquared:mixinsquared-fabric:${mixin_squared_version}")

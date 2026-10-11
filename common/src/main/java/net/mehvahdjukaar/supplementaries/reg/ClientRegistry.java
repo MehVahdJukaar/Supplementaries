@@ -223,6 +223,9 @@ public class ClientRegistry {
         ClientAnimationExtension.attach(ModRegistry.FLUTE_ITEM.get(), FluteAnimation::new);
         ClientAnimationExtension.attach(ModRegistry.SLINGSHOT_ITEM.get(), SlingshotAnimation::new);
         ClientAnimationExtension.attach(ModRegistry.BUBBLE_BLOWER.get(), BubbleBlowerAnimation::new);
+        for (var flag : ModRegistry.FLAGS.values()) {
+            ClientAnimationExtension.attach(flag.get().asItem(), FlagAnimation::new);
+        }
 
     }
 
@@ -318,6 +321,7 @@ public class ClientRegistry {
         event.register(ModEntities.DISPENSER_MINECART.get(), c -> new MinecartRenderer(c, ModelLayers.HOPPER_MINECART));
         event.register(ModEntities.RED_MERCHANT.get(), RedMerchantRenderer::new);
         event.register(ModEntities.HAT_STAND.get(), HatStandRenderer::new);
+        event.register(ModEntities.PIGNATA.get(), PignataRenderer::new);
         event.register(ModEntities.ROPE_ARROW.get(), RopeArrowRenderer::new);
         event.register(ModEntities.FALLING_URN.get(), FallingBlockRenderer::new);
         event.register(ModEntities.FALLING_ASH.get(), FallingBlockRendererGeneric::new);
@@ -384,7 +388,6 @@ public class ClientRegistry {
         event.register(ModRegistry.BUNTING_TILE.get(), BuntingBlockTileRenderer::new);
         event.register(ModRegistry.MOVING_SLIDY_BLOCK_TILE.get(), SlidyBlockRenderer::new);
         event.register(ModRegistry.MOVING_PULLEY_BLOCK_TILE.get(), MovingPulleyRenderer::new);
-        event.register(ModRegistry.PIGNATA_TILE.get(), PignataBlockTileRenderer::new);
     }
 
     @EventCalled
@@ -395,7 +398,6 @@ public class ClientRegistry {
         event.register(Supplementaries.res("blackboard"), BlackboardItemRenderer.Unbaked.CODEC);
         event.register(Supplementaries.res("bubble_block"), BubbleBlockItemRenderer.Unbaked.CODEC);
         event.register(Supplementaries.res("flag"), FlagItemRenderer.Unbaked.CODEC);
-        event.register(Supplementaries.res("pignata"), PignataItemRenderer.Unbaked.CODEC);
     }
 
     @EventCalled
@@ -496,7 +498,7 @@ public class ClientRegistry {
         event.register(CANNON_MODEL, CannonBlockTileRenderer::createMesh);
         event.register(WIND_VANE_MODEL, WindVaneBlockTileRenderer::createMesh);
         event.register(BUNTING_MODEL, BuntingBlockTileRenderer::createMesh);
-        event.register(PIGNATA_MODEL, PignataBlockTileRenderer::createMesh);
+        event.register(PIGNATA_MODEL, PignataRenderer::createMesh);
         event.register(ROPE_LEASH_KNOT_MODEL, ClientRegistry::createRopeLeashKnot);
         event.register(SMALL_ROPE_LEASH_KNOT_MODEL, ClientRegistry::createSmallRopeLeashKnot);
     }

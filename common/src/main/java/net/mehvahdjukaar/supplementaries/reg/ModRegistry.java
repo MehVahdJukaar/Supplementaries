@@ -32,6 +32,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
@@ -658,14 +659,20 @@ public class ModRegistry {
                     WindVaneBlockTile::new, WIND_VANE.get()));
 
     //pignata
-    public static final Supplier<Block> PIGNATA = regWithItem(PIGNATA_NAME, p -> new PignataBlock(p), () ->
-            BlockBehaviour.Properties.ofFullCopy(Blocks.DECORATED_POT)
-                    .noOcclusion()
-    );
+    public static final Supplier<Item> PIGNATA = regItem(PIGNATA_NAME, p -> new PignataItem(p), new Item.Properties()
+            .stacksTo(16)
+            .equippableUnswappable(EquipmentSlot.HEAD));
 
-    public static final Supplier<BlockEntityType<PignataBlockTile>> PIGNATA_TILE = regTile(
-            PIGNATA_NAME, () -> PlatHelper.newBlockEntityType(
-                    PignataBlockTile::new, PIGNATA.get()));
+    public static final Supplier<Block> PIGNATA_ANCHOR = regBlock(PIGNATA_ANCHOR_NAME, p -> new PignataAnchorBlock(p),
+            () -> BlockBehaviour.Properties.of()
+                    .noCollision()
+                    .noOcclusion()
+                    .instabreak()
+                    .randomTicks()
+                    .forceSolidOn()
+                    .noLootTable()
+                    .pushReaction(PushReaction.NORMAL)
+                    .sound(SoundType.WOOL));
 
     //faucet
     public static final Supplier<Block> FAUCET = regWithItem(FAUCET_NAME, p -> new FaucetBlock(p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BARS)

@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.supplementaries.mixins;
 
-import net.mehvahdjukaar.supplementaries.client.cannon.CannonChargeHud;
+import net.mehvahdjukaar.supplementaries.client.cannon.CannonManeuverHud;
 import net.mehvahdjukaar.supplementaries.client.cannon.CannonController;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Gui;
@@ -16,7 +16,7 @@ public abstract class GuiMixin {
     @Inject(method = "extractCrosshair", at = @At("HEAD"), cancellable = true)
     private void suppl$cannonCrosshair(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
         if (CannonController.isActive()) {
-            CannonChargeHud.renderCrossHair(graphics);
+            CannonManeuverHud.renderCrossHair(graphics);
             ci.cancel();
         }
     }
