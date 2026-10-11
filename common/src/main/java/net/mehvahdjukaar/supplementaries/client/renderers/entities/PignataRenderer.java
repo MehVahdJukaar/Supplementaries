@@ -94,6 +94,10 @@ public class PignataRenderer extends EntityRenderer<PignataEntity, PignataRender
         poseStack.translate(0, -pivotY, 0);
 
         poseStack.mulPose(Axis.YP.rotationDegrees(-state.yRot));
+        float centerY = state.boundingBoxHeight / 2;
+        poseStack.translate(0, centerY, 0);
+        poseStack.scale(0.998f, 0.998f, 0.998f);
+        poseStack.translate(0, -centerY, 0);
         renderModel(model, poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
     }
