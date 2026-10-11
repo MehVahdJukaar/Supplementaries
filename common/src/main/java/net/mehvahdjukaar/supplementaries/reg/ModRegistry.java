@@ -32,7 +32,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
@@ -660,8 +659,7 @@ public class ModRegistry {
 
     //pignata
     public static final Supplier<Item> PIGNATA = regItem(PIGNATA_NAME, p -> new PignataItem(p), new Item.Properties()
-            .stacksTo(16)
-            .equippableUnswappable(EquipmentSlot.HEAD));
+            .stacksTo(16));
 
     public static final Supplier<Block> PIGNATA_ANCHOR = regBlock(PIGNATA_ANCHOR_NAME, p -> new PignataAnchorBlock(p),
             () -> BlockBehaviour.Properties.of()
