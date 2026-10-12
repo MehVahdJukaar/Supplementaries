@@ -8,9 +8,9 @@ import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.Model;
+import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.object.leash.LeashKnotModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LeashKnotRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
@@ -21,8 +21,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LeashKnotRenderer.class)
 public abstract class LeashKnotRendererMixin {
@@ -31,12 +29,6 @@ public abstract class LeashKnotRendererMixin {
     private LeashKnotModel supp$ropeKnot;
     @Unique
     private LeashKnotModel supp$smallRopeKnot;
-
-    @Inject(method = "<init>", at = @At("TAIL"))
-    private void supp$bakeRopeKnots(EntityRendererProvider.Context context, CallbackInfo ci) {
-        this.supp$ropeKnot = new LeashKnotModel(context.bakeLayer(ClientRegistry.ROPE_LEASH_KNOT_MODEL));
-        this.supp$smallRopeKnot = new LeashKnotModel(context.bakeLayer(ClientRegistry.SMALL_ROPE_LEASH_KNOT_MODEL));
-    }
 
     //render state has no block info, knot never moves so we just look it up
     @WrapOperation(method = "submit", at = @At(value = "INVOKE",
@@ -48,6 +40,12 @@ public abstract class LeashKnotRendererMixin {
         if (level != null && renderState instanceof EntityRenderState rs) {
             BlockState state = level.getBlockState(BlockPos.containing(rs.x, rs.y, rs.z));
             if (state.getBlock() == ModRegistry.ROPE.get()) {
+                //lazy. otherwise cascading errors due to neo might blame this
+                if (supp$ropeKnot == null) {
+                    EntityModelSet modelSet = Minecraft.getInstance().getEntityModels();
+                    supp$ropeKnot = new LeashKnotModel(modelSet.bakeLayer(ClientRegistry.ROPE_LEASH_KNOT_MODEL));
+                    supp$smallRopeKnot = new LeashKnotModel(modelSet.bakeLayer(ClientRegistry.SMALL_ROPE_LEASH_KNOT_MODEL));
+                }
                 model = state.getValue(RopeBlock.KNOT) ? supp$ropeKnot : supp$smallRopeKnot;
             }
         }
