@@ -34,6 +34,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.redstone.Orientation;
 
 public class IronGateBlock extends FenceGateBlock implements SimpleWaterloggedBlock {
+
+    private static final VoxelShape X_SHAPE = Block.box(6, 0, 0, 10, 16, 16);
+    private static final VoxelShape Z_SHAPE = Block.box(0, 0, 6, 16, 16, 10);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private final boolean gold;
 

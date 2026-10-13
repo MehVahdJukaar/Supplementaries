@@ -53,7 +53,7 @@ public class CageBlock extends WaterBlock implements EntityBlock {
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState blockState, Level worldIn, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState blockState, Level worldIn, BlockPos pos, Direction direction) {
         if (worldIn.getBlockEntity(pos) instanceof CageBlockTile tile) {
             return tile.mobContainer.isEmpty() ? 0 : 15;
         }

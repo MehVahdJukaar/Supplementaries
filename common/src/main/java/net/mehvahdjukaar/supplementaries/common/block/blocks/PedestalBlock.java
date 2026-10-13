@@ -75,7 +75,7 @@ public class PedestalBlock extends WaterBlock implements EntityBlock, WorldlyCon
         return false;
     }
 
-    public static boolean canHaveItemAbove(LevelAccessor level, BlockPos pos) {
+    public static boolean canHaveItemAbove(LevelReader level, BlockPos pos) {
         BlockState above = level.getBlockState(pos.above());
         return !above.is(ModRegistry.PEDESTAL.get()) && !above.isRedstoneConductor(level, pos.above());
     }
@@ -133,7 +133,7 @@ public class PedestalBlock extends WaterBlock implements EntityBlock, WorldlyCon
                 if (!i.isEmpty()) return i;
             }
         }
-        return super.getCloneItemStack(world, pos, state);
+        return super.getCloneItemStack(world, pos, state, true);
     }
 
     @Override
@@ -212,7 +212,7 @@ public class PedestalBlock extends WaterBlock implements EntityBlock, WorldlyCon
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos, Direction direction) {
         if (world.getBlockEntity(pos) instanceof PedestalBlockTile tile)
             return tile.isEmpty() ? 0 : 15;
         else

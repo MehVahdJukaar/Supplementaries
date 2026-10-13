@@ -110,7 +110,6 @@ public class MiscUtils {
     public static boolean isSword(Item i) {
         if (i.builtInRegistryHolder().is(ModTags.STATUE_SWORDS)) return true;
         if (CompatHandler.TETRA && TetraCompat.isTetraSword(i)) return true;
-        //return i instanceof SwordItem;
         return i.builtInRegistryHolder().is(ItemTags.SWORDS);
     }
 

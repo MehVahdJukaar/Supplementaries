@@ -165,6 +165,6 @@ public class FlowerBoxBlock extends WaterBlock implements EntityBlock {
                 if (!i.isEmpty()) return i;
             }
         }
-        return super.getCloneItemStack(world, pos, state);
+        return super.getCloneItemStack(world, pos, state, true);
     }
 }

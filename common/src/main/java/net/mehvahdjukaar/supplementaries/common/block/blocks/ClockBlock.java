@@ -157,7 +157,7 @@ public class ClockBlock extends WaterBlock implements EntityBlock {
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos, Direction direction) {
         if (world.dimensionType().defaultClock().isPresent()) {
             if (world.getBlockEntity(pos) instanceof ClockBlockTile tile) {
                 return tile.getPower();

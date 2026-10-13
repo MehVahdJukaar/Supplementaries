@@ -130,7 +130,7 @@ public abstract class AbstractRopeKnotBlock extends MimicBlock implements Simple
     }
 
     @Override
-    public VoxelShape getOcclusionShape(BlockState state, BlockGetter reader, BlockPos pos) {
+    public VoxelShape getOcclusionShape(BlockState state) {
         return shapeMap.getOrDefault(state.setValue(WATERLOGGED, false), Shapes.block());
     }
 

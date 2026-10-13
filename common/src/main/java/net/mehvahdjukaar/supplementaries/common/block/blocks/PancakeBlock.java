@@ -116,7 +116,7 @@ public class PancakeBlock extends WaterBlock implements ISoftFluidConsumer {
             world.removeBlock(pos, false);
         }
         if (state.getValue(TOPPING) != Topping.NONE) {
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 8 * 20));
+            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 8 * 20));
         }
     }
 

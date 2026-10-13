@@ -27,7 +27,7 @@ public class WildFlaxBlock extends BushBlock implements BonemealableBlock {
     }
 
     @Override
-    protected MapCodec<? extends BushBlock> codec() {
+    public MapCodec<? extends WildFlaxBlock> codec() {
         return CODEC;
     }
 

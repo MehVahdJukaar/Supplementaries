@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.minecraft.world.level.block.MultifaceSpreadeableBlock;
 import com.mojang.serialization.MapCodec;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.core.BlockPos;
@@ -24,7 +25,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.ScheduledTickAccess;
 
-public class BarnaclesBlock extends MultifaceBlock implements BonemealableBlock, SimpleWaterloggedBlock {
+public class BarnaclesBlock extends MultifaceSpreadeableBlock implements BonemealableBlock, SimpleWaterloggedBlock {
     private static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final MapCodec<BarnaclesBlock> CODEC = simpleCodec(BarnaclesBlock::new);
     private final MultifaceSpreader spreader = new MultifaceSpreader(new UnderwaterSpreadConfig(this));
@@ -131,7 +132,7 @@ public class BarnaclesBlock extends MultifaceBlock implements BonemealableBlock,
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    protected boolean propagatesSkylightDown(BlockState state) {
         return state.getFluidState().isEmpty();
     }
 

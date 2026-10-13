@@ -242,7 +242,7 @@ public class AwningBlock extends WaterBlock implements IColored {
     }
 
     @Override
-    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
+    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, double fallDistance) {
         if (entity.isSuppressingBounce()) {
             super.fallOn(level, state, pos, entity, fallDistance);
         } else {
@@ -251,9 +251,9 @@ public class AwningBlock extends WaterBlock implements IColored {
     }
 
     @Override
-    public void updateEntityAfterFallOn(BlockGetter level, Entity entity) {
+    public void updateEntityMovementAfterFallOn(BlockGetter level, Entity entity) {
         if (entity.isSuppressingBounce() || entity.is(ModTags.AWNING_BLACKLIST)) {
-            super.updateEntityAfterFallOn(level, entity);
+            super.updateEntityMovementAfterFallOn(level, entity);
         } else {
         }
     }
@@ -267,7 +267,6 @@ public class AwningBlock extends WaterBlock implements IColored {
 
                 Vector3f newMovement = movement.toVector3f().reflect(normal);
                 entity.setDeltaMovement(new Vec3(newMovement));
-                entity.hasImpulse = true;
                 level.playSound(null, pos, ModSounds.AWNING_BOUNCES.get(), SoundSource.BLOCKS,
                         1.0F, 1.0F);
             }

@@ -31,6 +31,7 @@ public class EndermanSkullBlock extends SkullBlock {
     public static final SkullBlock.Type TYPE = () -> "supplementaries_enderman_skull";
 
     public static final VoxelShape SHAPE_ANGERY = Block.box(4.0, 0.0, 4.0, 12.0, 8.0 + 6, 12.0);
+    private static final VoxelShape SKULL_SHAPE = Block.box(4.0, 0.0, 4.0, 12.0, 8.0, 12.0);
     public static final BooleanProperty WATCHED = ModBlockProperties.WATCHED;
     public static final IntegerProperty POWER = BlockStateProperties.POWER;
 
@@ -41,7 +42,7 @@ public class EndermanSkullBlock extends SkullBlock {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(WATCHED) ? SHAPE_ANGERY : SHAPE;
+        return state.getValue(WATCHED) ? SHAPE_ANGERY : SKULL_SHAPE;
     }
 
     @Override

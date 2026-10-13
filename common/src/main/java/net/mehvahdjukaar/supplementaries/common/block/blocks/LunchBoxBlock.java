@@ -98,7 +98,7 @@ public class LunchBoxBlock extends WaterBlock implements EntityBlock, IWashable 
         } else {
             if (level.getBlockEntity(pos) instanceof LunchBoxBlockTile tile && player instanceof ServerPlayer sp) {
                 VariableSizeContainerMenu.openTileMenu(sp, tile);
-                PiglinAi.angerNearbyPiglins(player, true);
+                PiglinAi.angerNearbyPiglins(sp.level(), player, true);
 
                 return InteractionResult.CONSUME;
             } else {
@@ -146,7 +146,7 @@ public class LunchBoxBlock extends WaterBlock implements EntityBlock, IWashable 
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState blockState, Level worldIn, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState blockState, Level worldIn, BlockPos pos, Direction direction) {
         if (worldIn.getBlockEntity(pos) instanceof Container tile) {
             return AbstractContainerMenu.getRedstoneSignalFromContainer(tile);
         }

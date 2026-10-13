@@ -56,7 +56,7 @@ public class FeatherBlock extends Block {
     }
 
     @Override
-    public void fallOn(Level world, BlockState state, BlockPos pos, Entity entity, float height) {
+    public void fallOn(Level world, BlockState state, BlockPos pos, Entity entity, double height) {
         if (!world.isClientSide()) {
             if (height > 2) {
                 world.playSound(null, pos, SoundEvents.WOOL_FALL, SoundSource.BLOCKS, 1F, 0.9F);
@@ -69,7 +69,7 @@ public class FeatherBlock extends Block {
     }
 
     @Override
-    public void updateEntityAfterFallOn(BlockGetter reader, Entity entity) {
+    public void updateEntityMovementAfterFallOn(BlockGetter reader, Entity entity) {
         entity.setDeltaMovement(entity.getDeltaMovement().multiply(1.0D, 0.4D, 1.0D));
     }
 

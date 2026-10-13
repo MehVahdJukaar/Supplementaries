@@ -41,7 +41,7 @@ public class GravelBricksBlock extends Block {
     }
 
     @Override
-    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
+    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, double fallDistance) {
         super.fallOn(level, state, pos, entity, fallDistance);
         if (!level.isClientSide() && !entity.isSteppingCarefully() && fallDistance > 3
                 && hasEnergyToBreak(entity)) {

@@ -126,7 +126,7 @@ public class SackBlock extends ColoredFallingBlock implements EntityBlock, Simpl
                 ImprovedFallingBlockEntity entity = ImprovedFallingBlockEntity.fall(ModEntities.FALLING_SACK.get(),
                         level, pos, state, true);
                 entity.blockData = tile.saveWithFullMetadata(level.registryAccess());
-                float power = this.getAnalogOutputSignal(state, level, pos) / 15f;
+                float power = this.getAnalogOutputSignal(state, level, pos, Direction.UP) / 15f;
                 entity.setHurtsEntities(1 + power * 5, 40);
             }
         }
@@ -156,7 +156,7 @@ public class SackBlock extends ColoredFallingBlock implements EntityBlock, Simpl
                     target.write(p);
                     p.writeInt(tile.getContainerSize());
                 });
-                PiglinAi.angerNearbyPiglins(player, true);
+                PiglinAi.angerNearbyPiglins(sp.level(), player, true);
 
                 return InteractionResult.CONSUME;
             } else {

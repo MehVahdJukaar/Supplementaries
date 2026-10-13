@@ -67,7 +67,7 @@ public class NoticeBoardBlock extends Block implements EntityBlock {
         BlockPos pos = context.getClickedPos();
         BlockPos facingPos = pos.relative(dir);
         BlockState facingState = level.getBlockState(facingPos);
-        boolean culled = facingState.isSolidRender(level, pos) &&
+        boolean culled = facingState.isSolidRender() &&
                 facingState.isFaceSturdy(level, facingPos, dir.getOpposite());
         boolean powered = level.getBestNeighborSignal(pos) > 0;
         return this.defaultBlockState().setValue(FACING, dir).setValue(CULLED, culled).setValue(POWERED, powered);
@@ -96,7 +96,7 @@ public class NoticeBoardBlock extends Block implements EntityBlock {
     public BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
         if (facing == state.getValue(FACING)) {
             if (level.getBlockEntity(currentPos) instanceof NoticeBoardBlockTile) {
-                boolean culled = facingState.isSolidRender(level, currentPos) &&
+                boolean culled = facingState.isSolidRender() &&
                         facingState.isFaceSturdy(level, facingPos, facing.getOpposite());
                 state = state.setValue(CULLED, culled);
             }
@@ -115,7 +115,7 @@ public class NoticeBoardBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos, Direction direction) {
         if (world.getBlockEntity(pos) instanceof NoticeBoardBlockTile tile && !tile.isEmpty())
             return (int) Mth.clamp(tile.getPageProgress() + 1, 1, 15);
         else

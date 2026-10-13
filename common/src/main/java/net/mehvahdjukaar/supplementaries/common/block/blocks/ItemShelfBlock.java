@@ -100,7 +100,7 @@ public class ItemShelfBlock extends WaterBlock implements EntityBlock {
                 if (!i.isEmpty()) return i;
             }
         }
-        return super.getCloneItemStack(world, pos, state);
+        return super.getCloneItemStack(world, pos, state, true);
     }
 
     @Override
@@ -117,7 +117,7 @@ public class ItemShelfBlock extends WaterBlock implements EntityBlock {
     }
 
     @Override
-    public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state) {
         return true;
     }
 
@@ -153,7 +153,7 @@ public class ItemShelfBlock extends WaterBlock implements EntityBlock {
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos, Direction direction) {
         if (world.getBlockEntity(pos) instanceof Container tile)
             return tile.isEmpty() ? 0 : 15;
         else

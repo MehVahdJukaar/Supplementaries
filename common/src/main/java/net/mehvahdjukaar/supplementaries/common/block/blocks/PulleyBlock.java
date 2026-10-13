@@ -113,7 +113,7 @@ public class PulleyBlock extends RotatedPillarBlock implements EntityBlock, IRot
             if (player instanceof ServerPlayer sp) {
                 if (!(player.isShiftKeyDown() && this.windPulley(state, pos, level, Rotation.COUNTERCLOCKWISE_90, null))) {
                     PlatHelper.openCustomMenu(sp, tile);
-                    PiglinAi.angerNearbyPiglins(player, true);
+                    PiglinAi.angerNearbyPiglins(sp.level(), player, true);
                 }
             }
             return InteractionResult.SUCCESS;
@@ -256,7 +256,7 @@ public class PulleyBlock extends RotatedPillarBlock implements EntityBlock, IRot
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos, Direction direction) {
         return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(world.getBlockEntity(pos));
     }
 

@@ -94,7 +94,7 @@ public class SpringLauncherHeadBlock extends DirectionalBlock {
     }
 
     @Override
-    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entityIn, float fallDistance) {
+    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entityIn, double fallDistance) {
         if (entityIn.isSuppressingBounce() || state.getValue(FACING) != Direction.UP) {
             super.fallOn(level, state, pos, entityIn, fallDistance);
         } else {
@@ -136,7 +136,7 @@ public class SpringLauncherHeadBlock extends DirectionalBlock {
     }
 
     @Override
-    public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state) {
         return true;
     }
 
