@@ -45,7 +45,7 @@ public class FrameBlockTile extends MimicBlockTile {
             return false;
         }
         if (b instanceof FeatherBlock || b instanceof SoulSandBlock) return true;
-        return state.isSolidRender(world, pos) && Block.isShapeFullBlock(state.getCollisionShape(world, pos));
+        return state.isSolidRender() && Block.isShapeFullBlock(state.getCollisionShape(world, pos));
     }
 
     @Override

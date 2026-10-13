@@ -70,13 +70,14 @@ public class PancakeBlock extends WaterBlock implements ISoftFluidConsumer {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (player.canEat(false)) {
             player.getFoodData().eat(1, 0.1F);
-            player.playSound(SoundEvents.GENERIC_EAT, 1, 1);
+            player.playSound(SoundEvents.GENERIC_EAT.value(), 1, 1);
             if (!level.isClientSide()) {
 
                 this.removeLayer(state, pos, level, player);
                 return InteractionResult.CONSUME;
             } else {
-                Minecraft.getInstance().particleEngine.destroy(player.blockPosition().above(1), state);
+                //Minecraft.getInstance().particleEngine.destroy(player.blockPosition().above(1), state);
+                level.addDestroyBlockEffect(player.blockPosition().above(1), state);
                 return InteractionResult.SUCCESS;
             }
         }

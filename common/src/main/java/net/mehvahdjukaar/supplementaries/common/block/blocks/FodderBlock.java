@@ -55,7 +55,7 @@ public class FodderBlock extends WaterBlock {
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
         return state.getValue(LAYERS) * 2 - 1;
     }
 
@@ -96,8 +96,8 @@ public class FodderBlock extends WaterBlock {
                         newOtherState = facingState.setValue(LAYERS, newOtherLayers);
                     }
                     BlockState newState = state.setValue(LAYERS, layers + otherLayers - Math.max(0, newOtherLayers));
-                    world.setBlock(currentPos, newState, 0);
-                    world.setBlock(otherPos, newOtherState, 0);
+                    //world.setBlock(currentPos, newState, 0);
+                    //world.setBlock(otherPos, newOtherState, 0);
                     return newState;
                 }
             } else if (direction == Direction.DOWN) {
@@ -112,7 +112,7 @@ public class FodderBlock extends WaterBlock {
                     } else {
                         myNewState = state.setValue(LAYERS, myNewLayers);
                     }
-                    world.setBlock(otherPos, state.setValue(LAYERS, layers + myLayers - Math.max(0, myNewLayers)), 0);
+                    //world.setBlock(otherPos, state.setValue(LAYERS, layers + myLayers - Math.max(0, myNewLayers)), 0);
                     return myNewState;
                 }
             }

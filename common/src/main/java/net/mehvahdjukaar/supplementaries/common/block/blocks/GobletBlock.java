@@ -1,6 +1,8 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
 
+import net.minecraft.core.Direction;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.mehvahdjukaar.moonlight.api.fluids.client.SoftFluidColors;
 import net.mehvahdjukaar.moonlight.api.block.WaterBlock;
 import net.mehvahdjukaar.moonlight.api.fluids.MLBuiltinSoftFluids;
@@ -103,7 +105,7 @@ public class GobletBlock extends WaterBlock implements EntityBlock {
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos, Direction direction) {
         if (world.getBlockEntity(pos) instanceof GobletBlockTile tile) {
             return tile.fluidHolder.isEmpty() ? 0 : 15;
         }
@@ -116,7 +118,7 @@ public class GobletBlock extends WaterBlock implements EntityBlock {
             if (world.getBlockEntity(pos) instanceof GobletBlockTile tile) {
                 SoftFluidTank tank = tile.getSoftFluidTank();
                 if (tank.getFluid().is(MLBuiltinSoftFluids.POTION)) {
-                    int color = SoftFluidColors.getCachedStillColor(tank, world, pos);
+                    int color = SoftFluidColors.getCachedStillColor(tank, (BlockAndTintGetter) world, pos);
 
                     world.addParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, color),
                             pos.getX() + 0.3125 + random.nextFloat() * 0.375, pos.getY() + 0.5625, pos.getZ() + 0.3125 + random.nextFloat() * 0.375,

@@ -82,7 +82,7 @@ public abstract class AbstractHorseMixin extends Animal {
                 }
             }
             if (duration != 0) {
-                this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * duration, 1));
+                this.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * duration, 1));
                 eat = true;
             }
 

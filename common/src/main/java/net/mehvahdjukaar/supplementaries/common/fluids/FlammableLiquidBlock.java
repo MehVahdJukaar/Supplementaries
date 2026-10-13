@@ -142,12 +142,12 @@ public class FlammableLiquidBlock extends FiniteLiquidBlock implements ILightabl
     }
 
     @Override
-    public int getLightBlock(BlockState state, BlockGetter level, BlockPos pos) {
+    public int getLightBlock(BlockState state) {
         return 0;
     }
 
     @Override
-    public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state) {
         return true;
     }
 
@@ -423,13 +423,13 @@ public class FlammableLiquidBlock extends FiniteLiquidBlock implements ILightabl
 
     @VirtualOverride("neoforge")
     public PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
-        if (isLitUp(state, level, pos)) return PathType.DAMAGE_FIRE;
+        if (isLitUp(state, level, pos)) return PathType.FIRE;
         else return null;
     }
 
     @VirtualOverride("neoforge")
     public @Nullable PathType getAdjacentBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob, PathType originalType) {
-        if (isLitUp(state, level, pos)) return PathType.DAMAGE_FIRE;
+        if (isLitUp(state, level, pos)) return PathType.FIRE;
         else return null;
     }
 

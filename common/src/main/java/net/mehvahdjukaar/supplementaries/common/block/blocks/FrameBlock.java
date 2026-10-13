@@ -100,11 +100,11 @@ public class FrameBlock extends MimicBlock implements EntityBlock, IFrameBlock {
 
     //handles dynamic culling
     @Override
-    public VoxelShape getOcclusionShape(BlockState state, BlockGetter reader, BlockPos pos) {
+    public VoxelShape getOcclusionShape(BlockState state) {
         if (state.getValue(HAS_BLOCK)) {
-            if (BlockUtil.getBlockEntitySafely(reader, pos) instanceof FrameBlockTile tile && !tile.getHeldBlock().isAir()) {
+            //if (BlockUtil.getBlockEntitySafely(reader, pos) instanceof FrameBlockTile tile && !tile.getHeldBlock().isAir()) {
                 return Shapes.block();
-            }
+            //}
         }
         return OCCLUSION_SHAPE;
     }
@@ -130,8 +130,8 @@ public class FrameBlock extends MimicBlock implements EntityBlock, IFrameBlock {
 
     //let light through
     @Override
-    public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
-        return !state.getValue(HAS_BLOCK) || super.propagatesSkylightDown(state, reader, pos);
+    public boolean propagatesSkylightDown(BlockState state) {
+        return !state.getValue(HAS_BLOCK) || super.propagatesSkylightDown(state);
     }
 
     @Override
@@ -140,9 +140,9 @@ public class FrameBlock extends MimicBlock implements EntityBlock, IFrameBlock {
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos, Direction direction) {
         if (world.getBlockEntity(pos) instanceof FrameBlockTile tile) {
-            tile.getHeldBlock().getAnalogOutputSignal(world, pos);
+            tile.getHeldBlock().getAnalogOutputSignal(world, pos, direction);
         }
         return 0;
     }
@@ -173,13 +173,6 @@ public class FrameBlock extends MimicBlock implements EntityBlock, IFrameBlock {
             case LAND, AIR -> true;
             case WATER -> state.getFluidState().is(FluidTags.WATER);
         };
-    }
-
-    @Override
-    public int getLightBlock(BlockState state, BlockGetter level, BlockPos pos) {
-        if (state.getValue(HAS_BLOCK)) {
-            return level.getMaxLightLevel();
-        } else return super.getLightBlock(state, level, pos);
     }
 
 }

@@ -164,7 +164,7 @@ public class UrnBlock extends FallingBlock implements EntityBlock, SimpleWaterlo
     }
 
     @Override
-    public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state) {
         return false;
     }
 
@@ -201,7 +201,7 @@ public class UrnBlock extends FallingBlock implements EntityBlock, SimpleWaterlo
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos, Direction direction) {
         if (blockState.getValue(TREASURE) || (world.getBlockEntity(pos) instanceof Container tile && !tile.isEmpty()))
             return 15;
         else
@@ -254,7 +254,6 @@ public class UrnBlock extends FallingBlock implements EntityBlock, SimpleWaterlo
 
             if (!list.isEmpty()) {
                 var e = list.get(level.getRandom().nextInt(list.size()));
-                // Entity entity = e.create(level);
                 Entity entity = e.create(level, EntitySpawnReason.TRIGGERED);
                 if (entity != null) {
                     if (entity instanceof Slime slime) slime.setSize(0, true);

@@ -133,7 +133,7 @@ public class StatueBlock extends WaterBlock implements EntityBlock {
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos, Direction direction) {
         if (world.getBlockEntity(pos) instanceof Container tile)
             return tile.isEmpty() ? 0 : 15;
         else

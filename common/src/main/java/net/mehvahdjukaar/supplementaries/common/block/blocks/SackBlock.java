@@ -212,7 +212,7 @@ public class SackBlock extends ColoredFallingBlock implements EntityBlock, Simpl
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState blockState, Level worldIn, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState blockState, Level worldIn, BlockPos pos, Direction direction) {
         if (worldIn.getBlockEntity(pos) instanceof Container tile) {
             return AbstractContainerMenu.getRedstoneSignalFromContainer(tile);
         }

@@ -56,7 +56,7 @@ public abstract class ZombieHorseMixin extends AbstractHorse implements IConvert
         if (!this.supp$isConverting()) {
             this.supplementaries$conversionTime = CONV_TIME;
             this.level().broadcastEntityEvent(this, EntityEvent.ZOMBIE_CONVERTING);
-            this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, CONV_TIME, 2));
+            this.addEffect(new MobEffectInstance(MobEffects.SPEED, CONV_TIME, 2));
         }
     }
 

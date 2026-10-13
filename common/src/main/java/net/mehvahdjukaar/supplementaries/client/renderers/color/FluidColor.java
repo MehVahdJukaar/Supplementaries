@@ -22,8 +22,7 @@ public record FluidColor(boolean flowing) implements BlockColor, ItemColor {
             if (level.getBlockEntity(pos) instanceof ISoftFluidTankProvider bh) {
                 if (tint == 1) {
                     var tank = bh.getSoftFluidTank();
-                    //temp
-                    return flowing ? SoftFluidColors.getCachedFlowingColor(tank, level, pos) : SoftFluidColors.getCachedStillColor(tank, level, pos);
+                    return flowing ? SoftFluidColors.getCachedFlowingColor(tank, (BlockAndTintGetter) level, pos) : SoftFluidColors.getCachedStillColor(tank, (BlockAndTintGetter) level, pos);
                 }
             }
         }
@@ -36,8 +35,8 @@ public record FluidColor(boolean flowing) implements BlockColor, ItemColor {
         Level level = Minecraft.getInstance().level;
         if (tank != null && level != null) {
             var inner = tank.getTankUnsafe();
-            return flowing ? SoftFluidColors.getCachedFlowingColor(inner, level,  null) :
-                    SoftFluidColors.getCachedStillColor(inner,  level, null);
+            return flowing ? SoftFluidColors.getCachedFlowingColor(inner, (BlockAndTintGetter) level, null) :
+                    SoftFluidColors.getCachedStillColor(inner, (BlockAndTintGetter) level, null);
         }
         return 0;
     }

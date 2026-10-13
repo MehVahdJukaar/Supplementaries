@@ -49,7 +49,7 @@ public class SpringLauncherBlock extends Block {
     }
 
     @Override
-    public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state) {
         return state.getValue(EXTENDED);
     }
 

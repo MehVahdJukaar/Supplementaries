@@ -30,7 +30,7 @@ public class FlaxBaleBlock extends Block {
     }
 
     @Override
-    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float height) {
+    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, double height) {
         entity.causeFallDamage(height, 0.2F, level.damageSources().fall());
     }
 }

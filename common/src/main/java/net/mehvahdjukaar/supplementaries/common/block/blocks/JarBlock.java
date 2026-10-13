@@ -1,6 +1,8 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
 
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.mehvahdjukaar.moonlight.api.fluids.client.SoftFluidColors;
 import com.google.common.base.Preconditions;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.block.WaterBlock;
@@ -58,7 +60,7 @@ public class JarBlock extends WaterBlock implements EntityBlock {
     public int getJarLiquidColor(BlockPos pos, LevelReader world) {
         BlockEntity te = world.getBlockEntity(pos);
         if (te instanceof JarBlockTile tile) {
-            return tile.getSoftFluidTank().getCachedParticleColor(world, pos);
+            return SoftFluidColors.getCachedParticleColor(tile.getSoftFluidTank(), (BlockAndTintGetter) world, pos);
         }
         return 0xffffff;
     }
@@ -140,7 +142,7 @@ public class JarBlock extends WaterBlock implements EntityBlock {
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState blockState, Level world, BlockPos pos, Direction direction) {
         if (world.getBlockEntity(pos) instanceof JarBlockTile tile) {
             if (!tile.isEmpty())
                 return AbstractContainerMenu.getRedstoneSignalFromContainer(tile);

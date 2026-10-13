@@ -69,7 +69,7 @@ public class BubbleBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public boolean propagatesSkylightDown(BlockState state, BlockGetter blockGetter, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state) {
         return true;
     }
 
@@ -115,7 +115,7 @@ public class BubbleBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float v) {
+    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, double v) {
         super.fallOn(level, state, pos, entity, v);
         if (!level.isClientSide() && CommonConfigs.Tools.BUBBLE_BREAK.get()) {
             if (canPopBubble(entity)) {

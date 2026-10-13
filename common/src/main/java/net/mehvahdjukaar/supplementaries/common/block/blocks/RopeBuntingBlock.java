@@ -275,7 +275,7 @@ public class RopeBuntingBlock extends AbstractRopeBlock implements EntityBlock, 
             ItemStack held = tile.getItem(closest.get().get2DDataValue());
             if (!held.isEmpty()) return held.copy();
         }
-        return this.getCloneItemStack(world, pos, state);
+        return this.getCloneItemStack(world, pos, state, true);
     }
 
     @Override

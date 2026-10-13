@@ -156,7 +156,7 @@ public class BambooSpikesBlock extends WaterBlock implements ISoftFluidConsumer,
             boolean up = state.getValue(FACING) == Direction.UP;
             double vy = up ? 0.45 : 0.95;
             //does not reset fall distance
-            float fall = entityIn.fallDistance;
+            double fall = entityIn.fallDistance;
             entityIn.makeStuckInBlock(state, new Vec3(0.95D, vy, 0.95D));
             entityIn.fallDistance = fall;
 

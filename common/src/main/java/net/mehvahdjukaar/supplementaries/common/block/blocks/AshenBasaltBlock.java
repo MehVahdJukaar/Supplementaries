@@ -36,6 +36,7 @@ public class AshenBasaltBlock extends Block {
 
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
-        return Blocks.BASALT.getCloneItemStack(level, pos, Blocks.BASALT.defaultBlockState());
+        //return Blocks.BASALT.getCloneItemStack(level, pos, Blocks.BASALT.defaultBlockState());
+        return new ItemStack(Blocks.BASALT);
     }
 }

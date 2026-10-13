@@ -59,13 +59,13 @@ public class FirePitBlock extends LightUpWaterBlock {
 
     @VirtualOverride("neoforge")
     public PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
-        if (isLitUp(state, level, pos)) return PathType.DAMAGE_FIRE;
+        if (isLitUp(state, level, pos)) return PathType.FIRE;
         else return null;
     }
 
     @VirtualOverride("neoforge")
     public @Nullable PathType getAdjacentBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob, PathType originalType) {
-        if (isLitUp(state, level, pos)) return PathType.DAMAGE_FIRE;
+        if (isLitUp(state, level, pos)) return PathType.FIRE;
         else return null;
     }
 
@@ -143,7 +143,7 @@ public class FirePitBlock extends LightUpWaterBlock {
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
         return isLitUp(state, level, pos) ? 15 : 0;
     }
 }

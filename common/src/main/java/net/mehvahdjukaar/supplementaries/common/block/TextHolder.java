@@ -93,9 +93,9 @@ public class TextHolder implements IAntiquable {
 
     //removing command source crap
     public void load(ValueInput input, BlockPos pos) {
-        //TODO: check this still reads old saves
         var child = input.child("TextHolder");
         if (child.isPresent()) {
+
             ValueInput com = child.get();
             this.color = DyeColor.byName(com.getStringOr("color", ""), DyeColor.BLACK);
             this.hasGlowingText = com.getBooleanOr("has_glowing_text", false);

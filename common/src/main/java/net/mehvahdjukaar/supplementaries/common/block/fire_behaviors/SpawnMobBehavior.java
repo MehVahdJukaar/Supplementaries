@@ -65,7 +65,6 @@ public class SpawnMobBehavior implements IFireItemBehavior {
             entity.snapTo(firePos.x(), firePos.y(), firePos.z(), Mth.wrapDegrees(serverLevel.getRandom().nextFloat() * 360.0F), 0.0F);
 
             entity.setDeltaMovement(direction.scale(power));
-            entity.hasImpulse = true;
             entity.hurtMarked = true;
 
             if (entity instanceof Mob mob) {

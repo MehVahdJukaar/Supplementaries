@@ -230,7 +230,7 @@ public class GlobeBlock extends WaterBlock implements EntityBlock, IWashable {
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState blockState, Level level, BlockPos pos) {
+    public int getAnalogOutputSignal(BlockState blockState, Level level, BlockPos pos, Direction direction) {
         if (level.getBlockEntity(pos) instanceof GlobeBlockTile tile) {
             return tile.getSignalPower();
         }

@@ -78,7 +78,7 @@ public class FramedSignPost {
             MiscUtils.displayClientMessage(player, MSG_BLOCK_ENTITY, true);
             return false;
         } else {
-            return state.isSolidRender(level, pos) || state.is(Utils.FRAMEABLE);
+            return state.isSolidRender() || state.is(Utils.FRAMEABLE);
         }
     }
 
