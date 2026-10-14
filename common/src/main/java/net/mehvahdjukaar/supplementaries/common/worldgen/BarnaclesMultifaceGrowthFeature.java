@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.MultifaceBlock;
+import net.minecraft.world.level.block.MultifaceSpreadeableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
@@ -137,7 +137,7 @@ public class BarnaclesMultifaceGrowthFeature extends Feature<BarnaclesMultifaceG
         }
     }
 
-    public record Config(MultifaceBlock placeBlock,
+    public record Config(MultifaceSpreadeableBlock placeBlock,
                          int searchRange,
                          PlacementEnvironment environment,
                          boolean requiresWater,
@@ -146,7 +146,7 @@ public class BarnaclesMultifaceGrowthFeature extends Feature<BarnaclesMultifaceG
 
 
         public static final Codec<Config> CODEC = RecordCodecBuilder.create((instance) -> instance.group(
-                BuiltInRegistries.BLOCK.byNameCodec().fieldOf("block").flatXmap(Config::validate, DataResult::success).orElse((MultifaceBlock) Blocks.GLOW_LICHEN).forGetter((c) -> c.placeBlock),
+                BuiltInRegistries.BLOCK.byNameCodec().fieldOf("block").flatXmap(Config::validate, DataResult::success).orElse((MultifaceSpreadeableBlock) Blocks.GLOW_LICHEN).forGetter((c) -> c.placeBlock),
                 Codec.intRange(1, 64).optionalFieldOf("search_range", 10).forGetter((c) -> c.searchRange),
                 PlacementEnvironment.CODEC.optionalFieldOf("placement_environment", PlacementEnvironment.ANY).forGetter((c) -> c.environment),
                 Codec.BOOL.optionalFieldOf("requires_water", false).forGetter((c) -> c.requiresWater),
@@ -154,8 +154,8 @@ public class BarnaclesMultifaceGrowthFeature extends Feature<BarnaclesMultifaceG
                 RegistryCodecs.homogeneousList(Registries.BLOCK).fieldOf("cant_be_placed_on").forGetter((c) -> c.cantBePlacedOn)
         ).apply(instance, Config::new));
 
-        private static DataResult<MultifaceBlock> validate(Block block) {
-            if (block instanceof MultifaceBlock multifaceBlock) {
+        private static DataResult<MultifaceSpreadeableBlock> validate(Block block) {
+            if (block instanceof MultifaceSpreadeableBlock multifaceBlock) {
                 return DataResult.success(multifaceBlock);
             } else {
                 return DataResult.error(() -> "Growth block should be a multiface block");

@@ -54,7 +54,7 @@ public class LegacyStructureLocator {
             int maximumChunkDistance, boolean newlyGenerated, int requiredCount,
             int maxSearches, boolean exitEarly) {
         HolderSet<Structure> targets = level.registryAccess().lookupOrThrow(Registries.STRUCTURE)
-                .getTag(tagKey).orElse(null);
+                .get(tagKey).orElse(null);
 
         return findNearestMapFeatures(level, targets, pos, maximumChunkDistance, newlyGenerated,
                 requiredCount, maxSearches, exitEarly);
@@ -75,7 +75,7 @@ public class LegacyStructureLocator {
 
         List<LocatedStruct> foundStructures = new ArrayList<>();
 
-        if (!level.getServer().getWorldData().worldGenOptions().generateStructures()) {
+        if (!level.structureManager().shouldGenerateStructures()) {
             return foundStructures;
         }
         if (taggedStructures.size() == 0) {
@@ -163,7 +163,7 @@ public class LegacyStructureLocator {
                             //   Supplementaries.LOGGER.info("potential structure at chunk {}", c);
 
                             //converts chunkpos to relative pos, so they are ordered by distance already
-                            var v = new Vector2i(c.x - chunkX, c.z - chunkZ);
+                            var v = new Vector2i(c.x() - chunkX, c.z() - chunkZ);
                             if (possiblePositions.containsKey(v)) {
                                 //Supplementaries.error();
                             }
@@ -261,7 +261,8 @@ public class LegacyStructureLocator {
                     //for not new chunk the ones without start are grabbed too?
                     foundStructures.add(new LocatedStruct(placement.getLocatePos(chunkpos), holder, null));
                 } else {
-                    ChunkAccess chunkaccess = level.getChunk(chunkpos.x, chunkpos.z, ChunkStatus.STRUCTURE_STARTS);
+                    //ChunkAccess chunkaccess = level.getChunk(chunkpos.getWorldPosition());
+                    ChunkAccess chunkaccess = level.getChunk(chunkpos.x(), chunkpos.z(), ChunkStatus.STRUCTURE_STARTS);
                     StructureStart structurestart = structureManager.getStartForStructure(SectionPos.bottomOf(chunkaccess), holder.value(), chunkaccess);
                     if (structurestart != null && structurestart.isValid() &&
                             (!skipKnown || structurestart.canBeReferenced())) { //if it has not other references
@@ -316,10 +317,10 @@ public class LegacyStructureLocator {
     @Nullable
     public BlockPos findRandomMapFeature(TagKey<Structure> tagKey, BlockPos pos,
                                          int radius, boolean unexplored, ServerLevel level) {
-        if (!level.getServer().getWorldData().worldGenOptions().generateStructures()) {
+        if (!level.structureManager().shouldGenerateStructures()) {
             return null;
         } else {
-            Optional<HolderSet.Named<Structure>> optional = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getTag(tagKey);
+            Optional<HolderSet.Named<Structure>> optional = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).get(tagKey);
             if (optional.isEmpty()) {
                 return null;
             } else {

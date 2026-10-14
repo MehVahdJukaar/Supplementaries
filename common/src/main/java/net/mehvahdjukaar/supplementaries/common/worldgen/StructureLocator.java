@@ -57,7 +57,7 @@ public class StructureLocator {
             int maxStructuresToConsider, boolean stopSearchWhenFound) {
 
         HolderSet<Structure> targetStructures = level.registryAccess().lookupOrThrow(Registries.STRUCTURE)
-                .getTag(structureTag).orElse(null);
+                .get(structureTag).orElse(null);
 
         return findNearestStructures(level, targetStructures, searchCenter, maximumChunkSearchRadius,
                 findNewlyGeneratedOnly, requiredStructureCount, maxStructuresToConsider,
@@ -80,7 +80,7 @@ public class StructureLocator {
 
         List<LocatedStructure> foundStructures = new ArrayList<>();
 
-        if (!level.getServer().getWorldData().worldGenOptions().generateStructures()) {
+        if (!level.structureManager().shouldGenerateStructures()) {
             return foundStructures;
         }
         if (targetStructureSet.size() == 0) {
@@ -283,7 +283,7 @@ public class StructureLocator {
                         targetStructures, null, searchCenter);
             } else {
                 ChunkAccess chunk = level.getChunk(
-                        chunkPosition.x, chunkPosition.z, ChunkStatus.STRUCTURE_STARTS);
+                        chunkPosition.x(), chunkPosition.z(), ChunkStatus.STRUCTURE_STARTS);
                 StructureStart structureStart = structureManager.getStartForStructure(
                         SectionPos.bottomOf(chunk), targetStructures.value(), chunk);
 
@@ -308,11 +308,11 @@ public class StructureLocator {
     public BlockPos findRandomStructure(TagKey<Structure> structureTag, BlockPos searchCenter,
                                         int searchRadius, boolean findUnexploredOnly,
                                         ServerLevel level) {
-        if (!level.getServer().getWorldData().worldGenOptions().generateStructures()) {
+        if (!level.structureManager().shouldGenerateStructures()) {
             return null;
         } else {
             Optional<HolderSet.Named<Structure>> structureSet = level.registryAccess()
-                    .lookupOrThrow(Registries.STRUCTURE).getTag(structureTag);
+                    .lookupOrThrow(Registries.STRUCTURE).get(structureTag);
 
             if (structureSet.isEmpty()) {
                 return null;

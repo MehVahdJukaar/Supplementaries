@@ -285,7 +285,7 @@ public class MineshaftElevatorPiece extends MineshaftPieces.MineShaftPiece {
                     if (maxY + 2 > MineshaftElevatorPiece.getRopeCutout() && CommonConfigs.Functional.ROPE_ENABLED.get()) {
                         chain = ModRegistry.ROPE.get().defaultBlockState()
                                 .setValue(RopeBlock.UP, true).setValue(RopeBlock.DOWN, true);
-                    } else chain = Blocks.CHAIN.defaultBlockState();
+                    } else chain = Blocks.IRON_CHAIN.defaultBlockState();
 
                     fillColumnBetween(level, chain, mutableBlockPos, maxY + 2, maxY + j);
                     return false;
@@ -328,7 +328,7 @@ public class MineshaftElevatorPiece extends MineshaftPieces.MineShaftPiece {
         Direction d = direction;
         BlockState ropeBlock = getMineshaftRope();
         boolean hasRope = !hasChain && ropeBlock != null;
-        if (!hasRope) ropeBlock = Blocks.CHAIN.defaultBlockState();
+        if (!hasRope) ropeBlock = Blocks.IRON_CHAIN.defaultBlockState();
         Item ropeItem = ropeBlock.getBlock().asItem();
 
         BlockPos.MutableBlockPos contraptionPos = new BlockPos.MutableBlockPos(minX + 2, maxY + 1, minZ + 2);

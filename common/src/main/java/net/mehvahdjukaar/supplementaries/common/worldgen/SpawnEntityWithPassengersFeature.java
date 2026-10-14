@@ -40,24 +40,21 @@ public class SpawnEntityWithPassengersFeature extends Feature<SpawnEntityWithPas
     private static boolean trySpawningAt(FeaturePlaceContext<Config> context, Config config,
                                          ServerLevel serverLevel, BlockPos blockPos,
                                          WorldGenLevel worldgenLevel) {
-        Entity boat = config.entity.create(serverLevel);
+        Entity boat = config.entity.create(serverLevel, EntitySpawnReason.STRUCTURE);
         if (boat == null) return false;
         //hack, hardcoded for boats
-        if (boat instanceof Boat b && config.data.boatType.isPresent()) {
-            b.setVariant(config.data.boatType.get().toVanillaBoat());
-            if (boat instanceof CannonBoatEntity cb) {
-                cb.setWoodType(config.data.boatType.get());
-            }
+        if (boat instanceof CannonBoatEntity cb && config.data.boatType.isPresent()) {
+            cb.setWoodType(config.data.boatType.get());
         }
         if (boat instanceof ContainerEntity cb && config.data.lootTable.isPresent()) {
-            cb.setLootTable(ResourceKey.create(Registries.LOOT_TABLE, config.data.lootTable.get()));
+            cb.setContainerLootTable(ResourceKey.create(Registries.LOOT_TABLE, config.data.lootTable.get()));
         }
         boat.snapTo(blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5,
                 360 * context.random().nextFloat(), 0);
 
 
         for (EntityType<?> passengerType : config.passengers) {
-            Entity passenger = passengerType.create(serverLevel);
+            Entity passenger = passengerType.create(serverLevel, EntitySpawnReason.STRUCTURE);
             if (passenger != null) {
                 passenger.setPos(blockPos.getX(), blockPos.getY(), blockPos.getZ());
                 passenger.startRiding(boat);
@@ -79,7 +76,7 @@ public class SpawnEntityWithPassengersFeature extends Feature<SpawnEntityWithPas
 
         worldgenLevel.addFreshEntityWithPassengers(boat);
         MinecraftServer server = serverLevel.getServer();
-        server.tell(new TickTask(server.getTickCount() + 1, () -> {
+        server.schedule(new TickTask(server.getTickCount() + 1, () -> {
         }
         ));
         return true;

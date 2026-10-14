@@ -83,7 +83,7 @@ public class BasaltAshFeature extends Feature<Config> {
         if (success) {
 
             pos.setY(inY + dy);
-            worldGenLevel.setBlock(pos, ash.getState(random, pos), 2);
+            worldGenLevel.setBlock(pos, ash.getState(worldGenLevel, random, pos), 2);
             pos.setY(inY + dy - 1);
             belowAsh.ifPresent(blockState -> worldGenLevel.setBlock(pos, blockState, 2));
         }
