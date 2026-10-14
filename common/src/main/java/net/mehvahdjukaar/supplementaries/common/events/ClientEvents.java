@@ -30,6 +30,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.entity.player.Input;
+import net.minecraft.client.player.ClientInput;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -198,15 +199,18 @@ public class ClientEvents {
                 CannonController.onEarlyKeyPress(key, scancode, action, modifiers);
     }
 
-    public static void modifyInputUpdate(Input instance, LocalPlayer player) {
+    public static void modifyInputUpdate(ClientInput instance, LocalPlayer player) {
         if (CannonController.isActive()) {
             CannonController.onInputUpdate(instance);
             preventShiftTillNextKeyUp = true;
         } else if (preventShiftTillNextKeyUp) {
-            if (!instance.shiftKeyDown) {
+            Input keys = instance.keyPresses;
+
+            if (!keys.shift()) {
                 preventShiftTillNextKeyUp = false;
             } else {
-                instance.shiftKeyDown = false;
+                instance.keyPresses = new Input(keys.forward(), keys.backward(), keys.left(), keys.right(),
+                        keys.jump(), false, keys.sprint());
             }
         }
     }

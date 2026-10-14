@@ -140,10 +140,11 @@ public class ItemsUtil {
         int i = 0;
         int j = 0;
 
-        for (ItemStack itemStack : (stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY)).nonEmptyItems()) {
+        for (var entry : (stack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY)).nonEmptyItems()) {
             ++j;
             if (i <= 4) {
                 ++i;
+                ItemStack itemStack = entry.create();
                 tooltip.accept(Component.translatable("container.shulkerBox.itemCount", itemStack.getHoverName(), itemStack.getCount()));
             }
         }

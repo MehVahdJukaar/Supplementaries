@@ -11,6 +11,8 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Input;
+import net.minecraft.client.player.ClientInput;
+import net.minecraft.world.phys.Vec2;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -214,18 +216,16 @@ public class CannonController {
         return true;
     }
 
-    public static void onInputUpdate(Input input) {
+    public static void onInputUpdate(ClientInput input) {
+        Input keys = input.keyPresses;
         // resets input
         if (cannon.impedePlayerMovementWhenManeuvering()) {
-            input.down = false;
-            input.up = false;
-            input.left = false;
-            input.right = false;
-            input.forwardImpulse = 0;
-            input.leftImpulse = 0;
+            keys = new Input(false, false, false, false, keys.jump(), keys.shift(), keys.sprint());
+
+            input.moveVector = Vec2.ZERO;
         }
-        input.shiftKeyDown = false;
-        input.jumping = false;
+        input.keyPresses = new Input(keys.forward(), keys.backward(), keys.left(), keys.right(),
+                false, false, keys.sprint());
     }
 
     public static void onClientTick(Minecraft mc) {

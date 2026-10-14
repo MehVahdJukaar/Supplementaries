@@ -29,7 +29,7 @@ public record SyncCannonPacket(
             Supplementaries.res("sync_cannon"), SyncCannonPacket::new);
 
     public SyncCannonPacket(FriendlyByteBuf buf) {
-        this(ByteBufCodecs.QUATERNIONF.decode(buf), buf.readByte(),
+        this(new Quaternionf(ByteBufCodecs.QUATERNIONF.decode(buf)), buf.readByte(),
                 buf.readBoolean(), buf.readBoolean(),
                 buf.readOptional(BallisticData.STREAM_CODEC),
                 TileOrEntityTarget.read(buf),

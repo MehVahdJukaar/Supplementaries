@@ -19,6 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.item.MobBucketItem;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
@@ -103,10 +104,10 @@ public class BucketHelper {
         if (player != null) {
             //hax incoming
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
-            InteractionResult result = entity.interact(player, InteractionHand.MAIN_HAND);
+            InteractionResult result = entity.interact(player, InteractionHand.MAIN_HAND, Vec3.ZERO);
             if (!result.consumesAction()) {
                 player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
-                result = entity.interact(player, InteractionHand.MAIN_HAND);
+                result = entity.interact(player, InteractionHand.MAIN_HAND, Vec3.ZERO);
             }
 
             if (result.consumesAction()) {

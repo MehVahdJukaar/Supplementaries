@@ -199,7 +199,7 @@ public final class DataDefinedCatchableMob implements ICatchableMob {
     protected record LootParam(ResourceKey<LootTable> tableId, float chance) {
         private static final Codec<LootParam> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Identifier.CODEC
-                        .xmap(i -> ResourceKey.create(Registries.LOOT_TABLE, i), ResourceKey::location)
+                        .xmap(i -> ResourceKey.create(Registries.LOOT_TABLE, i), ResourceKey::identifier)
                         .fieldOf("loot_table").forGetter(LootParam::tableId),
                 Codec.floatRange(0, 1).fieldOf("chance").forGetter(LootParam::chance)
         ).apply(instance, LootParam::new));

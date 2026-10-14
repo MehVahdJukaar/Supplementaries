@@ -8,7 +8,7 @@
     "AbstractArrowMixin",
     "AbstractHorseMixin",
     "AbstractSkeletonMixin",
-    "BannerPatternItemMixin",
+    "ItemBannerPatternTooltipMixin",
     "BlockSourceMixin",
     "BowMixin",
     "BrushItemMixin",

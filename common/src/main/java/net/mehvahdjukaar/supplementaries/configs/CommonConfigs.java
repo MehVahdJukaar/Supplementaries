@@ -72,7 +72,7 @@ public class CommonConfigs {
         //this isn't safe. refresh could happen sooner than item registration for fabric
         ropeOverride = Suppliers.memoize(() -> {
             if (Functional.ROPE_OVERRIDE == null) return null;
-            var o = BuiltInRegistries.BLOCK.getHolder(ResourceKey.create(Registries.BLOCK, Functional.ROPE_OVERRIDE.get()));
+            var o = BuiltInRegistries.BLOCK.get(ResourceKey.create(Registries.BLOCK, Functional.ROPE_OVERRIDE.get()));
             if (o.isPresent() && o.get().value() != ModRegistry.ROPE.get()) {
                 return o.get();
             }

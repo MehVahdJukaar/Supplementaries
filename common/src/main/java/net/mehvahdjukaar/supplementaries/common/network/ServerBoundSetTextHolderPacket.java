@@ -76,7 +76,7 @@ public class ServerBoundSetTextHolderPacket implements Message {
                             .toList()
             ).thenAcceptAsync((l) -> {
                 this.updateSignText(sender, l);
-            }, sender.server);
+            }, sender.level().getServer());
         }
     }
 

@@ -12,6 +12,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MapItem;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.level.saveddata.maps.MapId;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 
@@ -46,9 +48,11 @@ public record ServerBoundRequestMapDataPacket(BlockPos pos, UUID id) implements 
                 if (stack.getItem() instanceof MapItem map) {
                     MapItemSavedData data = MapItem.getSavedData(stack, level);
                     if (data != null) {
-                        data.tickCarriedBy(player, stack);
+                        data.tickCarriedBy(player, stack, null);
                         map.update(level, player, data);
-                        Packet<?> updatePacket = map.getUpdatePacket(stack, level, player);
+                        MapId mapId = stack.get(DataComponents.MAP_ID);
+
+                        Packet<?> updatePacket = mapId == null ? null : data.getUpdatePacket(mapId, player);
                         if (updatePacket != null) {
                             serverPlayer.connection.send(updatePacket);
                         }

@@ -14,6 +14,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.player.ClientInput;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
@@ -80,9 +81,9 @@ public abstract class LocalPlayerMixin extends AbstractClientPlayer implements I
         this.supplementaries$quiverForRenderer = quiver;
     }
 
-    @WrapOperation(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Input;tick(ZF)V"))
-    public void suppl$preventMovementWhileOperatingCannon(Input instance, boolean isSneaking, float sneakingSpeedMultiplier, Operation<Void> original) {
-        original.call(instance, isSneaking, sneakingSpeedMultiplier);
+    @WrapOperation(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/ClientInput;tick()V"))
+    public void suppl$preventMovementWhileOperatingCannon(ClientInput instance, Operation<Void> original) {
+        original.call(instance);
         ClientEvents.modifyInputUpdate(instance, (LocalPlayer) (Object) this);
     }
 }

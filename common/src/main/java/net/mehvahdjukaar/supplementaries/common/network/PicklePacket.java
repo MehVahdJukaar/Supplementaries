@@ -51,14 +51,15 @@ public class PicklePacket implements Message {
         } else {
             //gets id from server just to be sure
             Player player = context.getPlayer();
-            UUID id = player.getGameProfile().getId();
+        //  UUID id = player.getUUID();
+            UUID id = player.getGameProfile().id();
             if (PickleData.isDev(id, isJar)) { //validate if it is indeed a dev
 
                 //stores value server side
                 PickleData.set(id, this.on, this.isJar);
                 this.playerID = id;
                 //broadcast to all players
-                for (ServerPlayer p : player.getServer().getPlayerList().getPlayers()) {
+                for (ServerPlayer p : player.level().getServer().getPlayerList().getPlayers()) {
                     if (p != player) {
                         NetworkHelper.sendToClientPlayer(p, new PicklePacket(this.playerID, this.on, this.isJar));
                     }

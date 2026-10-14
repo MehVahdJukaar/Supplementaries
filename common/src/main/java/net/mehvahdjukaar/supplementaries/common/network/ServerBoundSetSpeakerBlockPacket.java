@@ -43,7 +43,7 @@ public record ServerBoundSetSpeakerBlockPacket(
                 speaker.setMode(this.mode);
                 sender.connection.filterTextPacket(this.str).thenAcceptAsync((l) -> {
                     this.updateSpeakerText(sender, l);
-                }, sender.server);
+                }, sender.level().getServer());
             }
         }
     }
