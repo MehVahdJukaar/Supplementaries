@@ -12,7 +12,7 @@ import net.mehvahdjukaar.supplementaries.client.GlobeRenderData;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.GlobeBlockTile;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModSounds;
-import net.minecraft.util.Util;
+import net.mehvahdjukaar.moonlight.api.client.gui.FrameClock;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -59,7 +59,7 @@ public class GlobeShowcaseWidget extends AbstractWidget {
     private float dragYaw;
     private float dragged;      // how far this press has moved, so a drag doesn't also spin it
     private float tickTimer;
-    private long lastMs = -1;
+    private final FrameClock clock = new FrameClock();
 
     public GlobeShowcaseWidget(int x, int y, int width, int height) {
         super(x, y, width, height, Component.translatable("block.supplementaries.globe"));
@@ -108,10 +108,7 @@ public class GlobeShowcaseWidget extends AbstractWidget {
     }
 
     private float advance() {
-        long now = Util.getMillis();
-        float dt = this.lastMs < 0 ? 0 : Math.min((now - this.lastMs) / 1000f, 0.1f); // clamp screen-reopen gaps
-        this.lastMs = now;
-        this.tickTimer += dt;
+        this.tickTimer += this.clock.advance();
         while (this.tickTimer >= SECONDS_PER_TICK) {
             this.tickTimer -= SECONDS_PER_TICK;
             this.tile.decaySpin();

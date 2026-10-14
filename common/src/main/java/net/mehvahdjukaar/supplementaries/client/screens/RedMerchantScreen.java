@@ -5,6 +5,7 @@ import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
 import net.mehvahdjukaar.supplementaries.common.inventories.RedMerchantMenu;
 import net.mehvahdjukaar.supplementaries.common.network.ServerBoundSelectMerchantTradePacket;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
+import net.minecraft.util.CommonColors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -98,14 +99,14 @@ public class RedMerchantScreen extends AbstractContainerScreen<RedMerchantMenu> 
             Component component = this.title.copy().append(LEVEL_SEPARATOR).append(Component.translatable("merchant.level." + i));
             int j = this.font.width(component);
             int k = 49 + this.imageWidth / 2 - j / 2;
-            graphics.drawString(font, component, k, 6, 4210752);
+            graphics.drawString(font, component, k, 6, CommonColors.DARK_GRAY);
         } else {
-            //  this.font.draw(graphics, this.title, (49 + this.imageWidth / 2f - this.font.width(this.title) / 2f), 6.0F, 4210752);
+            //  this.font.draw(graphics, this.title, (49 + this.imageWidth / 2f - this.font.width(this.title) / 2f), 6.0F, CommonColors.DARK_GRAY);
         }
 
-        graphics.drawString(font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 4210752, false);
+        graphics.drawString(font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, CommonColors.DARK_GRAY, false);
         int l = this.font.width(TRADES_LABEL);
-        graphics.drawString(font, TRADES_LABEL, (int) (5 - l / 2f + 48), 6, 4210752, false);
+        graphics.drawString(font, TRADES_LABEL, (int) (5 - l / 2f + 48), 6, CommonColors.DARK_GRAY, false);
 
 
         //extra stuff here
@@ -113,15 +114,16 @@ public class RedMerchantScreen extends AbstractContainerScreen<RedMerchantMenu> 
         MutableComponent tradeOffer = TRADE_OFFER
                 .withStyle(ChatFormatting.WHITE)
                 .withStyle(ChatFormatting.BOLD);
-        graphics.drawString(font, tradeOffer, (int) (49 + this.imageWidth / 2f - this.font.width(tradeOffer) / 2f), 10, 4210752);
+        graphics.drawString(font, tradeOffer, (int) (49 + this.imageWidth / 2f - this.font.width(tradeOffer) / 2f), 10, CommonColors.DARK_GRAY);
 
         Component iReceive = I_RECEIVE
                 .withStyle(ChatFormatting.WHITE);
-        graphics.drawString(font, iReceive, (int) (49 - 29 + this.imageWidth / 2f - this.font.width(iReceive) / 2f), 24, 4210752);
+        //graphics.drawString(font, iReceive, (int) (49 - 29 + this.imageWidth / 2f - this.font.width(iReceive) / 2f), 24, 4210752);
+        graphics.drawString(font, iReceive, (int) (49 - 29 + this.imageWidth / 2f - this.font.width(iReceive) / 2f), 24, CommonColors.DARK_GRAY);
 
         Component uReceive = YOU_RECEIVE
                 .withStyle(ChatFormatting.WHITE);
-        graphics.drawString(font, uReceive, (int) (49 + 42 + this.imageWidth / 2f - this.font.width(uReceive) / 2f), 24, 4210752);
+        graphics.drawString(font, uReceive, (int) (49 + 42 + this.imageWidth / 2f - this.font.width(uReceive) / 2f), 24, CommonColors.DARK_GRAY);
 
     }
 

@@ -7,6 +7,7 @@ import net.mehvahdjukaar.supplementaries.common.block.blocks.CannonBlock;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.CannonBlockTile;
 import net.mehvahdjukaar.supplementaries.common.inventories.CannonContainerMenu;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
+import net.minecraft.util.CommonColors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -108,7 +109,8 @@ public class CannonScreen extends AbstractContainerScreen<CannonContainerMenu> i
     @Override
     protected void renderLabels(GuiGraphics graphics, int x, int y) {
         super.renderLabels(graphics, x, y);
-        int color = 4210752;
+    //  int color = 0x404040;
+        int color = CommonColors.DARK_GRAY;
         int wantedPower = this.powerSelector.getPower();
         if (wantedPower > this.getActualPower()) {
             color = ChatFormatting.GRAY.getColor();

@@ -248,7 +248,7 @@ public class CannonController {
         var options = Minecraft.getInstance().options;
 
         if (action != GLFW.GLFW_PRESS) return false;
-        if (key == 256) {
+        if (key == GLFW.GLFW_KEY_ESCAPE) {
             stopControllingAndSync();
             return true;
         } else if (options.keyInventory.matches(key, scanCode)) {
