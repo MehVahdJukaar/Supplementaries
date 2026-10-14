@@ -31,10 +31,10 @@ public class IAmTheCaptainGoal extends Goal {
         if (this.mob.getVehicle() instanceof Boat b) {
             var allPassengers = b.getPassengers();
             b.ejectPassengers();
-            this.mob.startRiding(b, true);
+            this.mob.startRiding(b, true, true);
             for (var other : allPassengers) {
                 if (other != this.mob) {
-                    other.startRiding(b, true);
+                    other.startRiding(b, true, true);
                 }
             }
         }

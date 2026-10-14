@@ -2,6 +2,7 @@ package net.mehvahdjukaar.supplementaries.common.misc.effects;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
@@ -31,15 +32,13 @@ public class FlammableEffect extends MobEffect {
 
     // false if effect should be removed
     @Override
-    public boolean applyEffectTick(LivingEntity pLivingEntity, int pAmplifier) {
+    public boolean applyEffectTick(ServerLevel level, LivingEntity pLivingEntity, int pAmplifier) {
 
         int ticks = pLivingEntity.getRemainingFireTicks();
         if (ticks <= 0) return true;
         if (ticks <= 8 * 20) {
             pLivingEntity.setRemainingFireTicks(8);
         }
-
-        Level level = pLivingEntity.level();
 
         if (pLivingEntity.getRandom().nextFloat() > 0.5f + (pAmplifier * 0.2)) {
             return true;
@@ -76,7 +75,7 @@ public class FlammableEffect extends MobEffect {
     }
 
     @Override
-    public void applyInstantenousEffect(@Nullable Entity pSource, @Nullable Entity pIndirectSource, LivingEntity pLivingEntity, int pAmplifier, double pHealth) {
+    public void applyInstantenousEffect(ServerLevel level, @Nullable Entity pSource, @Nullable Entity pIndirectSource, LivingEntity pLivingEntity, int pAmplifier, double pHealth) {
     }
 
 }

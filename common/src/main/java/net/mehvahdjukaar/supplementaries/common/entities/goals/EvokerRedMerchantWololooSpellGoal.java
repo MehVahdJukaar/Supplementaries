@@ -5,6 +5,11 @@ import net.mehvahdjukaar.moonlight.api.platform.ForgeHelper;
 import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.supplementaries.reg.ModEntities;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffects;
@@ -43,7 +48,10 @@ public class EvokerRedMerchantWololooSpellGoal extends Goal {
         } else if (!PlatHelper.isMobGriefingOn(evoker.level(), evoker)) {
             return false;
         } else {
-            List<WanderingTrader> list = evoker.level().getNearbyEntities(WanderingTrader.class, this.selector, evoker, evoker.getBoundingBox().inflate(16.0, 4.0, 16.0));
+            if (!(evoker.level() instanceof ServerLevel sl)) {
+                return false;
+            }
+            List<WanderingTrader> list = sl.getNearbyEntities(WanderingTrader.class, this.selector, evoker, evoker.getBoundingBox().inflate(16.0, 4.0, 16.0));
             if (list.isEmpty()) {
                 return false;
             } else {

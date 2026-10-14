@@ -1,8 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.misc.mob_container;
 
 import com.google.common.base.Preconditions;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
 import net.mehvahdjukaar.moonlight.api.misc.SidedInstance;
 import net.mehvahdjukaar.moonlight.api.platform.ForgeHelper;
@@ -13,7 +11,7 @@ import net.mehvahdjukaar.supplementaries.api.ICatchableMob;
 import net.mehvahdjukaar.supplementaries.common.network.ClientBoundSendCapturedMobsPacket;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -27,7 +25,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
-public class CapturedMobHandler extends SimpleJsonResourceReloadListener {
+public class CapturedMobHandler extends SimpleJsonResourceReloadListener<DataDefinedCatchableMob> {
+
+    private static final FileToIdConverter LISTER = FileToIdConverter.json("catchable_mobs_properties");
 
     private final Set<String> commandMobs = new HashSet<>();    // one per level. We must do this to keep the datapack stuff separated per logical side
     private static final SidedInstance<CapturedMobHandler> INSTANCES = SidedInstance.of(CapturedMobHandler::new);
@@ -59,20 +59,24 @@ public class CapturedMobHandler extends SimpleJsonResourceReloadListener {
     }
 
     @Override
-    protected void apply(Map<Identifier, JsonElement> jsons, ResourceManager resourceManager, ProfilerFiller profiler) {
+    protected Map<Identifier, DataDefinedCatchableMob> prepare(ResourceManager manager, ProfilerFiller profiler) {
+        Map<Identifier, DataDefinedCatchableMob> map = new HashMap<>();
+        scanDirectory(manager, LISTER, ForgeHelper.conditionalOps(JsonOps.INSTANCE, registryAccess, this),
+                DataDefinedCatchableMob.CODEC, map);
+        return map;
+    }
+
+
+    @Override
+    protected void apply(Map<Identifier, DataDefinedCatchableMob> jsons, ResourceManager resourceManager, ProfilerFiller profiler) {
         customMobProperties.clear();
 
-        RegistryOps<JsonElement> ops = ForgeHelper.conditionalOps(JsonOps.INSTANCE, registryAccess, this);
-        var codec = ForgeHelper.conditionalCodec(DataDefinedCatchableMob.CODEC);
         var list = new ArrayList<DataDefinedCatchableMob>();
-        jsons.forEach((key, json) -> {
-            var data = codec.parse(ops, json).getOrThrow();
-            if (data.isPresent()) {
-                if (key.getPath().equals("generic_fish")) {
-                    moddedFishProperty = data.get();
-                } else {
-                    list.add(data.get());
-                }
+        jsons.forEach((key, data) -> {
+            if (key.getPath().equals("generic_fish")) {
+                moddedFishProperty = data;
+            } else {
+                list.add(data);
             }
         });
         for (var c : list) {

@@ -111,11 +111,6 @@ public class DispenserMinecartEntity extends Minecart implements Container, Menu
     }
 
     @Override
-    public Type getMinecartType() {
-        return Type.CHEST;
-    }
-
-    @Override
     public BlockState getDefaultDisplayBlockState() {
         return BLOCK_STATE;
     }
@@ -123,13 +118,11 @@ public class DispenserMinecartEntity extends Minecart implements Container, Menu
     //-------container stuff-------
 
     @Override
-    public InteractionResult interact(Player pPlayer, InteractionHand pHand) {
-        InteractionResult ret = InteractionResult.PASS;
-        if (ret.consumesAction()) return ret;
+    public InteractionResult interact(Player pPlayer, InteractionHand pHand, Vec3 location) {
         pPlayer.openMenu(this);
-        if (!pPlayer.level().isClientSide()) {
+        if (pPlayer.level() instanceof ServerLevel sl) {
             this.gameEvent(GameEvent.CONTAINER_OPEN, pPlayer);
-            PiglinAi.angerNearbyPiglins(pPlayer, true);
+            PiglinAi.angerNearbyPiglins(sl, pPlayer, true);
             return InteractionResult.CONSUME;
         } else {
             return InteractionResult.SUCCESS;
@@ -218,7 +211,7 @@ public class DispenserMinecartEntity extends Minecart implements Container, Menu
         if (this.isInWater()) {
             f *= 0.95F;
         }
-        this.setDeltaMovement(this.getDeltaMovement().multiply(f, 0.0, f));
+        return movement.multiply(f, 0.0, f);
     }
 
     @Override
@@ -239,12 +232,10 @@ public class DispenserMinecartEntity extends Minecart implements Container, Menu
      * Called every tick the minecart is on an activator rail.
      */
     @Override
-    public void activateMinecart(int pX, int pY, int pZ, boolean pReceivingPower) {
+    public void activateMinecart(ServerLevel level, int pX, int pY, int pZ, boolean pReceivingPower) {
         this.onActivator = true;
         if (!this.powered && pReceivingPower) {
-            if (this.level() instanceof ServerLevel serverLevel) {
-                this.dispenseFrom(serverLevel, this.blockPosition());
-            }
+            this.dispenseFrom(level, this.blockPosition());
         }
         this.powered = pReceivingPower;
     }
@@ -320,7 +311,7 @@ public class DispenserMinecartEntity extends Minecart implements Container, Menu
         BlockState rail = level.getBlockState(this.blockPosition());
         if (rail.getBlock() instanceof BaseRailBlock br) {
             RailShape railShape = rail.getValue(br.getShapeProperty());
-            boolean ascending = railShape.isAscending();
+            boolean ascending = railShape.isSlope();
             if (ascending) {
                 adjustMovementRelativeToRail(projectile, railShape);
             }

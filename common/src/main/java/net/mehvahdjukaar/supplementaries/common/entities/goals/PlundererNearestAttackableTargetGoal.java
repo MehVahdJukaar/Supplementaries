@@ -3,9 +3,8 @@ package net.mehvahdjukaar.supplementaries.common.entities.goals;
 import net.mehvahdjukaar.supplementaries.common.entities.PlundererEntity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.function.Predicate;
 
 public class PlundererNearestAttackableTargetGoal<A extends LivingEntity> extends NearestAttackableTargetGoal<A> {
 
@@ -13,7 +12,8 @@ public class PlundererNearestAttackableTargetGoal<A extends LivingEntity> extend
         super(mob, targetType, mustSee);
     }
 
-    public PlundererNearestAttackableTargetGoal(PlundererEntity mob, Class<A> targetType, boolean mustSee, Predicate<LivingEntity> targetPredicate) {
+
+    public PlundererNearestAttackableTargetGoal(PlundererEntity mob, Class<A> targetType, boolean mustSee, TargetingConditions.Selector targetPredicate) {
         super(mob, targetType, mustSee, targetPredicate);
     }
 
@@ -21,7 +21,8 @@ public class PlundererNearestAttackableTargetGoal<A extends LivingEntity> extend
         super(mob, targetType, mustSee, mustReach);
     }
 
-    public PlundererNearestAttackableTargetGoal(PlundererEntity mob, Class<A> targetType, int randomInterval, boolean mustSee, boolean mustReach, @Nullable Predicate<LivingEntity> targetPredicate) {
+
+    public PlundererNearestAttackableTargetGoal(PlundererEntity mob, Class<A> targetType, int randomInterval, boolean mustSee, boolean mustReach, @Nullable TargetingConditions.Selector targetPredicate) {
         super(mob, targetType, randomInterval, mustSee, mustReach, targetPredicate);
     }
 
