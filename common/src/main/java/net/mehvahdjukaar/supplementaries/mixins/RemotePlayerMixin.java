@@ -17,8 +17,8 @@ public abstract class RemotePlayerMixin extends Player implements IQuiverEntity 
     @Unique
     private ItemStack supplementaries$quiverForRenderer = ItemStack.EMPTY;
 
-    protected RemotePlayerMixin(Level level, BlockPos blockPos, float f, GameProfile gameProfile) {
-        super(level, blockPos, f, gameProfile);
+    protected RemotePlayerMixin(Level level, GameProfile gameProfile) {
+        super(level, gameProfile);
     }
 
     @Override

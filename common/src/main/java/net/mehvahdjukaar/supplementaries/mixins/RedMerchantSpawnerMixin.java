@@ -17,14 +17,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.biome.Biomes;
-import net.minecraft.world.level.dimension.end.EndDragonFight;
-import net.minecraft.world.level.storage.ServerLevelData;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.dimension.end.EnderDragonFight;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Optional;
@@ -35,9 +36,6 @@ public abstract class RedMerchantSpawnerMixin {
     @Shadow
     @Final
     private RandomSource random;
-    @Final
-    @Shadow
-    private ServerLevelData serverLevelData;
 
     @Unique
     private int supplementaries$redSpawnDelay = 0;
@@ -49,7 +47,7 @@ public abstract class RedMerchantSpawnerMixin {
 
     //remove
     @Inject(method = "tick", at = @At("HEAD"))
-    public void supp$tickRedMerchant(ServerLevel serverLevel, boolean b, boolean b1, CallbackInfoReturnable<Integer> cir) {
+    public void supp$tickRedMerchant(ServerLevel serverLevel, boolean spawnEnemies, CallbackInfo ci) {
         if (this.supplementaries$redSpawnDelay > 0) {
             this.supplementaries$redSpawnDelay--;
         }
@@ -79,11 +77,10 @@ public abstract class RedMerchantSpawnerMixin {
 
                             RedMerchantEntity trader = ModEntities.RED_MERCHANT.get().spawn(world, spawnPos, EntitySpawnReason.EVENT);
                             if (trader != null) {
-                                this.serverLevelData.setWanderingTraderId(trader.getUUID());
                                 int lifetime = 25000;
                                 trader.setDespawnDelay(lifetime);
                                 trader.setWanderTarget(targetPos);
-                                trader.restrictTo(targetPos, 16);
+                                trader.setHomeTo(targetPos, 16);
                                 this.supplementaries$redSpawnDelay = lifetime;
                             }
                         }
@@ -97,16 +94,16 @@ public abstract class RedMerchantSpawnerMixin {
     @Unique
     private float supplementaries$calculateNormalizeDifficulty(ServerLevel world, BlockPos pos) {
         float dragon = 1;
-        EndDragonFight.Data dragonData = world.getServer().getWorldData().endDragonFightData();
-
-        if (dragonData.dragonKilled()) {
+        ServerLevel end = world.getServer().getLevel(Level.END);
+        EnderDragonFight fight = end == null ? null : end.getDragonFight();
+        if (fight !=  null && fight.hasPreviouslyKilledDragon()) {
             dragon = 1.25f;
         }
 
         long i = 0L;
         float f = 0.0F;
         if (world.hasChunkAt(pos)) {
-            f = world.getMoonBrightness();
+            f = world.getMoonBrightness(pos);
             i = world.getChunkAt(pos).getInhabitedTime();
         }
         //goes from 1.5 to 4 on normal

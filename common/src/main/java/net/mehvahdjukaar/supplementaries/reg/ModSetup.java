@@ -32,8 +32,9 @@ public class ModSetup {
             RegUtils::registerAdditionalPlacements,
             FlowerPotUtils::setup,
             ModSetup::registerFlammables,
-            CauldronBehaviorsManager::registerBehaviors,
-            () -> FireworkStarRecipe.SHAPE_BY_ITEM.put(ModRegistry.ENDERMAN_SKULL_ITEM.get(), FireworkExplosion.Shape.CREEPER)
+            CauldronBehaviorsManager::registerBehaviors
+            //TODO: star shapes come from recipe json. needs datapack recipe
+            //, () -> FireworkStarRecipe.SHAPE_BY_ITEM.put(ModRegistry.ENDERMAN_SKULL_ITEM.get(), FireworkExplosion.Shape.CREEPER)
     );
     //damn I hate this. If setup fails forge doesn't do anything, and it keeps on going quietly
     private static boolean hasFinishedSetup = false;

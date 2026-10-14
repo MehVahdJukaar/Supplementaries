@@ -96,19 +96,19 @@ public abstract class SkeletonMixin extends AbstractSkeleton implements IQuiverE
     }
 
     @Override
-    public boolean wantsToPickUp(ItemStack stack) {
+    public boolean wantsToPickUp(ServerLevel level, ItemStack stack) {
         if (this.supplementaries$quiver.isEmpty() && stack.getItem() == ModRegistry.QUIVER_ITEM.get()) return true;
-        return super.wantsToPickUp(stack);
+        return super.wantsToPickUp(level, stack);
     }
 
     @Override
-    public ItemStack equipItemIfPossible(ItemStack stack) {
+    public ItemStack equipItemIfPossible(ServerLevel level, ItemStack stack) {
         // no quiver swapping to prevent drop exploits
         if (stack.getItem() == ModRegistry.QUIVER_ITEM.get() && supplementaries$quiver.isEmpty()) {
             this.supplementaries$setQuiver(stack);
             this.supplementaries$quiverDropChance = 1;
             return stack;
         }
-        return super.equipItemIfPossible(stack);
+        return super.equipItemIfPossible(level, stack);
     }
 }

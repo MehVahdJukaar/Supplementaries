@@ -18,8 +18,8 @@ public abstract class ServerPlayerMixin extends Player implements IQuiverPlayer 
     @Unique
     private SlotReference supp$lastQuiverSlot = SlotReference.EMPTY;
 
-    public ServerPlayerMixin(Level level, BlockPos pos, float yRot, GameProfile gameProfile) {
-        super(level, pos, yRot, gameProfile);
+    public ServerPlayerMixin(Level level, GameProfile gameProfile) {
+        super(level, gameProfile);
     }
 
     @Override

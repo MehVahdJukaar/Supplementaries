@@ -18,6 +18,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -53,7 +54,7 @@ public class ModCreativeTabs {
 
         if (!CommonConfigs.Tools.STASIS_ENABLED.get()) {
             var enchantment = ModEnchantments.STASIS_ENCHANTMENT.getHolder(event.getParameters().holders());
-            ItemStack book = EnchantedBookItem.createForEnchantment(new EnchantmentInstance(enchantment, 1));
+            ItemStack book = EnchantmentHelper.createBook(new EnchantmentInstance(enchantment, 1));
             event.remove(CreativeModeTabs.TOOLS_AND_UTILITIES, book);
         }
 
@@ -62,7 +63,7 @@ public class ModCreativeTabs {
                 ModConstants.FIRE_PIT_NAME,
                 ModRegistry.FIRE_PIT);
 
-        adder.before(Items.CHAIN, CreativeModeTabs.FUNCTIONAL_BLOCKS,
+        adder.before(Items.IRON_CHAIN, CreativeModeTabs.FUNCTIONAL_BLOCKS,
                 ModConstants.ROPE_NAME,
                 ModRegistry.ROPE);
 
@@ -148,7 +149,7 @@ public class ModCreativeTabs {
                 ModConstants.FLOWER_BOX_NAME,
                 ModRegistry.FLOWER_BOX);
 
-        adder.after(ItemTags.TRIM_TEMPLATES, CreativeModeTabs.INGREDIENTS,
+        adder.after(Items.FLOW_ARMOR_TRIM_SMITHING_TEMPLATE, CreativeModeTabs.INGREDIENTS,
                 ModConstants.GALLEON_NAME,
                 ModRegistry.BLAST_TRIM_TEMPLATE);
 
@@ -635,7 +636,7 @@ public class ModCreativeTabs {
                 items.add(BambooSpikesTippedItem.createItemStack(Potions.POISON));
                 items.add(BambooSpikesTippedItem.createItemStack(Potions.LONG_POISON));
                 items.add(BambooSpikesTippedItem.createItemStack(Potions.STRONG_POISON));
-                for (var potion : BuiltInRegistries.POTION.holders().toList()) {
+                for (var potion : BuiltInRegistries.POTION.listElements().toList()) {
                     if (potion == Potions.POISON || potion == Potions.LONG_POISON || potion == Potions.STRONG_POISON)
                         continue;
                     if (BambooSpikesTippedItem.isPotionValid(new PotionContents(potion))) {
