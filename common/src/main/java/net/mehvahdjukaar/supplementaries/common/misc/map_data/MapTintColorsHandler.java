@@ -19,6 +19,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.world.level.CardinalLighting;
 import net.minecraft.world.level.ColorResolver;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
@@ -104,7 +105,7 @@ public class MapTintColorsHandler {
     private static Holder<Biome> getBiomeFromId(int id, RegistryAccess registryAccess) {
         return IDS_TO_BIOME_CACHE.computeIfAbsent(id, r -> {
             var biomeReg = registryAccess.lookupOrThrow(Registries.BIOME);
-            return biomeReg.getHolder(r).orElseThrow();
+            return biomeReg.get(r).orElseThrow();
         });
     }
 
@@ -252,14 +253,15 @@ public class MapTintColorsHandler {
         @Override
         public void load(CompoundTag tag, HolderLookup.Provider provider) {
             if (tag.contains("palette")) {
-                CompoundTag t = tag.getCompound("palette");
+                CompoundTag t = tag.getCompoundOrEmpty("palette");
 
                 int minX = 0;
                 int maxX = 127;
                 int minZ = 0;
 
                 for (int x = minX; x <= maxX; x++) {
-                    byte[] rowData = t.getByteArray("pos_" + x);
+                    byte[] rowData = t.getByteArray("pos_" + x).orElse(null);
+                    if(rowData == null) continue;
 
                     if (data == null) {
                         data = new byte[128][];
@@ -272,11 +274,12 @@ public class MapTintColorsHandler {
             }
             if (tag.contains("biomes")) {
                 biomesIndexesPalette.clear();
-                var biomes = tag.getList("biomes", Tag.TAG_COMPOUND);
+                var biomes = tag.getListOrEmpty("biomes");
                 for (int j = 0; j < biomes.size(); j++) {
-                    CompoundTag c = biomes.getCompound(j);
-                    int i = c.getByte("index");
-                    String id = c.getString("id");
+                    CompoundTag c = biomes.getCompoundOrEmpty(j);
+                    int i = c.getByteOr("index", (byte) 0);
+
+                    String id = c.getStringOr("id", "");
                     try {
                         ResourceKey<Biome> resourceKey = ResourceKey.create(Registries.BIOME, Identifier.parse(id));
                         provider.lookupOrThrow(Registries.BIOME).get(
@@ -290,12 +293,12 @@ public class MapTintColorsHandler {
             }
             if (tag.contains("blocks")) {
                 blockIndexesPalette.clear();
-                var blocks = tag.getList("blocks", Tag.TAG_COMPOUND);
+                var blocks = tag.getListOrEmpty("blocks");
                 for (int j = 0; j < blocks.size(); j++) {
-                    CompoundTag c = blocks.getCompound(j);
-                    int i = c.getByte("index");
-                    String id = c.getString("id");
-                    blockIndexesPalette.add(i, BuiltInRegistries.BLOCK.get(Identifier.parse(id)));
+                    CompoundTag c = blocks.getCompoundOrEmpty(j);
+                    int i = c.getByteOr("index", (byte) 0);
+                    String id = c.getStringOr("id", "");
+                    blockIndexesPalette.add(i, BuiltInRegistries.BLOCK.getValue(Identifier.parse(id)));
                 }
             }
         }
@@ -480,9 +483,10 @@ public class MapTintColorsHandler {
         }
 
 
+        // only tint
         @Override
-        public float getShade(Direction direction, boolean shade) {
-            return 0;
+        public CardinalLighting cardinalLighting() {
+            return new CardinalLighting(0, 0, 0, 0, 0, 0);
         }
 
         @Override

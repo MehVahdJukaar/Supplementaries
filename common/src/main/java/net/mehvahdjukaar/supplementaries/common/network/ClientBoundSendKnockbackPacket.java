@@ -13,13 +13,14 @@ public record ClientBoundSendKnockbackPacket(int id, Vec3 knockback) implements 
             Supplementaries.res("s2c_send_knockback"), ClientBoundSendKnockbackPacket::new);
 
     public ClientBoundSendKnockbackPacket(RegistryFriendlyByteBuf buf) {
-        this(buf.readVarInt(), buf.readVec3());
+        this(buf.readVarInt(), Vec3.STREAM_CODEC.decode(buf));
     }
 
     @Override
     public void write(RegistryFriendlyByteBuf registryFriendlyByteBuf) {
         registryFriendlyByteBuf.writeVarInt(this.id);
-        registryFriendlyByteBuf.writeVec3(this.knockback);
+        //registryFriendlyByteBuf.writeVec3(this.knockback);
+        Vec3.STREAM_CODEC.encode(registryFriendlyByteBuf, this.knockback);
     }
 
     @Override

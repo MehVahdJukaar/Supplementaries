@@ -129,12 +129,15 @@ public class MapLightHandler {
         @Override
         public void load(CompoundTag tag, HolderLookup.Provider lookup) {
             if (tag.contains(LIGHTMAP_TAG)) {
-                CompoundTag t = tag.getCompound(LIGHTMAP_TAG);
+                CompoundTag t = tag.getCompoundOrEmpty(LIGHTMAP_TAG);
                 int minX = 0;
                 int maxX = 127;
                 int minZ = 0;
                 for (int x = minX; x <= maxX; x++) {
-                    byte[] rowData = t.getByteArray("pos_" + x);
+                    byte[] rowData = t.getByteArray("pos_" + x).orElse(null);
+                    if (rowData == null) {
+                        continue;
+                    }
                     if (data == null) {
                         data = new byte[128][];
                     }

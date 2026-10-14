@@ -24,6 +24,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MapItem;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -113,9 +114,10 @@ public class WeatheredHandler {
 
             instance.set(on);
             instance.setDirty(newData, CustomMapData.SimpleDirtyCounter::markDirty);
-            if (!replaceOld) {
-                MapId mapId = level.getFreeMapId();
-                level.setMapData(mapId, newData);
+            if (!replaceOld && level instanceof ServerLevel sl) {
+                MapId mapId = sl.getFreeMapId();
+
+                sl.setMapData(mapId, newData);
                 return mapId;
             }
         }
@@ -152,7 +154,7 @@ public class WeatheredHandler {
         @Override
         public void load(CompoundTag tag, HolderLookup.Provider registries) {
             if (tag.contains(ANTIQUE_KEY)) {
-                value = tag.getBoolean(ANTIQUE_KEY);
+                value = tag.getBooleanOr(ANTIQUE_KEY, false);
             } else value = false;
         }
 

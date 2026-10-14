@@ -50,7 +50,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -81,10 +80,10 @@ public class ClientReceivers {
         var mode = message.mode;
         Component str = Minecraft.getInstance().isTextFilteringEnabled() ? message.filtered : message.message;
         if (mode == SpeakerBlockTile.Mode.NARRATOR && !ClientConfigs.Blocks.SPEAKER_BLOCK_MUTE.get()) {
-            Minecraft.getInstance().getNarrator().narrator.say(str.getString(), true);
+            Minecraft.getInstance().getNarrator().narrator.say(str.getString(), true, 1.0F);
         } else if (mode == SpeakerBlockTile.Mode.TITLE) {
             Gui gui = Minecraft.getInstance().gui;
-            gui.clear();
+            gui.clearTitles();
             gui.resetTitleTimes();
             gui.setTitle(str);
         } else {
@@ -469,15 +468,7 @@ public class ClientReceivers {
         if (source.right().isPresent()) pos = source.right().get();
         else pos = source.left().get().blockPosition();
 
-        List<Player> list = level.getEntitiesOfClass(Player.class, (new AABB(pos)).inflate(3.0));
-
-        for (Player player : list) {
-            var l = player.getShoulderEntityLeft();
-            if (!l.isEmpty()) l.putBoolean("record_playing", isPartying);
-            var r = player.getShoulderEntityRight();
-            if (!r.isEmpty()) r.putBoolean("record_playing", isPartying);
-
-        }
+        //TODO: dancing shoulder parrots
         Player p = source.left().orElse(null);
 
         int r = 3;
@@ -503,13 +494,11 @@ public class ClientReceivers {
     public static void handleExplosionPacket(ClientBoundCannonballExplosionPacket packet) {
         withLevelDo(l -> {
             Vec3 pos = packet.pos();
-            float power = packet.power();
             List<BlockPos> toBlow = packet.toBlow();
             Vec3 knockback = packet.knockback();
             switch (packet.explosionType()) {
                 case CANNONBALL -> {
-                    Explosion explosion = new CannonBallExplosion(l, null, pos.x, pos.y, pos.z, power, toBlow);
-                    explosion.finalizeExplosion(true);
+                    CannonBallExplosion.playBreakEffects(l, pos, toBlow);
                     if (l.getEntity(packet.getId()) instanceof CannonBallEntity le && knockback != null) {
                         le.setDeltaMovement(knockback);
                     }

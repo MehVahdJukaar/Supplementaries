@@ -61,7 +61,7 @@ public class StructureMapCommand {
             ResourceOrTagKeyArgument.Result<Structure> structure,
             Registry<Structure> structureRegistry) {
         Objects.requireNonNull(structureRegistry);
-        return structure.unwrap().map(res -> structureRegistry.getHolder(res).map(HolderSet::direct),
-                structureRegistry::getTag);
+        return structure.unwrap().map(res -> structureRegistry.get(res).map(h -> HolderSet.direct(h)),
+                structureRegistry::get);
     }
 }

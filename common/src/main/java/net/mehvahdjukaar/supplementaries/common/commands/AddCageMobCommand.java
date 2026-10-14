@@ -22,7 +22,7 @@ public class AddCageMobCommand implements Command<CommandSourceStack> {
         return Commands.literal("cage")
                 .requires(cs -> cs.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.argument("entity", ResourceArgument.resource(context, Registries.ENTITY_TYPE))
-                        .suggests(SuggestionProviders.SUMMONABLE_ENTITIES)
+                        .suggests(SuggestionProviders.cast(SuggestionProviders.SUMMONABLE_ENTITIES))
                         .executes(new AddCageMobCommand()));
     }
 

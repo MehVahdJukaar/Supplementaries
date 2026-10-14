@@ -16,6 +16,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.saveddata.maps.MapId;
@@ -31,7 +32,8 @@ public class DepthDataHandler {
             Supplementaries.res(DEPTH_LOCK_KEY), DepthMapData::new,
             ByteBufCodecs.optional(ByteBufCodecs.VAR_INT)
     );
-    private static final RandomSource RAND = RandomSource.createNewThreadLocalInstance();
+    private static final RandomSource RAND = RandomSource.createThreadLocalInstance();
+
 
     public static void init() {
     }
@@ -47,9 +49,11 @@ public class DepthDataHandler {
         DepthMapData instance = DEPTH_DATA_KEY.get(data);
         instance.set(slice);
         instance.setDirty(data, CustomMapData.SimpleDirtyCounter::markDirty);
-        MapId mapId = level.getFreeMapId();
-        level.setMapData(mapId, data);
-        itemStack.set(DataComponents.MAP_ID, mapId);
+        if (level instanceof ServerLevel sl) {
+            MapId mapId = sl.getFreeMapId();
+            sl.setMapData(mapId, data);
+            itemStack.set(DataComponents.MAP_ID, mapId);
+        }
         return itemStack;
     }
 
@@ -100,7 +104,7 @@ public class DepthDataHandler {
         @Override
         public void load(CompoundTag tag, HolderLookup.Provider provider) {
             if (tag.contains(DEPTH_LOCK_KEY)) {
-                int anInt = tag.getInt(DEPTH_LOCK_KEY);
+                int anInt = tag.getIntOr(DEPTH_LOCK_KEY, Integer.MAX_VALUE);
                 if (anInt != Integer.MAX_VALUE) {
                     this.value = Optional.of(anInt);
                 } else this.value = Optional.empty();
