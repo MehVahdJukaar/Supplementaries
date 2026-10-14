@@ -360,7 +360,6 @@ public class SpecialRecipeDisplays {
         Ingredient potionIngredient = Ingredient.of(lingeringPotion.getItem());
         List<Ingredient> inputs = List.of(spikeIngredient, potionIngredient);
         ItemStack output = BambooSpikesTippedItem.createItemStack(potionType);
-        //Identifier id = Supplementaries.res("/" + Potion.getName(Optional.of(potionType), "tipped_spikes_display."));
         Identifier id = Supplementaries.res("/tipped_spikes_display_" + potionType.unwrapKey().orElseThrow().identifier().getPath());
 
         var recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.BUILDING, group),

@@ -11,6 +11,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -25,7 +26,6 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
-import static net.minecraft.world.level.Explosion.getIndirectSourceEntityInternal;
 
 
 public class BombExplosion {
@@ -35,7 +35,7 @@ public class BombExplosion {
     // what vanilla's finalizeExplosion would use
     private static final float DEFAULT_EXPLOSION_VOLUME = 4;
 
-    public static Explosion createExplosion(Entity source, ServerLevel level, double x, double y, double z,
+    public static void createExplosion(Entity source, ServerLevel level, double x, double y, double z,
                                             BombEntity.BombType type, boolean breaksBlocks) {
         Level.ExplosionInteraction interaction = breaksBlocks ? Level.ExplosionInteraction.BLOCK : Level.ExplosionInteraction.TRIGGER;
 
@@ -52,22 +52,22 @@ public class BombExplosion {
 
         // vanilla always blasts the explosion sound at volume 4, which is far too much for the small
         // shards a blue bomb scatters. Mute it there and play our own quieter, higher pop instead
-        boolean ownSound = type.explosionVolume() < DEFAULT_EXPLOSION_VOLUME;
-        Explosion explosion = level.explode(source, damageSource, damageCalculator, x, y, z,
+        boolean ownSound = (type.explosionVolume() < DEFAULT_EXPLOSION_VOLUME);
+        Holder<SoundEvent> sound = ownSound ? Holder.direct(SoundEvents.EMPTY) : ModSounds.BOMB_EXPLOSION;
+        level.explode(source, damageSource, damageCalculator, x, y, z,
                 (float) radius, false, interaction,
                 ModParticles.BOMB_EXPLOSION_PARTICLE.get(),
                 ModParticles.BOMB_EXPLOSION_PARTICLE.get(),
-                ownSound ? Holder.direct(SoundEvents.EMPTY) : ModSounds.BOMB_EXPLOSION);
+                Level.DEFAULT_EXPLOSION_BLOCK_PARTICLES, sound);
 
         if (ownSound) {
             level.playSound(null, x, y, z, ModSounds.BOMB_EXPLOSION.get(), SoundSource.BLOCKS,
                     type.explosionVolume(), type.explosionPitch(level.getRandom()));
         }
-        return explosion;
     }
 
     private static @NotNull DamageSource getBombDamageSource(Entity source) {
-        return ModDamageSources.bombExplosion(source.level(), source, getIndirectSourceEntityInternal(source));
+        return ModDamageSources.bombExplosion(source.level(), source, Explosion.getIndirectSourceEntity(source));
     }
 
     private static class BombExplosionDamageCalculator extends ExplosionDamageCalculator {

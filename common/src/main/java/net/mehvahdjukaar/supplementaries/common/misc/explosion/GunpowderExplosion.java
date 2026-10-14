@@ -8,18 +8,12 @@ import net.mehvahdjukaar.supplementaries.reg.ModFluids;
 import net.mehvahdjukaar.supplementaries.reg.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.protocol.game.ClientboundExplodePacket;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Explosion;
-import net.minecraft.world.level.gamerules.GameRules;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractCandleBlock;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
@@ -29,8 +23,10 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Creates a tiny explosion that only destroys surrounding blocks if they have 0
@@ -39,47 +35,26 @@ import java.util.ArrayList;
  * @author Tmtravlr (Rebeca Rey), updated by MehVahdJukaar
  * @Date 2015, 2021
  */
-public class GunpowderExplosion extends Explosion {
+public class GunpowderExplosion implements Explosion {
 
-    private static final Holder<SoundEvent> EMPTY_SOUND = BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.EMPTY);
+    private static final float RADIUS = 0.5f;
 
-    public GunpowderExplosion(Level world, double x, double y, double z) {
-        super(world, null, null, null,
-                x, y, z, 0.5f, false,
-                BlockInteraction.DESTROY, ParticleTypes.ASH, ParticleTypes.ASH, EMPTY_SOUND);
+    private final ServerLevel level;
+    private final Vec3 center;
+    private final List<BlockPos> toBlow = new ArrayList<>();
+
+    public GunpowderExplosion(ServerLevel level, Vec3 center) {
+        this.level = level;
+
+        this.center = center;
     }
 
     //same as Level.explode but with custom subclass. client one just gets the normal one
     public static void explode(ServerLevel world, BlockPos pos) {
         //TODO: maybe this could be done just with a custom block interaction
-        Vec3 center = Vec3.atCenterOf(pos);
-        GunpowderExplosion explosion = new GunpowderExplosion(world, center.x, center.y, center.z);
+        GunpowderExplosion explosion = new GunpowderExplosion(world, Vec3.atCenterOf(pos));
         if (ForgeHelper.fireOnExplosionStart(world, explosion)) return;
         explosion.explode();
-        explosion.finalizeExplosion(false);
-
-        //same as server level explode
-        if (!explosion.interactsWithBlocks()) {
-            explosion.clearToBlow();
-        }
-
-        for (ServerPlayer serverPlayer : world.players()) {
-            if (serverPlayer.distanceToSqr(center) < 4096.0) {
-                serverPlayer.connection
-                        .send(
-                                new ClientboundExplodePacket(
-                                        center.x, center.y, center.z,
-                                        explosion.radius(),
-                                        explosion.getToBlow(),
-                                        explosion.getHitPlayers().get(serverPlayer),
-                                        explosion.getBlockInteraction(),
-                                        explosion.getSmallExplosionParticles(),
-                                        explosion.getLargeExplosionParticles(),
-                                        explosion.getExplosionSound()
-                                )
-                        );
-            }
-        }
     }
 
     private static boolean canLight(BlockState state) {
@@ -98,14 +73,13 @@ public class GunpowderExplosion extends Explosion {
      * Create a modified explosion that is meant specifically to set off tnt
      * next to it.
      */
-    @Override
     public void explode() {
-        int px = Mth.floor(this.x);
-        int py = Mth.floor(this.y);
-        int pz = Mth.floor(this.z);
+        int px = Mth.floor(this.center.x);
+        int py = Mth.floor(this.center.y);
+        int pz = Mth.floor(this.center.z);
 
         //is this needed?
-        ForgeHelper.fireOnExplosionDetonate(this.level, this, new ArrayList<>(), this.radius * 2f);
+        ForgeHelper.fireOnExplosionDetonate(this.level, this, new ArrayList<>(), RADIUS * 2F);
 
         explodeSingleBlock(px + 1, py, pz);
         explodeSingleBlock(px - 1, py, pz);
@@ -119,17 +93,23 @@ public class GunpowderExplosion extends Explosion {
         explodeSingleBlock(px + 1, py + 1, pz);
         explodeSingleBlock(px - 1, py + 1, pz);
 
+        for (BlockPos p : toBlow) {
+            level.getBlockState(p).onExplosionHit(level, p, this,
+                    (stack, dropPos) -> Block.popResource(level, dropPos, stack));
+        }
 
         BlockPos myPos = new BlockPos(px, py, pz);
         BlockState newFire = BaseFireBlock.getState(this.level, myPos);
         BlockState s = level.getBlockState(myPos);
-        if (s.canBeReplaced() && level.getGameRules().getBoolean(GameRules.RULE_DOFIRETICK)) { //kills my own gunpowder block
+        if (s.canBeReplaced() && level.canSpreadFireAround(myPos)) { //kills my own gunpowder block
             if (this.hasFlammableNeighbours(myPos)
                     || newFire.getBlock() != Blocks.FIRE) {
                 this.level.setBlockAndUpdate(myPos, newFire);
                 //s.onCaughtFire(arg, arg2, Direction.UP, null);
             }
         }
+
+        level.sendParticles(ParticleTypes.ASH, center.x, center.y, center.z, 1, 0, 0, 0, 0);
     }
 
     private boolean hasFlammableNeighbours(BlockPos pos) {
@@ -153,7 +133,7 @@ public class GunpowderExplosion extends Explosion {
 
             if (ForgeHelper.getExplosionResistance(state, this.level, pos, this) == 0) {
                 if (TntBehavior.explodesWhenExploded(state)) {
-                    getToBlow().add(pos);
+                    toBlow.add(pos);
                 } else if (TntBehavior.explodesWhenHitByFlamingArrow(state)) {
                     TntBehavior.igniteTntHack(state, this.level, pos);
                 }
@@ -166,5 +146,46 @@ public class GunpowderExplosion extends Explosion {
                 ILightable.FireSoundType.FLAMING_ARROW.play(level, pos);
             }
         }
+    }
+
+    @Override
+    public ServerLevel level() {
+        return level;
+    }
+
+    @Override
+    public BlockInteraction getBlockInteraction() {
+        return BlockInteraction.DESTROY;
+    }
+
+    @Override
+    public @Nullable LivingEntity getIndirectSourceEntity() {
+        return null;
+    }
+
+    @Override
+    public @Nullable Entity getDirectSourceEntity() {
+        return null;
+    }
+
+    @Override
+    public float radius() {
+        return RADIUS;
+    }
+
+    @Override
+    public Vec3 center() {
+        return center;
+    }
+
+    @Override
+    public boolean canTriggerBlocks() {
+        return false;
+    }
+
+
+    @Override
+    public boolean shouldAffectBlocklikeEntities() {
+        return true;
     }
 }

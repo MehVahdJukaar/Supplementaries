@@ -6,20 +6,21 @@ import com.google.common.collect.Multisets;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.mehvahdjukaar.moonlight.api.platform.ForgeHelper;
 import net.mehvahdjukaar.supplementaries.SuppPlatformStuff;
-import net.mehvahdjukaar.supplementaries.common.events.ClientEvents;
 import net.mehvahdjukaar.supplementaries.common.items.components.CannonballWhitelist;
-import net.minecraft.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Util;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.EntityBasedExplosionDamageCalculator;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -32,36 +33,44 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
 
-public class CannonBallExplosion extends Explosion {
+public class CannonBallExplosion implements Explosion {
+
+    private final ServerLevel level;
+    private final @Nullable Entity source;
+    private final Vec3 center;
+    private final float radius;
+    private final ExplosionDamageCalculator damageCalculator;
 
     private final BlockPos centerPos;
     private final float maxExplodedAmount;
     private final @Nullable CannonballWhitelist whitelist;
+    private final ObjectArrayList<BlockPos> toBlow = new ObjectArrayList<>();
 
     private float explosionAmountLeft;
 
-    public CannonBallExplosion(Level level, @Nullable Entity source, double toBlowX, double toBlowY, double toBlowZ,
+    public CannonBallExplosion(ServerLevel level, @Nullable Entity source, double x, double y, double z,
                                BlockPos centerPos, float maxExplodedAmount, float maxRadius,
                                @Nullable CannonballWhitelist whitelist) {
-        super(level, source, toBlowX, toBlowY, toBlowZ, maxRadius, false, BlockInteraction.DESTROY);
+        this.level = level;
+        this.source = source;
+        this.center = new Vec3(x, y, z);
+        this.radius = maxRadius;
+
+        this.damageCalculator = source == null ? new ExplosionDamageCalculator() : new EntityBasedExplosionDamageCalculator(source);
         this.centerPos = centerPos;
         this.maxExplodedAmount = maxExplodedAmount;
         this.whitelist = maxRadius == 0 ? CannonballWhitelist.EMPTY : whitelist;
     }
 
-    //client factory
-    public CannonBallExplosion(Level level, @Nullable Entity source, double toBlowX, double toBlowY, double toBlowZ,
-                               float radius, List<BlockPos> toBlow) {
-        super(level, source, toBlowX, toBlowY, toBlowZ, radius, false, BlockInteraction.DESTROY, toBlow);
-        this.centerPos = BlockPos.containing(new Vec3(toBlowX, toBlowY, toBlowZ));
-        this.maxExplodedAmount = 0;
-        this.whitelist = null;
+    public List<BlockPos> getToBlow() {
+        return toBlow;
     }
 
-    @Override
-    public void explode() {
-        Vec3 center = new Vec3(this.x, this.y, this.z);
+    public float getExploded() {
+        return maxExplodedAmount - explosionAmountLeft;
+    }
 
+    public void explode() {
         Set<BlockPos> visited = new HashSet<>();
         Queue<BlockPos> toVisit = new ArrayDeque<>();
         AtomicReference<Float> explosionBudget = new AtomicReference<>(maxExplodedAmount); // Global budget
@@ -70,22 +79,18 @@ public class CannonBallExplosion extends Explosion {
 
         while (!toVisit.isEmpty() && explosionBudget.get() > 0.25) {
             BlockPos currentPos = toVisit.poll();
-            visit(currentPos, center, explosionBudget, this.getToBlow(), visited, toVisit);
+            visit(currentPos, explosionBudget, visited, toVisit);
         }
         this.explosionAmountLeft = explosionBudget.get();
 
         //is this needed? idk if it's even correct or heck even misused
         ForgeHelper.fireOnExplosionDetonate(this.level, this, new ArrayList<>(), this.radius * 2f);
 
+        breakBlocks();
     }
 
-    public float getExploded() {
-        return maxExplodedAmount - explosionAmountLeft;
-    }
-
-    private void visit(BlockPos pos, Vec3 center,
+    private void visit(BlockPos pos,
                        AtomicReference<Float> explosionBudget,
-                       List<BlockPos> toExplode,
                        Set<BlockPos> visited,
                        Queue<BlockPos> toVisit) {
 
@@ -109,7 +114,7 @@ public class CannonBallExplosion extends Explosion {
 
                 float newB = explosionBudget.get() - resistance;
                 if (newB > 0.0F && damageCalculator.shouldBlockExplode(this, level, pos, blockState, 1)) {
-                    toExplode.add(pos);
+                    toBlow.add(pos);
                     explosionBudget.set(newB);
                     canPropagateExplosion = true;
                 }
@@ -125,50 +130,27 @@ public class CannonBallExplosion extends Explosion {
         toVisit.addAll(neighborPos);
     }
 
-
-    @Override
-    public void finalizeExplosion(boolean spawnParticles) {
-        if (level.isClientSide()) ClientEvents.onExplosion(this);
-        if (spawnParticles) {
-            this.level.addParticle(ParticleTypes.EXPLOSION, this.x, this.y, this.z, 1.0, 0.0, 0.0);
-        }
+    private void breakBlocks() {
         LivingEntity indirectSource = this.getIndirectSourceEntity();
-        boolean hasDrop = !(indirectSource instanceof Player player && player.isCreative());
 
-        Util.shuffle((ObjectArrayList<?>) this.getToBlow(), this.level.getRandom());
+        Util.shuffle(this.toBlow, this.level.getRandom());
 
-        Multiset<SoundEvent> sounds = LinkedHashMultiset.create();
-        for (BlockPos blockPos : this.getToBlow()) {
+        for (BlockPos blockPos : this.toBlow) {
             BlockState blockState = level.getBlockState(blockPos);
             if (!blockState.isAir()) {
                 //this.level.destroyBlock(blockPos, hasDrop);
-                destroyBlockNoEffects(blockPos, level, indirectSource, 512, sounds);
-            }
-        }
-        if (level.isClientSide() && !sounds.isEmpty()) {
-            var iter = Multisets.copyHighestCountFirst(sounds).iterator();
-            for (int i = 0; i < 3 && iter.hasNext(); i++) {
-                SoundEvent sound = iter.next();
-
-                //TODO: make this depend on blocks broken
-                this.level.playLocalSound(x, y, z, sound, SoundSource.BLOCKS,
-                        2.5f, 0.6F + level.getRandom().nextFloat() * 0.2f, false);
+                destroyBlockNoEffects(blockPos, level, indirectSource, 512);
             }
         }
     }
 
-    public boolean destroyBlockNoEffects(BlockPos pos, Level level, @Nullable Entity entity, int recursionLeft,
-                                         Multiset<SoundEvent> sounds) {
+    public boolean destroyBlockNoEffects(BlockPos pos, ServerLevel level, @Nullable Entity entity, int recursionLeft) {
         BlockState blockState = level.getBlockState(pos);
         if (blockState.isAir()) {
             return false;
         } else {
             FluidState fluidState = level.getFluidState(pos);
-            if (level.isClientSide() && !(blockState.getBlock() instanceof BaseFireBlock)) {
-                sounds.add(SuppPlatformStuff.getSoundType(blockState, pos, level, entity).getBreakSound());
-                level.addDestroyBlockEffect(pos, blockState);
-                //level.levelEvent(2001, pos, Block.getId(blockState));
-            }
+            //client does effects from the packet
 
             BlockEntity blockEntity = blockState.hasBlockEntity() ? level.getBlockEntity(pos) : null;
             Block.dropResources(blockState, level, pos, blockEntity, entity, ItemStack.EMPTY);
@@ -180,5 +162,66 @@ public class CannonBallExplosion extends Explosion {
 
             return bl;
         }
+    }
+
+    // client. just visuals
+    public static void playBreakEffects(Level level, Vec3 center, List<BlockPos> toBlow) {
+        level.addParticle(ParticleTypes.EXPLOSION, center.x, center.y, center.z, 1.0, 0.0, 0.0);
+        Multiset<SoundEvent> sounds = LinkedHashMultiset.create();
+        for (BlockPos pos : toBlow) {
+            BlockState state = level.getBlockState(pos);
+            if (state.isAir() || state.getBlock() instanceof BaseFireBlock) continue;
+            sounds.add(SuppPlatformStuff.getSoundType(state, pos, level, null).getBreakSound());
+            level.addDestroyBlockEffect(pos, state);
+            //level.levelEvent(2001, pos, Block.getId(state));
+        }
+
+        // var iter = sounds.elementSet().iterator();
+        var iter = Multisets.copyHighestCountFirst(sounds).iterator();
+        for (int i = 0; (i < 3) && iter.hasNext(); i++) {
+            //TODO: make this depend on blocks broken
+            level.playLocalSound(center.x, center.y, center.z, iter.next(), SoundSource.BLOCKS,
+                    2.5f, 0.6F + level.getRandom().nextFloat() * 0.2f, false);
+        }
+    }
+
+    @Override
+    public ServerLevel level() {
+        return level;
+    }
+
+    @Override
+    public BlockInteraction getBlockInteraction() {
+        return BlockInteraction.DESTROY;
+    }
+
+    @Override
+    public @Nullable LivingEntity getIndirectSourceEntity() {
+        return Explosion.getIndirectSourceEntity(source);
+    }
+
+    @Override
+    public @Nullable Entity getDirectSourceEntity() {
+        return source;
+    }
+
+    @Override
+    public float radius() {
+        return radius;
+    }
+
+    @Override
+    public Vec3 center() {
+        return center;
+    }
+
+    @Override
+    public boolean canTriggerBlocks() {
+        return false;
+    }
+
+    @Override
+    public boolean shouldAffectBlocklikeEntities() {
+        return true;
     }
 }

@@ -116,7 +116,7 @@ public class UseCannonBlockGoal extends MoveToBlockGoal {
 
         for (var p : stream.toList()) {
             BlockPos pos = p.getPos();
-            if (this.mob.isWithinRestriction(pos) && this.isValidTarget(this.mob.level(), pos)) {
+            if (this.mob.isWithinHome(pos) && this.isValidTarget(this.mob.level(), pos)) {
                 this.blockPos = pos;
                 return true;
             }
@@ -172,7 +172,7 @@ public class UseCannonBlockGoal extends MoveToBlockGoal {
             }
 
             if (dot > 0.6 && between) { // only block if aligned AND between
-                Direction wantedDir = Direction.getNearest(-toTarget.x, -toTarget.y, -toTarget.z);
+                Direction wantedDir = Direction.getApproximateNearest(-toTarget.x, -toTarget.y, -toTarget.z);
                 moveAroundCannon(wantedDir);
                 return;
             }

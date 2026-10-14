@@ -22,8 +22,9 @@ public record ClientBoundCannonballExplosionPacket(ExplosionType explosionType, 
 
 
     public static ClientBoundCannonballExplosionPacket cannonball(CannonBallExplosion expl, CannonBallEntity source) {
-        Vec3 pos = new Vec3(expl.x, expl.y, expl.z);
-        return new ClientBoundCannonballExplosionPacket(ExplosionType.CANNONBALL, pos, expl.radius, expl.getToBlow(), source.getDeltaMovement(), source.getId());
+        Vec3 pos = expl.center();
+
+        return new ClientBoundCannonballExplosionPacket(ExplosionType.CANNONBALL, pos, expl.radius(), expl.getToBlow(), source.getDeltaMovement(), source.getId());
     }
 
     static ClientBoundCannonballExplosionPacket fromBuffer(RegistryFriendlyByteBuf buffer) {

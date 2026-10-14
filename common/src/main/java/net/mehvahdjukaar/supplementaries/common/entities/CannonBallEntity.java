@@ -182,7 +182,7 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
 
             CannonballWhitelist wl = this.getItem().get(ModComponents.CANNONBALL_WHITELIST.get());
             //similar to level explode
-            Float exploded = explodeWithCannonball(level(), loc, pos, maxAmount, (float) radius, wl, movement);
+            Float exploded = explodeWithCannonball((ServerLevel) level(), loc, pos, maxAmount, (float) radius, wl, movement);
             if (exploded == null) return;
 
             if (this.getDeltaMovement().lengthSqr() < (0.2 * 0.2) || exploded == 0) {
@@ -201,13 +201,12 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
         }
     }
 
-    private @Nullable Float explodeWithCannonball(Level level, Vec3 loc, BlockPos pos, float maxAmount, float radius,
+    private @Nullable Float explodeWithCannonball(ServerLevel level, Vec3 loc, BlockPos pos, float maxAmount, float radius,
                                                   CannonballWhitelist whitelist, Vec3 movement) {
-        CannonBallExplosion exp = new CannonBallExplosion(this.level(), this,
+        CannonBallExplosion exp = new CannonBallExplosion(level, this,
                 loc.x(), loc.y(), loc.z(), pos, maxAmount, radius, whitelist);
         if (ForgeHelper.fireOnExplosionStart(level, exp)) return null;
         exp.explode();
-        exp.finalizeExplosion(true);
 
         float exploded = exp.getExploded();
 
@@ -220,7 +219,7 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
             this.setDeltaMovement(movement.scale(factor));
             Message message = ClientBoundCannonballExplosionPacket.cannonball(exp, this);
 
-            NetworkHelper.sendToAllClientPlayersInDefaultRange((ServerLevel) this.level(), pos, message);
+            NetworkHelper.sendToAllClientPlayersInDefaultRange(level, pos, message);
         }
         return exploded;
     }
