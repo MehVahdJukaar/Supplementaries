@@ -76,7 +76,7 @@ public class NoticeBoardBlockTile extends ItemDisplayTile implements Nameable, I
     @SuppressWarnings("ConstantConditions")
     private static boolean canPlaceInNoticeBoard(Item item) {
         return item.builtInRegistryHolder().is(ItemTags.LECTERN_BOOKS) ||
-                item instanceof MapItem || item instanceof BannerPatternItem ||
+                item instanceof MapItem || item.components().has(DataComponents.PROVIDES_BANNER_PATTERNS) ||
                 (CompatHandler.EXPOSURE && ExposureCompat.isPictureItem(item)) ||
                 (CompatHandler.COMPUTERCRAFT && CCCompat.isPrintedBook(item));
     }
@@ -122,8 +122,8 @@ public class NoticeBoardBlockTile extends ItemDisplayTile implements Nameable, I
         ItemStack itemstack = getDisplayedItem();
         Item item = itemstack.getItem();
         this.cachedPattern = null;
-        if (item instanceof BannerPatternItem bannerPatternItem) {
-            this.cachedPattern = ModMaterials.getFlagMaterialForPatternItem(level, bannerPatternItem);
+        if(itemstack.has(DataComponents.PROVIDES_BANNER_PATTERNS)) {
+            this.cachedPattern = ModMaterials.getFlagMaterialForPatternItem(itemstack);
         }
 
         this.needsVisualRefresh = true;

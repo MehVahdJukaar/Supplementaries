@@ -1,14 +1,10 @@
 package net.mehvahdjukaar.supplementaries.common.block.placeable_book;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonElement;
-import com.mojang.serialization.DynamicOps;
-import com.mojang.serialization.JsonOps;
 import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.misc.MapRegistry;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
@@ -18,8 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 import java.util.Map;
 
-public class PlaceableBookManagerClient extends SimpleJsonResourceReloadListener {
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+public class PlaceableBookManagerClient extends SimpleJsonResourceReloadListener<List<BookModelVisuals.VariantModelList>> {
     public static final PlaceableBookManagerClient INSTANCE = new PlaceableBookManagerClient();
     private static final MapRegistry<List<BookModelVisuals.VariantModelList>> bookVisuals = new MapRegistry<>("placeable_books_visuals");
     private static final Identifier FALLBACK_VISUALS = Supplementaries.res("normal_book");
@@ -28,17 +23,13 @@ public class PlaceableBookManagerClient extends SimpleJsonResourceReloadListener
             -1, 0, false);
 
     private PlaceableBookManagerClient() {
-        super(GSON, "placeable_books_visuals");
+        super(BookModelVisuals.VariantModelList.LIST_CODEC, FileToIdConverter.json("placeable_books_visuals"));
     }
 
     @Override
-    protected void apply(Map<Identifier, JsonElement> js, ResourceManager resourceManager, ProfilerFiller profiler) {
+    protected void apply(Map<Identifier, List<BookModelVisuals.VariantModelList>> js, ResourceManager resourceManager, ProfilerFiller profiler) {
         bookVisuals.clear();
-        DynamicOps<JsonElement> ops = JsonOps.INSTANCE;
-        for (var entry : js.entrySet()) {
-            var m = BookModelVisuals.VariantModelList.LIST_CODEC.parse(ops, entry.getValue()).getOrThrow();
-            bookVisuals.register(entry.getKey(), m);
-        }
+        js.forEach(bookVisuals::register);
     }
 
     private static List<BookModelVisuals> getFallbackModels() {

@@ -36,7 +36,7 @@ class LightUpLumiseneLiquidBehavior implements ItemUseOnBlockBehavior {
         BlockState state = world.getBlockState(blockHitResult.getBlockPos());
         if (state.getBlock() instanceof FlammableLiquidBlock) {
             //super hack
-            return state.useItemOn(player.getItemInHand(hand), world, player, hand, blockHitResult).result();
+            return state.useItemOn(player.getItemInHand(hand), world, player, hand, blockHitResult);
         }
 
         return InteractionResult.PASS;

@@ -12,7 +12,9 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.BannerPatternItem;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BannerPattern;
@@ -61,24 +63,23 @@ public class ModMaterials {
     public static final Function<Identifier, ModelResourceLocation> TO_STANDALONE_MODEL = Util.memoize(
             RenderUtil::getStandaloneModelLocation
     );
-    private static final Map<BannerPatternItem, BannerPattern> ITEM_TO_PATTERNS = new IdentityHashMap<>();
 
 
     private static final Cache<Identifier, Material> CACHED_MATERIALS = CacheBuilder.newBuilder()
             .expireAfterAccess(2, TimeUnit.MINUTES)
             .build();
 
+    //first one is what it shows
     @Nullable
-    public static Material getFlagMaterialForPatternItem(Level level, BannerPatternItem item) {
-        var p = ITEM_TO_PATTERNS.get(item);
-        if (p == null) {
-            Registry<BannerPattern> registry = level.registryAccess().lookupOrThrow(Registries.BANNER_PATTERN);
-            for (var j : registry.getTag(item.getBannerPattern()).orElseThrow()) {
-                ITEM_TO_PATTERNS.put(item, j.value());
-                return FLAG_MATERIALS.apply(j.value());
-            }
+    public static Material getFlagMaterialForPatternItem(ItemStack stack) {
+        HolderSet<BannerPattern> patterns = stack.get(DataComponents.PROVIDES_BANNER_PATTERNS);
+        if (patterns == null) {
             return null;
-        } else return FLAG_MATERIALS.apply(p);
+        }
+        for (var h : patterns) {
+            return FLAG_MATERIALS.apply(h.value());
+        }
+        return null;
     }
 
     //cached materials

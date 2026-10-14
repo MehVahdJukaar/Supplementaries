@@ -30,6 +30,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
@@ -84,7 +85,7 @@ public class FlammableLiquidBlock extends FiniteLiquidBlock implements ILightabl
 
     // Mimics what FireBlock .tick does
     private static void burnStuffAroundLikeFire(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, int age) {
-        boolean increaseFireBurnout = level.getBiome(pos).is(BiomeTags.INCREASED_FIRE_BURNOUT);
+        boolean increaseFireBurnout = level.environmentAttributes().getValue(EnvironmentAttributes.INCREASED_FIRE_BURNOUT, pos);
         int extraChance = increaseFireBurnout ? -50 : 0;
         SuppPlatformStuff.tryBurningByFire(level, pos.east(), 300 + extraChance, random, age, Direction.WEST);
         SuppPlatformStuff.tryBurningByFire(level, pos.west(), 300 + extraChance, random, age, Direction.EAST);
@@ -139,11 +140,6 @@ public class FlammableLiquidBlock extends FiniteLiquidBlock implements ILightabl
 
     private static @NotNull FireBlock getFireDelegate() {
         return (FireBlock) Blocks.FIRE;
-    }
-
-    @Override
-    public int getLightBlock(BlockState state) {
-        return 0;
     }
 
     @Override

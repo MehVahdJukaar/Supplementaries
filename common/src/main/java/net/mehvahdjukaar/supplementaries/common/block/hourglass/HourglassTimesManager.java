@@ -2,7 +2,6 @@ package net.mehvahdjukaar.supplementaries.common.block.hourglass;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
@@ -12,7 +11,7 @@ import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.common.network.ClientBoundSendHourglassDataPacket;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -26,7 +25,9 @@ import org.jetbrains.annotations.NotNull;
 import java.util.*;
 
 //make a data map?
-public class HourglassTimesManager extends SimpleJsonResourceReloadListener {
+public class HourglassTimesManager extends SimpleJsonResourceReloadListener<HourglassTimeData> {
+
+    private static final FileToIdConverter LISTER = FileToIdConverter.json("hourglass_dusts");
 
     private final Map<Item, HourglassTimeData> dustsMap = new Object2ObjectOpenHashMap<>();
     private static final SidedInstance<HourglassTimesManager> INSTANCES = SidedInstance.of(HourglassTimesManager::new);
@@ -34,8 +35,7 @@ public class HourglassTimesManager extends SimpleJsonResourceReloadListener {
     private final HolderLookup.Provider registryAccess;
 
     public HourglassTimesManager(HolderLookup.Provider registryAccess) {
-        super(new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create(),
-                "hourglass_dusts");
+        super(HourglassTimeData.CODEC, LISTER);
         this.registryAccess = registryAccess;
 
         INSTANCES.set(registryAccess, this);
@@ -56,20 +56,19 @@ public class HourglassTimesManager extends SimpleJsonResourceReloadListener {
     }
 
     @Override
-    protected void apply(Map<Identifier, JsonElement> jsonMap, ResourceManager resourceManager, ProfilerFiller profiler) {
+    protected Map<Identifier, HourglassTimeData> prepare(ResourceManager manager, ProfilerFiller profiler) {
+        Map<Identifier, HourglassTimeData> map = new HashMap<>();
+
+        scanDirectory(manager, LISTER, ForgeHelper.conditionalOps(JsonOps.INSTANCE, registryAccess, this),
+                HourglassTimeData.CODEC, map);
+        return map;
+    }
+
+
+    @Override
+    protected void apply(Map<Identifier, HourglassTimeData> map, ResourceManager resourceManager, ProfilerFiller profiler) {
         dustsMap.clear();
-        List<HourglassTimeData> list = new ArrayList<>();
-        RegistryOps<JsonElement> ops = ForgeHelper.conditionalOps(JsonOps.INSTANCE, registryAccess, this);
-        var codec = ForgeHelper.conditionalCodec(HourglassTimeData.CODEC);
-        jsonMap.forEach((key, json) -> {
-            try {
-                var result = codec.parse(ops, json).getOrThrow();
-                result.ifPresent(list::add);
-            } catch (Exception e) {
-                Supplementaries.LOGGER.error("Failed to parse JSON object for hourglass data {}", key, e);
-            }
-        });
-        this.setData(list);
+        this.setData(List.copyOf(map.values()));
     }
 
     public void setData(List<HourglassTimeData> list) {

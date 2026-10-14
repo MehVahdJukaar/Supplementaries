@@ -181,7 +181,7 @@ public class InteractEventsHandler {
             BlockState aboveState = level.getBlockState(pos.above());
             if (aboveState.getFluidState().is(ModFluids.LUMISENE_FLUID.get())) {
                 return aboveState.useItemOn(stack, level, player, hand, new BlockHitResult(hit.getLocation(),
-                        hit.getDirection(), pos.above(), false)).result();
+                        hit.getDirection(), pos.above(), false));
             }
         }
 
@@ -197,14 +197,7 @@ public class InteractEventsHandler {
 
         ItemUseBehavior override = ITEM_USE.get(item);
         if (override != null && override.isEnabled()) {
-            var ret = override.tryPerformingAction(level, player, hand, stack, null);
-            return switch (ret) {
-                case CONSUME -> InteractionResult.CONSUME;
-                case SUCCESS -> InteractionResult.SUCCESS;
-                case FAIL -> InteractionResult.FAIL;
-
-                default -> InteractionResult.PASS;
-            };
+            return override.tryPerformingAction(level, player, hand, stack, null);
         }
         return InteractionResult.PASS;
     }

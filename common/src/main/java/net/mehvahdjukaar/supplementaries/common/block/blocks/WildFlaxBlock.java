@@ -11,12 +11,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class WildFlaxBlock extends BushBlock implements BonemealableBlock {
+public class WildFlaxBlock extends VegetationBlock implements BonemealableBlock {
 
     public static final MapCodec<WildFlaxBlock> CODEC = simpleCodec(WildFlaxBlock::new);
 

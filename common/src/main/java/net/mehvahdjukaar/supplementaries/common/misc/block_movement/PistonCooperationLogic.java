@@ -95,7 +95,7 @@ public class PistonCooperationLogic {
         level.setBlock(cooperatorPos, movingPistonState, 20);
         level.setBlockEntity(MovingPistonBlock.newMovingBlockEntity(cooperatorPos, movingPistonState,
                 bodyState.setValue(PistonBaseBlock.EXTENDED, false), facing, false, true));
-        level.blockUpdated(cooperatorPos, Blocks.MOVING_PISTON);
+        level.updateNeighborsAt(cooperatorPos, Blocks.MOVING_PISTON, null);
         movingPistonState.updateNeighbourShapes(level, cooperatorPos, 2);
 
         BlockPos headPos = cooperatorPos.relative(facing);

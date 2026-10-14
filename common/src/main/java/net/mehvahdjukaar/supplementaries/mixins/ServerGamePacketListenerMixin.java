@@ -14,7 +14,7 @@ public abstract class ServerGamePacketListenerMixin {
         if (AntiqueInkItem.hasAntiqueInk(itemStack)) {
             return s -> {
                 var c = Component.Serializer.fromJson(unaryOperator.apply(s));
-                c = c.withStyle(c.getStyle().withFont(ModTextures.ANTIQUABLE_FONT));
+                c = c.withStyle(c.getStyle().withFont(new FontDescription.Resource(ModTextures.ANTIQUABLE_FONT)));
                 return Component.Serializer.toJson(c);
             };
         }

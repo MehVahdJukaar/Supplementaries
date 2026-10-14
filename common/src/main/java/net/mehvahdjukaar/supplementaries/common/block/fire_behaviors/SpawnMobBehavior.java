@@ -52,7 +52,7 @@ public class SpawnMobBehavior implements IFireItemBehavior {
                                             @Nullable Entity createdBy) {
 
         // we cant call spawn as we want no sound nor any custom equipment due to difficulty
-        T entity = entityType.create(serverLevel);
+        T entity = entityType.create(serverLevel, EntitySpawnReason.MOB_SUMMONED);
         if (entity != null) {
 
             if (stack != null) {

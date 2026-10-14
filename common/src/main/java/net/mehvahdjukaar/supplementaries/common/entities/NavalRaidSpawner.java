@@ -83,34 +83,43 @@ public final class NavalRaidSpawner {
         }
 
         if (captains.isEmpty() && !crew.isEmpty()) {
-            PlundererEntity captain = ModEntities.PLUNDERER.get().create(level);
+            PlundererEntity captain = ModEntities.PLUNDERER.get().create(level, EntitySpawnReason.EVENT);
             if (captain != null) {
-                raid.joinRaid(wave, captain, spawnPos, false);
+                if (raid.getLeader(wave) == null) {
+                    //raid.setLeader(wave, captain);
+                }
+                raid.joinRaid(level, wave, captain, spawnPos, false);
                 captains.add(captain);
             }
         }
 
         List<Boat> boats = new ArrayList<>();
         for (PlundererEntity captain : captains) {
-            boats.add(spawnCaptainedBoat(level, raid, captain, spawnPos));
+            Boat boat = spawnCaptainedBoat(level, raid, captain, spawnPos);
+            if (boat != null) {
+                boats.add(boat);
+            }
         }
 
         int nextFreeBoat = 0;
         for (Raider raider : crew) {
             if (nextFreeBoat < boats.size()) {
-                raider.startRiding(boats.get(nextFreeBoat++), true);
+                raider.startRiding(boats.get(nextFreeBoat++), true, true);
             }
             ensureNavalGoals(raider);
         }
     }
 
-    private static Boat spawnCaptainedBoat(ServerLevel level, Raid raid, PlundererEntity captain, BlockPos spawnPos) {
+
+    private static @Nullable Boat spawnCaptainedBoat(ServerLevel level, Raid raid, PlundererEntity captain, BlockPos spawnPos) {
         BlockPos pos = pickBoatPos(level, spawnPos);
-        Boat boat = new Boat(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
-        boat.setVariant(Boat.Type.DARK_OAK);
+        Boat boat = EntityType.DARK_OAK_BOAT.create(level, EntitySpawnReason.EVENT);
+
+        if (boat == null) return null;
+        boat.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
         boat.setYRot(yawTowards(pos, raid.getCenter()));
         level.addFreshEntity(boat);
-        captain.startRiding(boat, true);
+        captain.startRiding(boat, true, true);
         return boat;
     }
 

@@ -26,6 +26,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.Consumable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -144,9 +145,12 @@ public class JarBlockTile extends ItemDisplayTile implements IMobContainerProvid
             if (CommonConfigs.Functional.JAR_EAT.get()) {
                 if (this.fluidHolder.tryDrinkUpFluid(player, level)) return true;
                 //cookies
-                if (displayedStack.has(DataComponents.FOOD) && player.canEat(false) && !player.isCreative()) {
+                Consumable consumable = displayedStack.get(DataComponents.CONSUMABLE);
+                if(consumable != null && displayedStack.has(DataComponents.FOOD) &&
+                        player.canEat(false) && !player.isCreative()) {
                     //eat cookies
-                    player.eat(level, displayedStack);
+                    //player.eat(level, displayedStack);
+                    consumable.onConsume(level, player, displayedStack);
                     return true;
                 }
             }

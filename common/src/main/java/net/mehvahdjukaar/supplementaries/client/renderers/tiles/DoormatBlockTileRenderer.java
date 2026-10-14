@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.Style;
 
 public class DoormatBlockTileRenderer implements BlockEntityRenderer<DoormatBlockTile> {
@@ -51,7 +52,7 @@ public class DoormatBlockTileRenderer implements BlockEntityRenderer<DoormatBloc
         var prop = TextUtil.renderProperties(textHolder.getColor(), textHolder.hasGlowingText(),
                 ClientConfigs.getSignColorMult(),
                 combinedLightIn,
-                textHolder.supplementaries$isAntique() ? Style.EMPTY.withFont(ModTextures.ANTIQUABLE_FONT) : Style.EMPTY,
+                textHolder.supplementaries$isAntique() ? Style.EMPTY.withFont(new FontDescription.Resource(ModTextures.ANTIQUABLE_FONT)) : Style.EMPTY,
                 Direction.UP.step(), lod::isVeryNear);
 
         TextUtils.renderTextHolderLines(textHolder, LINE_SEPARATION, font, poseStack, bufferIn, prop);

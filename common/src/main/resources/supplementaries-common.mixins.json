@@ -46,7 +46,7 @@
     "PistonBaseBlockMixin",
     "PistonMovingBlockEntityMixin",
     "PistonStructureResolverMixin",
-    "PlayerAccessor",
+    "ServerPlayerAccessor",
     "PlayerMixin",
     "PlayerProjectileMixin",
     "ProjectileWeaponItemMixin",

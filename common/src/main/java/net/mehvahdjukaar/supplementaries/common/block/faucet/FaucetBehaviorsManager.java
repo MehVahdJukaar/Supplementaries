@@ -1,8 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.block.faucet;
 
 import com.google.common.base.Preconditions;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonElement;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
@@ -20,8 +18,9 @@ import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.cauldron.CauldronInteraction;
+import net.minecraft.core.cauldron.CauldronInteractions;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -44,7 +43,9 @@ import java.util.*;
 import java.util.function.Consumer;
 
 //really we just use this on the server. its info should not be needed on the client
-public class FaucetBehaviorsManager extends SimpleJsonResourceReloadListener {
+public class FaucetBehaviorsManager extends SimpleJsonResourceReloadListener<Either<DataItemInteraction, DataFluidInteraction>> {
+
+    private static final FileToIdConverter LISTER = FileToIdConverter.json("faucet_interactions");
 
     public static final Codec<Either<DataItemInteraction, DataFluidInteraction>> CODEC =
             Codec.either(DataItemInteraction.CODEC, DataFluidInteraction.CODEC);
@@ -62,8 +63,7 @@ public class FaucetBehaviorsManager extends SimpleJsonResourceReloadListener {
     private final List<FaucetTarget.Fluid> targetFluidInteractions = new ArrayList<>();
     private final HolderLookup.Provider registryAccess;
     public FaucetBehaviorsManager(HolderLookup.Provider ra) {
-        super(new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create(),
-                "faucet_interactions");
+        super(CODEC, LISTER);
         this.registryAccess = ra;
 
         INSTANCES.set(ra, this);
@@ -114,8 +114,18 @@ public class FaucetBehaviorsManager extends SimpleJsonResourceReloadListener {
         return targetFluidInteractions;
     }
 
+
+    //vanilla gives plain JsonOps
     @Override
-    protected void apply(Map<Identifier, JsonElement> map, ResourceManager resourceManager, ProfilerFiller profiler) {
+    protected Map<Identifier, Either<DataItemInteraction, DataFluidInteraction>> prepare(ResourceManager manager, ProfilerFiller profiler) {
+        Map<Identifier, Either<DataItemInteraction, DataFluidInteraction>> map = new HashMap<>();
+        scanDirectory(manager, LISTER, ForgeHelper.conditionalOps(JsonOps.INSTANCE, registryAccess, this), CODEC, map);
+        return map;
+    }
+
+
+    @Override
+    protected void apply(Map<Identifier, Either<DataItemInteraction, DataFluidInteraction>> map, ResourceManager resourceManager, ProfilerFiller profiler) {
         tileInteraction.clear();
         sourceFluidInteractions.clear();
         itemInteractions.clear();
@@ -123,24 +133,9 @@ public class FaucetBehaviorsManager extends SimpleJsonResourceReloadListener {
         targetTileInteractions.clear();
         targetFluidInteractions.clear();
 
-        RegistryOps<JsonElement> ops = ForgeHelper.conditionalOps(JsonOps.INSTANCE, registryAccess, this);
-        var codec = ForgeHelper.conditionalCodec(CODEC);
         List<DataItemInteraction> dataInteractions = new ArrayList<>();
         List<DataFluidInteraction> dataFluidInteractions = new ArrayList<>();
-        map.forEach((key, json) -> {
-            try {
-                var either = codec.parse(ops, json).getOrThrow().orElseThrow();
-                if (either.left().isPresent()) {
-                    var interaction = either.left().get();
-                    dataInteractions.add(interaction);
-                } else if (either.right().isPresent()) {
-                    var interaction = either.right().get();
-                    dataFluidInteractions.add(interaction);
-                }
-            } catch (Exception e) {
-                Supplementaries.LOGGER.error("Failed to parse JSON object for faucet interaction {}", key, e);
-            }
-        });
+        map.values().forEach(either -> either.ifLeft(dataInteractions::add).ifRight(dataFluidInteractions::add));
         if (!dataFluidInteractions.isEmpty()) {
             Supplementaries.LOGGER.info("Loaded  {} custom faucet interactions", dataFluidInteractions.size() + dataInteractions.size());
         }
@@ -182,7 +177,7 @@ public class FaucetBehaviorsManager extends SimpleJsonResourceReloadListener {
         Player player = FakePlayerManager.getDefault(testLevel);
         InteractionHand hand = InteractionHand.MAIN_HAND;
         BlockState emptyCauldron = Blocks.CAULDRON.defaultBlockState();
-        for (var e : CauldronInteraction.EMPTY.map().entrySet()) {
+        for (var e : CauldronInteractions.EMPTY.items.entrySet()) {
             Item i = e.getKey();
             CauldronInteraction interaction = e.getValue();
             // skip vanilla. we already registered them

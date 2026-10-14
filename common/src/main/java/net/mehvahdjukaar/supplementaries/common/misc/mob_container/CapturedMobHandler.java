@@ -35,8 +35,7 @@ public class CapturedMobHandler extends SimpleJsonResourceReloadListener<DataDef
     private final HolderLookup.Provider registryAccess;
     private DataDefinedCatchableMob moddedFishProperty;
     public CapturedMobHandler(HolderLookup.Provider ra) {
-        super(new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create(),
-                "catchable_mobs_properties");
+        super(DataDefinedCatchableMob.CODEC, LISTER);
         this.registryAccess = ra;
 
         INSTANCES.set(ra, this);

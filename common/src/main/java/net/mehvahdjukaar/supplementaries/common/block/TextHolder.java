@@ -129,8 +129,8 @@ public class TextHolder implements IAntiquable {
             MinecraftServer currentServer = PlatHelper.getCurrentServer();
             if (currentServer != null && currentServer.overworld() instanceof ServerLevel sl) {
                 try {
-                    return ComponentUtils.updateForEntity(createCommandSourceStack(null, sl, pos),
-                            c, null, 0);
+                    return ComponentUtils.resolve(
+                            ResolutionContext.create(createCommandSourceStack(null, sl, pos)), c);
                 } catch (CommandSyntaxException ignored) {
                 }
             }
@@ -184,9 +184,9 @@ public class TextHolder implements IAntiquable {
     public void setMessage(int i, Component message, Component filtered) {
         if (this.hasAntiqueInk) {
             MutableComponent t = message.copy();
-            message = t.setStyle(message.getStyle().withFont(ModTextures.ANTIQUABLE_FONT));
+            message = t.setStyle(message.getStyle().withFont(new FontDescription.Resource(ModTextures.ANTIQUABLE_FONT)));
             t = filtered.copy();
-            filtered = t.setStyle(filtered.getStyle().withFont(ModTextures.ANTIQUABLE_FONT));
+            filtered = t.setStyle(filtered.getStyle().withFont(new FontDescription.Resource(ModTextures.ANTIQUABLE_FONT)));
         }
         messages[i] = message;
         filteredMessages[i] = filtered;
@@ -272,9 +272,9 @@ public class TextHolder implements IAntiquable {
         Component[] messages = this.getMessages(player.isTextFilteringEnabled());
         for (Component component : messages) {
             Style style = component.getStyle();
-            ClickEvent clickEvent = style.getClickEvent();
-            if (clickEvent != null && clickEvent.getAction() == ClickEvent.Action.RUN_COMMAND) {
-                player.getServer().getCommands().performPrefixedCommand(createCommandSourceStack(player, (ServerLevel) level, pos), clickEvent.getValue());
+            if(style.getClickEvent() instanceof ClickEvent.RunCommand command) {
+                level.getServer().getCommands().performPrefixedCommand(
+                        createCommandSourceStack(player, (ServerLevel) level, pos), command.command());
                 success = true;
             }
         }
@@ -333,7 +333,7 @@ public class TextHolder implements IAntiquable {
         return TextUtil.renderProperties(this.getColor(), this.hasGlowingText(),
                 ClientConfigs.getSignColorMult(),
                 combinedLight,
-                this.supplementaries$isAntique() ? Style.EMPTY.withFont(ModTextures.ANTIQUABLE_FONT) : Style.EMPTY,
+                this.supplementaries$isAntique() ? Style.EMPTY.withFont(new FontDescription.Resource(ModTextures.ANTIQUABLE_FONT)) : Style.EMPTY,
                 normal, shouldShowGlow);
     }
 

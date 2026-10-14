@@ -11,6 +11,7 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -109,7 +110,9 @@ public class BambooSpikesBlockTile extends BlockEntity {
                 MobEffect effect = effectInstance.getEffect().value();
                 if (effect.isInstantenous()) {
                     float health = 0.5f;//no idea of what this does. it's either 0.5 or 1
-                    effect.applyInstantenousEffect(null, null, le, effectInstance.getAmplifier(), health);
+                    if(world instanceof ServerLevel sl) {
+                        effect.applyInstantenousEffect(sl, null, null, le, effectInstance.getAmplifier(), health);
+                    }
                 } else {
                     le.addEffect(new MobEffectInstance(effectInstance.getEffect(),
                             (int) (effectInstance.getDuration() * BambooSpikesBlockTile.POTION_MULTIPLIER),

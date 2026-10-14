@@ -22,6 +22,7 @@ import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
@@ -44,7 +45,9 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.*;
 
-public class SongsManager extends SimpleJsonResourceReloadListener {
+public class SongsManager extends SimpleJsonResourceReloadListener<Song> {
+
+    private static final FileToIdConverter LISTER = FileToIdConverter.json("flute_songs");
 
     private static final Map<String, Song> SONGS = new LinkedHashMap<>();
     private static final List<Weighted<String>> SONG_WEIGHTED_LIST = new ArrayList<>();
@@ -62,7 +65,7 @@ public class SongsManager extends SimpleJsonResourceReloadListener {
     private final HolderLookup.Provider registryAccess;
 
     public SongsManager(HolderLookup.Provider registryAccess) {
-        super(GSON, "flute_songs");
+        super(Song.CODEC, LISTER);
         this.registryAccess = registryAccess;
     }
 
@@ -287,25 +290,19 @@ public class SongsManager extends SimpleJsonResourceReloadListener {
     }
 
     @Override
-    protected void apply(Map<Identifier, JsonElement> jsons, ResourceManager manager, ProfilerFiller profile) {
+    protected Map<Identifier, Song> prepare(ResourceManager manager, ProfilerFiller profiler) {
+        Map<Identifier, Song> map = new HashMap<>();
+        scanDirectory(manager, LISTER, ForgeHelper.conditionalOps(JsonOps.INSTANCE, registryAccess, this), Song.CODEC, map);
+        return map;
+    }
+
+
+    @Override
+    protected void apply(Map<Identifier, Song> songs, ResourceManager manager, ProfilerFiller profile) {
         SONGS.clear();
         SONG_WEIGHTED_LIST.clear();
-        List<Song> temp = new ArrayList<>();
-        var ops = ForgeHelper.conditionalOps(JsonOps.INSTANCE, registryAccess, this);
-        var codec = ForgeHelper.conditionalCodec(Song.CODEC);
-        jsons.forEach((key, json) -> {
-            try {
-                var result = codec.parse(ops, json);
-                var song = result.getOrThrow();
-                if (song.isPresent()) {
-                    temp.add(song.get());
-                    SongsManager.addSong(song.get());
-                }
-            } catch (Exception e) {
-                Supplementaries.LOGGER.error("Failed to parse JSON object for song {}", key, e);
-            }
-        });
-        if (!temp.isEmpty()) Supplementaries.LOGGER.info("Loaded {} flute songs", temp.size());
+        songs.values().forEach(SongsManager::addSong);
+        if (!songs.isEmpty()) Supplementaries.LOGGER.info("Loaded {} flute songs", songs.size());
     }
 
     public enum Source {

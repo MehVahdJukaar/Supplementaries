@@ -94,7 +94,6 @@ public class DispenserMinecartEntity extends Minecart implements Container, Menu
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
-        //this.dispenser.loadWithComponents(pCompound.getCompound("Dispenser"), level().registryAccess());
         input.child("Dispenser").ifPresent(this.dispenser::loadWithComponents);
         this.powered = input.getBooleanOr("Powered", false);
         this.onActivator = input.getBooleanOr("OnActivator", false);
@@ -203,7 +202,7 @@ public class DispenserMinecartEntity extends Minecart implements Container, Menu
     //-------end------
 
     @Override
-    protected void applyNaturalSlowdown() {
+    protected Vec3 applyNaturalSlowdown(Vec3 movement) {
         float f = 0.98F;
         int i = 15 - AbstractContainerMenu.getRedstoneSignalFromContainer(this);
         f += i * 0.001F;

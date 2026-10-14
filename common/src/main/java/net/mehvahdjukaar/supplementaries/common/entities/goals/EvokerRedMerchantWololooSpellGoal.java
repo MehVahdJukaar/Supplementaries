@@ -78,12 +78,14 @@ public class EvokerRedMerchantWololooSpellGoal extends Goal {
                 (timer) -> {
                 })) {
             if (!entity.isRemoved()) {
-                var mob = ModEntities.RED_MERCHANT.get().create(entity.level());
+                var mob = ModEntities.RED_MERCHANT.get().create(entity.level(), EntitySpawnReason.CONVERSION);
                 if (mob != null) {
-                    var tag = new CompoundTag();
-                    entity.saveWithoutId(tag);
+                    var registries = entity.registryAccess();
+                    TagValueOutput out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
+                    entity.saveWithoutId(out);
+                    CompoundTag tag = out.buildResult();
                     tag.remove("Offers");
-                    mob.load(tag);
+                    mob.load(TagValueInput.create(ProblemReporter.DISCARDING, registries, tag));
 
                     entity.discard();
                     mob.removeEffect(MobEffects.INVISIBILITY);

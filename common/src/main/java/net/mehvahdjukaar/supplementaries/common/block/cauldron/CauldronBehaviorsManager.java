@@ -4,6 +4,7 @@ import net.mehvahdjukaar.moonlight.api.map.MapHelper;
 import net.mehvahdjukaar.supplementaries.integration.CompatObjects;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.core.cauldron.CauldronInteraction;
+import net.minecraft.core.cauldron.CauldronInteractions;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
@@ -21,17 +22,17 @@ public class CauldronBehaviorsManager {
 
     public static void registerBehaviors() {
         for (var item : ModRegistry.FLAGS.values()) {
-            CauldronInteraction.WATER.map().put(item.get().asItem(), CauldronInteraction.BANNER);
+            CauldronInteractions.WATER.put(item.get().asItem(), CauldronInteractions::bannerInteraction);
         }
         for (var item : ModRegistry.BUNTING_ITEMS.values()) {
-            CauldronInteraction.WATER.map().put(item.get(), CauldronInteraction.DYED_ITEM);
+            CauldronInteractions.WATER.put(item.get(), CauldronInteractions::dyedItemIteration);
         }
-        CauldronInteraction.WATER.map().put(ModRegistry.QUIVER_ITEM.get(), CauldronInteraction.DYED_ITEM);
+        CauldronInteractions.WATER.put(ModRegistry.QUIVER_ITEM.get(), CauldronInteractions::dyedItemIteration);
 
         var a = CompatObjects.ATLAS.get();
         if (a != null) {
-            CauldronInteraction.WATER.map().put(a, MAP_INTERACTION);
+            CauldronInteractions.WATER.put(a, MAP_INTERACTION);
         }
-        CauldronInteraction.WATER.map().put(Items.FILLED_MAP, MAP_INTERACTION);
+        CauldronInteractions.WATER.put(Items.FILLED_MAP, MAP_INTERACTION);
     }
 }

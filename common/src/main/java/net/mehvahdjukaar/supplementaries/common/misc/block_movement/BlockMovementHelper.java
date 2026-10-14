@@ -89,6 +89,6 @@ public class BlockMovementHelper {
         //old data has no id saved
         if (id.isEmpty()) return true;
         Identifier type = Identifier.tryParse(id);
-        return type != null && be.getType() == BuiltInRegistries.BLOCK_ENTITY_TYPE.get(type);
+        return type != null && be.getType() == BuiltInRegistries.BLOCK_ENTITY_TYPE.getValue(type);
     }
 }

@@ -18,7 +18,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.item.HoneyBottleItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -141,8 +140,8 @@ public class ModBlockProperties {
             } else if (state.is(ModTags.COLUMN_SHAPE_8X8)) {
                 if ((state.getBlock() instanceof WallBlock) && !state.getValue(WallBlock.UP)) {
                     //ignoring not full height ones. might use hitbox here instead
-                    if (needsFullHeight && (state.getValue(WallBlock.NORTH_WALL) == WallSide.LOW ||
-                            state.getValue(WallBlock.WEST_WALL) == WallSide.LOW)) return null;
+                    if (needsFullHeight && (state.getValue(BlockStateProperties.NORTH_WALL) == WallSide.LOW ||
+                            state.getValue(BlockStateProperties.WEST_WALL) == WallSide.LOW)) return null;
                     type = PostType.PALISADE;
                 } else {
                     type = PostType.WALL;
@@ -237,8 +236,8 @@ public class ModBlockProperties {
             if (item.is(Items.SWEET_BERRIES)) t = JAM;
             else if (item.is(ModTags.SYRUP)) t = SYRUP;
 
-            else if (item.getItem() instanceof HoneyBottleItem) t = HONEY;
-            else if (item.is(Items.COCOA_BEANS) && BuiltInRegistries.ITEM.getTag(ModTags.CHOCOLATE_BARS).isEmpty()) {
+            else if(item.is(Items.HONEY_BOTTLE)) t = HONEY;
+            else if (item.is(Items.COCOA_BEANS) && BuiltInRegistries.ITEM.get(ModTags.CHOCOLATE_BARS).isEmpty()) {
                 t = CHOCOLATE;
             } else if (item.is(ModTags.CHOCOLATE_BARS)) t = CHOCOLATE;
             else t = NONE;

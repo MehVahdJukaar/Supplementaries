@@ -1,6 +1,5 @@
 package net.mehvahdjukaar.supplementaries.common.utils;
 
-import com.mojang.authlib.properties.PropertyMap;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.world.item.component.ResolvableProfile;
 import org.jetbrains.annotations.Nullable;
@@ -8,10 +7,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Optional;
 import java.util.UUID;
-
-import static net.minecraft.world.level.block.entity.SkullBlockEntity.CHECKED_MAIN_THREAD_EXECUTOR;
 
 public class StatueSkins {
 
@@ -35,11 +31,10 @@ public class StatueSkins {
         }
         UUID id = contributor.getFirst();
         ResolvableProfile profile = id != null ?
-                new ResolvableProfile(Optional.empty(), Optional.of(id), new PropertyMap()) :
-                new ResolvableProfile(Optional.of(contributor.getSecond()), Optional.empty(), new PropertyMap());
+                ResolvableProfile.createUnresolved(id) :
+                ResolvableProfile.createUnresolved(contributor.getSecond());
 
         CACHE.put(name, profile);
-        profile.resolve().thenAcceptAsync(resolved -> CACHE.put(name, resolved), CHECKED_MAIN_THREAD_EXECUTOR);
-        return CACHE.get(name);
+        return profile;
     }
 }

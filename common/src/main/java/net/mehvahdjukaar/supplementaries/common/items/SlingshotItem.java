@@ -16,7 +16,7 @@ import net.mehvahdjukaar.supplementaries.common.entities.SlingshotProjectileEnti
 import net.mehvahdjukaar.supplementaries.common.events.overrides.InteractEventsHandler;
 import net.mehvahdjukaar.supplementaries.common.utils.VibeChecker;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
-import net.mehvahdjukaar.supplementaries.mixins.PlayerAccessor;
+import net.mehvahdjukaar.supplementaries.mixins.ServerPlayerAccessor;
 import net.mehvahdjukaar.supplementaries.reg.ModEnchantments;
 import net.mehvahdjukaar.supplementaries.reg.ModSounds;
 import net.mehvahdjukaar.supplementaries.reg.ModTags;
@@ -365,9 +365,9 @@ public class SlingshotItem extends ProjectileWeaponItem implements IFirstPersonA
                 player.level(), EntitySpawnReason.LOAD);
         if (e.isPresent()) {
             if (left) {
-                ((PlayerAccessor) player).invokeSetShoulderEntityLeft(new CompoundTag());
+                ((ServerPlayerAccessor) player).invokeSetShoulderEntityLeft(new CompoundTag());
             } else {
-                ((PlayerAccessor) player).invokeSetShoulderEntityRight(new CompoundTag());
+                ((ServerPlayerAccessor) player).invokeSetShoulderEntityRight(new CompoundTag());
             }
             Entity entity = e.get();
             if (entity instanceof TamableAnimal ta) {

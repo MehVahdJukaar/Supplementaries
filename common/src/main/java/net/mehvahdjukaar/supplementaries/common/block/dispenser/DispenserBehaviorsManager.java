@@ -18,6 +18,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModFluids;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModTags;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.dispenser.EquipmentDispenseItemBehavior;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
@@ -56,7 +57,8 @@ public class DispenserBehaviorsManager {
             DispenseItemBehavior armorBehavior = new OptionalDispenseItemBehavior() {
                 @Override
                 protected ItemStack execute(BlockSource source, ItemStack stack) {
-                    this.setSuccess(ArmorItem.dispenseArmor(source, stack));
+                    //this.setSuccess(ArmorItem.dispenseArmor(source, stack));
+                    this.setSuccess(EquipmentDispenseItemBehavior.dispenseEquipment(source, stack));
                     return stack;
                 }
             };

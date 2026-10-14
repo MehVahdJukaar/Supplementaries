@@ -73,7 +73,7 @@ public class TurnTableBlockTile extends BlockEntity {
 
     private static Direction.Axis getMinecartMovementAxis(AbstractMinecart m) {
         Vec3 dir = Vec3.directionFromRotation(0, m.getYRot());
-        return Direction.getNearest(dir.x, dir.y, dir.z).getAxis();
+        return Direction.getApproximateNearest(dir.x, dir.y, dir.z).getAxis();
     }
 
     private static Direction.Axis getRailAxis(RailShape rail) {

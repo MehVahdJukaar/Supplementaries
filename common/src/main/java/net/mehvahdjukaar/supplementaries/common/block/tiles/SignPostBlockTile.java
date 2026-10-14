@@ -79,8 +79,7 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
                 return tracker.target().get().pos();
             }
         }
-        //TODO: this is wrong
-        return level.dimensionType().defaultClock().isPresent() ? level.getLevelData().getSpawnPos() : null;
+        return level.dimensionType().defaultClock().isPresent() ? level.getLevelData().getRespawnData().pos() : null;
     }
 
     @Override

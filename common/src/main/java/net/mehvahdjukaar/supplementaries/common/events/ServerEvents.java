@@ -88,7 +88,7 @@ public class ServerEvents {
                 if (state.hasProperty(FireBlock.AGE)) {
                     event.setFinalState(state.setValue(FireBlock.AGE, 8));
                 }
-                level.scheduleTick(pos, Blocks.FIRE, 2 + ((Level) level).random.nextInt(1));
+                level.scheduleTick(pos, Blocks.FIRE, 2 + level.getRandom().nextInt(1));
             }//TODO: make faster
         } else AshLayerBlock.tryConvertToAsh(event);
     }
@@ -202,8 +202,7 @@ public class ServerEvents {
         }
         if (CommonConfigs.Functional.FODDER_ENABLED.get()) {
             if (entity instanceof Animal animal) {
-                EntityType<?> type = entity.getType();
-                if (type.is(ModTags.EATS_FODDER)) {
+                if (entity.is(ModTags.EATS_FODDER)) {
                     animal.goalSelector.addGoal(3,
                             new EatFodderGoal(animal, 1, 8, 2, 30));
                 }
@@ -230,13 +229,13 @@ public class ServerEvents {
     @EventCalled
     public static void onLivingDeath(LivingEntity entity, DamageSource source) {
         Entity sourceEntity = source.getEntity();
-        if (sourceEntity instanceof Creeper creeper && creeper.canDropMobsSkull()
+        if (sourceEntity instanceof Creeper creeper && creeper.isPowered() && !creeper.droppedSkulls
                 && entity.level() instanceof ServerLevel serverLevel) {
             if (entity instanceof EnderMan && CommonConfigs.Redstone.ENDERMAN_HEAD_DROP.get()) {
-                creeper.increaseDroppedSkulls();
+                creeper.droppedSkulls = true;
                 entity.spawnAtLocation(serverLevel, ModRegistry.ENDERMAN_SKULL_ITEM.get());
             } else if (entity instanceof Spider && CommonConfigs.Building.SPIDER_HEAD_ENABLED.get()) {
-                creeper.increaseDroppedSkulls();
+                creeper.droppedSkulls = true;
                 entity.spawnAtLocation(serverLevel, ModRegistry.SPIDER_SKULL_ITEM.get());
             }
         }
