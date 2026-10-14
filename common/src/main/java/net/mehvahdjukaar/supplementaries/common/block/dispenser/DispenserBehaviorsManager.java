@@ -57,7 +57,6 @@ public class DispenserBehaviorsManager {
             DispenseItemBehavior armorBehavior = new OptionalDispenseItemBehavior() {
                 @Override
                 protected ItemStack execute(BlockSource source, ItemStack stack) {
-                    //this.setSuccess(ArmorItem.dispenseArmor(source, stack));
                     this.setSuccess(EquipmentDispenseItemBehavior.dispenseEquipment(source, stack));
                     return stack;
                 }
