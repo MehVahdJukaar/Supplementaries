@@ -15,6 +15,7 @@ import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceSink;
 import net.mehvahdjukaar.moonlight.api.resources.textures.*;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
+import net.mehvahdjukaar.moonlight.api.util.TextHelper;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.client.BlackboardTextureManager;
@@ -50,9 +51,7 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
                 ClientConfigs.General.DYNAMIC_ASSETS_GEN_MODE.get().toStrategy());
     }
 
-    private static TextureImage createWaySignItemTexture(ResourceManager manager,
-                                                         WoodType wood, Respriter respriter)
-            throws IOException {
+    private static TextureImage createWaySignItemTexture(ResourceManager manager, WoodType wood, Respriter respriter) throws IOException {
         Item signItem = wood.getItemOfThis("sign");
         if (signItem != null) {
             try (TextureImage vanillaSign = TextureImage.open(manager,
