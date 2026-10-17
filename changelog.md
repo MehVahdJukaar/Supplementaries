@@ -12,3 +12,5 @@
 - reworked naval raids feature
 - added Polytone (polylight) compat for colored lights
 - many many small fixes
+- added more compat with polytone colored lights
+- fixed a dupe with pully
