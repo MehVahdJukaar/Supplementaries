@@ -107,7 +107,6 @@ public class JarBlockTileRenderer extends CageBlockTileRenderer<JarBlockTile> {
                 Quaternionf rotation = Axis.YP.rotationDegrees(-angle);
                 poseStack.mulPose(rotation);
                 poseStack.scale(0.625f, 0.625f, 0.625f);
-                //Vector3f dimensions = JarBakedModel.getJarLiquidDimensions();
                 Vector3f dimensions = LIQUID_DIMENSIONS;
 
                 poseStack.translate(0, -0.2, -0.335 * (dimensions.x() / 0.5f));
