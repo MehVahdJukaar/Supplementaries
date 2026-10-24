@@ -1,7 +1,8 @@
 {
   "variants": {
     "": {
-      "model": "supplementaries:block/book_pile"
+      "type": "supplementaries:book_pile",
+      "fabric:type": "supplementaries:book_pile"
     }
   }
 }

@@ -1,7 +1,14 @@
 {
   "variants": {
     "": {
-      "model": "supplementaries:block/goblet"
+      "type": "supplementaries:goblet",
+      "fabric:type": "supplementaries:goblet",
+      "model": {
+        "model": "supplementaries:block/goblet_empty"
+      },
+      "liquid": {
+        "model": "supplementaries:block/goblet_liquid"
+      }
     }
   }
 }

@@ -10,7 +10,6 @@ import net.mehvahdjukaar.moonlight.api.fluids.MLBuiltinSoftFluids;
 import net.mehvahdjukaar.moonlight.api.fluids.SoftFluid;
 import net.mehvahdjukaar.moonlight.api.fluids.SoftFluidTank;
 import net.mehvahdjukaar.supplementaries.client.ModMaterials;
-import net.mehvahdjukaar.supplementaries.client.block_models.JarBakedModel;
 import net.mehvahdjukaar.supplementaries.client.renderers.VertexModels;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.JarBlockTile;
 import net.mehvahdjukaar.supplementaries.common.misc.mob_container.MobContainer;
@@ -49,7 +48,7 @@ public class JarBlockTileRenderer extends CageBlockTileRenderer<JarBlockTile> {
         poseStack.pushPose();
         if (luminosity != 0) light = light & 15728640 | luminosity << 4;
         VertexConsumer builder = ModMaterials.get(texture).buffer(bufferIn, RenderType::entityTranslucentCull);
-        Vector3f dimensions = JarBakedModel.getJarLiquidDimensions();
+        Vector3f dimensions = LIQUID_DIMENSIONS;
         poseStack.translate(0.5, dimensions.z(), 0.5);
         VertexUtil.addCube(builder, poseStack,
                 dimensions.x(),
@@ -126,7 +125,7 @@ public class JarBlockTileRenderer extends CageBlockTileRenderer<JarBlockTile> {
                 if (fluid.get().is(MLBuiltinSoftFluids.WATER.getID())) {
                     //sand
                     poseStack.pushPose();
-                    Vector3f dimensions = JarBakedModel.getJarLiquidDimensions();
+                    Vector3f dimensions = LIQUID_DIMENSIONS;
 
                     poseStack.translate(0.5, 0.0015 + dimensions.z(), 0.5);
 

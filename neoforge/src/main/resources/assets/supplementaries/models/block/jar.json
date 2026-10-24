@@ -1,10 +1,6 @@
 {
-	"loader": "supplementaries:jar",
-	"textures": {
-		"particle": "supplementaries:block/jar_side"
-	},
-	"model": "supplementaries:block/jar_model",
-	"liquid_width": 8,
-	"liquid_max_height": 12,
-	"liquid_y_offset": 1
+  "parent": "supplementaries:block/jar_model",
+  "textures": {
+    "particle": "supplementaries:block/jar_side"
+  }
 }

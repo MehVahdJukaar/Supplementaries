@@ -10,10 +10,24 @@
       "model": "supplementaries:block/faucet_model"
     },
     "facing=north,enabled=false,connected=false,powered=true,has_water=true": {
-      "model": "supplementaries:block/faucet"
+      "type": "supplementaries:faucet",
+      "fabric:type": "supplementaries:faucet",
+      "model": {
+        "model": "supplementaries:block/faucet_model"
+      },
+      "liquid": {
+        "model": "supplementaries:block/faucet_liquid"
+      }
     },
     "facing=north,enabled=true,connected=false,powered=false,has_water=true": {
-      "model": "supplementaries:block/faucet_on"
+      "type": "supplementaries:faucet",
+      "fabric:type": "supplementaries:faucet",
+      "model": {
+        "model": "supplementaries:block/faucet_model_on"
+      },
+      "liquid": {
+        "model": "supplementaries:block/faucet_liquid"
+      }
     },
     "facing=north,enabled=true,connected=false,powered=false,has_water=false": {
       "model": "supplementaries:block/faucet_model_on"
@@ -24,8 +38,6 @@
     "facing=north,enabled=true,connected=false,powered=true,has_water=true": {
       "model": "supplementaries:block/faucet_model_on"
     },
-
-
     "facing=east,enabled=false,connected=false,powered=false,has_water=true": {
       "model": "supplementaries:block/faucet_model",
       "y": 90
@@ -39,12 +51,28 @@
       "y": 90
     },
     "facing=east,enabled=false,connected=false,powered=true,has_water=true": {
-      "model": "supplementaries:block/faucet",
-      "y": 90
+      "type": "supplementaries:faucet",
+      "fabric:type": "supplementaries:faucet",
+      "model": {
+        "model": "supplementaries:block/faucet_model",
+        "y": 90
+      },
+      "liquid": {
+        "model": "supplementaries:block/faucet_liquid",
+        "y": 90
+      }
     },
     "facing=east,enabled=true,connected=false,powered=false,has_water=true": {
-      "model": "supplementaries:block/faucet_on",
-      "y": 90
+      "type": "supplementaries:faucet",
+      "fabric:type": "supplementaries:faucet",
+      "model": {
+        "model": "supplementaries:block/faucet_model_on",
+        "y": 90
+      },
+      "liquid": {
+        "model": "supplementaries:block/faucet_liquid",
+        "y": 90
+      }
     },
     "facing=east,enabled=true,connected=false,powered=false,has_water=false": {
       "model": "supplementaries:block/faucet_model_on",
@@ -58,7 +86,6 @@
       "model": "supplementaries:block/faucet_model_on",
       "y": 90
     },
-
     "facing=south,enabled=false,connected=false,powered=false,has_water=true": {
       "model": "supplementaries:block/faucet_model",
       "y": 180
@@ -72,12 +99,28 @@
       "y": 180
     },
     "facing=south,enabled=false,connected=false,powered=true,has_water=true": {
-      "model": "supplementaries:block/faucet",
-      "y": 180
+      "type": "supplementaries:faucet",
+      "fabric:type": "supplementaries:faucet",
+      "model": {
+        "model": "supplementaries:block/faucet_model",
+        "y": 180
+      },
+      "liquid": {
+        "model": "supplementaries:block/faucet_liquid",
+        "y": 180
+      }
     },
     "facing=south,enabled=true,connected=false,powered=false,has_water=true": {
-      "model": "supplementaries:block/faucet_on",
-      "y": 180
+      "type": "supplementaries:faucet",
+      "fabric:type": "supplementaries:faucet",
+      "model": {
+        "model": "supplementaries:block/faucet_model_on",
+        "y": 180
+      },
+      "liquid": {
+        "model": "supplementaries:block/faucet_liquid",
+        "y": 180
+      }
     },
     "facing=south,enabled=true,connected=false,powered=false,has_water=false": {
       "model": "supplementaries:block/faucet_model_on",
@@ -91,7 +134,6 @@
       "model": "supplementaries:block/faucet_model_on",
       "y": 180
     },
-
     "facing=west,enabled=false,connected=false,powered=false,has_water=true": {
       "model": "supplementaries:block/faucet_model",
       "y": 270
@@ -105,12 +147,28 @@
       "y": 270
     },
     "facing=west,enabled=false,connected=false,powered=true,has_water=true": {
-      "model": "supplementaries:block/faucet",
-      "y": 270
+      "type": "supplementaries:faucet",
+      "fabric:type": "supplementaries:faucet",
+      "model": {
+        "model": "supplementaries:block/faucet_model",
+        "y": 270
+      },
+      "liquid": {
+        "model": "supplementaries:block/faucet_liquid",
+        "y": 270
+      }
     },
     "facing=west,enabled=true,connected=false,powered=false,has_water=true": {
-      "model": "supplementaries:block/faucet_on",
-      "y": 270
+      "type": "supplementaries:faucet",
+      "fabric:type": "supplementaries:faucet",
+      "model": {
+        "model": "supplementaries:block/faucet_model_on",
+        "y": 270
+      },
+      "liquid": {
+        "model": "supplementaries:block/faucet_liquid",
+        "y": 270
+      }
     },
     "facing=west,enabled=true,connected=false,powered=false,has_water=false": {
       "model": "supplementaries:block/faucet_model_on",
@@ -124,8 +182,6 @@
       "model": "supplementaries:block/faucet_model_on",
       "y": 270
     },
-
-
     "facing=north,enabled=false,connected=true,powered=false,has_water=true": {
       "model": "supplementaries:block/faucet_jar"
     },
@@ -150,8 +206,6 @@
     "facing=north,enabled=true,connected=true,powered=true,has_water=true": {
       "model": "supplementaries:block/faucet_jar_on"
     },
-
-
     "facing=east,enabled=false,connected=true,powered=false,has_water=true": {
       "model": "supplementaries:block/faucet_jar",
       "y": 90
@@ -184,7 +238,6 @@
       "model": "supplementaries:block/faucet_jar_on",
       "y": 90
     },
-
     "facing=south,enabled=false,connected=true,powered=false,has_water=true": {
       "model": "supplementaries:block/faucet_jar",
       "y": 180
@@ -217,7 +270,6 @@
       "model": "supplementaries:block/faucet_jar_on",
       "y": 180
     },
-
     "facing=west,enabled=false,connected=true,powered=false,has_water=true": {
       "model": "supplementaries:block/faucet_jar",
       "y": 270
@@ -250,9 +302,5 @@
       "model": "supplementaries:block/faucet_jar_on",
       "y": 270
     }
-
-
- 
-
   }
 }
