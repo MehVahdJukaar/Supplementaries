@@ -5,6 +5,8 @@ import com.mojang.math.Axis;
 import net.mehvahdjukaar.moonlight.api.client.ExtraEntityRenderDataKey;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.CannonBlockTile;
+import net.mehvahdjukaar.supplementaries.common.entities.CannonFlight;
+import net.mehvahdjukaar.supplementaries.common.entities.ICannonRider;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -14,6 +16,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 public class CannonRiderRenderer {
@@ -22,10 +25,18 @@ public class CannonRiderRenderer {
 
     public static final ExtraEntityRenderDataKey<Boolean> IN_CANNON = ExtraEntityRenderDataKey.create(Supplementaries.res("in_cannon"));
     public static final ExtraEntityRenderDataKey<Boolean> FROM_CANNON = ExtraEntityRenderDataKey.create(Supplementaries.res("rendering_from_cannon"));
+    public static final ExtraEntityRenderDataKey<Vec3> FLIGHT_VELOCITY = ExtraEntityRenderDataKey.create(Supplementaries.res("cannon_flight_velocity"));
 
     @Nullable
     public static Boolean extractInCannon(Avatar avatar, AvatarRenderState state, float partialTicks) {
         return avatar instanceof Player p && CannonBlockTile.riddenBy(p) != null ? true : null;
+    }
+
+    @Nullable
+    public static Vec3 extractFlightVelocity(Avatar avatar, AvatarRenderState state, float partialTick) {
+        if (!(avatar instanceof ICannonRider rider)) return null;
+        CannonFlight flight = rider.supplementaries$getCannonFlight();
+        return flight.isFlying() ? flight.getVelocity(partialTick) : null;
     }
 
     public static boolean isRenderingFromCannon(EntityRenderState state) {

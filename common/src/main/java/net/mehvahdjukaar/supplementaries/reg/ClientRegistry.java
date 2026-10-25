@@ -337,6 +337,7 @@ public class ClientRegistry {
         event.register(Avatar.class, AvatarRenderState.class, PicklePlayer.RENDER_DATA, PicklePlayer::extractRenderData);
         event.register(Avatar.class, AvatarRenderState.class, PARTYING_SHOULDER_PARROTS, ClientReceivers::extractPartyingShoulderParrots);
         event.register(Avatar.class, AvatarRenderState.class, CannonRiderRenderer.IN_CANNON, CannonRiderRenderer::extractInCannon);
+        event.register(Avatar.class, AvatarRenderState.class, CannonRiderRenderer.FLIGHT_VELOCITY, CannonRiderRenderer::extractFlightVelocity);
         event.register(IronGolem.class, IronGolemRenderState.class, THICK_GOLEM,
                 (golem, state, partialTicks) -> golem.getUUID().getLeastSignificantBits() % 420 == 0 ? true : null);
     }
