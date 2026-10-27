@@ -91,7 +91,7 @@ public class PancakeBlock extends WaterBlock implements ISoftFluidConsumer {
     //nudged out of the face so they dont start inside the block
     private static void spawnEatingCrumbs(Level level, BlockHitResult hit, BlockState state) {
         RandomSource random = level.getRandom();
-        Vec3 bite = hit.getLocation().add(Vec3.atLowerCornerOf(hit.getDirection().getNormal()).scale(0.05));
+        Vec3 bite = hit.getLocation().add(Vec3.atLowerCornerOf(hit.getDirection().getUnitVec3i()).scale(0.05));
         BlockParticleOption crumb = new BlockParticleOption(ParticleTypes.BLOCK, state);
         for (int i = 0; i < 6; i++) {
             level.addParticle(crumb,
