@@ -52,6 +52,7 @@ public class ConfigButton extends Button {
         ConfigUtils.openModConfigs();
     }
 
+    //TODO: make attach to any button incase of very crowded menus and allow manual placement too
     public static void setupConfigButton(Screen screen, List<? extends GuiEventListener> listeners,
                                          Consumer<AbstractWidget> adder, Consumer<AbstractWidget> remover) {
         if (!(screen instanceof TitleScreen) && !(screen instanceof PauseScreen)) return;
@@ -76,10 +77,14 @@ public class ConfigButton extends Button {
         List<String> targets = Arrays.asList(
                 Component.translatable("menu.online").getString(),
                 Component.translatable("fml.menu.modoptions").getString(),
-                Component.translatable("menu.shareToLan").getString());
+                Component.translatable("menu.shareToLan").getString(),
+                Component.translatable("menu.multiplayer").getString(),
+                Component.translatable("menu.singleplayer").getString());
 
-        for (GuiEventListener w : listeners) {
-            if (w instanceof AbstractWidget b && targets.contains(b.getMessage().getString())) return b;
+        for (var t : targets) {
+            for (GuiEventListener w : listeners) {
+                if (w instanceof AbstractWidget b && t.equals(b.getMessage().getString())) return b;
+            }
         }
         return null;
     }
