@@ -80,6 +80,7 @@ public class FlagBlockTileRenderer implements BlockEntityRenderer<FlagBlockTile,
         public BannerPatternLayers patterns = BannerPatternLayers.EMPTY;
         public DyeColor color = DyeColor.WHITE;
         public boolean asBanner;
+        public boolean flat;
         public float bannerAng;
         public int segmentLen = W;
         public float[] angles = new float[W];
@@ -100,25 +101,26 @@ public class FlagBlockTileRenderer implements BlockEntityRenderer<FlagBlockTile,
     //flat no wave
     public static void submitPatterns(SpriteGetter sprites, PoseStack poseStack, SubmitNodeCollector collector,
                                       BannerPatternLayers patterns, int combinedLightIn, DyeColor baseColor) {
-        submitPatterns(sprites, poseStack, collector, patterns, combinedLightIn, baseColor, new float[1], W);
+        submitPatterns(sprites, poseStack, collector, patterns, combinedLightIn, baseColor, new float[1], W,
+                ClientConfigs.Blocks.FLAG_2D.get());
     }
 
 
     private static void submitPatterns(SpriteGetter sprites, PoseStack poseStack, SubmitNodeCollector collector,
                                        BannerPatternLayers list, int light, DyeColor baseColor,
-                                       float[] angles, int segmentLen) {
-        submitLayer(sprites, poseStack, collector, light, angles, segmentLen, FLAG_BASE_MATERIAL, true, baseColor);
+                                       float[] angles, int segmentLen, boolean flat) {
+        submitLayer(sprites, poseStack, collector, light, angles, segmentLen, FLAG_BASE_MATERIAL, true, baseColor, flat);
 
         for (BannerPatternLayers.Layer layer : list.layers()) {
             SpriteId material = ModMaterials.FLAG_MATERIALS.apply(layer.pattern().value());
-            submitLayer(sprites, poseStack, collector, light, angles, segmentLen, material, false, layer.color());
+            submitLayer(sprites, poseStack, collector, light, angles, segmentLen, material, false, layer.color(), flat);
         }
     }
 
 
     private static void submitLayer(SpriteGetter sprites, PoseStack poseStack, SubmitNodeCollector collector, int light,
                                     float[] angles, int segmentLen, SpriteId material,
-                                    boolean solid, DyeColor dyeColor) {
+                                    boolean solid, DyeColor dyeColor, boolean flat) {
         TextureAtlasSprite sprite = sprites.get(material);
         var rt = solid ? RenderTypes.entitySolid(sprite.atlasLocation()) : RenderTypes.bannerPattern(sprite.atlasLocation());
 
@@ -136,7 +138,7 @@ public class FlagBlockTileRenderer implements BlockEntityRenderer<FlagBlockTile,
             float oldAng = 0;
             for (int dX = 0, k = 0; dX < W; dX += segmentLen, k++) {
                 float ang = angles[k];
-                renderCurvedSegment(builder, ps, ang, oldAng, dX, segmentLen, H, lu, lv, dX + segmentLen >= W, r, g, b);
+                renderCurvedSegment(builder, ps, ang, oldAng, dX, segmentLen, H, lu, lv, dX + segmentLen >= W, flat, solid, r, g, b);
                 ps.mulPose(Axis.YP.rotationDegrees(ang));
                 ps.translate(0, 0, segmentLen / 16f);
                 ps.mulPose(Axis.YP.rotationDegrees(-ang));
@@ -147,7 +149,7 @@ public class FlagBlockTileRenderer implements BlockEntityRenderer<FlagBlockTile,
 
     private static void renderCurvedSegment(VertexConsumer builder, PoseStack matrixStack, float angle, float oldAng, int dX,
                                             int length, int height, int lu, int lv, boolean end,
-                                            float r, float g, float b) {
+                                            boolean flat, boolean solid, float r, float g, float b) {
 
         float textW = 32f;
         float textH = 16f;
@@ -156,7 +158,7 @@ public class FlagBlockTileRenderer implements BlockEntityRenderer<FlagBlockTile,
         float v = 0;
         float maxV = v + height / textH;
         float maxU = u + length / textW;
-        float w = 1 / 16f;
+        float w = flat ? 0 : 1 / 16f;
         float hw = w / 2f;
         float l = length / 16f;
         float h = height / 16f;
@@ -197,6 +199,9 @@ public class FlagBlockTileRenderer implements BlockEntityRenderer<FlagBlockTile,
 
         matrixStack.popPose();
 
+        boolean drawBackFace = !flat || solid;
+        if (!drawBackFace) return;
+
         //right
         matrixStack.pushPose();
 
@@ -213,6 +218,8 @@ public class FlagBlockTileRenderer implements BlockEntityRenderer<FlagBlockTile,
         VertexUtil.vert(builder, matrixStack, 0, h, 0, maxU, v, r, g, b, 1, lu, lv, -nx, ny, nz);
 
         matrixStack.popPose();
+
+        if (flat) return;
 
         //top
         matrixStack.pushPose();
@@ -311,6 +318,7 @@ public class FlagBlockTileRenderer implements BlockEntityRenderer<FlagBlockTile,
         float t = ((float) Math.floorMod(bp.getX() * 7L + bp.getZ() * 13L + time, period) + partialTicks) / ((float) period);
 
         state.asBanner = ClientConfigs.Blocks.FLAG_BANNER.get();
+        state.flat = ClientConfigs.Blocks.FLAG_2D.get();
         if (state.asBanner) {
             state.bannerAng = (float) ((wavyness + invdamping * W) * Mth.sin((float) (((W / l) - t * 2 * (float) Math.PI))));
         } else {
@@ -334,7 +342,7 @@ public class FlagBlockTileRenderer implements BlockEntityRenderer<FlagBlockTile,
                     OverlayTexture.NO_OVERLAY, state.patterns, state.color);
         } else {
             submitPatterns(sprites, poseStack, collector, state.patterns, state.lightCoords, state.color,
-                    state.angles, state.segmentLen);
+                    state.angles, state.segmentLen, state.flat);
         }
 
         poseStack.popPose();
