@@ -38,7 +38,7 @@ public abstract class PlayerModelMixin extends HumanoidModel<AvatarRenderState> 
 
     @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)V", at = @At("TAIL"))
     private void suppl$onlyShowRiderHead(AvatarRenderState state, CallbackInfo ci) {
-        if (!CannonRiderRenderer.isRenderingFromCannon(state)) return;
+        if (!CannonRiderRenderer.isRenderingFromInsideCannon(state)) return;
         this.allParts().forEach(p -> p.visible = false);
         head.visible = true;
         this.hat.visible = true;
@@ -46,6 +46,10 @@ public abstract class PlayerModelMixin extends HumanoidModel<AvatarRenderState> 
 
     @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)V", at = @At("TAIL"))
     private void suppl$poseForFlight(AvatarRenderState state, CallbackInfo ci) {
+        if (CannonRiderRenderer.isRenderingFromInsideCannon(state)) {
+            this.head.setRotation(0, 0, 0);
+            return;
+        }
         if (CannonRiderRenderer.FLIGHT_VELOCITY.get(state) == null) return;
 
         //renderer already tilts the body

@@ -39,12 +39,12 @@ public class CannonRiderRenderer {
         return flight.isFlying() ? flight.getVelocity(partialTick) : null;
     }
 
-    public static boolean isRenderingFromCannon(EntityRenderState state) {
+    public static boolean isRenderingFromInsideCannon(EntityRenderState state) {
         return FROM_CANNON.get(state) != null;
     }
 
     public static boolean isHiddenInCannon(EntityRenderState state) {
-        return (IN_CANNON.get(state) != null) && !isRenderingFromCannon(state);
+        return (IN_CANNON.get(state) != null) && !isRenderingFromInsideCannon(state);
     }
 
     @Nullable

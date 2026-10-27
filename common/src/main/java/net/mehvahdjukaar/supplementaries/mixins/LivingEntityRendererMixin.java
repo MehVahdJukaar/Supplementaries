@@ -33,7 +33,7 @@ public class LivingEntityRendererMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/layers/RenderLayer;submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/EntityRenderState;FF)V"))
     private boolean suppl$skipRiderBodyLayers(RenderLayer<?, ?> layer, PoseStack poseStack, SubmitNodeCollector collector,
                                               int packedLight, EntityRenderState state, float yRot, float xRot) {
-        if (!CannonRiderRenderer.isRenderingFromCannon(state)) return true;
+        if (!CannonRiderRenderer.isRenderingFromInsideCannon(state)) return true;
         return layer instanceof HumanoidArmorLayer<?, ?, ?> || layer instanceof CustomHeadLayer<?, ?>
                 || layer instanceof Deadmau5EarsLayer;
     }

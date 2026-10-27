@@ -19,7 +19,7 @@ public abstract class AvatarRendererMixin {
             at = @At("HEAD"), cancellable = true)
     private void suppl$keepRiderAlignedWithBarrel(AvatarRenderState state, PoseStack poseStack, float bodyRot,
                                                   float scale, CallbackInfo ci) {
-        if (CannonRiderRenderer.isRenderingFromCannon(state)) {
+        if (CannonRiderRenderer.isRenderingFromInsideCannon(state)) {
             ci.cancel();
         }
     }
