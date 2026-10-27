@@ -35,6 +35,7 @@ public class PolytoneCompat {
             ModRegistry.COPPER_SCONCE.get().forEach(b -> event.addBlockLight(b, 0x93F37C));
             ModRegistry.COPPER_SCONCE_WALL.get().forEach(b -> event.addBlockLight(b, 0x93F37C));
             event.addBlockAlias(ModRegistry.BLACKSTONE_LAMP.get(), Blocks.SOUL_TORCH);
+            event.addBlockAlias(ModRegistry.REDSTONE_LANTERN.get(), s -> s.getValue(BlockStateProperties.POWERED) ? s : Blocks.REDSTONE_TORCH.defaultBlockState());
             event.addBlockLight(ModRegistry.BLAZE_ROD_BLOCK.get(), 0xF3C34A);
             event.addBlockLight(ModRegistry.GROUPER.get(), 0x4FE0D0);
             event.addBlockLight(ModRegistry.END_STONE_LAMP.get(), 0xE8DCF5);
