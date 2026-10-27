@@ -199,10 +199,7 @@ public class FlagBlockTileRenderer implements BlockEntityRenderer<FlagBlockTile,
 
         matrixStack.popPose();
 
-        boolean drawBackFace = !flat || solid;
-        if (!drawBackFace) return;
-
-        //right
+        //right, drawn even when flat since these render types cull
         matrixStack.pushPose();
 
         matrixStack.translate(-hw, 0, 0);
