@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "supplementaries:flag",
+      "flag": "redstone_lantern"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "redstone_lantern"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "000",
+    "010",
+    "000"
+  ],
+  "key": {
+    "0": "minecraft:iron_nugget",
+    "1": "minecraft:redstone_torch"
+  },
+  "result": {
+    "id": "supplementaries:redstone_lantern",
+    "count": 1
+  }
+}

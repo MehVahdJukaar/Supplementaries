@@ -942,6 +942,10 @@ public class ModRegistry {
     //end_stone lamp
     public static final Supplier<Block> END_STONE_LAMP = regWithItem(END_STONE_LAMP_NAME, p -> new EndLampBlock(p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.END_STONE).lightLevel(s -> 15));
 
+    //redstone lantern
+    public static final Supplier<Block> REDSTONE_LANTERN = regWithItem(REDSTONE_LANTERN_NAME, p -> new RedstoneLanternBlock(p),
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).strength(0.5f));
+
     //flower box
     private static Component flowerBoxHint() {
         if (CommonConfigs.Building.FLOWER_BOX_SIMPLE_MODE.get()) return null;
