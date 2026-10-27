@@ -1,11 +1,14 @@
-
 {
   "variants": {
     "has_block=false": {
       "model": "supplementaries:block/timber_cross_brace"
     },
     "has_block=true": {
-      "model": "supplementaries:block/timber_cross_brace_loader"
+      "type": "supplementaries:frame_block",
+      "fabric:type": "supplementaries:frame_block",
+      "overlay": {
+        "model": "supplementaries:block/timber_cross_brace_overlay"
+      }
     }
   }
 }

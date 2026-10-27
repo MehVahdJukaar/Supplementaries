@@ -11,7 +11,7 @@ import net.mehvahdjukaar.supplementaries.common.items.components.BlackboardData;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.mehvahdjukaar.moonlight.api.client.model.QuadBatch;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -61,7 +61,7 @@ public class BlackboardTextureManager {
         private static final int WIDTH = 16;
 
         //models for each direction
-        private final Map<Direction, List<BakedQuad>> quadsCache = new EnumMap<>(Direction.class);
+        private final Map<Direction, QuadBatch> quadsCache = new EnumMap<>(Direction.class);
         private final byte[][] pixels;
         private final boolean glow;
         //he be lazy
@@ -128,7 +128,7 @@ public class BlackboardTextureManager {
         }
 
         @NotNull
-        public List<BakedQuad> getOrCreateModel(Direction dir, BiFunction<BlackboardVisuals, Direction, List<BakedQuad>> modelFactory) {
+        public QuadBatch getOrCreateModel(Direction dir, BiFunction<BlackboardVisuals, Direction, QuadBatch> modelFactory) {
             return quadsCache.computeIfAbsent(dir, d -> modelFactory.apply(this, d));
         }
 
