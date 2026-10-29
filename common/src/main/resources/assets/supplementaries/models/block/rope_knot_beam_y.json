@@ -1,24 +1,85 @@
 {
-	"loader": "supplementaries:rope_knot",
-	"knot": {
-		"textures": {
-			"1": "supplementaries:block/rope_knot_10",
-			"particle": "supplementaries:block/rope"
-		},
-		"elements": [
-			{
-				"from": [2, 9, 2],
-				"to": [14, 13, 14],
-				"rotation": {"angle": 0, "axis": "y", "origin": [15, 19, 13]},
-				"faces": {
-					"north": {"uv": [2, 12, 14, 16], "texture": "#1"},
-					"east": {"uv": [2, 12, 14, 16], "texture": "#1"},
-					"south": {"uv": [2, 12, 14, 16], "texture": "#1"},
-					"west": {"uv": [2, 12, 14, 16], "texture": "#1"},
-					"up": {"uv": [2, 0, 14, 12], "texture": "#1"},
-					"down": {"uv": [2, 0, 14, 12], "texture": "#1"}
-				}
-			}
-		]
-	}
+  "textures": {
+    "1": "supplementaries:block/rope_knot_10",
+    "particle": "supplementaries:block/rope"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        9,
+        2
+      ],
+      "to": [
+        14,
+        13,
+        14
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          15,
+          19,
+          13
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            12,
+            14,
+            16
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            2,
+            12,
+            14,
+            16
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            2,
+            12,
+            14,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            2,
+            12,
+            14,
+            16
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            2,
+            0,
+            14,
+            12
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            2,
+            0,
+            14,
+            12
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ]
 }

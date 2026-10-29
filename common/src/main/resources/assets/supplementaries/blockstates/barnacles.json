@@ -2,7 +2,11 @@
   "multipart": [
     {
       "apply": {
-        "model": "supplementaries:block/barnacles"
+        "type": "supplementaries:random_rotation",
+        "fabric:type": "supplementaries:random_rotation",
+        "model": {
+          "model": "supplementaries:block/barnacles"
+        }
       },
       "when": {
         "north": "true"
@@ -10,7 +14,11 @@
     },
     {
       "apply": {
-        "model": "supplementaries:block/barnacles"
+        "type": "supplementaries:random_rotation",
+        "fabric:type": "supplementaries:random_rotation",
+        "model": {
+          "model": "supplementaries:block/barnacles"
+        }
       },
       "when": {
         "down": "false",
@@ -23,9 +31,13 @@
     },
     {
       "apply": {
-        "model": "supplementaries:block/barnacles",
-        "uvlock": true,
-        "y": 90
+        "type": "supplementaries:random_rotation",
+        "fabric:type": "supplementaries:random_rotation",
+        "model": {
+          "model": "supplementaries:block/barnacles",
+          "y": 90,
+          "uvlock": true
+        }
       },
       "when": {
         "east": "true"
@@ -33,9 +45,13 @@
     },
     {
       "apply": {
-        "model": "supplementaries:block/barnacles",
-        "uvlock": true,
-        "y": 90
+        "type": "supplementaries:random_rotation",
+        "fabric:type": "supplementaries:random_rotation",
+        "model": {
+          "model": "supplementaries:block/barnacles",
+          "y": 90,
+          "uvlock": true
+        }
       },
       "when": {
         "down": "false",
@@ -48,9 +64,13 @@
     },
     {
       "apply": {
-        "model": "supplementaries:block/barnacles",
-        "uvlock": true,
-        "y": 180
+        "type": "supplementaries:random_rotation",
+        "fabric:type": "supplementaries:random_rotation",
+        "model": {
+          "model": "supplementaries:block/barnacles",
+          "y": 180,
+          "uvlock": true
+        }
       },
       "when": {
         "south": "true"
@@ -58,9 +78,13 @@
     },
     {
       "apply": {
-        "model": "supplementaries:block/barnacles",
-        "uvlock": true,
-        "y": 180
+        "type": "supplementaries:random_rotation",
+        "fabric:type": "supplementaries:random_rotation",
+        "model": {
+          "model": "supplementaries:block/barnacles",
+          "y": 180,
+          "uvlock": true
+        }
       },
       "when": {
         "down": "false",
@@ -73,9 +97,13 @@
     },
     {
       "apply": {
-        "model": "supplementaries:block/barnacles",
-        "uvlock": true,
-        "y": 270
+        "type": "supplementaries:random_rotation",
+        "fabric:type": "supplementaries:random_rotation",
+        "model": {
+          "model": "supplementaries:block/barnacles",
+          "y": 270,
+          "uvlock": true
+        }
       },
       "when": {
         "west": "true"
@@ -83,9 +111,13 @@
     },
     {
       "apply": {
-        "model": "supplementaries:block/barnacles",
-        "uvlock": true,
-        "y": 270
+        "type": "supplementaries:random_rotation",
+        "fabric:type": "supplementaries:random_rotation",
+        "model": {
+          "model": "supplementaries:block/barnacles",
+          "y": 270,
+          "uvlock": true
+        }
       },
       "when": {
         "down": "false",
@@ -98,9 +130,13 @@
     },
     {
       "apply": {
-        "model": "supplementaries:block/barnacles",
-        "uvlock": true,
-        "x": 270
+        "type": "supplementaries:random_rotation",
+        "fabric:type": "supplementaries:random_rotation",
+        "model": {
+          "model": "supplementaries:block/barnacles",
+          "x": 270,
+          "uvlock": true
+        }
       },
       "when": {
         "up": "true"
@@ -108,9 +144,13 @@
     },
     {
       "apply": {
-        "model": "supplementaries:block/barnacles",
-        "uvlock": true,
-        "x": 270
+        "type": "supplementaries:random_rotation",
+        "fabric:type": "supplementaries:random_rotation",
+        "model": {
+          "model": "supplementaries:block/barnacles",
+          "x": 270,
+          "uvlock": true
+        }
       },
       "when": {
         "down": "false",
@@ -123,9 +163,13 @@
     },
     {
       "apply": {
-        "model": "supplementaries:block/barnacles",
-        "uvlock": true,
-        "x": 90
+        "type": "supplementaries:random_rotation",
+        "fabric:type": "supplementaries:random_rotation",
+        "model": {
+          "model": "supplementaries:block/barnacles",
+          "x": 90,
+          "uvlock": true
+        }
       },
       "when": {
         "down": "true"
@@ -133,9 +177,13 @@
     },
     {
       "apply": {
-        "model": "supplementaries:block/barnacles",
-        "uvlock": true,
-        "x": 90
+        "type": "supplementaries:random_rotation",
+        "fabric:type": "supplementaries:random_rotation",
+        "model": {
+          "model": "supplementaries:block/barnacles",
+          "x": 90,
+          "uvlock": true
+        }
       },
       "when": {
         "down": "false",
