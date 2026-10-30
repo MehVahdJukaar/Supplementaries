@@ -259,19 +259,15 @@ public class BlackBoardScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        graphics.centeredText(this.font, this.title, this.width / 2, 40, CommonColors.WHITE);
-
-        // RenderSystem.enableDepthTest();
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-        // RenderSystem.disableDepthTest();
-        graphics.pose().pushMatrix();
+
         for (DrawableBlackBoardButton button : this.buttons) {
             if (button.isShouldDrawOverlay()) {
                 button.renderHoverOverlay(graphics);
                 break;
             }
         }
-        graphics.pose().popMatrix();
+        graphics.centeredText(this.font, this.title, this.width / 2, 40, CommonColors.WHITE);
     }
 
     private record Entry(int u, int v, byte color) {
