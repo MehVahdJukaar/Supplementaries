@@ -62,11 +62,13 @@ public class ModTextures {
     public static final Identifier THICK_GOLEM = Supplementaries.res("textures/entity/misc/iron_golem.png");
     public static final Identifier SEA_PICKLE_RICK = Supplementaries.res("textures/entity/misc/sea_pickle.png");
     public static final Identifier JAR_MAN = Supplementaries.res("textures/entity/misc/jar_man.png");
+    public static final Identifier MUD_ENTITY_OVERLAY = Supplementaries.res("textures/entity/mud_overlay.png");
     public static final Identifier SLIME_ENTITY_OVERLAY = Supplementaries.res("textures/entity/slime_overlay.png");
 
     public static final Identifier ANTIQUABLE_FONT = Supplementaries.res("antiquable");
 
     //gui
+    public static final Identifier MUD_GUI_OVERLAY = Supplementaries.res("textures/gui/mud_overlay.png");
     public static final Identifier SLIME_GUI_OVERLAY = Supplementaries.res("textures/gui/slime_overlay.png");
     public static final Identifier BLACKBOARD_GUI_TEXTURE = Supplementaries.res("textures/gui/blackboard.png");
     public static final Identifier CONFIG_BACKGROUND = Supplementaries.res("textures/gui/config_background.png");

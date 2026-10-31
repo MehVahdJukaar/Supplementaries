@@ -331,7 +331,7 @@ public class ClientRegistry {
 
     @EventCalled
     private static void registerEntityRenderData(ClientHelper.EntityRenderDataEvent event) {
-        event.register(LivingEntity.class, LivingEntityRenderState.class, SlimedLayer.SLIME_ALPHA, SlimedLayer::extractAlpha);
+        event.register(LivingEntity.class, LivingEntityRenderState.class, SlimedLayer.SLIME_OVERLAY, SlimedLayer::extractOverlay);
         event.register(LivingEntity.class, HumanoidRenderState.class, QuiverLayer.QUIVER, QuiverLayer::extractQuiver);
         event.register(Creeper.class, CreeperRenderState.class, PartyHatLayer.Creeper.HAT, PartyHatLayer.Creeper::extractHat);
         event.register(Avatar.class, AvatarRenderState.class, PicklePlayer.RENDER_DATA, PicklePlayer::extractRenderData);

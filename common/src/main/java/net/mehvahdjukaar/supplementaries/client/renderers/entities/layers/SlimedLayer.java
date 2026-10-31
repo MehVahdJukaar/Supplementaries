@@ -8,6 +8,7 @@ import net.mehvahdjukaar.supplementaries.client.renderers.SlimedRenderTypes;
 import net.mehvahdjukaar.supplementaries.common.entities.data.SlimedData;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.mehvahdjukaar.supplementaries.integration.EMFCompat;
+import net.mehvahdjukaar.supplementaries.reg.ModData;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -22,25 +23,26 @@ import org.jetbrains.annotations.Nullable;
 
 public class SlimedLayer<S extends LivingEntityRenderState, M extends EntityModel<S>> extends RenderLayer<S, M> {
 
-    public static final ExtraEntityRenderDataKey<Float> SLIME_ALPHA = ExtraEntityRenderDataKey.create(Supplementaries.res("slime_alpha"));
+    public static final ExtraEntityRenderDataKey<Overlay> SLIME_OVERLAY = ExtraEntityRenderDataKey.create(Supplementaries.res("slime_overlay"));
 
     public SlimedLayer(RenderLayerParent<S, M> parent) {
         super(parent);
     }
 
     @Nullable
-    public static Float extractAlpha(LivingEntity entity, LivingEntityRenderState state, float partialTicks) {
-        float alpha = SlimedData.getAlpha(entity, partialTicks);
-        return alpha == 0 ? null : alpha;
+    public static Overlay extractOverlay(LivingEntity entity, LivingEntityRenderState state, float partialTicks) {
+        SlimedData data = ModData.SLIMED_DATA.getOrCreate(entity);
+        float alpha = data.getAlpha(partialTicks);
+        return alpha == 0 ? null : new Overlay(alpha, data.getType());
     }
 
     @Override
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int packedLight, S state,
                        float yRot, float xRot) {
 
-        Float alpha = SLIME_ALPHA.get(state);
+        Overlay overlay = SLIME_OVERLAY.get(state);
 
-        if (alpha == null) return;
+        if (overlay == null) return;
 
         int width = 64;
         int height = 64;
@@ -60,9 +62,12 @@ public class SlimedLayer<S extends LivingEntityRenderState, M extends EntityMode
         }
 
         poseStack.pushPose();
-        collector.submitModel(model, state, poseStack, SlimedRenderTypes.get(width, height), packedLight,
+        collector.submitModel(model, state, poseStack, SlimedRenderTypes.get(width, height, overlay.type()), packedLight,
                 LivingEntityRenderer.getOverlayCoords(state, 0.0F),
-                ARGB.color((int) (alpha * 255F), 255, 255, 255), null, 0, null);
+                ARGB.color((int) (overlay.alpha() * 255F), 255, 255, 255), null, 0, null);
         poseStack.popPose();
+    }
+
+    public record Overlay(float alpha, SlimedData.Type type) {
     }
 }

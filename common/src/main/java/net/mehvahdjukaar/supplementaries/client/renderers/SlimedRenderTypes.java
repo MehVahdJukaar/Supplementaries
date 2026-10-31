@@ -2,6 +2,7 @@ package net.mehvahdjukaar.supplementaries.client.renderers;
 
 import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
 import net.mehvahdjukaar.supplementaries.client.ModRenderTypes;
+import net.mehvahdjukaar.supplementaries.common.entities.data.SlimedData;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -17,10 +18,13 @@ public class SlimedRenderTypes {
         TYPES.clear();
     }
 
-    public static RenderType get(int width, int height) {
-        return TYPES.computeIfAbsent((width << 16) | (height & 0xFFFF), k -> RenderType.create("slimed",
+    public static RenderType get(int width, int height, SlimedData.Type type) {
+        return TYPES.computeIfAbsent((type.ordinal() << 28) | (width << 14) | (height & 0x3FFF), k -> RenderType.create("slimed",
                 RenderSetup.builder(ModRenderTypes.SLIMED)
-                        .withTexture("Sampler0", ModTextures.SLIME_ENTITY_OVERLAY)
+                        .withTexture("Sampler0", switch (type) {
+                            case SLIME -> ModTextures.SLIME_ENTITY_OVERLAY;
+                            case MUD -> ModTextures.MUD_ENTITY_OVERLAY;
+                        })
                         .useOverlay()
                         .useLightmap()
                         .setTextureTransform(new OffsetTexturing(width, height))
