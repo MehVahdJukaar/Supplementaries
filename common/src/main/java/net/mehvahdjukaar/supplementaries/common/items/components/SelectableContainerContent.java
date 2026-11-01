@@ -1,11 +1,14 @@
 package net.mehvahdjukaar.supplementaries.common.items.components;
 
+import it.unimi.dsi.fastutil.ints.IntArrayList;
+import it.unimi.dsi.fastutil.ints.IntList;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -290,6 +293,16 @@ public abstract class SelectableContainerContent<M extends SelectableContainerCo
                 this.selectedSlot = ((maxSlots + (selectedSlot + (slotsMoved >= 0 ? 1 : -1))) % maxSlots);
             }
             return originalSlot != selectedSlot;
+        }
+
+        public boolean selectRandom(RandomSource random) {
+            IntList candidates = new IntArrayList();
+            for (int i = 0; i < stacks.size(); i++) {
+                if (i != selectedSlot && !stacks.get(i).isEmpty()) candidates.add(i);
+            }
+            if (candidates.isEmpty()) return false;
+            this.selectedSlot = candidates.getInt(random.nextInt(candidates.size()));
+            return true;
         }
 
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {

@@ -41,6 +41,11 @@ subprojects {
         isFailOnError = false
     }
 
+    //mixin overwrite tags
+    tasks.withType<Javadoc> {
+        (options as StandardJavadocDocletOptions).tags("reason:a:Reason:", "date:a:Date:", "Date:a:Date:")
+    }
+
     upload {
 
         curseforge {
