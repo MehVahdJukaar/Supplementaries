@@ -129,8 +129,9 @@ public class CannonController {
 
         if (lastCameraPos == null) {
             lastCameraPos = camera.position();
-            lastCameraYaw = camera.yRot();
-            lastCameraPitch = camera.xRot();
+            EntityAngles angles = EntityAngles.fromQuaternion(cannon.getWorldOrientation(partialTick));
+            lastCameraYaw = angles.yaw();
+            lastCameraPitch = angles.pitch();
         }
 
         // lerp camera
