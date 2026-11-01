@@ -97,7 +97,9 @@ public class PistonBaseBlockMixin {
     private boolean supp$leaveFluidBehind(Level level, BlockPos vacatedPos, BlockState air, int flags,
                                           Operation<Boolean> original,
                                           @Share("suppFluids") LocalRef<Map<BlockPos, FluidState>> fluidShare) {
+
         BlockState left = MovedFluidFiller.getSnapshotFluid(fluidShare.get(), vacatedPos).createLegacyBlock();
+
         return original.call(level, vacatedPos, left, flags);
     }
 }
