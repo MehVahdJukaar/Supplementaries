@@ -51,7 +51,7 @@ public class CannonManeuverHud {
         int top = (h - size) / 2;
         int right = left + size;
         int bottom = top + size;
-        int barrelBorderColor = 0xff1d1d1d;
+        int barrelBorderColor = 0xff000000;
 
         graphics.blit(RenderPipelines.GUI_TEXTURED, ModTextures.CANNON_OVERLAY_TEXTURE, left, top, 0, 0, size, size, size, size);
         graphics.fill(0, 0, w, top, barrelBorderColor);
