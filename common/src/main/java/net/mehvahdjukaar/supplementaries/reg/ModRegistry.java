@@ -318,7 +318,8 @@ public class ModRegistry {
                     .mapColor(MapColor.METAL)
                     .pushReaction(PushReaction.DESTROY)
                     .strength(3f, 6f)
-            .sound(SoundType.METAL));
+            .sound(SoundType.METAL)
+            .noOcclusion());
 
     public static final Supplier<BlockEntityType<CageBlockTile>> CAGE_TILE = regTile(
             CAGE_NAME, () -> PlatHelper.newBlockEntityType(
