@@ -134,11 +134,10 @@ public class LunchBoxBlock extends WaterBlock implements EntityBlock, IWashable 
 
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
-        ItemStack itemstack = super.getCloneItemStack(level, pos, state, includeData);
         if (level.getBlockEntity(pos) instanceof LunchBoxBlockTile tile) {
-            Utils.saveTileToItem(tile);
+            return Utils.saveTileToItem(tile);
         }
-        return itemstack;
+        return super.getCloneItemStack(level, pos, state, includeData);
     }
 
     @Override
