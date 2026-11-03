@@ -1,122 +1,74 @@
 package net.mehvahdjukaar.supplementaries.client.block_models;
 
-import net.mehvahdjukaar.moonlight.api.client.model.BakedQuadsTransformer;
-import net.mehvahdjukaar.moonlight.api.client.model.CustomBakedModel;
+import com.mojang.math.Transformation;
+import net.mehvahdjukaar.moonlight.api.client.model.CustomBlockModel;
 import net.mehvahdjukaar.moonlight.api.client.model.ExtraModelData;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
-import net.minecraft.client.resources.model.cuboid.ItemTransforms;
+import net.mehvahdjukaar.moonlight.api.client.model.QuadBatch;
+import net.mehvahdjukaar.moonlight.api.client.model.QuadEmitter;
+import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.renderer.block.dispatch.ModelState;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 
 import java.util.ArrayList;
-import java.util.EnumMap;
 import java.util.List;
-import java.util.Map;
 
-public class RandomRotationModel implements CustomBakedModel {
+public class RandomRotationModel implements CustomBlockModel {
 
     // Precompute to avoid race conditions due to sodium and company
-    private final Map<Direction, List<BakedQuad>[]> quadCache = new EnumMap<>(Direction.class);
-    private final BakedModel wrapped;
+    private final QuadBatch[] quadCache = new QuadBatch[4];
+    private final BlockStateModel wrapped;
 
-    public RandomRotationModel(BakedModel back, ModelState modelTransform) {
-        this.wrapped = back;
+    public RandomRotationModel(BlockStateModel wrapped) {
+        this.wrapped = wrapped;
 
-        RandomSource rand = RandomSource.create(42); // deterministic seed
-        for (Direction side : Direction.values()) {
+        List<BlockStateModelPart> parts = new ArrayList<>();
+        ClientHelper.collectModelParts(wrapped, null, null, null, RandomSource.create(42), parts); // deterministic seed
+        for (int i = 0; i < 4; i++) {
+            float angle = i * 90f;
+            quadCache[i] = buildRotatedQuads(parts, angle);
+        }
+    }
 
-            @SuppressWarnings("unchecked")
-            List<BakedQuad>[] rotations = new List[4];
-
-            for (int i = 0; i < 4; i++) {
-                float angle = i * 90f;
-                rotations[i] = buildRotatedQuads(side, rand, angle);
+    private static QuadBatch buildRotatedQuads(List<BlockStateModelPart> parts, float angle) {
+        QuadBatch.Recorder recorder = QuadBatch.recorder();
+        for (BlockStateModelPart part : parts) {
+            for (Direction cullFace : Direction.values()) {
+                emitRotated(recorder, part.getQuads(cullFace), cullFace, angle);
             }
-
-            quadCache.put(side, rotations);
+            emitRotated(recorder, part.getQuads(null), null, angle);
         }
+        return recorder.build();
     }
 
-    private List<BakedQuad> buildRotatedQuads(Direction side,
-                                              RandomSource rand,
-                                              float angle) {
-
-        List<BakedQuad> result = new ArrayList<>();
-
-        for (BakedQuad q : wrapped.getQuads(null, side, rand)) {
-
-            Direction normal = q.getDirection();
-
-            Quaternionf rotation = new Quaternionf()
-                    .rotateAxis(angle * Mth.DEG_TO_RAD, normal.step());
-
-            Matrix4f matrix = new Matrix4f().rotate(rotation);
-
-            BakedQuadsTransformer transformer =
-                    BakedQuadsTransformer.create().applyingTransform(matrix);
-
-            result.add(transformer.transform(q));
+    private static void emitRotated(QuadEmitter emitter, List<BakedQuad> quads, @Nullable Direction cullFace, float angle) {
+        emitter.cullFace(cullFace);
+        for(BakedQuad q : quads) {
+            Quaternionf spin = new Quaternionf().rotateAxis(angle * Mth.DEG_TO_RAD, q.direction().step());
+            emitter.transform(new Transformation(new Matrix4f().rotate(spin)));
+            emitter.fromQuad(q).emit();
         }
-
-        return List.copyOf(result); // immutable
+        emitter.transform((Matrix4f) null);
     }
 
     @Override
-    public List<BakedQuad> getBlockQuads(BlockState state,
-                                         Direction side,
-                                         RandomSource rand,
-                                         RenderType renderType,
-                                         ExtraModelData data) {
-
-        if (side == null) {
-            return wrapped.getQuads(state, null, rand);
-        }
-
-        int index = rand.nextInt(4);
-        return quadCache.get(side)[index];
+    public void emitQuads(QuadEmitter emitter, @Nullable BlockAndTintGetter level, @Nullable BlockPos pos, @Nullable BlockState state, RandomSource random, ExtraModelData data) {
+        int index = random.nextInt(4);
+        emitter.emitAll(quadCache[index]);
     }
 
     @Override
-    public boolean useAmbientOcclusion() {
-        return wrapped.useAmbientOcclusion();
-    }
-
-    @Override
-    public boolean isGui3d() {
-        return wrapped.isGui3d();
-    }
-
-    @Override
-    public boolean usesBlockLight() {
-        return wrapped.usesBlockLight();
-    }
-
-    @Override
-    public boolean isCustomRenderer() {
-        return wrapped.isCustomRenderer();
-    }
-
-    @Override
-    public TextureAtlasSprite getBlockParticle(ExtraModelData data) {
-        return wrapped.getParticleIcon();
-    }
-
-    @Override
-    public ItemOverrides getOverrides() {
-        return wrapped.getOverrides();
-    }
-
-    @Override
-    public ItemTransforms getTransforms() {
-        return wrapped.getTransforms();
+    public TextureAtlasSprite getParticle(ExtraModelData data) {
+        return this.wrapped.particleMaterial().sprite();
     }
 }

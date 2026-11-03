@@ -1,124 +1,68 @@
 package net.mehvahdjukaar.supplementaries.client.block_models;
 
+import com.mojang.datafixers.util.Pair;
 import net.mehvahdjukaar.moonlight.api.block.MimicBlock;
-import net.mehvahdjukaar.moonlight.api.client.model.CustomBakedModel;
+import net.mehvahdjukaar.moonlight.api.client.model.CustomBlockModel;
 import net.mehvahdjukaar.moonlight.api.client.model.ExtraModelData;
+import net.mehvahdjukaar.moonlight.api.client.model.QuadEmitter;
+import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.supplementaries.common.block.ModBlockProperties;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.AbstractRopeKnotBlock;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.block.BlockModelShaper;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.client.renderer.block.model.ItemOverrides;
-import net.minecraft.client.resources.model.cuboid.ItemTransforms;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.renderer.block.dispatch.ModelState;
-import net.minecraft.core.Direction;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-
-import java.util.ArrayList;
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 import static net.mehvahdjukaar.supplementaries.common.block.blocks.AbstractRopeKnotBlock.*;
 
-public class RopeKnotBlockBakedModel implements CustomBakedModel {
-    private final BakedModel knot;
-    private final BlockModelShaper blockModelShaper;
+public class RopeKnotBlockBakedModel implements CustomBlockModel {
 
-    public RopeKnotBlockBakedModel(BakedModel knot, ModelState state) {
+    private final BlockStateModel knot;
+
+    public RopeKnotBlockBakedModel(BlockStateModel knot) {
         this.knot = knot;
-        this.blockModelShaper = Minecraft.getInstance().getBlockRenderer().getBlockModelShaper();
     }
 
     @Override
-    public List<BakedQuad> getBlockQuads(BlockState state, Direction side, RandomSource rand, RenderType renderType, ExtraModelData data) {
-        List<BakedQuad> quads = new ArrayList<>();
-
+    public void emitQuads(QuadEmitter emitter, @Nullable BlockAndTintGetter level, @Nullable BlockPos pos, @Nullable BlockState state, RandomSource random, ExtraModelData data) {
         //mimic
-        try {
-
-            BlockState mimic = data.get(ModBlockProperties.MIMIC);
-            if (mimic != null && !(mimic.getBlock() instanceof MimicBlock) && !mimic.isAir()) {
-                BakedModel model = blockModelShaper.getBlockModel(mimic);
-
-                quads.addAll(model.getQuads(mimic, side, rand));
-            }
-
-
-        } catch (Exception ignored) {
+        BlockState mimic = data.get(ModBlockProperties.MIMIC);
+        if (mimic != null && !(mimic.getBlock() instanceof MimicBlock) && !mimic.isAir()) {
+            emitter.emitBlock(mimic, level, pos, random);
         }
 
         //knot & rope
-        try {
-            //TODO: add framed block stuff
-            if (state != null && state.getBlock() instanceof AbstractRopeKnotBlock) {
-                BlockState rope = ModRegistry.ROPE.get().defaultBlockState()
-                        .setValue(UP, state.getValue(UP))
-                        .setValue(DOWN, state.getValue(DOWN))
-                        .setValue(NORTH, state.getValue(NORTH))
-                        .setValue(SOUTH, state.getValue(SOUTH))
-                        .setValue(EAST, state.getValue(EAST))
-                        .setValue(WEST, state.getValue(WEST));
+        //TODO: add framed block stuff
+        if (state != null && state.getBlock() instanceof AbstractRopeKnotBlock) {
+            BlockState rope = ModRegistry.ROPE.get().defaultBlockState()
+                    .setValue(UP, state.getValue(UP))
+                    .setValue(DOWN, state.getValue(DOWN))
+                    .setValue(NORTH, state.getValue(NORTH))
+                    .setValue(SOUTH, state.getValue(SOUTH))
+                    .setValue(EAST, state.getValue(EAST))
+                    .setValue(WEST, state.getValue(WEST));
 
-                BakedModel model = blockModelShaper.getBlockModel(rope);
-                //rope
-                quads.addAll(model.getQuads(rope, side, rand));
+            //rope
+            emitter.emitBlock(rope, level, pos, random);
 
-                //knot
-                quads.addAll(knot.getQuads(state, side, rand));
-            }
-        } catch (Exception ignored) {
+            emitter.emitAll(this.knot, level, pos, state, random); //knot
         }
-
-        return quads;
     }
 
     @Override
-    public boolean useAmbientOcclusion() {
-        return true;
-    }
-
-    @Override
-    public boolean isGui3d() {
-        return false;
-    }
-
-    @Override
-    public boolean usesBlockLight() {
-        return false;
-    }
-
-    @Override
-    public boolean isCustomRenderer() {
-        return false;
-    }
-
-    @Override
-    public TextureAtlasSprite getBlockParticle(ExtraModelData data) {
+    public TextureAtlasSprite getParticle(ExtraModelData data) {
         BlockState mimic = data.get(ModBlockProperties.MIMIC);
-        if (mimic != null && !mimic.isAir()) {
-
-            BakedModel model = blockModelShaper.getBlockModel(mimic);
-            try {
-                return model.getParticleIcon();
-            } catch (Exception ignored) {
-            }
-        }
-        return knot.getParticleIcon();
+        if (mimic != null && !mimic.isAir()) return RenderUtil.getBlockModel(mimic).particleMaterial().sprite();
+        return this.knot.particleMaterial().sprite();
     }
 
     @Override
-    public ItemOverrides getOverrides() {
-        return ItemOverrides.EMPTY;
+    public @Nullable Object geometryKey(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, ExtraModelData data) {
+        return Pair.of(data.get(ModBlockProperties.MIMIC), state);
     }
-
-    @Override
-    public ItemTransforms getTransforms() {
-        return ItemTransforms.NO_TRANSFORMS;
-    }
-
 
 }

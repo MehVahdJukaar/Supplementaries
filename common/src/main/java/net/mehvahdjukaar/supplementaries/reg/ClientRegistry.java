@@ -5,7 +5,8 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.mehvahdjukaar.moonlight.api.client.CoreShaderContainer;
 import net.mehvahdjukaar.moonlight.api.client.gui.ConfigScreenExtensions;
-import net.mehvahdjukaar.moonlight.api.client.model.NestedModelLoader;
+import net.mehvahdjukaar.moonlight.api.client.model.CustomUnbakedModel;
+import net.mehvahdjukaar.moonlight.api.client.model.NestedUnbakedModel;
 import net.mehvahdjukaar.moonlight.api.client.renderer.FallingBlockRendererGeneric;
 import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.misc.EventCalled;
@@ -181,7 +182,7 @@ public class ClientRegistry {
         ClientHelper.addParticleRegistration(ClientRegistry::registerParticles);
         ClientHelper.addModelLayerRegistration(ClientRegistry::registerModelLayers);
         ClientHelper.addTooltipComponentRegistration(ClientRegistry::registerTooltipComponent);
-        ClientHelper.addModelLoaderRegistration(ClientRegistry::registerModelLoaders);
+        ClientHelper.addBlockModelRegistration(ClientRegistry::registerBlockModels);
         ClientHelper.addItemDecoratorsRegistration(ClientRegistry::registerItemDecorators);
         ClientHelper.addKeyBindRegistration(ClientRegistry::registerKeyBinds);
         ClientHelper.addShaderRegistration(ClientRegistry::registerShaders);
@@ -463,19 +464,17 @@ public class ClientRegistry {
     }
 
     @EventCalled
-    private static void registerModelLoaders(ClientHelper.ModelLoaderEvent event) {
-        event.register(Supplementaries.res("frame_block"), new NestedModelLoader("overlay", FrameBlockBakedModel::new));
-        event.register(Supplementaries.res("flower_box"), new NestedModelLoader("box", FlowerBoxBakedModel::new));
-        event.register(Supplementaries.res("rope_knot"), new NestedModelLoader("knot", RopeKnotBlockBakedModel::new));
-        event.register(Supplementaries.res("blackboard"), new NestedModelLoader("frame", BlackboardBakedModel::new));
-        event.register(Supplementaries.res("random_rotation"), new NestedModelLoader("model", RandomRotationModel::new));
-        event.register(Supplementaries.res("way_sign"), SignPostBlockBakedModel::new);
-        event.register(Supplementaries.res("goblet"), new GobletModelLoader());
-        event.register(Supplementaries.res("extra_rotation"), new AwningModelLoader());
-        event.register(Supplementaries.res("faucet"), new FaucetModelLoader());
-        event.register(Supplementaries.res("book_pile"), BookPileModel::new);
-        event.register(Supplementaries.res("rope_bunting"), RopeBuntingsBakedModel::new);
-        event.register(Supplementaries.res("jar"), new JarModelLoader());
+    private static void registerBlockModels(ClientHelper.BlockModelEvent event) {
+        event.register(Supplementaries.res("frame_block"), NestedUnbakedModel.codec("overlay", FrameBlockBakedModel::new));
+        event.register(Supplementaries.res("flower_box"), NestedUnbakedModel.codec("box", FlowerBoxBakedModel::new));
+        event.register(Supplementaries.res("rope_knot"), NestedUnbakedModel.codec("knot", RopeKnotBlockBakedModel::new));
+        event.register(Supplementaries.res("blackboard"), NestedUnbakedModel.codec("frame", BlackboardBakedModel::new));
+        event.register(Supplementaries.res("random_rotation"), NestedUnbakedModel.codec("model", RandomRotationModel::new));
+        event.register(Supplementaries.res("way_sign"), CustomUnbakedModel.constant(SignPostBlockBakedModel::new));
+        event.register(Supplementaries.res("goblet"), GobletBakedModel.Unbaked.CODEC);
+        event.register(Supplementaries.res("faucet"), FaucetBakedModel.Unbaked.CODEC);
+        event.register(Supplementaries.res("book_pile"), CustomUnbakedModel.constant(BookPileModel::new));
+        event.register(Supplementaries.res("rope_bunting"), CustomUnbakedModel.constant(RopeBuntingsBakedModel::new));
     }
 
     @EventCalled

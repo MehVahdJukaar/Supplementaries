@@ -1,50 +1,97 @@
 {
   "variants": {
     "facing=north,face=wall": {
-      "model": "supplementaries:block/flower_box"
+      "type": "supplementaries:flower_box",
+      "fabric:type": "supplementaries:flower_box",
+      "box": {
+        "model": "supplementaries:block/flower_box_model"
+      }
     },
     "facing=east,face=wall": {
-      "model": "supplementaries:block/flower_box",
-      "y": 90
+      "type": "supplementaries:flower_box",
+      "fabric:type": "supplementaries:flower_box",
+      "box": {
+        "model": "supplementaries:block/flower_box_model",
+        "y": 90
+      }
     },
     "facing=south,face=wall": {
-      "model": "supplementaries:block/flower_box",
-      "y": 180
+      "type": "supplementaries:flower_box",
+      "fabric:type": "supplementaries:flower_box",
+      "box": {
+        "model": "supplementaries:block/flower_box_model",
+        "y": 180
+      }
     },
     "facing=west,face=wall": {
-      "model": "supplementaries:block/flower_box",
-      "y": 270
+      "type": "supplementaries:flower_box",
+      "fabric:type": "supplementaries:flower_box",
+      "box": {
+        "model": "supplementaries:block/flower_box_model",
+        "y": 270
+      }
     },
     "facing=north,face=floor": {
-      "model": "supplementaries:block/flower_box_floor"
+      "type": "supplementaries:flower_box",
+      "fabric:type": "supplementaries:flower_box",
+      "box": {
+        "model": "supplementaries:block/flower_box_floor_model"
+      }
     },
     "facing=east,face=floor": {
-      "model": "supplementaries:block/flower_box_floor",
-      "y": 90
+      "type": "supplementaries:flower_box",
+      "fabric:type": "supplementaries:flower_box",
+      "box": {
+        "model": "supplementaries:block/flower_box_floor_model",
+        "y": 90
+      }
     },
     "facing=south,face=floor": {
-      "model": "supplementaries:block/flower_box_floor",
-      "y": 180
+      "type": "supplementaries:flower_box",
+      "fabric:type": "supplementaries:flower_box",
+      "box": {
+        "model": "supplementaries:block/flower_box_floor_model",
+        "y": 180
+      }
     },
     "facing=west,face=floor": {
-      "model": "supplementaries:block/flower_box_floor",
-      "y": 270
+      "type": "supplementaries:flower_box",
+      "fabric:type": "supplementaries:flower_box",
+      "box": {
+        "model": "supplementaries:block/flower_box_floor_model",
+        "y": 270
+      }
     },
-
     "facing=north,face=ceiling": {
-      "model": "supplementaries:block/flower_box_ceiling"
+      "type": "supplementaries:flower_box",
+      "fabric:type": "supplementaries:flower_box",
+      "box": {
+        "model": "supplementaries:block/flower_box_ceiling_model"
+      }
     },
     "facing=east,face=ceiling": {
-      "model": "supplementaries:block/flower_box_ceiling",
-      "y": 90
+      "type": "supplementaries:flower_box",
+      "fabric:type": "supplementaries:flower_box",
+      "box": {
+        "model": "supplementaries:block/flower_box_ceiling_model",
+        "y": 90
+      }
     },
     "facing=south,face=ceiling": {
-      "model": "supplementaries:block/flower_box_ceiling",
-      "y": 180
+      "type": "supplementaries:flower_box",
+      "fabric:type": "supplementaries:flower_box",
+      "box": {
+        "model": "supplementaries:block/flower_box_ceiling_model",
+        "y": 180
+      }
     },
     "facing=west,face=ceiling": {
-      "model": "supplementaries:block/flower_box_ceiling",
-      "y": 270
+      "type": "supplementaries:flower_box",
+      "fabric:type": "supplementaries:flower_box",
+      "box": {
+        "model": "supplementaries:block/flower_box_ceiling_model",
+        "y": 270
+      }
     }
   }
 }
