@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
+import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.client.cannon.CannonManeuverHud;
@@ -21,6 +22,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.resources.Identifier;
 
 import java.util.List;
 
@@ -30,7 +32,9 @@ public class ClientEventsFabric {
         ClientEntityEvents.ENTITY_LOAD.register(ClientEvents::onEntityLoad);
 
         ItemTooltipCallback.EVENT.register(ClientEvents::onItemTooltip);
-        ScreenEvents.AFTER_INIT.register((m, s, x, y) -> {
+        Identifier latePhase = Supplementaries.res("late");
+        ScreenEvents.AFTER_INIT.addPhaseOrdering(Event.DEFAULT_PHASE, latePhase);
+        ScreenEvents.AFTER_INIT.register(latePhase, (m, s, x, y) -> {
             List<AbstractWidget> buttons = Screens.getWidgets(s);
             ClientEvents.addConfigButton(s, s.children(), buttons::add, buttons::remove);
         });
