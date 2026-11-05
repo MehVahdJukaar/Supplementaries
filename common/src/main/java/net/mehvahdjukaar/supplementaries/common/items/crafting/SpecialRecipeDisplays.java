@@ -288,6 +288,21 @@ public class SpecialRecipeDisplays {
         return recipes;
     }
 
+    private static List<RecipeHolder<? extends CraftingRecipe>> createRemoveTrimRecipe() {
+        List<RecipeHolder<? extends CraftingRecipe>> recipes = new ArrayList<>();
+        String group = "remove_trim";
+
+        ItemStack output = new ItemStack(Items.IRON_CHESTPLATE);
+
+        List<Ingredient> inputs = List.of(Ingredient.of(output.getItem()), Ingredient.of(ModRegistry.SOAP.get()));
+        Identifier id = Supplementaries.res("/remove_trim_display");
+        ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
+                ItemStackTemplate.fromNonEmptyStack(output), inputs);
+        recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), recipe));
+
+        return recipes;
+    }
+
     private static List<RecipeHolder<? extends CraftingRecipe>> createSusRecipe() {
         List<RecipeHolder<? extends CraftingRecipe>> recipes = new ArrayList<>();
 
@@ -486,6 +501,7 @@ public class SpecialRecipeDisplays {
             registry.add("item_lore", SpecialRecipeDisplays::createItemLoreRecipe);
             registry.add("item_lore_clear", SpecialRecipeDisplays::createRemoveLoreRecipe);
             registry.add("soap/clear", SpecialRecipeDisplays::createSoapCleanRecipe);
+            registry.add("soap/clear", SpecialRecipeDisplays::createRemoveTrimRecipe);
             registry.add("present_dye", SpecialRecipeDisplays::createPresentColoringRecipes);
             registry.add("trapped_present", SpecialRecipeDisplays::createTrappedPresentRecipes);
             registry.add(SpecialRecipeDisplays::createSusRecipe);
