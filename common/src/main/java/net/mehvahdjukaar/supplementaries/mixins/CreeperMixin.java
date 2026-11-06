@@ -71,6 +71,8 @@ public abstract class CreeperMixin extends Monster implements IPartyCreeper {
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     public void supp$readPartyCreeperData(ValueInput input, CallbackInfo ci) {
         //todo test
-        this.supplementaries$setFestive(input.getBooleanOr("Party", false));
+        if (input.getBooleanOr("Party", false)) {
+            this.supplementaries$setFestive(true);
+        }
     }
 }

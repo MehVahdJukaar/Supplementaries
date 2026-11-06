@@ -74,6 +74,8 @@ public abstract class CompatCreeperArclightMixin extends Monster implements IPar
             require = 0,
             at = @At("TAIL"))
     public void supp$readPartyCreeperData(ValueInput input, CallbackInfo ci) {
-        this.supplementaries$setFestive(input.getBooleanOr("Party", false));
+        if (input.getBooleanOr("Party", false)) {
+            this.supplementaries$setFestive(true);
+        }
     }
 }

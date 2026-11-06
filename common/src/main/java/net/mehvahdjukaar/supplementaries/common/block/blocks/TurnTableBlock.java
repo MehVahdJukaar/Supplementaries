@@ -141,8 +141,7 @@ public class TurnTableBlock extends Block implements EntityBlock {
         super.neighborChanged(state, world, pos, neighborBlock, orientation, moving);
         boolean powerChanged = this.updatePower(state, world, pos);
         // if power changed and is powered or facing block changed
-        //not sure about orientation
-        if (world.getBlockState(pos).getValue(POWER) != 0 && (powerChanged || orientation == null || orientation.getFront() == state.getValue(FACING).getOpposite()))
+        if (world.getBlockState(pos).getValue(POWER) != 0 && (powerChanged || !state.getValue(ROTATING)))
             this.tryRotate(world, pos);
     }
 
