@@ -1,13 +1,8 @@
 package net.mehvahdjukaar.supplementaries.reg;
 
-import com.google.common.collect.ImmutableList;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
-import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
-import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
-import net.minecraft.util.Util;
 import net.minecraft.resources.Identifier;
 
-import java.util.ArrayList;
 import java.util.List;
 
 //Needed on both sides because...
@@ -143,32 +138,6 @@ public class ModTextures {
     public static final Identifier BANNER_PATTERN_ICON = Supplementaries.res("item/gui_slots/empty_slot_banner_pattern");
     public static final Identifier BOOK_ICON = Supplementaries.res("item/gui_slots/empty_slot_book");
     public static final Identifier ANTIQUE_INK_ICON = Supplementaries.res("item/gui_slots/empty_slot_antique_ink");
-    public static final Identifier MAP_ATLAS_ICON = Supplementaries.res("item/gui_slots/empty_slot_map_atlas");
-    public static final Identifier PAPER_ICON = Supplementaries.res("item/gui_slots/empty_slot_paper");
-    public static final Identifier GLASS_PANE_ICON = Supplementaries.res("item/gui_slots/empty_slot_glass_pane");
-
-
-    public static final List<Identifier> CARTOGRAPHY_INGREDIENTS_ICONS = Util.make(() -> {
-        var l = new ArrayList<Identifier>();
-        l.add(PAPER_ICON);
-        l.add(GLASS_PANE_ICON);
-        if (CommonConfigs.Tools.ANTIQUE_INK_ENABLED.get()) {
-            l.add(ANTIQUE_INK_ICON);
-        }
-        if (CompatHandler.MAPATLAS) {
-            l.add(MAP_ATLAS_ICON);
-        }
-        return ImmutableList.copyOf(l);
-    });
-
-    public static final List<Identifier> MAP_ICONS = Util.make(() -> {
-        var l = new ArrayList<Identifier>();
-        l.add(MAP_ICON);
-        if (CompatHandler.MAPATLAS) {
-            l.add(MAP_ATLAS_ICON);
-        }
-        return ImmutableList.copyOf(l);
-    });
 
     public static final List<Identifier> PULLEY_SLOT_ICONS =
             List.of(ROPE_ICON, CHAIN_ICON);
