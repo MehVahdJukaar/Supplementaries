@@ -10,6 +10,8 @@ accessible field net/minecraft/client/renderer/GameRenderer effectActive Z
 #plunderer boat stuff
 accessible field net/minecraft/world/entity/vehicle/boat/AbstractBoat deltaRotation F
 accessible method net/minecraft/world/entity/vehicle/boat/AbstractBoat controlBoat ()V
+extendable method net/minecraft/world/entity/vehicle/boat/AbstractBoat getDropItem ()Lnet/minecraft/world/item/Item;
+extendable method net/minecraft/world/entity/vehicle/boat/AbstractBoat getPickResult ()Lnet/minecraft/world/item/ItemStack;
 accessible method net/minecraft/world/entity/ai/navigation/PathNavigation shouldTargetNextNodeInDirection (Lnet/minecraft/world/phys/Vec3;)Z
 accessible field net/minecraft/world/level/block/piston/PistonBaseBlock isSticky Z
 accessible method net/minecraft/world/level/block/piston/PistonBaseBlock getNeighborSignal (Lnet/minecraft/world/level/SignalGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z

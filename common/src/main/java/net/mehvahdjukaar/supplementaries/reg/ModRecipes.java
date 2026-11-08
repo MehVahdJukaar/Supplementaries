@@ -8,7 +8,9 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 public class ModRecipes {
@@ -43,14 +45,21 @@ public class ModRecipes {
             "safe", SafeRecipe.CODEC, SafeRecipe.STREAM_CODEC);
 
     public static void init() {
+        RegHelper.addClientSyncedRecipes(ModRecipes::addClientSyncedRecipes); //jei and co need them
     }
 
+    private static void addClientSyncedRecipes(RegHelper.ClientSyncedRecipesEvent event) {
+        for (var serializer : List.of(SUS_CRAFTING, BLACKBOARD_DUPLICATE, BAMBOO_SPIKES_TIPPED, ROPE_ARROW_ADD,
+                FLAG_FROM_BANNER, ANTIQUE_MAP, ANTIQUE_BOOK, SOAP_CLEARING, PRESENT_DYE, CONFETTI_DYE,
+                TRAPPED_PRESENT, ITEM_LORE, SAFE)) {
+            event.add(serializer.get(), RecipeType.CRAFTING);
+        }
+    }
 
     // singletons
     private static <T extends CraftingRecipe> Supplier<RecipeSerializer<T>> reg(String name, Supplier<T> singleton) {
         return RegHelper.registerSpecialRecipe(Supplementaries.res(name), singleton);
     }
-
 
     private static <T extends CraftingRecipe> Supplier<RecipeSerializer<T>> reg(
             String name, MapCodec<T> codec, StreamCodec<RegistryFriendlyByteBuf, T> streamCodec) {

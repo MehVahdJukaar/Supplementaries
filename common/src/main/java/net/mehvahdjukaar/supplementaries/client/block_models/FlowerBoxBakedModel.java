@@ -7,14 +7,18 @@ import net.mehvahdjukaar.moonlight.api.client.model.ExtraModelData;
 import net.mehvahdjukaar.moonlight.api.client.model.QuadEmitter;
 import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
+import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
+import net.mehvahdjukaar.supplementaries.client.FlowerBoxModelsManager;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.FlowerBoxBlock;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.FlowerBoxBlockTile;
+import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -93,12 +97,33 @@ public class FlowerBoxBakedModel implements CustomBlockModel {
 
     private void addBlockToModel(QuadEmitter emitter, int index, BlockState state, BlockPos pos,
                                  PoseStack poseStack, @Nullable BlockAndTintGetter level, RandomSource rand) {
-        // TODO: cache
-        BlockStateModel model = RenderUtil.getBlockModel(state);
+        BlockStateModel model = null;
+        //for special flowers
+        Identifier modelRes = FlowerBoxModelsManager.INSTANCE.getSpecialFlowerModel(state.getBlock().asItem());
+        if (modelRes != null) {
+            model = ClientHelper.getStandaloneModel(modelRes);
+        }
+        if (model != null) {
+            if (state.hasProperty(DoublePlantBlock.HALF) && state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER) {
+                //dont render double plants
+                return;
+            }
+        } else {
+            model = RenderUtil.getBlockModel(state);
+        }
 
         poseStack.pushPose();
-        poseStack.translate(-0.5f, -0.5f, -0.5f);
-        poseStack.scale(0.6249f, 0.6249f, 0.6249f);
+        if (modelRes == null) {
+            poseStack.translate(-0.5f, -0.5f, -0.5f);
+            poseStack.scale(0.6249f, 0.6249f, 0.6249f);
+        } else {
+            poseStack.translate(-0.5f, -0.5f + 3 / 16f, -0.5f);
+            // very ugly aa
+            if (CommonConfigs.Building.FLOWER_BOX_SIMPLE_MODE.get()) {
+                poseStack.scale(1 / 0.625f, 1 / 0.625f, 1 / 0.625f);
+            }
+
+        }
         Matrix4f matrix = new Matrix4f(poseStack.last().pose());
         poseStack.popPose();
 

@@ -212,8 +212,14 @@ public class CannonBoatEntity extends Boat implements HasCustomInventoryScreen, 
         return InteractionResult.CONSUME;
     }
 
-    public Item getBoatItem() {
+    @Override
+    protected Item getDropItem() {
         return ModRegistry.CANNON_BOAT_ITEMS.get(this.getWoodType());
+    }
+
+    @Override
+    public ItemStack getPickResult() {
+        return new ItemStack(this.getDropItem());
     }
 
     @Override

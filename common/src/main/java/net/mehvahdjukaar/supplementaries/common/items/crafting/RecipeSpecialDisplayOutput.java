@@ -1,5 +1,10 @@
 package net.mehvahdjukaar.supplementaries.common.items.crafting;
 
+import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
+import net.mehvahdjukaar.supplementaries.Supplementaries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
@@ -19,9 +24,10 @@ public class RecipeSpecialDisplayOutput<T extends Recipe<?>> {
         return new RecipeSpecialDisplayOutput<>(consumer);
     }
 
-
-    //TODO: skip when real recipe is missing. cant check that on client
     public boolean add(String originalJson, Supplier<List<RecipeHolder<? extends T>>> recipes) {
+        Identifier id = originalJson.contains(":") ? Identifier.parse(originalJson) : Supplementaries.res(originalJson);
+        //other mods might not sync theirs
+        if (id.getNamespace().equals(Supplementaries.MOD_ID) && (ClientHelper.getSyncedRecipe(ResourceKey.create(Registries.RECIPE, id)) == null)) return false;
         consumer.accept((List) recipes.get());
         return true;
     }
