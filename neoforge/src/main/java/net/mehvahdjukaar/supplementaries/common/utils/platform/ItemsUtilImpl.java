@@ -60,6 +60,19 @@ public class ItemsUtilImpl {
 
             var handler = getItemHandler(containerStack, player);
             if (handler != null) {
+                if (!inSlot && !simulate) {
+                    //result slots refuse aprtial takes
+                    int fits = stack.getCount() - ItemUtil.insertItemReturnRemaining(handler, stack.copy(), true, null).getCount();
+                    if (fits <= 0) return false;
+                    ItemStack taken = slot.safeTake(stack.getCount(), fits, player);
+                    if (taken.isEmpty()) return false;
+
+                    ItemStack left = ItemUtil.insertItemReturnRemaining(handler, taken, false, null);
+                    if (!left.isEmpty()) {
+                        slot.safeInsert(left);
+                    }
+                    return true;
+                }
                 ItemStack result = ItemUtil.insertItemReturnRemaining(handler, stack.copy(), simulate, null);
                 boolean success = result.isEmpty() || result.getCount() != stack.getCount();
                 if (success) {
@@ -74,10 +87,6 @@ public class ItemsUtilImpl {
                                 slot.set(newStack);
                                 return true;
                             }
-                        } else {
-                            int i = stack.getCount() - result.getCount();
-                            slot.safeTake(i, i, player);
-                            return true;
                         }
                     }
                 }
