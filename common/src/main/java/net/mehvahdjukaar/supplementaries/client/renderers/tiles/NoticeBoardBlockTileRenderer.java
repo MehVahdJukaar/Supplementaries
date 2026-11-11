@@ -44,7 +44,6 @@ import net.minecraft.server.network.Filterable;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MapItem;
@@ -290,8 +289,7 @@ public class NoticeBoardBlockTileRenderer implements BlockEntityRenderer<NoticeB
             state.hasMap = true;
         } else {
             //request map data from server
-            Player player = Minecraft.getInstance().player;
-            NetworkHelper.sendToServer(new ServerBoundRequestMapDataPacket(tile.getBlockPos(), player.getUUID()));
+            NetworkHelper.sendToServer(new ServerBoundRequestMapDataPacket(tile.getBlockPos()));
         }
     }
 
