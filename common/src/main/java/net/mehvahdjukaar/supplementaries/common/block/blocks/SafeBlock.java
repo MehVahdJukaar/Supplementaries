@@ -167,6 +167,15 @@ public class SafeBlock extends Block implements ILavaAndWaterLoggable, EntityBlo
     }
 
     @Override
+    protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+        if (CommonConfigs.Functional.SAFE_UNBREAKABLE.get() && (level.getBlockEntity(pos) instanceof SafeBlockTile tile
+                && !tile.canPlayerOpen(player, false))) {
+            return 0;
+        }
+        return super.getDestroyProgress(state, player, level, pos);
+    }
+
+    @Override
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
         if (builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof SafeBlockTile tile) {
             builder = builder.withDynamicDrop(CONTENTS, (context) -> {
