@@ -8,6 +8,7 @@ import net.mehvahdjukaar.moonlight.api.resources.RPUtils;
 import net.mehvahdjukaar.moonlight.api.resources.ResType;
 import net.mehvahdjukaar.moonlight.api.resources.StaticResource;
 import net.mehvahdjukaar.moonlight.api.resources.assets.LangBuilder;
+import net.mehvahdjukaar.moonlight.api.util.TextHelper;
 import net.mehvahdjukaar.moonlight.api.resources.pack.DynamicClientResourceProvider;
 import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceGenTask;
 import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceSink;
@@ -95,7 +96,7 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
                 String path = id.getPath();
                 path = path.replace("tags/", "").replace(".json", "");
                 String tr = path.substring(path.lastIndexOf("/") + 1);
-                jo.addProperty("supplementaries:" + path, LangBuilder.getReadableName(tr));
+                jo.addProperty("supplementaries:" + path, TextHelper.getReadableName(tr));
             }
         }
     }
@@ -446,9 +447,9 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
             String key = Potion.getName(holder, "item.supplementaries.bamboo_spikes_tipped.effect.");
             String arrowName = lang.getEntry(Potion.getName(holder, "item.minecraft.tipped_arrow.effect."));
             if (arrowName == null) {
-                lang.addEntry(key, String.format(bambooSpikes, LangBuilder.getReadableName(Utils.getID(p).getPath())));
+                lang.addEntry(key, String.format(bambooSpikes, TextHelper.getReadableName(Utils.getID(p).getPath())));
             } else lang.addEntry(key, String.format(bambooSpikes,
-                    LangBuilder.getReadableName(arrowName.toLowerCase(Locale.ROOT)
+                    TextHelper.getReadableName(arrowName.toLowerCase(Locale.ROOT)
                             .replace("arrow of ", ""))));
         }
 

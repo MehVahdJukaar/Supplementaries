@@ -22,8 +22,8 @@ public class SafeRecipe extends CustomRecipe {
             Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.requiredIngot,
             SafeRecipe::new);
 
-    private final Ingredient requiredShulker;
-    private final Ingredient requiredIngot;
+    public final Ingredient requiredShulker;
+    public final Ingredient requiredIngot;
 
     public SafeRecipe(Ingredient shulker, Ingredient ingot) {
         this.requiredShulker = shulker;

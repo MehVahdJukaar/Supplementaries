@@ -29,8 +29,8 @@ public class TatteredBookRecipe extends CustomRecipe {
             TatteredBookRecipe::new);
 
     private final Ingredient requiredBook = Ingredient.of(Items.WRITTEN_BOOK);
-    private final Ingredient requiredInk;
-    private final boolean setAntique;
+    public final Ingredient requiredInk;
+    public final boolean setAntique;
 
     public TatteredBookRecipe(Ingredient antiqueInk, boolean antique) {
         this.requiredInk = antiqueInk;

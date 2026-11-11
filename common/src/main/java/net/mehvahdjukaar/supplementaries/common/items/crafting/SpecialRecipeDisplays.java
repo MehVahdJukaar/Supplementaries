@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.items.crafting;
 
 import net.mehvahdjukaar.moonlight.api.misc.HolderRef;
+import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
 import net.mehvahdjukaar.moonlight.api.set.BlocksColorAPI;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
@@ -12,12 +13,9 @@ import net.mehvahdjukaar.supplementaries.common.utils.SoapWashableHelper;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.mehvahdjukaar.supplementaries.reg.ModComponents;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
-import net.mehvahdjukaar.supplementaries.reg.ModTags;
 import net.minecraft.world.item.crafting.RecipeBookCategories;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderSet;
-import net.minecraft.tags.TagKey;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -36,6 +34,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.level.block.entity.BannerPatterns;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.util.*;
 
 public class SpecialRecipeDisplays {
@@ -43,9 +43,13 @@ public class SpecialRecipeDisplays {
     //TODO: half of these dont show up in jei
     private static final Recipe.CommonInfo DISPLAY_INFO = new Recipe.CommonInfo(false);
 
-    private static HolderSet<Item> itemTag(TagKey<Item> tag) {
-        //ugly. find better way
-        return Utils.hackyGetRegistryAccess().lookupOrThrow(Registries.ITEM).getOrThrow(tag);
+    @Nullable
+    private static Recipe<?> getSynced(String name) {
+        var holder = ClientHelper.getSyncedRecipe(ResourceKey.create(Registries.RECIPE, Supplementaries.res(name)));
+        if (holder == null) {
+            return null;
+        }
+        return holder.value();
     }
 
 
@@ -54,15 +58,17 @@ public class SpecialRecipeDisplays {
     private static List<RecipeHolder<? extends CraftingRecipe>> createAntiqueMapRecipe() {
         List<RecipeHolder<? extends CraftingRecipe>> recipes = new ArrayList<>();
         String group = "supplementaries.antique_map";
+        if (!(getSynced("antique_map") instanceof WeatheredMapRecipe weathered) || !weathered.setAntique){
+            return recipes;
+        }
 
         ItemStack stack = new ItemStack(Items.FILLED_MAP);
         stack.set(DataComponents.ITEM_NAME, Component.translatable("filled_map.antique"));
         AntiqueInkItem.setAntiqueInk(stack, true);
 
-        Ingredient ink = Ingredient.of(ModRegistry.ANTIQUE_INK.get());
         Ingredient map = Ingredient.of(Items.FILLED_MAP);
 
-        List<Ingredient> inputs = List.of(map, ink);
+        List<Ingredient> inputs = List.of(map, weathered.ink);
         Identifier id = Supplementaries.res("antique_map_create_display");
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
                 ItemStackTemplate.fromNonEmptyStack(stack), inputs);
@@ -74,14 +80,16 @@ public class SpecialRecipeDisplays {
     private static List<RecipeHolder<? extends CraftingRecipe>> createAntiqueBookRecipe() {
         List<RecipeHolder<? extends CraftingRecipe>> recipes = new ArrayList<>();
         String group = "supplementaries.antique_book";
+        if (!(getSynced("antique_book") instanceof TatteredBookRecipe tattered) || !tattered.setAntique) {
+            return recipes;
+        }
 
         ItemStack stack = new ItemStack(Items.WRITTEN_BOOK);
         AntiqueInkItem.setAntiqueInk(stack, true);
 
-        Ingredient ink = Ingredient.of(ModRegistry.ANTIQUE_INK.get());
-        Ingredient map = Ingredient.of(Items.WRITTEN_BOOK);
+        Ingredient book = Ingredient.of(Items.WRITTEN_BOOK);
 
-        List<Ingredient> inputs = List.of(map, ink);
+        List<Ingredient> inputs = List.of(book, tattered.requiredInk);
         Identifier id = Supplementaries.res("/antique_book_create_display");
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
                 ItemStackTemplate.fromNonEmptyStack(stack), inputs);
@@ -93,13 +101,13 @@ public class SpecialRecipeDisplays {
     private static List<RecipeHolder<? extends CraftingRecipe>> createRopeArrowCreateRecipe() {
         List<RecipeHolder<? extends CraftingRecipe>> recipes = new ArrayList<>();
         String group = "supplementaries.rope_arrow";
+        if (!(getSynced("rope_arrow_create") instanceof AddChargeRecipe create)) return  recipes;
 
         ItemStack ropeArrow = new ItemStack(ModRegistry.ROPE_ARROW_ITEM.get());
         ropeArrow.setDamageValue(ropeArrow.getMaxDamage() - 4);
 
-        Ingredient arrow = Ingredient.of(Items.ARROW);
-        Ingredient rope = Ingredient.of(itemTag(ModTags.ROPES));
-
+        Ingredient arrow = create.targetItem;
+        Ingredient rope = create.targetCharge;
         List<Ingredient> inputs = List.of(arrow, rope, rope, rope, rope);
         Identifier id = Supplementaries.res("/rope_arrow_create_display");
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.EQUIPMENT, group),
@@ -112,13 +120,14 @@ public class SpecialRecipeDisplays {
     private static List<RecipeHolder<? extends CraftingRecipe>> createRopeArrowAddRecipe() {
         List<RecipeHolder<? extends CraftingRecipe>> recipes = new ArrayList<>();
         String group = "supplementaries.rope_arrow_add";
+        if (!(getSynced("rope_arrow_add") instanceof AddChargeRecipe add)){
+            return recipes;
+        }
 
         ItemStack ropeArrow = new ItemStack(ModRegistry.ROPE_ARROW_ITEM.get());
-        ItemStack ropeArrow2 = ropeArrow.copy();
-        ropeArrow2.setDamageValue(8);
 
-        Ingredient arrow = Ingredient.of(ropeArrow2.getItem());
-        Ingredient rope = Ingredient.of(itemTag(ModTags.ROPES));
+        Ingredient arrow = add.targetItem;
+        Ingredient rope = add.targetCharge;
         List<Ingredient> inputs = List.of(rope, rope, rope, rope, arrow, rope, rope, rope, rope);
         Identifier id = Supplementaries.res("/rope_arrow_add_display");
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.EQUIPMENT, group),
@@ -325,12 +334,13 @@ public class SpecialRecipeDisplays {
     private static List<RecipeHolder<? extends CraftingRecipe>> createSafeRecipe() {
         List<RecipeHolder<? extends CraftingRecipe>> recipes = new ArrayList<>();
         String group = "safe";
+        if (!(getSynced("safe") instanceof SafeRecipe safeRecipe)){
+            return recipes;
+        }
 
         ItemStack safe = new ItemStack(ModRegistry.SAFE.get());
 
-        Ingredient base = Ingredient.of(itemTag(ModTags.SHULKER_BOXES));
-        Ingredient ingot = Ingredient.of(Items.NETHERITE_INGOT);
-        List<Ingredient> inputs = List.of(base, ingot);
+        List<Ingredient> inputs = List.of(safeRecipe.requiredShulker, safeRecipe.requiredIngot);
 
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
                 ItemStackTemplate.fromNonEmptyStack(safe), inputs);

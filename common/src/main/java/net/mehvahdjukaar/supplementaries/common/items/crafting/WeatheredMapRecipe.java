@@ -31,8 +31,8 @@ public class WeatheredMapRecipe extends CustomRecipe {
             WeatheredMapRecipe::new);
 
     private static WeakReference<ServerLevel> lastLevelHack = null;
-    private final Ingredient ink;
-    private final boolean setAntique;
+    public final Ingredient ink;
+    public final boolean setAntique;
 
     public WeatheredMapRecipe(Ingredient ink, boolean setAntique) {
         this.ink = ink;

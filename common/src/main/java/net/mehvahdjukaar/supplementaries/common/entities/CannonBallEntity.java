@@ -217,6 +217,7 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
                 Supplementaries.error();
             }
             this.setDeltaMovement(movement.scale(factor));
+            this.needsSync = true;
             Message message = ClientBoundCannonballExplosionPacket.cannonball(exp, this);
 
             NetworkHelper.sendToAllClientPlayersInDefaultRange(level, pos, message);
@@ -250,6 +251,7 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
         if (shouldBounce) {
             Vec3 newVel = new Vec3(velocity.toVector3f().reflect(surfaceNormal));
             this.setDeltaMovement(newVel);
+            this.needsSync = true;
 
             double missingDistance = velocity.subtract(this.position().subtract(new Vec3(xo, yo, zo))).length();
             this.setPos(this.position().add(newVel.normalize().scale(missingDistance)));
@@ -330,6 +332,8 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
         // Apply new velocities
         this.setDeltaMovement(new Vec3(v1f));
         target.setDeltaMovement(new Vec3(v2f));
+        this.needsSync = true;
+        target.needsSync = true;
 
         // Calculate final momentum
         Vector3f finalMomentum = v1f.mul(m1, new Vector3f()).add(v2f.mul(m2, new Vector3f()));

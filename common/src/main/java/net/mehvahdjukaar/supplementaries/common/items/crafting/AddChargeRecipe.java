@@ -33,8 +33,8 @@ public class AddChargeRecipe extends CustomRecipe {
             ByteBufCodecs.BOOL, recipe -> recipe.canOverflow,
             AddChargeRecipe::new);
 
-    private final Ingredient targetItem;
-    private final Ingredient targetCharge;
+    public final Ingredient targetItem;
+    public final Ingredient targetCharge;
     private final Item result;
     private final int chargesPerItem;
     private final boolean canOverflow;
