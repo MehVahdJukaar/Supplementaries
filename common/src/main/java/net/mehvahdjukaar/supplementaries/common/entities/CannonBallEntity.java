@@ -5,6 +5,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.mehvahdjukaar.moonlight.api.entity.ImprovedProjectileEntity;
 import net.mehvahdjukaar.moonlight.api.platform.ForgeHelper;
 import net.mehvahdjukaar.moonlight.api.platform.network.Message;
+import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
 import net.mehvahdjukaar.supplementaries.SuppPlatformStuff;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
@@ -182,6 +183,10 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
                     .entityPointToBlockSpace(this.position());
 
             CannonballWhitelist wl = this.getItem().get(ModComponents.CANNONBALL_WHITELIST.get());
+            Entity owner = this.getOwner();
+            if (owner != null && !(owner instanceof Player) && !PlatHelper.isMobGriefingOn(level(), owner)) {
+                wl = CannonballWhitelist.EMPTY;
+            }
             //similar to level explode
             Float exploded = explodeWithCannonball((ServerLevel) level(), loc, pos, maxAmount, (float) radius, wl, movement);
             if (exploded == null) return;

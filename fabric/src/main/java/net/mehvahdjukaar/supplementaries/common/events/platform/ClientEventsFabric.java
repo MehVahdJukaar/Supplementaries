@@ -14,7 +14,6 @@ import net.mehvahdjukaar.supplementaries.client.cannon.CannonManeuverHud;
 import net.mehvahdjukaar.supplementaries.client.cannon.CannonController;
 import net.mehvahdjukaar.supplementaries.client.hud.SelectableContainerItemHud;
 import net.mehvahdjukaar.supplementaries.client.hud.SlimedOverlayHud;
-import net.mehvahdjukaar.supplementaries.client.renderers.entities.funny.PickleData;
 import net.mehvahdjukaar.supplementaries.common.events.ClientEvents;
 import net.mehvahdjukaar.supplementaries.common.utils.IQuiverPlayer;
 import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
@@ -48,7 +47,7 @@ public class ClientEventsFabric {
 
 
         ClientTickEvents.END_CLIENT_TICK.register(ClientEvents::onClientTick);
-        ClientPlayConnectionEvents.DISCONNECT.register((l, m) -> PickleData.onPlayerLogOff());
+        ClientPlayConnectionEvents.DISCONNECT.register((l, m) -> ClientEvents.onDisconnect());
 
 
         HudElementRegistry.addLast(Supplementaries.res("hud"), ClientEventsFabric::onRenderHud);
