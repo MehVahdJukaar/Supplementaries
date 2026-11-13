@@ -77,7 +77,8 @@ public class CannonManeuverHud {
     public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
         if (mc.options.hideGui) return;
 
-        if (CannonBlockTile.riddenBy(mc.player) != null) {
+        if (mc.options.getCameraType().isFirstPerson() &&
+                CannonBlockTile.riddenBy(mc.player) != null) {
             renderBarrelOverlay(graphics);
         }
 

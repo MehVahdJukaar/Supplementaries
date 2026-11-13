@@ -28,6 +28,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Quaternionf;
 import org.lwjgl.glfw.GLFW;
 
 
@@ -187,13 +188,16 @@ public class CannonController {
 
             hit = SableCompatClient.clipIncludingSubLevels(level, entity, actualCameraPos, endPos, partialTick);
 
-            Vec3 target = SableCompatClient.projectIntoSubLevel(cannon, hit.getLocation(), partialTick);
-            BallisticTrajectory3D comp = CannonUtils.computeTrajectory(cannon, target, shootingMode,
+            //this issolved in world space since sublevels are a thing. so pain
+            Vec3 cannonPos = SableCompatClient.projectOutOfSubLevel(cannon, cannon.getGlobalPosition(partialTick), partialTick);
+            BallisticTrajectory3D comp = CannonUtils.computeTrajectory(cannon, cannonPos, hit.getLocation(), shootingMode,
                     inside ? BallisticData.PLAYER : cannon.getBallisticData());
 
             if (comp != null) {
                 trajectory = comp.trajectory();
-                cannon.setRotationToMatchTrajectory(comp, partialTick);
+                Quaternionf aim = EntityAngles.of(trajectory.pitch() * Mth.RAD_TO_DEG, comp.yaw() * Mth.RAD_TO_DEG).toQuaternion();
+                Quaternionf subRot = SableCompatClient.projectOutOfSubLevel(cannon, Vec3.ZERO, new Quaternionf(), partialTick).orientation();
+                cannon.setWorldOrientation(subRot.conjugate().mul(aim));
                 if (turnedLastTick) cannon.snapToWantedRotationInstantly();
                 turnedLastTick = true;
                 return true;

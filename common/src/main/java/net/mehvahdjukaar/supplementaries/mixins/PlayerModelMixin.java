@@ -58,7 +58,7 @@ public abstract class PlayerModelMixin extends HumanoidModel<AvatarRenderState> 
         this.rightArm.setRotation(Mth.PI, 0, -0.2f);
         this.leftArm.setRotation(Mth.PI, 0, 0.2f);
         float flutter = Mth.sin(state.ageInTicks * 0.8f) * 0.08f;
-        this.rightLeg.setRotation(flutter, 0, 0.1f);
-        this.leftLeg.setRotation(-flutter, 0, -0.1f);
+        this.rightLeg.setRotation(flutter, 0, 0);
+        this.leftLeg.setRotation(-flutter, 0, 0);
     }
 }
