@@ -12,4 +12,5 @@
 - added a config to render flags 2d
 - ash wont extinguish fire as it lands
 - all mod tags will be disabled when their feature config is off.
+- fixed a bug with pistons on fabric
 
