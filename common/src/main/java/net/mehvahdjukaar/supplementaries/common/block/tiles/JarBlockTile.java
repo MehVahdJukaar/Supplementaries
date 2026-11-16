@@ -253,14 +253,14 @@ public class JarBlockTile extends ItemDisplayTile implements IMobContainerProvid
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         //not sure about lookup here
-        input.read("fluid", SoftFluidStack.CODEC).ifPresent(this.getOrCreateFluidTank(input.lookup())::setFluid);
+        this.getOrCreateFluidTank(input.lookup()).load(input);
         this.mobContainer.load(input);
     }
 
     @Override
     public void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
-        if (this.fluidHolder != null) output.store("fluid", SoftFluidStack.CODEC, this.fluidHolder.getFluid());
+        if (this.fluidHolder != null) this.fluidHolder.save(output);
         this.mobContainer.save(output);
     }
 

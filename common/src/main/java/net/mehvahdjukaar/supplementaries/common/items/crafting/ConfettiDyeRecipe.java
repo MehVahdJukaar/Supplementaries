@@ -26,7 +26,7 @@ public class ConfettiDyeRecipe extends CustomRecipe {
             ConfettiDyeRecipe::new);
 
     private final int maxColors;
-    private final Ingredient confetti;
+    public final Ingredient confetti;
 
     public ConfettiDyeRecipe(Ingredient confetti, int maxColors) {
         this.confetti = confetti;

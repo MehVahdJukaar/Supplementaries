@@ -25,7 +25,7 @@ public class TrappedPresentRecipe extends CustomRecipe {
             Ingredient.CONTENTS_STREAM_CODEC, recipe -> recipe.tripwire,
             TrappedPresentRecipe::new);
 
-    private final Ingredient tripwire;
+    public final Ingredient tripwire;
 
     public TrappedPresentRecipe(Ingredient tripwire) {
         this.tripwire = tripwire;

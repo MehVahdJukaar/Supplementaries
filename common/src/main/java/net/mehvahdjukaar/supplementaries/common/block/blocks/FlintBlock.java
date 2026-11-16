@@ -106,33 +106,34 @@ public class FlintBlock extends Block implements IPistonMotionReact {
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block oldBlock, @Nullable Orientation orientation, boolean isMoving) {
         super.neighborChanged(state, level, pos, oldBlock, orientation, isMoving);
-        //TODO: can it be null?
-        if (orientation == null) {
+        if (!oldBlock.builtInRegistryHolder().is(ModTags.FLINT_METALS)) {
             return;
         }
-        Direction dir = orientation.getFront();
-        //BlockPos targetPos = pos.relative(dir);
-        BlockPos targetPos = pos.relative(dir.getOpposite());
-        BlockState newState = level.getBlockState(targetPos);
-        if (!newState.isAir() || !oldBlock.builtInRegistryHolder().is(ModTags.FLINT_METALS)) return;
-        for (Direction pistonDir : Direction.values()) {
-            if (dir.getAxis() == pistonDir.getAxis()) continue;
+        //no source pos so we check all sides for spot metal just left
+        for (Direction dir : Direction.values()) {
+            //BlockPos targetPos = pos.relative(dir);
+            BlockPos targetPos = pos.relative(dir.getOpposite());
+            if (!level.getBlockState(targetPos).isAir()) continue;
 
-            BlockPos tilePos = targetPos.relative(pistonDir);
-            BlockEntity be = level.getBlockEntity(tilePos);
-            if (be instanceof PistonMovingBlockEntity piston) {
-                if (piston.getDirection() == pistonDir.getOpposite()
-                        && piston.getMovedState().is(oldBlock)) {
-                    //correct check
-                    if (canBlockCreateSpark(piston.getMovedState(), level, tilePos, dir)) {
+            for (Direction pistonDir : Direction.values()) {
+                if (dir.getAxis() == pistonDir.getAxis()) continue;
+
+                BlockPos tilePos = targetPos.relative(pistonDir);
+                BlockEntity be = level.getBlockEntity(tilePos);
+                if (be instanceof PistonMovingBlockEntity piston) {
+                    if (piston.getDirection() == pistonDir.getOpposite()
+                            && piston.getMovedState().is(oldBlock)) {
+                        //correct check
+                        if (canBlockCreateSpark(piston.getMovedState(), level, tilePos, dir)) {
+                            ignitePosition(level, targetPos, true);
+                        }
+                    }
+                } else if (be != null && CompatHandler.QUARK) {
+                    BlockState magnetState = QuarkCompat.getMagnetStateForFlintBlock(be, pistonDir);
+                    if (magnetState != null && magnetState.is(oldBlock) &&
+                            canBlockCreateSpark(magnetState, level, tilePos, dir)) {
                         ignitePosition(level, targetPos, true);
                     }
-                }
-            } else if (be != null && CompatHandler.QUARK) {
-                BlockState magnetState = QuarkCompat.getMagnetStateForFlintBlock(be, pistonDir);
-                if (magnetState != null && magnetState.is(oldBlock) &&
-                        canBlockCreateSpark(magnetState, level, tilePos, dir)) {
-                    ignitePosition(level, targetPos, true);
                 }
             }
         }

@@ -243,16 +243,14 @@ public class FaucetBlockTile extends BlockEntity implements IExtraModelDataProvi
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         this.transferCooldown = input.getIntOr("TransferCooldown", 0);
-        //TODO: check this loads
-        input.read("fluid", SoftFluidStack.CODEC).ifPresent(this.tempFluidHolder::setFluid);
+        this.tempFluidHolder.load(input);
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.putInt("TransferCooldown", this.transferCooldown);
-        output.store("fluid", SoftFluidStack.CODEC, this.tempFluidHolder.getFluid());
-
+        this.tempFluidHolder.save(output);
     }
 
     @Override

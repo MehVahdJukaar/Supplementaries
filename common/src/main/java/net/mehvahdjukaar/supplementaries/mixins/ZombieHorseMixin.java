@@ -69,7 +69,7 @@ public abstract class ZombieHorseMixin extends AbstractHorse implements IConvert
     @Override
     public void readAdditionalSaveData(ValueInput input) {
         //TODO: test
-        this.addAdditionalSaveData(input);
+        super.readAdditionalSaveData(input);
         this.supplementaries$conversionTime = input.getIntOr("ConversionTime", 0);
     }
 

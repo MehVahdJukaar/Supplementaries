@@ -31,7 +31,7 @@ public class ItemLoreRecipe extends CustomRecipe {
             ItemLoreRecipe::new);
 
     private final boolean setLore;
-    private final Ingredient requiredIngredient;
+    public final Ingredient requiredIngredient;
 
     public ItemLoreRecipe(Ingredient ingredient, boolean setLore) {
         this.requiredIngredient = ingredient;

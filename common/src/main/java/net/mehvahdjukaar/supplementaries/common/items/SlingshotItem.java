@@ -345,6 +345,7 @@ public class SlingshotItem extends ProjectileWeaponItem implements IFirstPersonA
             //same as getMovementToShoot
             Vec3 vec3 = (new Vec3(x, y, z)).normalize().add(random.triangle(0.0, 0.0172275 * (double) inaccuracy), random.triangle(0.0, 0.0172275 * (double) inaccuracy), random.triangle(0.0, 0.0172275 * (double) inaccuracy)).scale(velocity);
             parrot.setDeltaMovement(vec3);
+            parrot.needsSync = true;
             double d = vec3.horizontalDistance();
             parrot.setYRot((float) (Mth.atan2(vec3.x, vec3.z) * 57.2957763671875));
             parrot.setXRot((float) (Mth.atan2(vec3.y, d) * 57.2957763671875));

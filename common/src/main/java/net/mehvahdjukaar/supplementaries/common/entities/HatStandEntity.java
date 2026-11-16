@@ -259,6 +259,15 @@ public class HatStandEntity extends LivingEntity {
         }
     }
 
+
+    @Override
+    public boolean hurtClient(DamageSource source) {
+        if (source.getDirectEntity() instanceof Projectile p) {
+            swingAnimation.hitByEntity(p);
+        }
+        return super.hurtClient(source);
+    }
+
     @Override
     public boolean hurtServer(ServerLevel sl, DamageSource source, float amount) {
         if (!this.isRemoved()) {

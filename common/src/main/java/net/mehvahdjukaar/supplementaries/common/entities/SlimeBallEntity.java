@@ -105,6 +105,7 @@ public class SlimeBallEntity extends ImprovedProjectileEntity {
         //this.setPos(this.position().add(surfaceNormal.x * 0.1f, surfaceNormal.y * 0.1f, surfaceNormal.z * 0.1f));
 
         if (!level().isClientSide()) {
+            this.needsSync = true;
             addParticleEffects();
             this.playSound(ModSounds.SLIMEBALL_LAND.get(), 1.5f, 1);
             if (bounces > 3) {
@@ -154,6 +155,7 @@ public class SlimeBallEntity extends ImprovedProjectileEntity {
             entity.hurt(this.damageSources().thrown(this, this.getOwner()), 0);
         } else {
             //somehow allows entity event to be received before entity is broken
+            this.needsSync = true;
             addParticleEffects();
         }
         this.discard();

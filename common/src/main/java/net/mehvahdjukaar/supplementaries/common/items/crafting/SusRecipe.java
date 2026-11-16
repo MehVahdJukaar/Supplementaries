@@ -39,8 +39,8 @@ public class SusRecipe extends CustomRecipe {
             ItemStack.STREAM_CODEC, i -> i.result,
             SusRecipe::new
     );
-    private final Ingredient ingredient;
-    private final ItemStack result;
+    public final Ingredient ingredient;
+    public final ItemStack result;
 
 
     public SusRecipe(Ingredient ingredient, ItemStack itemStack) {

@@ -32,4 +32,8 @@ public class RecipeSpecialDisplayOutput<T extends Recipe<?>> {
         return true;
     }
 
+    public void add(Supplier<List<RecipeHolder<? extends T>>> recipes) {
+        consumer.accept((List) recipes.get());
+    }
+
 }

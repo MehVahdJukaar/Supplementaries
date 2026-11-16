@@ -10,7 +10,6 @@ import net.mehvahdjukaar.supplementaries.common.items.BambooSpikesTippedItem;
 import net.mehvahdjukaar.supplementaries.common.items.components.BlackboardData;
 import net.mehvahdjukaar.supplementaries.common.items.components.ConfettiColors;
 import net.mehvahdjukaar.supplementaries.common.utils.SoapWashableHelper;
-import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.mehvahdjukaar.supplementaries.reg.ModComponents;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.world.item.crafting.RecipeBookCategories;
@@ -29,8 +28,6 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.block.BannerBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.level.block.entity.BannerPatterns;
 
@@ -40,7 +37,6 @@ import java.util.*;
 
 public class SpecialRecipeDisplays {
 
-    //TODO: half of these dont show up in jei
     private static final Recipe.CommonInfo DISPLAY_INFO = new Recipe.CommonInfo(false);
 
     @Nullable
@@ -51,9 +47,6 @@ public class SpecialRecipeDisplays {
         }
         return holder.value();
     }
-
-
-    //TODO: hide when their recipes are hidden
 
     private static List<RecipeHolder<? extends CraftingRecipe>> createAntiqueMapRecipe() {
         List<RecipeHolder<? extends CraftingRecipe>> recipes = new ArrayList<>();
@@ -140,6 +133,9 @@ public class SpecialRecipeDisplays {
     private static List<RecipeHolder<? extends CraftingRecipe>> createSoapCleanRecipe() {
         List<RecipeHolder<? extends CraftingRecipe>> recipes = new ArrayList<>();
         String group = "supplementaries.soap";
+        if (!(getSynced("soap/clear") instanceof SoapClearRecipe soapClear)) {
+            return recipes;
+        }
 
         for (String k : BlocksColorAPI.getBlockKeys()) {
             Item out = BlocksColorAPI.getColoredItem(k, null);
@@ -148,7 +144,7 @@ public class SpecialRecipeDisplays {
                 if (n == null) continue;
 
                 Ingredient ing = Ingredient.of(n);
-                List<Ingredient> inputs = List.of(ing, Ingredient.of(ModRegistry.SOAP.get()));
+                List<Ingredient> inputs = List.of(ing, soapClear.soap);
 
                 ItemStack output = out.getDefaultInstance();
                 Identifier id = Supplementaries.res("/soap_clean_" + k.replace(":", "_"));
@@ -163,12 +159,15 @@ public class SpecialRecipeDisplays {
     private static List<RecipeHolder<? extends CraftingRecipe>> createTrappedPresentRecipes() {
         List<RecipeHolder<? extends CraftingRecipe>> recipes = new ArrayList<>();
         String group = "supplementaries.trapped_presents";
+        if (!(getSynced("trapped_present") instanceof TrappedPresentRecipe trapped)) {
+            return recipes;
+        }
 
         for (DyeColor color : DyeColor.values()) {
             Ingredient baseShulkerIngredient = Ingredient.of(ModRegistry.PRESENTS.get(color).get());
             ItemStack output = ModRegistry.TRAPPED_PRESENTS.get(color).get().asItem().getDefaultInstance();
 
-            List<Ingredient> inputs = List.of(baseShulkerIngredient, Ingredient.of(Items.TRIPWIRE_HOOK));
+            List<Ingredient> inputs = List.of(baseShulkerIngredient, trapped.tripwire);
 
             Identifier id = Supplementaries.res("/trapped_present_" + color.getName() + "_display");
             ShapelessRecipe shapelessRecipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.BUILDING, group),
@@ -178,7 +177,7 @@ public class SpecialRecipeDisplays {
         Ingredient ingredients = Ingredient.of(ModRegistry.PRESENTS.get(null).get());
         ItemStack output = ModRegistry.TRAPPED_PRESENTS.get(null).get().asItem().getDefaultInstance();
 
-        List<Ingredient> inputs = List.of(ingredients, Ingredient.of(Items.TRIPWIRE_HOOK));
+        List<Ingredient> inputs = List.of(ingredients, trapped.tripwire);
 
         Identifier id = Supplementaries.res("trapped_present_display");
         ShapelessRecipe shapelessRecipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.BUILDING, group),
@@ -230,7 +229,10 @@ public class SpecialRecipeDisplays {
     private static List<RecipeHolder<? extends CraftingRecipe>> createConfettiDye() {
         List<RecipeHolder<? extends CraftingRecipe>> recipes = new ArrayList<>();
         String group = "confetti_dye";
-        Ingredient ingredients = Ingredient.of(ModRegistry.CONFETTI_POPPER.get());
+        if (!(getSynced("confetti_popper_dye") instanceof ConfettiDyeRecipe confettiDye)) {
+            return recipes;
+        }
+        Ingredient ingredients = confettiDye.confetti;
         for (DyeColor color : DyeColor.values()) {
             Item dye = BlocksColorAPI.getColoredItem("dye", color);
             ItemStack output = ModRegistry.CONFETTI_POPPER.get().getDefaultInstance();
@@ -250,14 +252,15 @@ public class SpecialRecipeDisplays {
         List<RecipeHolder<? extends CraftingRecipe>> recipes = new ArrayList<>();
 
         String group = "item_lore";
+        if (!(getSynced("item_lore") instanceof ItemLoreRecipe lore)){
+            return recipes;
+        }
 
         ItemStack output = new ItemStack(Items.SLIME_BALL);
-        ItemStack tag = new ItemStack(Items.NAME_TAG);
         var c = Component.literal("Ew sticky!");
-        tag.set(DataComponents.ITEM_NAME, c);
         output.set(DataComponents.LORE, new ItemLore(List.of(c)));
 
-        List<Ingredient> inputs = List.of(Ingredient.of(Items.SLIME_BALL), Ingredient.of(tag.getItem()));
+        List<Ingredient> inputs = List.of(Ingredient.of(Items.SLIME_BALL), lore.requiredIngredient);
         Identifier id = Supplementaries.res("/item_lore_display");
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
                 ItemStackTemplate.fromNonEmptyStack(output), inputs);
@@ -269,14 +272,14 @@ public class SpecialRecipeDisplays {
     private static List<RecipeHolder<? extends CraftingRecipe>> createRemoveLoreRecipe() {
         List<RecipeHolder<? extends CraftingRecipe>> recipes = new ArrayList<>();
         String group = "remove_lore";
+        if (!(getSynced("item_lore_clear") instanceof ItemLoreRecipe clearLore)) return recipes;
 
         ItemStack output = new ItemStack(Items.COCOA_BEANS);
-        ItemStack soap = new ItemStack(ModRegistry.SOAP.get());
         var c = Component.literal("Stinky!");
         ItemStack input = output.copy();
         input.set(DataComponents.LORE, new ItemLore(List.of(c)));
 
-        List<Ingredient> inputs = List.of(Ingredient.of(input.getItem()), Ingredient.of(soap.getItem()));
+        List<Ingredient> inputs = List.of(Ingredient.of(input.getItem()), clearLore.requiredIngredient);
         Identifier id = Supplementaries.res("/remove_lore_display");
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
                 ItemStackTemplate.fromNonEmptyStack(output), inputs);
@@ -289,21 +292,13 @@ public class SpecialRecipeDisplays {
         List<RecipeHolder<? extends CraftingRecipe>> recipes = new ArrayList<>();
 
         String group = "sus_crafting";
-        Map<Block, Block> blocks = new HashMap<>();
-        if (CommonConfigs.Tweaks.SUS_RECIPES.get()) {
-            blocks.put(Blocks.SAND, Blocks.SUSPICIOUS_SAND);
-            blocks.put(Blocks.GRAVEL, Blocks.SUSPICIOUS_GRAVEL);
-            if (CommonConfigs.Building.GRAVEL_BRICKS_ENABLED.get()) {
-                blocks.put(ModRegistry.GRAVEL_BRICKS.get(), ModRegistry.SUS_GRAVEL_BRICKS.get());
+        Ingredient content = Ingredient.of(Items.GOLD_INGOT);
+        for (var holder : ClientHelper.getSyncedRecipes(RecipeType.CRAFTING)) {
+            if (!(holder.value() instanceof SusRecipe sus)) {
+                continue;
             }
-        }
-
-        ItemStack content = Items.GOLD_INGOT.getDefaultInstance();
-        content.set(DataComponents.ITEM_NAME, Component.literal("Precious Item"));
-        for (var e : blocks.entrySet()) {
-            ItemStack output = new ItemStack(e.getValue());
-            ItemStack input = new ItemStack(e.getKey());
-            List<Ingredient> inputs = List.of(Ingredient.of(input.getItem()), Ingredient.of(content.getItem()));
+            ItemStack output = sus.result.copy();
+            List<Ingredient> inputs = List.of(sus.ingredient, content);
             Identifier id = Supplementaries.res("/" + Utils.getID(output.getItem()).getPath());
             ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
                     ItemStackTemplate.fromNonEmptyStack(output), inputs);
@@ -315,14 +310,11 @@ public class SpecialRecipeDisplays {
     private static List<RecipeHolder<? extends CraftingRecipe>> createBubbleBlowerChargeRecipe() {
         List<RecipeHolder<? extends CraftingRecipe>> recipes = new ArrayList<>();
         String group = "bubble_blower";
+        if (!(getSynced("bubble_blower_charge") instanceof AddChargeRecipe charge)) return recipes;
 
         ItemStack ropeArrow = new ItemStack(ModRegistry.BUBBLE_BLOWER.get());
-        ItemStack empty = ropeArrow.copy();
-        empty.setDamageValue(empty.getMaxDamage());
 
-        Ingredient base = Ingredient.of(empty.getItem());
-        Ingredient soap = Ingredient.of(ModRegistry.SOAP.get());
-        List<Ingredient> inputs = List.of(base, soap);
+        List<Ingredient> inputs = List.of(charge.targetItem, charge.targetCharge);
         Identifier id = Supplementaries.res("/bubble_blower_charge_display");
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
                 ItemStackTemplate.fromNonEmptyStack(ropeArrow), inputs);
@@ -496,7 +488,7 @@ public class SpecialRecipeDisplays {
             registry.add("soap/clear", SpecialRecipeDisplays::createSoapCleanRecipe);
             registry.add("present_dye", SpecialRecipeDisplays::createPresentColoringRecipes);
             registry.add("trapped_present", SpecialRecipeDisplays::createTrappedPresentRecipes);
-            registry.add("sus_crafting", SpecialRecipeDisplays::createSusRecipe);
+            registry.add(SpecialRecipeDisplays::createSusRecipe);
             registry.add("confetti_popper_dye", SpecialRecipeDisplays::createConfettiDye);
 
         } else if (category == RecipeBookCategories.CRAFTING_BUILDING_BLOCKS) {

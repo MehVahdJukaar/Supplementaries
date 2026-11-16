@@ -71,7 +71,7 @@ public class GobletBlockTile extends BlockEntity implements ISoftFluidTankProvid
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        input.read("fluid", SoftFluidStack.CODEC).ifPresent(this.getOrCreateFluidTank(input.lookup())::setFluid);
+        this.getOrCreateFluidTank(input.lookup()).load(input);
 
         if (this.level != null) {
             if (this.level.isClientSide()) this.requestModelReload();
@@ -81,7 +81,7 @@ public class GobletBlockTile extends BlockEntity implements ISoftFluidTankProvid
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
-        if (this.fluidHolder !=  null) output.store("fluid", SoftFluidStack.CODEC, this.fluidHolder.getFluid());
+        if (this.fluidHolder != null) this.fluidHolder.save(output);
     }
 
     public SoftFluidTank getOrCreateFluidTank(HolderLookup.Provider registries) {

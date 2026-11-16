@@ -28,7 +28,7 @@ public class SoapClearRecipe extends CustomRecipe {
             ByteBufCodecs.VAR_INT, recipe -> recipe.dyeAmount,
             SoapClearRecipe::new);
 
-    private final Ingredient soap;
+    public final Ingredient soap;
     private final int dyeAmount;
 
     public SoapClearRecipe(Ingredient soap, int amount) {
