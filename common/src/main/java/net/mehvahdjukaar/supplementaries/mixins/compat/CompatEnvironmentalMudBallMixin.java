@@ -11,12 +11,14 @@ import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.mehvahdjukaar.moonlight.api.misc.OptionalMixin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+@OptionalMixin("com.teamabnormals.environmental.common.entity.projectile.ThrownMudBall")
 @Pseudo
 @Mixin(targets = "com.teamabnormals.environmental.common.entity.projectile.ThrownMudBall")
 public abstract class CompatEnvironmentalMudBallMixin extends ThrowableItemProjectile {

@@ -18,6 +18,7 @@ import org.embeddedt.embeddium.impl.model.quad.ModelQuadView;
 import org.embeddedt.embeddium.impl.render.chunk.compile.pipeline.FluidRenderer;
 import org.embeddedt.embeddium.impl.world.WorldSlice;
 import org.spongepowered.asm.mixin.Final;
+import net.mehvahdjukaar.moonlight.api.misc.OptionalMixin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
@@ -26,6 +27,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+@OptionalMixin("org.embeddedt.embeddium.impl.render.chunk.compile.pipeline.FluidRenderer")
 @Pseudo
 @Mixin(FluidRenderer.class)
 public abstract class CompatEmbFluidRendererMixin {
