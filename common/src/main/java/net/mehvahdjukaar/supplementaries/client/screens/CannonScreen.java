@@ -11,7 +11,10 @@ import net.minecraft.util.CommonColors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -34,9 +37,7 @@ public class CannonScreen extends AbstractContainerScreen<CannonContainerMenu> i
     private PowerSelectorWidget powerSelector;
 
     public CannonScreen(CannonContainerMenu menu, Inventory inventory, Component text) {
-        super(menu, inventory, text);
-        this.imageWidth = 176;
-        this.imageHeight = 166;
+        super(menu, inventory, text, 176, 166);
     }
 
     @Override
@@ -60,12 +61,6 @@ public class CannonScreen extends AbstractContainerScreen<CannonContainerMenu> i
         this.powerSelector = this.addRenderableWidget(new PowerSelectorWidget(i + 18, j + 24, CannonBlock.MAX_POWER_LEVELS));
         this.powerSelector.power = cannon.getPowerLevel();
         this.menu.addSlotListener(this);
-    }
-
-    @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.render(guiGraphics, mouseX, mouseY, partialTick);
-        this.renderTooltip(guiGraphics, mouseX, mouseY);
     }
 
     private void onManeuverPressed(Button button) {
@@ -102,25 +97,26 @@ public class CannonScreen extends AbstractContainerScreen<CannonContainerMenu> i
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float partialTicks, int x, int y) {
-        graphics.blit(ModTextures.CANNON_GUI_TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
+    public void extractBackground(GuiGraphicsExtractor graphics, int x, int y, float partialTicks) {
+        super.extractBackground(graphics, x, y, partialTicks);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, ModTextures.CANNON_GUI_TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
     }
 
     @Override
-    protected void renderLabels(GuiGraphics graphics, int x, int y) {
-        super.renderLabels(graphics, x, y);
+    protected void extractLabels(GuiGraphicsExtractor graphics, int x, int y) {
+        super.extractLabels(graphics, x, y);
     //  int color = 0x404040;
         int color = CommonColors.DARK_GRAY;
         int wantedPower = this.powerSelector.getPower();
         if (wantedPower > this.getActualPower()) {
             color = ChatFormatting.GRAY.getColor();
         }
-        graphics.drawString(this.font, wantedPower + "x", 37, 25, color, false);
+        graphics.text(this.font, wantedPower + "x", 37, 25, color, false);
     }
 
     @Override
-    public boolean keyPressed(int key, int a, int b) {
-        return super.keyPressed(key, a, b);
+    public boolean keyPressed(KeyEvent event) {
+        return super.keyPressed(event);
     }
 
     @Override
@@ -175,10 +171,10 @@ public class CannonScreen extends AbstractContainerScreen<CannonContainerMenu> i
         }
 
         @Override
-        protected void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float f) {
+        protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float f) {
             var texture = this.isHovered() ? ModTextures.CANNON_MANEUVER_HOVERED_SPRITE : ModTextures.CANNON_MANEUVER_SPRITE;
             texture = active ? texture : ModTextures.CANNON_MANEUVER_DISABLED_SPRITE;
-            guiGraphics.blitSprite(texture, this.getX(), this.getY(), this.width, this.height);
+            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, this.getX(), this.getY(), this.width, this.height);
         }
     }
 
@@ -192,7 +188,7 @@ public class CannonScreen extends AbstractContainerScreen<CannonContainerMenu> i
         }
 
         @Override
-        protected void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float f) {
+        protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float f) {
             int hoveredLevel = 0;
             int levelH = this.height / levels;
 
@@ -213,7 +209,7 @@ public class CannonScreen extends AbstractContainerScreen<CannonContainerMenu> i
                 } else {
                     texture = hovered ? ModTextures.CANNON_POWER_HOVERED_SPRITE : ModTextures.CANNON_POWER_SPRITE;
                 }
-                guiGraphics.blitSprite(texture,
+                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture,
                         this.width, this.height, 0, y,
                         this.getX(), this.getY() + y,
                         this.width, levelH);
@@ -221,8 +217,8 @@ public class CannonScreen extends AbstractContainerScreen<CannonContainerMenu> i
         }
 
         @Override
-        public void onClick(double mouseX, double mouseY) {
-            this.power = getSelectedHoveredLevel(mouseY);
+        public void onClick(MouseButtonEvent event, boolean doubleClick) {
+            this.power = getSelectedHoveredLevel(event.y());
         }
 
         private byte getSelectedHoveredLevel(double mouseY) {

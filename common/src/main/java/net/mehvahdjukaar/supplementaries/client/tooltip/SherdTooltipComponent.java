@@ -3,12 +3,13 @@ package net.mehvahdjukaar.supplementaries.client.tooltip;
 import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.supplementaries.common.items.tooltip_components.SherdTooltip;
 import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.entity.DecoratedPotPattern;
 
@@ -22,7 +23,7 @@ public class SherdTooltipComponent implements ClientTooltipComponent {
     }
 
     @Override
-    public int getHeight() {
+    public int getHeight(Font font) {
         return size + 2;
     }
 
@@ -32,10 +33,10 @@ public class SherdTooltipComponent implements ClientTooltipComponent {
     }
 
     @Override
-    public void renderImage(Font pFont, int x, int y, GuiGraphics graphics) {
-        Material decoratedPotMaterial = Sheets.getDecoratedPotMaterial(pattern);
-        if (decoratedPotMaterial != null) {
-            TextureAtlasSprite sprite = decoratedPotMaterial.sprite();
+    public void extractImage(Font pFont, int x, int y, int w, int h, GuiGraphicsExtractor graphics) {
+        SpriteId potSprite = Sheets.getDecoratedPotSprite(pattern);
+        if (potSprite != null) {
+            TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager().get(potSprite);
             //else error
             var contents = sprite.contents();
             int width = contents.width();

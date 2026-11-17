@@ -1,15 +1,16 @@
 package net.mehvahdjukaar.supplementaries.client.screens.widgets;
 
 import com.mojang.authlib.GameProfile;
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.util.CommonColors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.PlayerFaceExtractor;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
@@ -56,8 +57,8 @@ public class PlayerSuggestionBoxWidget extends MultiLineEditBoxWidget {
     }
 
     @Override
-    protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        super.renderWidget(graphics, mouseX, mouseY, partialTicks);
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
 
         if (this.canConsumeInput() && this.suggestion != null) {
             int x = this.getX();
@@ -66,11 +67,11 @@ public class PlayerSuggestionBoxWidget extends MultiLineEditBoxWidget {
                 x += this.font.width(cache.lines[0].contents);
             }
 
-            graphics.drawString(font, this.suggestion, x, this.getY(), CommonColors.GRAY, false);
+            graphics.text(font, this.suggestion, x, this.getY(), CommonColors.GRAY, false);
         }
 
         if (this.getText().isEmpty()) {
-            graphics.drawString(font, EMPTY_SEARCH, this.getX(), this.getY(), CommonColors.BLACK, false);
+            graphics.text(font, EMPTY_SEARCH, this.getX(), this.getY(), CommonColors.BLACK, false);
         } else {
             if (this.selectedPlayer != null) {
                 this.selectedPlayer.render(graphics, this.getX(), this.getY(), this.width, this.height, partialTicks);
@@ -79,7 +80,8 @@ public class PlayerSuggestionBoxWidget extends MultiLineEditBoxWidget {
     }
 
     @Override
-    public boolean keyPressed(int key, int alt, int ctrl) {
+    public boolean keyPressed(KeyEvent event) {
+        int key = event.key();
         //disallow whitespaces
         if (key == GLFW.GLFW_KEY_SPACE) return true;
 
@@ -92,7 +94,7 @@ public class PlayerSuggestionBoxWidget extends MultiLineEditBoxWidget {
             }
             return true;
         }
-        return super.keyPressed(key, alt, ctrl);
+        return super.keyPressed(event);
     }
 
     @Override
@@ -145,7 +147,7 @@ public class PlayerSuggestionBoxWidget extends MultiLineEditBoxWidget {
     }
 
     public void addPlayer(PlayerInfo info) {
-        this.allPlayers.removeIf(simplePlayerEntry -> simplePlayerEntry.getId().equals(info.getProfile().getId()));
+        this.allPlayers.removeIf(simplePlayerEntry -> simplePlayerEntry.getId().equals(info.getProfile().id()));
         this.allPlayers.add(new SimplePlayerEntry(info));
         this.updateFilteredEntries();
         this.onValueChanged();
@@ -187,27 +189,21 @@ public class PlayerSuggestionBoxWidget extends MultiLineEditBoxWidget {
         }
 
         public UUID getId() {
-            return this.profile.getId();
+            return this.profile.id();
         }
 
         public String getName() {
-            return this.profile.getName();
+            return this.profile.name();
         }
 
-        public void render(GuiGraphics graphics, int x, int y, int width, int height, float pPartialTicks) {
+        public void render(GuiGraphicsExtractor graphics, int x, int y, int width, int height, float pPartialTicks) {
 
             int i = x + width - SKIN_SIZE / 2;
 
             float c = this.isOnline ? 1 : 0.5f;
-            RenderSystem.setShaderColor(1, c, c, 1);
-            PlayerSkin skin = Minecraft.getInstance().getSkinManager().getInsecureSkin(this.profile);
-            Identifier resourceLocation = skin.texture();
+            PlayerSkin s = Minecraft.getInstance().getSkinManager().createLookup(this.profile, false).get();
             //face and overlay
-            graphics.blit(resourceLocation, i, y, SKIN_SIZE, SKIN_SIZE, 8.0F, 8.0F, 8, 8, 64, 64);
-            RenderSystem.enableBlend();
-            graphics.blit(resourceLocation, i, y, SKIN_SIZE, SKIN_SIZE, 40.0F, 8.0F, 8, 8, 64, 64);
-            RenderSystem.disableBlend();
-            RenderSystem.setShaderColor(1, 1, 1, 1);
+            PlayerFaceExtractor.extractRenderState(graphics, s, i, y, SKIN_SIZE, ARGB.colorFromFloat(1, 1, c, c));
         }
     }
 }

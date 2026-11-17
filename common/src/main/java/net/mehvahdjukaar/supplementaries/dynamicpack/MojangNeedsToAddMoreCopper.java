@@ -85,10 +85,8 @@ public class MojangNeedsToAddMoreCopper {
             for (var r : res2.entrySet()) {
                 Identifier relPat = r.getKey().withPath(p -> p.replace("textures/", "").replace(".png", ""));
                 try (TextureImage toRecolor = TextureImage.open(manager, relPat)) {
-                    toRecolor.forEachFramePixel((frameIndex, globalX, globalY) -> {
-                        toRecolor.setFramePixel(frameIndex, globalX, globalY, -1);
-                    });
-                    sink.addAndCloseTexture(relPat, toRecolor);
+                    toRecolor.forEachPixel(p -> p.setValue(-1));
+                    sink.addTexture(relPat, toRecolor);
                 } catch (Exception ignored) {
 
                 }
