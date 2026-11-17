@@ -1,6 +1,5 @@
 package net.mehvahdjukaar.supplementaries.mixins;
 
-import net.minecraft.server.level.ServerLevel;
 import net.mehvahdjukaar.moonlight.api.misc.OptionalMixin;
 import net.mehvahdjukaar.moonlight.api.platform.ForgeHelper;
 import net.mehvahdjukaar.supplementaries.common.block.IConvertableHorse;
@@ -12,17 +11,16 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityEvent;
+import net.minecraft.world.entity.ConversionParams;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.animal.equine.ZombieHorse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.level.gameevent.GameEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -80,41 +78,16 @@ public abstract class ZombieHorseMixin extends AbstractHorse implements IConvert
     @Unique
     private void supp$doHorseConversion() {
 
-        float yBodyRot = this.yBodyRot;
-        float yHeadRot = this.yHeadRot;
-        float yBodyRotO = this.yBodyRotO;
-        float yHeadRotO = this.yHeadRotO;
-        AbstractHorse newHorse = this.convertTo(EntityType.HORSE, true);
-        if (newHorse != null) {
+        this.convertTo(EntityType.HORSE, ConversionParams.single(this, true, true), newHorse -> {
+            newHorse.yHeadRot = this.yHeadRot;
+            newHorse.yHeadRotO = this.yHeadRotO;
 
-            newHorse.yBodyRot = yBodyRot;
-            newHorse.yHeadRot = yHeadRot;
-            //newHorse.yBodyRotO = yBodyRotO;
-            newHorse.yHeadRotO = yHeadRotO;
-
-            newHorse.setOwnerUUID(this.getOwnerUUID());
+            newHorse.owner = this.getOwnerReference();
             newHorse.setTamed(this.isTamed());
 
-            newHorse.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
-
-            if (this.isSaddled()) {
-                newHorse.equipSaddle(new ItemStack(Items.SADDLE), null);
-            }
-            for (EquipmentSlot slot : EquipmentSlot.values()) {
-                ItemStack itemstack = this.getItemBySlot(slot);
-                if (!itemstack.isEmpty()) {
-                    if (EnchantmentHelper.has(itemstack, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE)) {
-                        newHorse.getSlot(slot.getIndex() + 300).set(itemstack);
-                    } else {
-                        double d0 = this.getEquipmentDropChance(slot);
-                        if (d0 > 1.0D && this.level() instanceof ServerLevel serverLevel) {
-                            this.spawnAtLocation(serverLevel, itemstack);
-                        }
-                    }
-                }
-            }
+            newHorse.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 200, 0));
             ForgeHelper.fireOnLivingConvert(this, newHorse);
-        }
+        });
 
         if (!this.isSilent()) {
             this.level().levelEvent(null, LevelEvent.SOUND_ZOMBIE_CONVERTED, this.blockPosition(), 0);
@@ -154,7 +127,9 @@ public abstract class ZombieHorseMixin extends AbstractHorse implements IConvert
             }
             Level level = this.level();
 
-            this.eat(level, itemstack);
+            this.setEating(true);
+            this.playSound(this.getEatingSound());
+            this.gameEvent(GameEvent.EAT);
             if (!level.isClientSide()) {
                 this.supp$startConverting();
             }

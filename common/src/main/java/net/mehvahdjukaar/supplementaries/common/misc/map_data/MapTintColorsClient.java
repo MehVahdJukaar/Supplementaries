@@ -9,9 +9,11 @@ import net.mehvahdjukaar.moonlight.api.util.math.colors.RGBColor;
 import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColors;
+import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 
 import java.util.Arrays;
@@ -62,15 +64,14 @@ public class MapTintColorsClient {
 
                     if (accurateConfig) {
                         BlockPos pos = new BlockPos(x, 64, z); //this is bad. don't want to send extra data tho
-                        int tint = blockColors.getColor(block.defaultBlockState(),
-                                data, pos, 0);
+                        int tint = getTint(blockColors, block, data, pos);
                         if (tint != -1) {
                             newTint = postProcessTint(tallGrass, packedId, block, tint);
                         }
                     } else {
                         newTint = GLOBAL_COLOR_CACHE.computeIfAbsent(Pair.of(e, brightnessInd), n -> {
                             BlockPos pos = new BlockPos(0, 64, 0);
-                            int tint = blockColors.getColor(block.defaultBlockState(), data, pos, 0);
+                            int tint = getTint(blockColors, block, data, pos);
                             return postProcessTint(tallGrass, packedId, block, tint);
                         });
                         //cache for this cycle
@@ -79,10 +80,16 @@ public class MapTintColorsClient {
                 }
 
                 if (newTint != -1) {
-                    texture.setPixelRGBA(startX + x, startY + z, newTint);
+                    texture.setPixelABGR(startX + x, startY + z, newTint);
                 }
             }
         }
+    }
+
+    private static int getTint(BlockColors blockColors, Block block, MapTintColorsHandler.ColorData data, BlockPos pos) {
+        BlockState state = block.defaultBlockState();
+        BlockTintSource tint = blockColors.getTintSource(state, 0);
+        return tint == null ? -1 : tint.colorInWorld(state, data, pos);
     }
 
     private static int postProcessTint(boolean tg, byte packedId, Block block, int tint) {
@@ -101,7 +108,7 @@ public class MapTintColorsClient {
         else if (mapColor == MapColor.PLANT && block instanceof BushBlock && tg) {
             packedId = MapColor.GRASS.getPackedId(MapColor.Brightness.byId(packedId & 3));
         }
-        int color = MapColor.getColorFromPackedId(packedId);
+        int color = ColorUtils.swapFormat(MapColor.getColorFromPackedId(packedId));
 
         tint = ColorUtils.swapFormat(tint);
         RGBColor tintColor = new RGBColor(tint);

@@ -47,6 +47,7 @@ accessible field net/minecraft/world/level/storage/loot/functions/ExplorationMap
 accessible method net/minecraft/world/level/block/FallingBlock tick (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/util/RandomSource;)V
 
 accessible field net/minecraft/world/entity/Mob goalSelector Lnet/minecraft/world/entity/ai/goal/GoalSelector;
+accessible field net/minecraft/world/entity/animal/equine/AbstractHorse owner Lnet/minecraft/world/entity/EntityReference;
 
 # awning model hack
 #26.1 TODO mutable field net/minecraft/client/renderer/block/model/BlockElement rotation Lnet/minecraft/client/renderer/block/model/BlockElementRotation;

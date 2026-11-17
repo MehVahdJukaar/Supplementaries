@@ -116,7 +116,7 @@ public class BlackboardTextureManager {
             this.texture = new DynamicTexture(WIDTH, WIDTH, false);
             for (int y = 0; y < pixels.length && y < WIDTH; y++) {
                 for (int x = 0; x < pixels[y].length && x < WIDTH; x++) { //getColoredPixel(BlackboardBlock.colorFromByte(pixels[x][y]),x,y)
-                    this.texture.getPixels().setPixelRGBA(x, y, getColoredPixel(pixels[x][y], x, y));
+                    this.texture.getPixels().setPixelABGR(x, y, getColoredPixel(pixels[x][y], x, y));
                 }
             }
             this.texture.upload();

@@ -244,14 +244,14 @@ public class GlobeManager {
 
             for (int i = 0; i < 16; ++i) {
                 for (int j = 0; j < 32; ++j) {
-                    this.texture.getPixels().setPixelRGBA(j, i, -13061505);
+                    this.texture.getPixels().setPixelABGR(j, i, -13061505);
                 }
             }
             int width = data.getTextureWidth();
             int height = data.getTextureHeight();
             for (int y = 0; y < height; y++) {
                 for (int x = 0; x < width; x++) {
-                    this.texture.getPixels().setPixelRGBA(x, y,
+                    this.texture.getPixels().setPixelABGR(x, y,
                             getRGBA(data.getPixel(x, y), this.dimensionId, this.sepiaColored));
                 }
             }

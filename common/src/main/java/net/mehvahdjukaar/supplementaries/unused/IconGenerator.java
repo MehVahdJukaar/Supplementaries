@@ -60,10 +60,10 @@ public class IconGenerator {
                     //flip imaeg
                     SpriteUtils.forEachPixel(nativeImage, (x, y) -> {
                                 if (y < nativeImage.getHeight() / 2) return;
-                                int currentColor = nativeImage.getPixelRGBA(x, y);
-                                int oppositeYColor = nativeImage.getPixelRGBA(x, nativeImage.getHeight() - 1 - y);
-                                nativeImage.setPixelRGBA(x, y, oppositeYColor);
-                                nativeImage.setPixelRGBA(x, nativeImage.getHeight() - 1 - y, currentColor);
+                        int currentColor = nativeImage.getPixelABGR(x, y);
+                        int oppositeYColor = nativeImage.getPixelABGR(x, nativeImage.getHeight() - 1 - y);
+                        nativeImage.setPixelABGR(x, y, oppositeYColor);
+                        nativeImage.setPixelABGR(x, nativeImage.getHeight() - 1 - y, currentColor);
                             }
 
                     );
@@ -74,9 +74,9 @@ public class IconGenerator {
                             int yy = -1 + y / s;
                             if (xx >= plus.imageWidth() || yy >= plus.imageHeight() ||
                                     xx < 0 || yy < 0) return;
-                            int color = plus.getImage().getPixelRGBA(xx, yy);
+                            int color = plus.getImage().getPixelABGR(xx, yy);
                             if (color != 0) {
-                                nativeImage.setPixelRGBA(x, y, color);
+                                nativeImage.setPixelABGR(x, y, color);
                             }
                         });
                     }
@@ -93,14 +93,14 @@ public class IconGenerator {
     private static void addOutline(NativeImage nativeImage, int color, int thickness) {
         int[][] temp = new int[nativeImage.getWidth()][nativeImage.getHeight()];
         SpriteUtils.forEachPixel(nativeImage, (x, y) -> {
-            int currentColor = nativeImage.getPixelRGBA(x, y);
+            int currentColor = nativeImage.getPixelABGR(x, y);
             if (ARGB.alpha(currentColor) != 0) {
                 for (int i = -thickness; i <= thickness; i++) {
                     for (int j = -thickness; j <= thickness; j++) {
                         if (i * i + j * j <= thickness * thickness) {
                             if (x + i < 0 || x + i >= nativeImage.getWidth() || y + j < 0 || y + j >= nativeImage.getHeight())
                                 continue;
-                            var currentColor2 = nativeImage.getPixelRGBA(x + i, y + j);
+                            var currentColor2 = nativeImage.getPixelABGR(x + i, y + j);
                             if (ARGB.alpha(currentColor2) == 0) {
                                 temp[x + i][y + j] = color;
                             }
@@ -112,7 +112,7 @@ public class IconGenerator {
         for (int x = 0; x < nativeImage.getWidth(); x++) {
             for (int y = 0; y < nativeImage.getHeight(); y++) {
                 if (temp[x][y] != 0) {
-                    nativeImage.setPixelRGBA(x, y, temp[x][y]);
+                    nativeImage.setPixelABGR(x, y, temp[x][y]);
                 }
             }
         }

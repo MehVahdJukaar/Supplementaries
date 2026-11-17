@@ -46,11 +46,11 @@ public class MapLightClient {
 
                 int pX = startX + x;
                 int pY = startY + z;
-                int originalColor = texture.getPixelRGBA(pX, pY);
+                int originalColor = texture.getPixelABGR(pX, pY);
 
                 int skyLight = 15 - skyDarkness;
 
-                var lightColor = new RGBColor(((NativeImage) lightMap).getPixelRGBA(blockLight, skyLight));
+                var lightColor = new RGBColor(((NativeImage) lightMap).getPixelABGR(blockLight, skyLight));
                 float intensity = 1;
                 int newColor = new RGBColor(originalColor).multiply(
                         (lightColor.red() * intensity),
@@ -58,7 +58,7 @@ public class MapLightClient {
                         (lightColor.green() * intensity),
                         1).toInt();
 
-                texture.setPixelRGBA(pX, pY, newColor);
+                texture.setPixelABGR(pX, pY, newColor);
             }
         }
     }
