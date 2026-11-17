@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.supplementaries.integration.quark;
 
 /*
+import net.mehvahdjukaar.moonlight.api.util.TextHelper;
 import net.mehvahdjukaar.supplementaries.common.entities.trades.AdventurerMapsHandler;
 import net.mehvahdjukaar.supplementaries.common.worldgen.LocatedStructure;
 import net.mehvahdjukaar.supplementaries.common.worldgen.StructureLocator;
@@ -71,7 +72,7 @@ public class CartographersQuillItem extends PathfindersQuillItem {
         }
         components.accept(Component.translatableWithFallback(
                         "structure." + structure.getNamespace() + "." + structure.getPath(),
-                        structure.toString())
+                        TextHelper.getReadableName(structure.getPath().replace('/', '_')))
                 .withStyle(ChatFormatting.GRAY));
     }
 
