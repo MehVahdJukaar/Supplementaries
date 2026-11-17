@@ -1,14 +1,16 @@
 package net.mehvahdjukaar.supplementaries.client.screens;
 
 
-import com.mojang.blaze3d.platform.InputConstants;
 import com.google.common.base.Preconditions;
 import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.TrappedPresentBlockTile;
 import net.mehvahdjukaar.supplementaries.common.inventories.TrappedPresentContainerMenu;
 import net.mehvahdjukaar.supplementaries.common.network.ServerBoundSetTrappedPresentPacket;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.InputWithModifiers;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
@@ -32,9 +34,7 @@ public class TrappedPresentScreen extends AbstractContainerScreen<TrappedPresent
 
 
     public TrappedPresentScreen(TrappedPresentContainerMenu menu, Inventory inventory, Component text) {
-        super(menu, inventory, text);
-        this.imageWidth = 176;
-        this.imageHeight = 166;
+        super(menu, inventory, text, 176, 166);
 
         this.tile = (TrappedPresentBlockTile) menu.getContainer();
         Preconditions.checkNotNull(this.tile);
@@ -103,31 +103,26 @@ public class TrappedPresentScreen extends AbstractContainerScreen<TrappedPresent
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float partialTicks, int x, int y) {
+    public void extractBackground(GuiGraphicsExtractor graphics, int x, int y, float partialTicks) {
+        super.extractBackground(graphics, x, y, partialTicks);
         int k = this.leftPos;
         int l = this.topPos;
-        graphics.blit(ModTextures.TRAPPED_PRESENT_GUI_TEXTURE, k, l, 0, 0,
-                this.imageWidth, this.imageHeight);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, ModTextures.TRAPPED_PRESENT_GUI_TEXTURE, k, l, 0, 0,
+                this.imageWidth, this.imageHeight, 256, 256);
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        super.render(graphics, mouseX, mouseY, partialTicks);
-        this.renderTooltip(graphics, mouseX, mouseY);
-    }
-
-    @Override
-    protected void renderLabels(GuiGraphics graphics, int x, int y) {
-        super.renderLabels(graphics, x, y);
+    protected void extractLabels(GuiGraphicsExtractor graphics, int x, int y) {
+        super.extractLabels(graphics, x, y);
         //packButton.renderToolTip(graphics, x - this.leftPos, y - this.topPos);
     }
 
     @Override
-    public boolean keyPressed(int key, int a, int b) {
-        if (key == InputConstants.KEY_ESCAPE) {
+    public boolean keyPressed(KeyEvent event) {
+        if (event.isEscape()) {
             this.minecraft.player.closeContainer();
         }
-        return super.keyPressed(key, a, b);
+        return super.keyPressed(event);
     }
 
     @Override
@@ -153,7 +148,7 @@ public class TrappedPresentScreen extends AbstractContainerScreen<TrappedPresent
         }
 
         @Override
-        public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
             Identifier texture;
             if (!this.active) {
                 texture = ModTextures.TRAPPED_PRESENT_BUTTON_SELECTED_SPRITE;
@@ -164,7 +159,7 @@ public class TrappedPresentScreen extends AbstractContainerScreen<TrappedPresent
             } else {
                 texture = ModTextures.TRAPPED_PRESENT_BUTTON_SPRITE;
             }
-            graphics.blitSprite(texture, this.getX(), this.getY(), this.width, this.height);
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, this.getX(), this.getY(), this.width, this.height);
         }
 
         public void setState(boolean hasItem, boolean packed) {
@@ -174,7 +169,7 @@ public class TrappedPresentScreen extends AbstractContainerScreen<TrappedPresent
         }
 
         @Override
-        public void onPress() {
+        public void onPress(InputWithModifiers input) {
             TrappedPresentScreen.this.pack();
         }
 

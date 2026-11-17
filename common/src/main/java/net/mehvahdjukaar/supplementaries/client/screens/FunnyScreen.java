@@ -4,7 +4,7 @@ import net.minecraft.util.CommonColors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.screens.Screen;
@@ -27,7 +27,7 @@ public class FunnyScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
         guiGraphics.fillGradient(0, 0, this.width, this.height, -12574688, -11530224);
     }
 
@@ -76,19 +76,19 @@ public class FunnyScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.render(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
         drawMultiLineCenteredString(guiGraphics, font, errorHeader, this.width / 2, 10);
     }
 
-    private void drawMultiLineCenteredString(GuiGraphics guiGraphics, Font fr, Component str, int x, int y) {
+    private void drawMultiLineCenteredString(GuiGraphicsExtractor guiGraphics, Font fr, Component str, int x, int y) {
         for (FormattedCharSequence s : fr.split(str, this.width)) {
-            guiGraphics.drawString(fr, s, (int) (x - fr.width(s) / 2.0), y, CommonColors.WHITE, true);
+            guiGraphics.text(fr, s, (int) (x - fr.width(s) / 2.0), y, CommonColors.WHITE, true);
             y += fr.lineHeight;
         }
     }
 
-    private class FakeButton extends Button {
+    private class FakeButton extends Button.Plain {
 
         public FakeButton(int i, int i1, int i2, int i3, MutableComponent translatable) {
             super(i, i1, i2, i3, translatable, b -> {
@@ -107,7 +107,7 @@ public class FunnyScreen extends Screen {
         }
 
         @Override
-        protected int getScrollbarPosition() {
+        protected int scrollBarX() {
             return this.getRight() - 6;
         }
 
@@ -135,15 +135,17 @@ public class FunnyScreen extends Screen {
             }
 
             @Override
-            public void render(GuiGraphics guiGraphics, int entryIdx, int top, int left, final int entryWidth, final int entryHeight, final int mouseX, final int mouseY, final boolean p_194999_5_, final float partialTick) {
+            public void extractContent(GuiGraphicsExtractor guiGraphics, final int mouseX, final int mouseY, final boolean hovered, final float partialTick) {
+                int top = this.getContentY();
+                int left = this.getContentX();
                 Font font = Minecraft.getInstance().font;
                 final List<FormattedCharSequence> strings = font.split(message, LoadingEntryList.this.width - 20);
                 int y = top + 2;
                 for (FormattedCharSequence string : strings) {
                     if (center)
-                        guiGraphics.drawString(font, string, (int) (left + (width - font.width(string)) / 2F), y, CommonColors.WHITE, false);
+                        guiGraphics.text(font, string, (int) (left + (width - font.width(string)) / 2F), y, CommonColors.WHITE, false);
                     else
-                        guiGraphics.drawString(font, string, left + 5, y, CommonColors.WHITE, false);
+                        guiGraphics.text(font, string, left + 5, y, CommonColors.WHITE, false);
                     y += font.lineHeight;
                 }
             }

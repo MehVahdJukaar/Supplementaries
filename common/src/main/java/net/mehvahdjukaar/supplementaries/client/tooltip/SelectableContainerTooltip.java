@@ -3,8 +3,8 @@ package net.mehvahdjukaar.supplementaries.client.tooltip;
 import net.mehvahdjukaar.supplementaries.common.items.components.SelectableContainerContent;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.world.item.ItemStack;
 
@@ -19,7 +19,7 @@ public class SelectableContainerTooltip implements ClientTooltipComponent {
     }
 
     @Override
-    public int getHeight() {
+    public int getHeight(Font font) {
         return this.gridSizeY() * 20 + 2 + 4;
     }
 
@@ -37,10 +37,10 @@ public class SelectableContainerTooltip implements ClientTooltipComponent {
     }
 
     @Override
-    public void renderImage(Font font, int mouseX, int mouseY, GuiGraphics guiGraphics) {
+    public void extractImage(Font font, int mouseX, int mouseY, int w, int h, GuiGraphicsExtractor guiGraphics) {
         int i = this.gridSizeX();
         int j = this.gridSizeY();
-        guiGraphics.blitSprite(ModTextures.QUIVER_TOOLTIP_BACKGROUND_SPRITE, mouseX, mouseY, this.backgroundWidth(), this.backgroundHeight());
+        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModTextures.QUIVER_TOOLTIP_BACKGROUND_SPRITE, mouseX, mouseY, this.backgroundWidth(), this.backgroundHeight());
         int k = 0;
 
         for (int l = 0; l < j; ++l) {
@@ -53,17 +53,17 @@ public class SelectableContainerTooltip implements ClientTooltipComponent {
 
     }
 
-    private void renderSlot(int x, int y, int itemIndex, GuiGraphics guiGraphics, Font font) {
+    private void renderSlot(int x, int y, int itemIndex, GuiGraphicsExtractor guiGraphics, Font font) {
         List<ItemStack> items = this.contents.getContentUnsafe();
         if (itemIndex >= items.size()) {
-            guiGraphics.blitSprite(ModTextures.QUIVER_TOOLTIP_SLOT_SPRITE, x, y, 0, 18, 20);
+            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModTextures.QUIVER_TOOLTIP_SLOT_SPRITE, x, y, 18, 20);
         } else {
             ItemStack itemStack = items.get(itemIndex);
-            guiGraphics.blitSprite(ModTextures.QUIVER_TOOLTIP_SLOT_SPRITE, x, y, 0, 18, 20);
-            guiGraphics.renderItem(itemStack, x + 1, y + 1, itemIndex);
-            guiGraphics.renderItemDecorations(font, itemStack, x + 1, y + 1);
+            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModTextures.QUIVER_TOOLTIP_SLOT_SPRITE, x, y, 18, 20);
+            guiGraphics.item(itemStack, x + 1, y + 1, itemIndex);
+            guiGraphics.itemDecorations(font, itemStack, x + 1, y + 1);
             if (itemIndex == contents.getSelectedSlot()) {
-                AbstractContainerScreen.renderSlotHighlight(guiGraphics, x + 1, y + 1, 0);
+                guiGraphics.fill(x + 1, y + 1, x + 17, y + 17, 0x80ffffff);
             }
 
         }

@@ -1,13 +1,14 @@
 package net.mehvahdjukaar.supplementaries.client.tooltip;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.mehvahdjukaar.supplementaries.common.items.tooltip_components.PaintingTooltip;
 import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.resources.PaintingTextureManager;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.world.entity.decoration.painting.PaintingVariant;
 
 public class PaintingTooltipComponent implements ClientTooltipComponent {
@@ -32,7 +33,7 @@ public class PaintingTooltipComponent implements ClientTooltipComponent {
     }
 
     @Override
-    public int getHeight() {
+    public int getHeight(Font font) {
         return height + 2;
     }
 
@@ -42,15 +43,12 @@ public class PaintingTooltipComponent implements ClientTooltipComponent {
     }
 
     @Override
-    public void renderImage(Font pFont, int x, int y, GuiGraphics graphics) {
-        graphics.pose().pushPose();
-        PaintingTextureManager paintingTextureManager = Minecraft.getInstance().getPaintingTextures();
-        var sprite = paintingTextureManager.get(pattern);
+    public void extractImage(Font pFont, int x, int y, int w, int h, GuiGraphicsExtractor graphics) {
+        graphics.pose().pushMatrix();
+        var sprite = Minecraft.getInstance().getAtlasManager().get(new SpriteId(Sheets.PAINTINGS_SHEET, pattern.assetId()));
 
-        RenderSystem.enableBlend();
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, width, height);
 
-        graphics.blit(x, y, 0, width, height, sprite);
-
-        graphics.pose().popPose();
+        graphics.pose().popMatrix();
     }
 }

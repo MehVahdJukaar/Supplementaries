@@ -1,9 +1,10 @@
 package net.mehvahdjukaar.supplementaries.client.screens;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import net.mehvahdjukaar.supplementaries.common.inventories.VariableSizeContainerMenu;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -16,9 +17,7 @@ public class VariableSizeContainerScreen extends AbstractContainerScreen<Variabl
 
     public VariableSizeContainerScreen(VariableSizeContainerMenu container, Inventory inventory, Component text,
                                        Identifier backgroundTexture) {
-        super(container, inventory, text);
-        this.imageWidth = 176;
-        this.imageHeight = 166;
+        super(container, inventory, text, 176, 166);
         this.backgroundTexture = backgroundTexture;
     }
 
@@ -29,21 +28,16 @@ public class VariableSizeContainerScreen extends AbstractContainerScreen<Variabl
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
         int x = this.leftPos;
         int y = this.topPos;
-        graphics.blit(backgroundTexture, x, y, 0, 0,
-                this.imageWidth, this.imageHeight);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, backgroundTexture, x, y, 0, 0,
+                this.imageWidth, this.imageHeight, 256, 256);
         this.renderSlots(graphics);
     }
 
-    @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.render(guiGraphics, mouseX, mouseY, partialTick);
-        this.renderTooltip(guiGraphics, mouseX, mouseY);
-    }
-
-    private void renderSlots(GuiGraphics graphics) {
+    private void renderSlots(GuiGraphicsExtractor graphics) {
         int k = -1 + this.leftPos;
         int l = -1 + this.topPos;
 
@@ -63,7 +57,7 @@ public class VariableSizeContainerScreen extends AbstractContainerScreen<Variabl
             dimx = Math.min(dims[0], size);
             xp = 8 + (18 * 9) / 2 - (dimx * 18) / 2;
             for (int j = 0; j < dimx; ++j) {
-                graphics.blitSprite(ModTextures.SLOT_SPRITE, k + xp + j * 18, l + yp + 18 * h,
+                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModTextures.SLOT_SPRITE, k + xp + j * 18, l + yp + 18 * h,
                         18, 18);
             }
             size -= dims[0];
@@ -71,12 +65,12 @@ public class VariableSizeContainerScreen extends AbstractContainerScreen<Variabl
     }
 
     @Override
-    public boolean keyPressed(int key, int b, int c) {
-        if (key == InputConstants.KEY_ESCAPE) {
+    public boolean keyPressed(KeyEvent event) {
+        if (event.isEscape()) {
             this.minecraft.player.closeContainer();
             return true;
         }
-        return super.keyPressed(key, b, c);
+        return super.keyPressed(event);
     }
 
     @Override

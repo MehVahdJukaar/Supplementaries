@@ -1,11 +1,10 @@
 package net.mehvahdjukaar.supplementaries.client.hud.platform;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.mehvahdjukaar.supplementaries.client.hud.SelectableContainerItemHud;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -22,7 +21,7 @@ public class SelectableContainerItemHudImpl extends SelectableContainerItemHud {
     }
 
     @Override
-    public void drawHighlight(GuiGraphics graphics, int screenWidth, int py, ItemStack selectedArrow) {
+    public void drawHighlight(GuiGraphicsExtractor graphics, int screenWidth, int py, ItemStack selectedArrow) {
         int l;
         MutableComponent mutablecomponent = Component.empty().append(selectedArrow.getHoverName())
                 .withStyle(selectedArrow.getRarity().color());
@@ -36,13 +35,10 @@ public class SelectableContainerItemHudImpl extends SelectableContainerItemHud {
 
         l = 255;
 
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
         graphics.fill(nx - 2, ny - 2, nx + fontWidth + 2, ny + 9 + 2, mc.options.getBackgroundColor(0));
         Font font = mc.font;
         nx = (screenWidth - font.width(highlightTip)) / 2;
-        graphics.drawString(font, highlightTip, nx, ny, 0xFFFFFF + (l << 24));
-        RenderSystem.disableBlend();
+        graphics.text(font, highlightTip, nx, ny, 0xFFFFFF + (l << 24));
     }
 
 }

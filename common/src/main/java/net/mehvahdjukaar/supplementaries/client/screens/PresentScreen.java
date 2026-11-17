@@ -10,7 +10,11 @@ import net.mehvahdjukaar.supplementaries.common.inventories.PresentContainerMenu
 import net.mehvahdjukaar.supplementaries.common.network.ServerBoundSetPresentPacket;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.InputWithModifiers;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
@@ -48,9 +52,7 @@ public class PresentScreen extends AbstractContainerScreen<PresentContainerMenu>
     private boolean needsInitialization = true;
 
     public PresentScreen(PresentContainerMenu menu, Inventory inventory, Component text) {
-        super(menu, inventory, text);
-        this.imageWidth = 176;
-        this.imageHeight = 166;
+        super(menu, inventory, text, 176, 166);
 
         this.tile = (PresentBlockTile) menu.getContainer();
     }
@@ -153,49 +155,49 @@ public class PresentScreen extends AbstractContainerScreen<PresentContainerMenu>
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float partialTicks, int x, int y) {
+    public void extractBackground(GuiGraphicsExtractor graphics, int x, int y, float partialTicks) {
+        super.extractBackground(graphics, x, y, partialTicks);
         Identifier presentGuiTexture = this.menu.getSlot(0).getItem().isEmpty() ?
                 ModTextures.PRESENT_EMPTY_GUI_TEXTURE :
                 ModTextures.PRESENT_GUI_TEXTURE;
-        graphics.blit(presentGuiTexture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, presentGuiTexture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        super.render(graphics, mouseX, mouseY, partialTicks);
-        this.renderTooltip(graphics, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         if (this.packed) {
             int k = this.leftPos;
             int l = this.topPos;
             Slot slot = this.menu.getSlot(0);
 
-            graphics.blitSprite(ModTextures.PRESENT_OVERLAY_SPRITE, k + slot.x, l + slot.y, 16, 16);
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModTextures.PRESENT_OVERLAY_SPRITE, k + slot.x, l + slot.y, 16, 16);
         }
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int key) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         this.recipient.setFocused(false);
         this.descriptionBox.setFocused(false);
-        return super.mouseClicked(mouseX, mouseY, key);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
-    public boolean keyPressed(int key, int a, int b) {
-        if (key == InputConstants.KEY_ESCAPE) {
+    public boolean keyPressed(KeyEvent event) {
+        if (event.isEscape()) {
             this.minecraft.player.closeContainer();
         }
-        return this.recipient.keyPressed(key, a, b) || this.recipient.canConsumeInput() ||
-                this.descriptionBox.keyPressed(key, a, b) || this.descriptionBox.canConsumeInput()
-                || super.keyPressed(key, a, b);
+        return this.recipient.keyPressed(event) || this.recipient.canConsumeInput() ||
+                this.descriptionBox.keyPressed(event) || this.descriptionBox.canConsumeInput()
+                || super.keyPressed(event);
     }
 
     @Override
-    public boolean mouseDragged(double dx, double dy, int key, double mouseX, double mouseY) {
-        if (key == InputConstants.MOUSE_BUTTON_LEFT) {
-            if (this.descriptionBox.mouseDragged(dx, dy, key, mouseX, mouseY)) return true;
+    public boolean mouseDragged(MouseButtonEvent event, double mouseX, double mouseY) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
+            if (this.descriptionBox.mouseDragged(event, mouseX, mouseY)) return true;
         }
-        return super.mouseDragged(dx, dy, key, mouseX, mouseY);
+        return super.mouseDragged(event, mouseX, mouseY);
     }
 
     @Override
@@ -222,7 +224,7 @@ public class PresentScreen extends AbstractContainerScreen<PresentContainerMenu>
         }
 
         @Override
-        public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
             Identifier texture;
             if (!this.active) {
                 texture = ModTextures.PRESENT_BUTTON_SELECTED_SPRITE;
@@ -233,7 +235,7 @@ public class PresentScreen extends AbstractContainerScreen<PresentContainerMenu>
             } else {
                 texture = ModTextures.PRESENT_BUTTON_SPRITE;
             }
-            graphics.blitSprite(texture, this.getX(), this.getY(), this.width, this.height);
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, this.getX(), this.getY(), this.width, this.height);
         }
 
         public void setState(boolean hasItem, boolean packed) {
@@ -243,7 +245,7 @@ public class PresentScreen extends AbstractContainerScreen<PresentContainerMenu>
         }
 
         @Override
-        public void onPress() {
+        public void onPress(InputWithModifiers input) {
             PresentScreen.this.pack();
         }
 

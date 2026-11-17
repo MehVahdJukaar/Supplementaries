@@ -10,7 +10,8 @@ import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.util.ARGB;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -26,7 +27,6 @@ import java.util.function.Consumer;
 
 public class ConfigButton extends Button {
 
-    private static final int Z_OVER_OTHER_BUTTONS = 300;
     private static final int GEAR_SIZE = 16;
     private static final int ANCHOR_SPACING = 4;
     private static final int CORNER_MARGIN = 4;
@@ -102,24 +102,19 @@ public class ConfigButton extends Button {
     }
 
     @Override
-    protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.pose().pushPose();
-        graphics.pose().translate(0f, 0f, (float) Z_OVER_OTHER_BUTTONS);
-        super.renderWidget(graphics, mouseX, mouseY, partialTick);
-        if (this.opensModList) {
-            graphics.blitSprite(ModTextures.CONFIG_GEAR, this.getX() + (this.width - GEAR_SIZE) / 2,
+    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        graphics.nextStratum();
+        this.extractDefaultSprite(graphics);
+        if (!this.opensModList) {
+            this.extractDefaultLabel(graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
+        } else {
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModTextures.CONFIG_GEAR, this.getX() + (this.width - GEAR_SIZE) / 2,
                     this.getY() + (this.height - GEAR_SIZE) / 2, GEAR_SIZE, GEAR_SIZE);
         }
         if (this.isHovered && ClientConfigs.General.CONFIG_BUTTON_RAINBOW.get()) {
-            graphics.renderOutline(this.getX(), this.getY(), this.width, this.height,
+            graphics.outline(this.getX(), this.getY(), this.width, this.height,
                     ARGB.opaque(ColorHelper.getRainbowColorPost(3)));
         }
-        graphics.pose().popPose();
-    }
-
-    @Override
-    public void renderString(GuiGraphics graphics, Font font, int color) {
-        if (!this.opensModList) super.renderString(graphics, font, color);
     }
 
     @VirtualOverride("neoforge")

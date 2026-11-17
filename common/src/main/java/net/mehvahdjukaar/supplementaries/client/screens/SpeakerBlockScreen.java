@@ -9,7 +9,9 @@ import net.mehvahdjukaar.supplementaries.common.network.ServerBoundSetSpeakerBlo
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.minecraft.util.CommonColors;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -113,10 +115,10 @@ public class SpeakerBlockScreen extends Screen {
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (super.keyPressed(keyCode, scanCode, modifiers)) {
+    public boolean keyPressed(KeyEvent event) {
+        if (super.keyPressed(event)) {
             return true;
-        } else if (keyCode != InputConstants.KEY_RETURN && keyCode != InputConstants.KEY_NUMPADENTER) {
+        } else if (event.key() != InputConstants.KEY_RETURN && event.key() != InputConstants.KEY_NUMPADENTER) {
             return false;
         } else {
             this.onDone();
@@ -125,10 +127,10 @@ public class SpeakerBlockScreen extends Screen {
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+    public boolean mouseReleased(MouseButtonEvent event) {
         if (this.volumeSlider == this.getFocused()) {
-            if (button == InputConstants.MOUSE_BUTTON_LEFT) {
-                this.volumeSlider.onReleased(mouseX, mouseY);
+            if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
+                this.volumeSlider.onReleased(event);
                 this.setFocused(this.editBox);
             }
         }
@@ -136,8 +138,8 @@ public class SpeakerBlockScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        super.render(graphics, mouseX, mouseY, partialTicks);
-        graphics.drawCenteredString(this.font, this.title, this.width / 2, 40, CommonColors.WHITE);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        graphics.centeredText(this.font, this.title, this.width / 2, 40, CommonColors.WHITE);
     }
 }

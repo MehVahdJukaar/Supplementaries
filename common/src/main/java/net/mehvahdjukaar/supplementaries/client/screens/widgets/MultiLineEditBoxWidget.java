@@ -1,8 +1,6 @@
 package net.mehvahdjukaar.supplementaries.client.screens.widgets;
 
 import com.google.common.collect.Lists;
-import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.systems.RenderSystem;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.util.CommonColors;
@@ -10,16 +8,18 @@ import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.StringSplitter;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.font.TextFieldHelper;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
-import net.minecraft.util.StringUtil;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 import org.apache.commons.lang3.mutable.MutableInt;
@@ -85,7 +85,7 @@ public class MultiLineEditBoxWidget extends AbstractWidget {
     private boolean isStringValid(String s) {
         if (s != null && s.length() < 256) {
             if (s.endsWith("\n")) s = s + "-";
-            return this.font.wordWrapHeight(s, this.width) <= this.height;
+            return this.font.wordWrapHeight(FormattedText.of(s), this.width) <= this.height;
         }
         return false;
     }
@@ -106,10 +106,10 @@ public class MultiLineEditBoxWidget extends AbstractWidget {
     }
 
     @Override
-    public boolean charTyped(char c, int key) {
+    public boolean charTyped(CharacterEvent event) {
         if (this.canConsumeInput()) {
-            if (StringUtil.isAllowedChatCharacter(c)) {
-                this.pageEdit.insertText(Character.toString(c));
+            if (event.isAllowedChatCharacter()) {
+                this.pageEdit.insertText(event.codepointAsString());
                 this.clearDisplayCache();
                 return true;
             }
@@ -122,9 +122,9 @@ public class MultiLineEditBoxWidget extends AbstractWidget {
     }
 
     @Override
-    public boolean keyPressed(int key, int alt, int ctrl) {
+    public boolean keyPressed(KeyEvent event) {
         if (this.canConsumeInput()) {
-            if (this.bookKeyPressed(key, alt, ctrl)) {
+            if (this.bookKeyPressed(event)) {
                 this.clearDisplayCache();
                 return true;
             }
@@ -132,21 +132,21 @@ public class MultiLineEditBoxWidget extends AbstractWidget {
         return false;
     }
 
-    private boolean bookKeyPressed(int key, int alt, int ctrl) {
-        if (Screen.isSelectAll(key)) {
+    private boolean bookKeyPressed(KeyEvent event) {
+        if (event.isSelectAll()) {
             this.pageEdit.selectAll();
             return true;
-        } else if (Screen.isCopy(key)) {
+        } else if (event.isCopy()) {
             this.pageEdit.copy();
             return true;
-        } else if (Screen.isPaste(key)) {
+        } else if (event.isPaste()) {
             this.pageEdit.paste();
             return true;
-        } else if (Screen.isCut(key)) {
+        } else if (event.isCut()) {
             this.pageEdit.cut();
             return true;
         } else {
-            switch (key) {
+            switch (event.key()) {
                 case 257, 335 -> {
                     var p = this.pageEdit.getCursorPos();
                     this.pageEdit.insertText("\n");
@@ -164,11 +164,11 @@ public class MultiLineEditBoxWidget extends AbstractWidget {
                     return true;
                 }
                 case 262 -> {
-                    this.pageEdit.moveByChars(1, Screen.hasShiftDown());
+                    this.pageEdit.moveByChars(1, event.hasShiftDown());
                     return true;
                 }
                 case 263 -> {
-                    this.pageEdit.moveByChars(-1, Screen.hasShiftDown());
+                    this.pageEdit.moveByChars(-1, event.hasShiftDown());
                     return true;
                 }
                 case 264 -> {
@@ -228,7 +228,7 @@ public class MultiLineEditBoxWidget extends AbstractWidget {
     private void changeLine(int amount) {
         int i = this.pageEdit.getCursorPos();
         int j = this.getDisplayCache().changeLine(i, amount);
-        this.pageEdit.setCursorPos(j, Screen.hasShiftDown());
+        this.pageEdit.setCursorPos(j, this.minecraft.hasShiftDown());
         if (i == j) {
             this.callOutOfBounds(amount < 0);
         }
@@ -237,14 +237,14 @@ public class MultiLineEditBoxWidget extends AbstractWidget {
     private void keyHome() {
         int i = this.pageEdit.getCursorPos();
         int j = this.getDisplayCache().findLineStart(i);
-        this.pageEdit.setCursorPos(j, Screen.hasShiftDown());
+        this.pageEdit.setCursorPos(j, this.minecraft.hasShiftDown());
     }
 
     public void moveCursorToEnd() {
         DisplayCache displayCache = this.getDisplayCache();
         int i = this.pageEdit.getCursorPos();
         int j = displayCache.findLineEnd(i);
-        this.pageEdit.setCursorPos(j, Screen.hasShiftDown());
+        this.pageEdit.setCursorPos(j, this.minecraft.hasShiftDown());
     }
 
     public String getText() {
@@ -261,11 +261,11 @@ public class MultiLineEditBoxWidget extends AbstractWidget {
     }
 
     @Override
-    protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         DisplayCache displayCache = this.getDisplayCache();
 
         for (LineInfo lineInfo : displayCache.lines) {
-            graphics.drawString(this.font, lineInfo.asComponent, lineInfo.x, lineInfo.y, CommonColors.BLACK, false);
+            graphics.text(this.font, lineInfo.asComponent, lineInfo.x, lineInfo.y, CommonColors.BLACK, false);
         }
 
         if (this.isFocused()) {
@@ -274,29 +274,25 @@ public class MultiLineEditBoxWidget extends AbstractWidget {
         }
     }
 
-    private void renderCursor(GuiGraphics graphics, Pos2i pos2i, boolean isEndOfText) {
+    private void renderCursor(GuiGraphicsExtractor graphics, Pos2i pos2i, boolean isEndOfText) {
         if (this.frameTick / 6 % 2 == 0) {
             pos2i = this.convertLocalToScreen(pos2i);
             if (!isEndOfText) {
                 graphics.fill(pos2i.x, pos2i.y - 1, pos2i.x + 1, pos2i.y + 9, CommonColors.BLACK);
             } else {
-                graphics.drawString(this.font, "_", pos2i.x, pos2i.y, CommonColors.BLACK, false);
+                graphics.text(this.font, "_", pos2i.x, pos2i.y, CommonColors.BLACK, false);
             }
         }
     }
 
-    private void renderHighlight(GuiGraphics graphics, Rect2i[] rect2is) {
-        RenderSystem.enableColorLogicOp();
-        RenderSystem.logicOp(GlStateManager.LogicOp.OR_REVERSE);
+    private void renderHighlight(GuiGraphicsExtractor graphics, Rect2i[] rect2is) {
         for (Rect2i rect2i : rect2is) {
             int i = rect2i.getX();
             int j = rect2i.getY();
             int k = i + rect2i.getWidth();
             int l = j + rect2i.getHeight();
-            graphics.fill(i, j, k, l, -16776961);
+            graphics.textHighlight(i, j, k, l, true);
         }
-
-        RenderSystem.disableColorLogicOp();
     }
 
     private Pos2i convertScreenToLocal(Pos2i pos2i) {
@@ -312,13 +308,11 @@ public class MultiLineEditBoxWidget extends AbstractWidget {
     }
 
     @Override
-    public void onClick(double mouseX, double mouseY) {
+    public void onClick(MouseButtonEvent event, boolean doubleClick) {
         this.setFocused(true);
         //this. parent. setfocus this
-    }
-
-    @Override
-    public boolean clicked(double mouseX, double mouseY) {
+        double mouseX = event.x();
+        double mouseY = event.y();
 
         if (this.isMouseOver(mouseX, mouseY)) {
             long i = Util.getMillis();
@@ -332,16 +326,13 @@ public class MultiLineEditBoxWidget extends AbstractWidget {
                         this.pageEdit.selectAll();
                     }
                 } else {
-                    this.pageEdit.setCursorPos(j, Screen.hasShiftDown());
+                    this.pageEdit.setCursorPos(j, event.hasShiftDown());
                 }
                 this.clearDisplayCache();
             }
             this.lastIndex = j;
             this.lastClickTime = i;
-
-            return true;
         }
-        return false;
     }
 
     private void selectWord(int i) {
@@ -350,9 +341,9 @@ public class MultiLineEditBoxWidget extends AbstractWidget {
     }
 
     @Override
-    public void onDrag(double mouseX, double mouseY, double dx, double dy) {
+    public void onDrag(MouseButtonEvent event, double dx, double dy) {
         DisplayCache displayCache = this.getDisplayCache();
-        int i = displayCache.getIndexAtPosition(this.font, this.convertScreenToLocal(new Pos2i((int) mouseX, (int) mouseY)));
+        int i = displayCache.getIndexAtPosition(this.font, this.convertScreenToLocal(new Pos2i((int) event.x(), (int) event.y())));
         this.pageEdit.setCursorPos(i, true);
         this.clearDisplayCache();
     }

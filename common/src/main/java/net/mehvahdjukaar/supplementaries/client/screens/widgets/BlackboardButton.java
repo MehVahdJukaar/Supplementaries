@@ -2,14 +2,15 @@ package net.mehvahdjukaar.supplementaries.client.screens.widgets;
 
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.mehvahdjukaar.supplementaries.client.screens.BlackBoardScreen;
 import net.mehvahdjukaar.moonlight.api.client.gui.GuiHelper;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 
@@ -38,7 +39,7 @@ public abstract class BlackboardButton implements GuiEventListener, Renderable, 
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         this.shouldDrawOverlay = this.isMouseOver(mouseX, mouseY);
 
         renderButton(graphics);
@@ -48,24 +49,17 @@ public abstract class BlackboardButton implements GuiEventListener, Renderable, 
         }
     }
 
-    protected abstract void renderButton(GuiGraphics graphics);
+    protected abstract void renderButton(GuiGraphicsExtractor graphics);
 
-    public void renderHoverOverlay(GuiGraphics graphics) {
-        var pose = graphics.pose();
-        pose.pushPose();
-
-        pose.translate(0, 0, 90);
-        RenderSystem.setShaderColor(1, 1, 1, 1);
-        graphics.blitSprite(this.outlineTexture,
+    public void renderHoverOverlay(GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.outlineTexture,
                 this.x - 1, this.y - 1, size + 2, size + 2);
-
-        pose.popPose();
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (this.isValidClickButton(button)) {
-            boolean flag = this.isMouseOver(mouseX, mouseY);
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (this.isValidClickButton(event.button())) {
+            boolean flag = this.isMouseOver(event.x(), event.y());
             if (flag) {
                 GuiHelper.playClickSound();
                 this.onClick();

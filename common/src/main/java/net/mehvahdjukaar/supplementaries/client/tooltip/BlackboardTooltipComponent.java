@@ -1,12 +1,12 @@
 package net.mehvahdjukaar.supplementaries.client.tooltip;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.mehvahdjukaar.supplementaries.client.BlackboardTextureManager;
 import net.mehvahdjukaar.supplementaries.common.items.components.BlackboardData;
 import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 public class BlackboardTooltipComponent implements ClientTooltipComponent {
@@ -19,7 +19,7 @@ public class BlackboardTooltipComponent implements ClientTooltipComponent {
     }
 
     @Override
-    public int getHeight() {
+    public int getHeight(Font font) {
         return size + 2;
     }
 
@@ -29,12 +29,11 @@ public class BlackboardTooltipComponent implements ClientTooltipComponent {
     }
 
     @Override
-    public void renderImage(Font pFont, int x, int y, GuiGraphics graphics) {
-        graphics.pose().pushPose();
+    public void extractImage(Font pFont, int x, int y, int w, int h, GuiGraphicsExtractor graphics) {
+        graphics.pose().pushMatrix();
 
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        graphics.blit(texture, x, y, 0, 0, 0, size, size, size, size);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, size, size, size, size);
 
-        graphics.pose().popPose();
+        graphics.pose().popMatrix();
     }
 }

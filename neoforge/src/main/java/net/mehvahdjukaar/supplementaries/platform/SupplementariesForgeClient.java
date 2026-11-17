@@ -48,13 +48,13 @@ public class SupplementariesForgeClient {
     @SubscribeEvent
     public static void onAddGuiLayers(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.HOTBAR, Supplementaries.res("selectable_container_item"),
-                SelectableContainerItemHudImpl.getInstance());
+                SelectableContainerItemHudImpl.getInstance()::render);
 
         event.registerAbove(VanillaGuiLayers.EXPERIENCE_BAR, Supplementaries.res("cannon_charge"),
-                CannonChargeHud.INSTANCE);
+                CannonChargeHud.INSTANCE::render);
 
         event.registerBelow(VanillaGuiLayers.CAMERA_OVERLAYS, Supplementaries.res("slimed"),
-                SlimedOverlayHud.INSTANCE);
+                SlimedOverlayHud.INSTANCE::render);
     }
 
 

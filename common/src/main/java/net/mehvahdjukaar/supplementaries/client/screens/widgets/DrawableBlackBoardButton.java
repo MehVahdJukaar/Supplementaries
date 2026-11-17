@@ -1,11 +1,12 @@
 package net.mehvahdjukaar.supplementaries.client.screens.widgets;
 
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.mehvahdjukaar.supplementaries.client.screens.BlackBoardScreen;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.BlackboardBlock;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.util.ARGB;
 
 
@@ -38,9 +39,9 @@ public class DrawableBlackBoardButton extends BlackboardButton {
 
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
-        if (this.isValidClickButton(button)) {
-            this.parent.onButtonDragged(mouseX, mouseY, this.color);
+    public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
+        if (this.isValidClickButton(event.button())) {
+            this.parent.onButtonDragged(event.x(), event.y(), this.color);
             return true;
         } else {
             return false;
@@ -48,8 +49,8 @@ public class DrawableBlackBoardButton extends BlackboardButton {
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        if (this.isValidClickButton(button)) {
+    public boolean mouseReleased(MouseButtonEvent event) {
+        if (this.isValidClickButton(event.button())) {
             this.parent.saveHistoryStep();
             return true;
         } else {
@@ -58,18 +59,14 @@ public class DrawableBlackBoardButton extends BlackboardButton {
     }
 
     @Override
-    protected void renderButton(GuiGraphics graphics) {
+    protected void renderButton(GuiGraphicsExtractor graphics) {
         int rgb = BlackboardBlock.colorFromByte(this.color);
-        float b = ARGB.blue(rgb) / 255f;
-        float g = ARGB.green(rgb) / 255f;
-        float r = ARGB.red(rgb) / 255f;
 
-        RenderSystem.setShaderColor(r, g, b, 1.0F);
         int offset = this.color > 0 ? 16 : 0;
-        graphics.blit(ModTextures.BLACKBOARD_GUI_TEXTURE,
+        graphics.blit(RenderPipelines.GUI_TEXTURED, ModTextures.BLACKBOARD_GUI_TEXTURE,
                 this.x, this.y,
                 (float) (this.u + offset) * size, (float) this.v * size,
-                size, size, 32 * size, 16 * size);
+                size, size, 32 * size, 16 * size, ARGB.opaque(rgb));
     }
 
 }

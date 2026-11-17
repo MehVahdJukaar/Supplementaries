@@ -1,8 +1,6 @@
 package net.mehvahdjukaar.supplementaries.client.hud;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.mehvahdjukaar.candlelight.api.PlatformImpl;
 import net.mehvahdjukaar.moonlight.api.misc.EventCalled;
 import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
@@ -16,20 +14,20 @@ import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.LayeredDraw;
-import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix3x2fStack;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
 
 
-public abstract class SelectableContainerItemHud implements LayeredDraw.Layer {
+public abstract class SelectableContainerItemHud {
 
     protected final Minecraft mc;
     //behold states
@@ -172,8 +170,7 @@ public abstract class SelectableContainerItemHud implements LayeredDraw.Layer {
         return stack;
     }
 
-    @Override
-    public void render(GuiGraphics graphics, DeltaTracker arg2) {
+    public void render(GuiGraphicsExtractor graphics, DeltaTracker arg2) {
         if (itemUsed == null) return;
         if (!(mc.getCameraEntity() instanceof IQuiverPlayer)) {
             closeHud();
@@ -183,7 +180,7 @@ public abstract class SelectableContainerItemHud implements LayeredDraw.Layer {
         if (isUsingKey()) {
             if (!ClientRegistry.QUIVER_KEYBIND.isUnbound()) {
                 boolean keyDown = InputConstants.isKeyDown(
-                        mc.getWindow().getWindow(),
+                        mc.getWindow(),
                         ClientRegistry.QUIVER_KEYBIND.key.getValue()
                 );
                 if (!keyDown) {
@@ -205,20 +202,15 @@ public abstract class SelectableContainerItemHud implements LayeredDraw.Layer {
         }
 
         ///gui.setupOverlayRenderState(true, false);
-        PoseStack poseStack = graphics.pose();
-        poseStack.pushPose();
+        Matrix3x2fStack poseStack = graphics.pose();
+        poseStack.pushMatrix();
 
         int selected = data.getSelectedSlot();
         List<ItemStack> items = data.getContentUnsafe();
         int slots = items.size();
 
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-
         int centerX = graphics.guiWidth() / 2;
 
-        poseStack.pushPose();
-        poseStack.translate(0, 0, -90);
 
         int uWidth = slots * 20 + 2;
         int px = uWidth / 2;
@@ -227,11 +219,9 @@ public abstract class SelectableContainerItemHud implements LayeredDraw.Layer {
         px += ClientConfigs.Items.QUIVER_GUI_X.get();
         py += ClientConfigs.Items.QUIVER_GUI_Y.get();
 
-        graphics.blitSprite(ModTextures.SELECTABLE_ITEM_BAR, 182, 22, 0, 0, centerX - px, py, uWidth - 1, 22);
-        graphics.blitSprite(ModTextures.SELECTABLE_ITEM_BAR, 182, 22, 181, 0, centerX + px - 1, py, 1, 22);
-        graphics.blitSprite(ModTextures.SELECTABLE_ITEM_OVERLAY, centerX - px - 1 + selected * 20, py - 1, 24, 24);
-
-        poseStack.popPose();
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModTextures.SELECTABLE_ITEM_BAR, 182, 22, 0, 0, centerX - px, py, uWidth - 1, 22);
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModTextures.SELECTABLE_ITEM_BAR, 182, 22, 181, 0, centerX + px - 1, py, 1, 22);
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModTextures.SELECTABLE_ITEM_OVERLAY, centerX - px - 1 + selected * 20, py - 1, 24, 24);
 
         int i1 = 1;
 
@@ -239,25 +229,23 @@ public abstract class SelectableContainerItemHud implements LayeredDraw.Layer {
             int kx = centerX - px + 3 + i * 20;
             renderSlot(graphics, kx, py + 3, items.get(i), i1++, mc.font);
         }
-        RenderSystem.disableBlend();
 
 
         ItemStack selectedArrow = items.get(selected);
         if (!selectedArrow.isEmpty()) {
             drawHighlight(graphics, graphics.guiWidth(), py, selectedArrow);
         }
-        poseStack.popPose();
+        poseStack.popMatrix();
     }
 
-    private void renderSlot(GuiGraphics graphics, int pX, int pY, ItemStack pStack, int seed, Font font) {
+    private void renderSlot(GuiGraphicsExtractor graphics, int pX, int pY, ItemStack pStack, int seed, Font font) {
         if (!pStack.isEmpty()) {
-            graphics.renderItem(pStack, pX, pY, seed);
-            RenderSystem.setShader(GameRenderer::getPositionColorShader);
-            graphics.renderItemDecorations(font, pStack, pX, pY);
+            graphics.item(pStack, pX, pY, seed);
+            graphics.itemDecorations(font, pStack, pX, pY);
         }
     }
 
-    protected abstract void drawHighlight(GuiGraphics graphics, int screenWidth, int py, ItemStack selectedArrow);
+    protected abstract void drawHighlight(GuiGraphicsExtractor graphics, int screenWidth, int py, ItemStack selectedArrow);
 
     //deadlock prevention
     private static class Holder {

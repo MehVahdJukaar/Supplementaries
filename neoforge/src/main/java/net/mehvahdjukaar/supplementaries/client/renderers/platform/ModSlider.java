@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.platform;
 
+import net.minecraft.client.input.MouseButtonEvent;
 import net.mehvahdjukaar.supplementaries.client.screens.widgets.ISlider;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.network.chat.Component;
@@ -15,7 +16,7 @@ public class ModSlider extends ExtendedSlider implements ISlider, GuiEventListen
     }
 
     @Override
-    public void onReleased(double x, double y) {
-        onRelease(x, y);
+    public void onReleased(MouseButtonEvent event) {
+        onRelease(event);
     }
 }

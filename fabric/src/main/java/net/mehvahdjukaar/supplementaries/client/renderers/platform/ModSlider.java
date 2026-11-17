@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.platform;
 
+import net.minecraft.client.input.MouseButtonEvent;
 import net.mehvahdjukaar.supplementaries.client.screens.widgets.ISlider;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractSliderButton;
@@ -37,7 +38,7 @@ public class ModSlider extends AbstractSliderButton implements ISlider {
     }
 
     @Override
-    public void onReleased(double mouseX, double mouseY) {
+    public void onReleased(MouseButtonEvent event) {
         super.playDownSound(Minecraft.getInstance().getSoundManager());
     }
 }

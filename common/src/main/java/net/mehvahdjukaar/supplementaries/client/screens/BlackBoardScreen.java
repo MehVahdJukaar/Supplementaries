@@ -10,7 +10,7 @@ import net.mehvahdjukaar.supplementaries.common.network.ServerBoundSetBlackboard
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.minecraft.util.CommonColors;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
@@ -172,13 +172,13 @@ public class BlackBoardScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        graphics.drawCenteredString(this.font, this.title, this.width / 2, 40, CommonColors.WHITE);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        graphics.centeredText(this.font, this.title, this.width / 2, 40, CommonColors.WHITE);
 
         // RenderSystem.enableDepthTest();
-        super.render(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         // RenderSystem.disableDepthTest();
-        graphics.pose().pushPose();
+        graphics.pose().pushMatrix();
         label:
         for (int xx = 0; xx < 16; xx++) {
             for (int yy = 0; yy < 16; yy++) {
@@ -189,7 +189,7 @@ public class BlackBoardScreen extends Screen {
                 }
             }
         }
-        graphics.pose().popPose();
+        graphics.pose().popMatrix();
     }
 
     private record Entry(int x, int y, byte color) {

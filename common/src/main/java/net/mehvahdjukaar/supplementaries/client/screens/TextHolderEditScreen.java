@@ -9,6 +9,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.font.TextFieldHelper;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -47,8 +49,8 @@ public abstract class TextHolderEditScreen<T extends BlockEntity & ITextHolderPr
     }
 
     @Override
-    public boolean charTyped(char codePoint, int modifiers) {
-        this.textInputUtil.charTyped(codePoint);
+    public boolean charTyped(CharacterEvent event) {
+        this.textInputUtil.charTyped(event);
         return true;
     }
 
@@ -81,7 +83,8 @@ public abstract class TextHolderEditScreen<T extends BlockEntity & ITextHolderPr
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(KeyEvent event) {
+        int keyCode = event.key();
         // up arrow
         if (keyCode == InputConstants.KEY_UP) {
             this.scrollText(1);
@@ -89,7 +92,7 @@ public abstract class TextHolderEditScreen<T extends BlockEntity & ITextHolderPr
         }
         // !down arrow, !enter, !enter, handles special keys
         else if (keyCode != InputConstants.KEY_DOWN && keyCode != InputConstants.KEY_RETURN && keyCode != InputConstants.KEY_NUMPADENTER) {
-            return this.textInputUtil.keyPressed(keyCode) || super.keyPressed(keyCode, scanCode, modifiers);
+            return this.textInputUtil.keyPressed(event) || super.keyPressed(event);
         }
         // down arrow, enter
         else {
