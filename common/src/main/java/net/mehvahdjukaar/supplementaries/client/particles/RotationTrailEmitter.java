@@ -8,6 +8,7 @@ import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 
 
 public class RotationTrailEmitter extends NoRenderParticle {
@@ -52,7 +53,7 @@ public class RotationTrailEmitter extends NoRenderParticle {
         @Override
         public Particle createParticle(SimpleParticleType type, ClientLevel world,
                                        double centerX, double centerY, double centerZ,
-                                       double direction, double radius, double angularVelocity) {
+                                       double direction, double radius, double angularVelocity, RandomSource random) {
 
             Direction dir = Direction.from3DDataValue((int) direction);
             return new RotationTrailEmitter(world, centerX, centerY, centerZ,

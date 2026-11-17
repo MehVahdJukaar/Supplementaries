@@ -3,22 +3,24 @@ package net.mehvahdjukaar.supplementaries.client.particles;
 import net.mehvahdjukaar.supplementaries.reg.ModParticles;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.material.FluidState;
 
 
-public class FallingLiquidParticle extends TextureSheetParticle {
+public class FallingLiquidParticle extends SingleQuadParticle {
 
-    private FallingLiquidParticle(ClientLevel world, double x, double y, double z) {
-        super(world, x, y, z);
+    private FallingLiquidParticle(ClientLevel world, double x, double y, double z, TextureAtlasSprite sprite) {
+        super(world, x, y, z, sprite);
         this.setSize(0.01F, 0.01F);
         this.gravity = 0.06F;
         this.lifetime = (int) (64.0D / (Math.random() * 0.8D + 0.2D));
     }
 
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+    public Layer getLayer() {
+        return Layer.OPAQUE;
     }
 
     @Override
@@ -66,10 +68,9 @@ public class FallingLiquidParticle extends TextureSheetParticle {
         }
 
         @Override
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double r, double g, double b) {
-            FallingLiquidParticle fallingparticle = new FallingLiquidParticle(worldIn, x, y, z);
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double r, double g, double b, RandomSource random) {
+            FallingLiquidParticle fallingparticle = new FallingLiquidParticle(worldIn, x, y, z, spriteSet.get(random));
             fallingparticle.setColor((float) r, (float) g, (float) b);
-            fallingparticle.pickSprite(this.spriteSet);
             return fallingparticle;
         }
     }

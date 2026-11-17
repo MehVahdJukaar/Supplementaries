@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
@@ -92,9 +93,9 @@ public class RotationTrailParticle extends SimpleAnimatedParticle {
     }
 
     @Override
-    public int getLightColor(float pPartialTick) {
+    public int getLightCoords(float pPartialTick) {
         BlockPos blockpos = BlockPos.containing(this.x, this.y, this.z);
-        return this.level.hasChunkAt(blockpos) ? LevelRenderer.getLightColor(this.level, blockpos) : 0;
+        return (this.level.hasChunkAt(blockpos)) ? LevelRenderer.getLightCoords(this.level, blockpos) : 0;
     }
 
 
@@ -108,7 +109,7 @@ public class RotationTrailParticle extends SimpleAnimatedParticle {
         @Override
         public Particle createParticle(SimpleParticleType type, ClientLevel world,
                                        double centerX, double centerY, double centerZ,
-                                       double direction, double radius, double initialAngle) {
+                                       double direction, double radius, double initialAngle, RandomSource random) {
             Vec3 center = new Vec3(centerX, centerY, centerZ);
 
             int ccw = 1;

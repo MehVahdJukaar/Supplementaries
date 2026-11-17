@@ -3,13 +3,14 @@ package net.mehvahdjukaar.supplementaries.client.particles;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 
 
-public class BombExplosionParticle extends TextureSheetParticle {
+public class BombExplosionParticle extends SingleQuadParticle {
     private final SpriteSet spriteWithAge;
 
     private BombExplosionParticle(ClientLevel world, double x, double y, double z, double scale, SpriteSet spriteWithAge) {
-        super(world, x, y, z, 0.0D, 0.0D, 0.0D);
+        super(world, x, y, z, 0.0D, 0.0D, 0.0D, spriteWithAge.first());
         this.lifetime = 5 + this.random.nextInt(4);
         float f = this.random.nextFloat() * 0.6F + 0.4F;
         this.rCol = f;
@@ -22,7 +23,7 @@ public class BombExplosionParticle extends TextureSheetParticle {
     }
 
     @Override
-    public int getLightColor(float partialTick) {
+    public int getLightCoords(float partialTick) {
         return 15728880;
     }
 
@@ -39,8 +40,8 @@ public class BombExplosionParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_LIT;
+    public Layer getLayer() {
+        return Layer.OPAQUE;
     }
 
 
@@ -53,7 +54,7 @@ public class BombExplosionParticle extends TextureSheetParticle {
 
         @Override
         public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed,
-                                       double zSpeed) {
+                                       double zSpeed, RandomSource random) {
             return new BombExplosionParticle(worldIn, x, y, z, xSpeed, this.spriteSet);
         }
     }

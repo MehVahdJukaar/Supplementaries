@@ -52,7 +52,7 @@ public class SudsEmitterParticle extends NoRenderParticle {
         @Override
         public Particle createParticle(SimpleParticleType type, ClientLevel world,
                                        double x, double y, double z,
-                                       double dx, double dy, double dz) {
+                                       double dx, double dy, double dz, RandomSource random) {
             return new SudsEmitterParticle(world, x, y, z, dx, dy, dz);
         }
     }

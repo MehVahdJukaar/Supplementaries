@@ -4,14 +4,15 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 
-public class SparkleParticle extends TextureSheetParticle {
+public class SparkleParticle extends SingleQuadParticle {
 
     private final SpriteSet sprites;
 
     protected SparkleParticle(ClientLevel world, double x, double y, double z, double xd, double yd, double zd,
                               SpriteSet sprites) {
-        super(world, x, y, z);
+        super(world, x, y, z, sprites.first());
         this.sprites = sprites;
         this.xd = xd;
         this.yd = yd;
@@ -29,12 +30,12 @@ public class SparkleParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_LIT;
+    public Layer getLayer() {
+        return Layer.OPAQUE;
     }
 
-    protected int getLightColor(float partialTick) {
-        int total = super.getLightColor(partialTick);
+    protected int getLightCoords(float partialTick) {
+        int total = super.getLightCoords(partialTick);
         int block = LightCoordsUtil.block(total);
         int sky = LightCoordsUtil.sky(total);
         return LightCoordsUtil.pack(Math.max(block, 11), sky);
@@ -64,7 +65,7 @@ public class SparkleParticle extends TextureSheetParticle {
         }
 
         @Override
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
             return new SparkleParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, sprites);
         }
     }

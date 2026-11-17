@@ -3,14 +3,16 @@ package net.mehvahdjukaar.supplementaries.client.particles;
 import net.mehvahdjukaar.supplementaries.reg.ModParticles;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.material.FluidState;
 
-public class DrippingLiquidParticle extends TextureSheetParticle {
+public class DrippingLiquidParticle extends SingleQuadParticle {
 
-    private DrippingLiquidParticle(ClientLevel world, double x, double y, double z) {
-        super(world, x, y, z);
+    private DrippingLiquidParticle(ClientLevel world, double x, double y, double z, TextureAtlasSprite sprite) {
+        super(world, x, y, z, sprite);
         this.setSize(0.01F, 0.01F);
         this.gravity = 0.06F;
         this.gravity *= 0.02F;
@@ -49,8 +51,8 @@ public class DrippingLiquidParticle extends TextureSheetParticle {
 
     }
 
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+    public Layer getLayer() {
+        return Layer.OPAQUE;
     }
 
     protected void updateMotion() {
@@ -68,10 +70,9 @@ public class DrippingLiquidParticle extends TextureSheetParticle {
         }
 
         @Override
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double r, double g, double b) {
-            DrippingLiquidParticle drippingLiquidParticle = new DrippingLiquidParticle(worldIn, x, y, z);
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double r, double g, double b, RandomSource random) {
+            DrippingLiquidParticle drippingLiquidParticle = new DrippingLiquidParticle(worldIn, x, y, z, spriteSet.get(random));
             drippingLiquidParticle.setColor((float) r, (float) g, (float) b);
-            drippingLiquidParticle.pickSprite(this.spriteSet);
             return drippingLiquidParticle;
         }
     }

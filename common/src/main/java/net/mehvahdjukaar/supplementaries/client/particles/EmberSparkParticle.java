@@ -4,10 +4,11 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 
-public class EmberSparkParticle extends TextureSheetParticle {
+public class EmberSparkParticle extends SingleQuadParticle {
 
     private static final int HOT_COLOR = 0xFFFAC8;
     private static final int COLD_COLOR = 0x8E1C04;
@@ -17,7 +18,7 @@ public class EmberSparkParticle extends TextureSheetParticle {
 
     protected EmberSparkParticle(ClientLevel level, double x, double y, double z, double xd, double yd, double zd,
                                  SpriteSet sprites) {
-        super(level, x, y, z);
+        super(level, x, y, z, sprites.first());
         this.xd = xd;
         this.yd = yd;
         this.zd = zd;
@@ -30,13 +31,13 @@ public class EmberSparkParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_LIT;
+    public Layer getLayer() {
+        return Layer.OPAQUE;
     }
 
     @Override
-    protected int getLightColor(float partialTick) {
-        int total = super.getLightColor(partialTick);
+    protected int getLightCoords(float partialTick) {
+        int total = super.getLightCoords(partialTick);
         return LightCoordsUtil.pack(Math.max(LightCoordsUtil.block(total), 14), LightCoordsUtil.sky(total));
     }
 
@@ -60,7 +61,7 @@ public class EmberSparkParticle extends TextureSheetParticle {
     private void updateColor() {
         //sqrt so it loses the white hot look almost immediately
         float t = Mth.sqrt(this.age / (float) this.lifetime);
-        int c = ARGB.lerp(t, HOT_COLOR, COLD_COLOR);
+        int c = ARGB.srgbLerp(t, HOT_COLOR, COLD_COLOR);
         this.setColor(ARGB.red(c) / 255f, ARGB.green(c) / 255f, ARGB.blue(c) / 255f);
     }
 
@@ -73,7 +74,7 @@ public class EmberSparkParticle extends TextureSheetParticle {
 
         @Override
         public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z,
-                                       double xSpeed, double ySpeed, double zSpeed) {
+                                       double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
             return new EmberSparkParticle(level, x, y, z, xSpeed, ySpeed, zSpeed, sprites);
         }
     }

@@ -4,12 +4,13 @@ import net.mehvahdjukaar.supplementaries.client.renderers.color.ColorHelper;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Random;
 
-public class BubbleBlockParticle extends TextureSheetParticle {
+public class BubbleBlockParticle extends SingleQuadParticle {
     private static final Random RANDOM = new Random();
     protected final SpriteSet sprites;
 
@@ -17,7 +18,7 @@ public class BubbleBlockParticle extends TextureSheetParticle {
     private final float startingColorInd;
 
     public BubbleBlockParticle(ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, SpriteSet pSprites) {
-        super(pLevel, pX, pY, pZ, 0, 0, 0);
+        super(pLevel, pX, pY, pZ, 0, 0, 0, pSprites.first());
         this.xd = pXSpeed;
         this.yd = pYSpeed;
         this.zd = pZSpeed;
@@ -58,8 +59,8 @@ public class BubbleBlockParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    public Layer getLayer() {
+        return Layer.TRANSLUCENT;
     }
 
     @Override
@@ -79,7 +80,7 @@ public class BubbleBlockParticle extends TextureSheetParticle {
         @Nullable
         @Override
         public Particle createParticle(SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ,
-                                       double pXSpeed, double pYSpeed, double pZSpeed) {
+                                       double pXSpeed, double pYSpeed, double pZSpeed, RandomSource random) {
             var p = new BubbleBlockParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, sprite);
             p.gravity = 0.0F;
             p.lifetime = 4;

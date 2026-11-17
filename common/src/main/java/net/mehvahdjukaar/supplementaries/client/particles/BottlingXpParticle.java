@@ -2,15 +2,17 @@ package net.mehvahdjukaar.supplementaries.client.particles;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 
-public class BottlingXpParticle extends TextureSheetParticle {
+public class BottlingXpParticle extends SingleQuadParticle {
     private final double xStart;
     private final double yStart;
     private final double zStart;
 
-    protected BottlingXpParticle(ClientLevel world, double x, double y, double z, double xd, double yd, double zd) {
-        super(world, x, y, z);
+    protected BottlingXpParticle(ClientLevel world, double x, double y, double z, double xd, double yd, double zd, TextureAtlasSprite sprite) {
+        super(world, x, y, z, sprite);
         this.xd = xd;
         this.yd = yd;
         this.zd = zd;
@@ -31,8 +33,8 @@ public class BottlingXpParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+    public Layer getLayer() {
+        return Layer.OPAQUE;
     }
 
     @Override
@@ -91,9 +93,8 @@ public class BottlingXpParticle extends TextureSheetParticle {
         }
 
         @Override
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
-            BottlingXpParticle particle = new BottlingXpParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed);
-            particle.pickSprite(this.sprite);
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
+            BottlingXpParticle particle = new BottlingXpParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, sprite.get(random));
             return particle;
         }
     }

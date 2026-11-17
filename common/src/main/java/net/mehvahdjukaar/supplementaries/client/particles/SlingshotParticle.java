@@ -2,15 +2,17 @@ package net.mehvahdjukaar.supplementaries.client.particles;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class SlingshotParticle extends TextureSheetParticle {
+public class SlingshotParticle extends SingleQuadParticle {
 
-    private SlingshotParticle(ClientLevel world, double x, double y, double z, double motionX, double motionY, double motionZ, SpriteSet sprites) {
-        super(world, x, y, z);
+    private SlingshotParticle(ClientLevel world, double x, double y, double z, double motionX, double motionY, double motionZ, TextureAtlasSprite sprite) {
+        super(world, x, y, z, sprite);
         this.xd = motionX;
         this.yd = motionY;
         this.zd = motionZ;
@@ -19,8 +21,6 @@ public class SlingshotParticle extends TextureSheetParticle {
         //longer
         this.lifetime = (int) (8.0D / (this.random.nextFloat() * 0.3D + 0.7D));
         this.hasPhysics = false;
-
-        this.pickSprite(sprites);
     }
 
     @Override
@@ -47,8 +47,8 @@ public class SlingshotParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    public Layer getLayer() {
+        return Layer.TRANSLUCENT;
     }
 
     public static class Factory implements ParticleProvider<SimpleParticleType> {
@@ -59,8 +59,9 @@ public class SlingshotParticle extends TextureSheetParticle {
         }
 
         @Override
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
-            return new SlingshotParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, sprite);
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
+            //  return new SlingshotParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, sprite.first());
+            return new SlingshotParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, sprite.get(random));
         }
     }
 
