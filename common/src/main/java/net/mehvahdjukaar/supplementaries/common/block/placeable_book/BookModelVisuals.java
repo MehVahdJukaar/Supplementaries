@@ -4,13 +4,11 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.util.math.ColorUtils;
 import net.mehvahdjukaar.moonlight.api.util.math.colors.HSLColor;
 import net.mehvahdjukaar.moonlight.api.util.math.colors.HSVColor;
 import net.mehvahdjukaar.moonlight.api.util.math.colors.RGBColor;
 import net.mehvahdjukaar.supplementaries.client.renderers.color.ColorHelper;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.resources.Identifier;
@@ -21,12 +19,11 @@ import java.util.List;
 import java.util.Objects;
 
 //client
-public record BookModelVisuals(ModelResourceLocation model, HSVColor color, float hueShift, boolean hasGlint) {
+public record BookModelVisuals(Identifier model, HSVColor color, float hueShift, boolean hasGlint) {
 
     public static final Codec<Either<Integer, DyeColor>> COLOR_CODEC = Codec.either(ColorUtils.CODEC, DyeColor.CODEC);
     public static final Codec<BookModelVisuals> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Identifier.CODEC.xmap(RenderUtil::getStandaloneModelLocation, ModelResourceLocation::id)
-                    .fieldOf("model").forGetter(BookModelVisuals::model),
+            Identifier.CODEC.fieldOf("model").forGetter(BookModelVisuals::model),
             COLOR_CODEC.optionalFieldOf("color", Either.left(-1)).forGetter(b -> Either.left(b.color.asRGB().toInt())),
             Codec.FLOAT.optionalFieldOf("neighbor_hue_shift", 1f).forGetter(b -> b.hueShift),
             Codec.BOOL.optionalFieldOf("has_glint", false).forGetter(BookModelVisuals::hasGlint)
@@ -36,11 +33,11 @@ public record BookModelVisuals(ModelResourceLocation model, HSVColor color, floa
                     dyeColor -> new BookModelVisuals(modelResourceLocation, dyeColor, aFloat, aBoolean)
             )));
 
-    public BookModelVisuals(ModelResourceLocation res, int color, float hueShift, boolean hasGlint) {
+    public BookModelVisuals(Identifier res, int color, float hueShift, boolean hasGlint) {
         this(res, new RGBColor(color).asHSV(), hueShift, hasGlint);
     }
 
-    public BookModelVisuals(ModelResourceLocation res, DyeColor color, float hueShift, boolean hasGlint) {
+    public BookModelVisuals(Identifier res, DyeColor color, float hueShift, boolean hasGlint) {
         this(res, color.getTextureDiffuseColor(), hueShift, hasGlint);
     }
 

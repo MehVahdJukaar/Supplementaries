@@ -77,7 +77,6 @@ import net.minecraft.client.renderer.entity.MinecartRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.item.ClampedItemPropertyFunction;
 import net.minecraft.client.renderer.item.ItemProperties;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -131,22 +130,22 @@ public class ClientRegistry {
     public static final ModelLayerLocation BUNTING_MODEL = loc("bunting");
 
     //special models locations
-    public static final ModelResourceLocation FLUTE_3D_MODEL = modelRes("item/flute_in_hand");
-    public static final ModelResourceLocation FLUTE_2D_MODEL = modelRes("item/flute_gui");
-    public static final ModelResourceLocation POPPER_HEAD_MODEL = modelRes("item/confetti_popper_head");
-    public static final ModelResourceLocation POPPER_GUI_MODEL = modelRes("item/confetti_popper_in_hand");
-    public static final ModelResourceLocation QUIVER_3D_MODEL = modelRes("item/quiver_in_hand_dyed");
-    public static final ModelResourceLocation QUIVER_2D_MODEL = modelRes("item/quiver_gui_dyed");
-    public static final ModelResourceLocation ALTIMETER_TEMPLATE = modelRes("item/altimeter_template");
-    public static final ModelResourceLocation ALTIMETER_OVERLAY = modelRes("item/altimeter_overlay");
-    public static final ModelResourceLocation LUNCH_BOX_ITEM_MODEL = modelRes("item/lunch_basket_gui");
-    public static final ModelResourceLocation LUNCH_BOX_DYED_ITEM_MODEL = modelRes("item/lunch_basket_gui_dyed");
-    public static final ModelResourceLocation LUNCH_BOX_OPEN_ITEM_MODEL = modelRes("item/lunch_basket_gui_open");
-    public static final ModelResourceLocation LUNCH_BOX_OPEN_DYED_ITEM_MODEL = modelRes("item/lunch_basket_gui_open_dyed");
+    public static final Identifier FLUTE_3D_MODEL = modelRes("item/flute_in_hand");
+    public static final Identifier FLUTE_2D_MODEL = modelRes("item/flute_gui");
+    public static final Identifier POPPER_HEAD_MODEL = modelRes("item/confetti_popper_head");
+    public static final Identifier POPPER_GUI_MODEL = modelRes("item/confetti_popper_in_hand");
+    public static final Identifier QUIVER_3D_MODEL = modelRes("item/quiver_in_hand_dyed");
+    public static final Identifier QUIVER_2D_MODEL = modelRes("item/quiver_gui_dyed");
+    public static final Identifier ALTIMETER_TEMPLATE = modelRes("item/altimeter_template");
+    public static final Identifier ALTIMETER_OVERLAY = modelRes("item/altimeter_overlay");
+    public static final Identifier LUNCH_BOX_ITEM_MODEL = modelRes("item/lunch_basket_gui");
+    public static final Identifier LUNCH_BOX_DYED_ITEM_MODEL = modelRes("item/lunch_basket_gui_dyed");
+    public static final Identifier LUNCH_BOX_OPEN_ITEM_MODEL = modelRes("item/lunch_basket_gui_open");
+    public static final Identifier LUNCH_BOX_OPEN_DYED_ITEM_MODEL = modelRes("item/lunch_basket_gui_open_dyed");
 
-    public static final ModelResourceLocation BOAT_MODEL = modelRes("block/jar_boat_ship");
-    public static final ModelResourceLocation BLACKBOARD_FRAME = modelRes("block/blackboard_frame");
-    public static final Supplier<Map<WoodType, ModelResourceLocation>> WAY_SIGN_MODELS = Suppliers.memoize(() ->
+    public static final Identifier BOAT_MODEL = modelRes("block/jar_boat_ship");
+    public static final Identifier BLACKBOARD_FRAME = modelRes("block/blackboard_frame");
+    public static final Supplier<Map<WoodType, Identifier>> WAY_SIGN_MODELS = Suppliers.memoize(() ->
             WoodTypeRegistry.INSTANCE.getValues().stream().collect(Collectors.toMap(Function.identity(),
                     w -> modelRes("block/way_signs/" + w.getVariantId("way_sign"))))
     );
@@ -161,8 +160,8 @@ public class ClientRegistry {
         return new ModelLayerLocation(Supplementaries.res(name), name);
     }
 
-    private static ModelResourceLocation modelRes(String name) {
-        return RenderUtil.getStandaloneModelLocation(Supplementaries.res("special_models/" + name));
+    private static Identifier modelRes(String name) {
+        return Supplementaries.res("special_models/" + name);
     }
 
     public static void init() {

@@ -1,12 +1,9 @@
 package net.mehvahdjukaar.supplementaries.client.block_models;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.mehvahdjukaar.moonlight.api.client.model.CustomBlockModel;
 import net.mehvahdjukaar.moonlight.api.client.model.ExtraModelData;
 import net.mehvahdjukaar.moonlight.api.client.model.QuadEmitter;
 import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
-import net.mehvahdjukaar.supplementaries.Supplementaries;
-import net.mehvahdjukaar.supplementaries.client.DummySprite;
 import net.mehvahdjukaar.supplementaries.client.renderers.tiles.SignPostBlockTileRenderer;
 import net.mehvahdjukaar.supplementaries.common.block.ModBlockProperties;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.SignPostBlockTile;
@@ -19,6 +16,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix4f;
 
 public class SignPostBlockBakedModel implements CustomBlockModel {
 
@@ -42,12 +40,10 @@ public class SignPostBlockBakedModel implements CustomBlockModel {
         }
 
         if (up != null && down != null) {
-            emitter.sprite(DummySprite.INSTANCE).ambientOcclusion(false); //looks bad as they go beyond 1 block
-            try (var builder = emitter.asVertexConsumer()) {
-                SignPostBlockTileRenderer.renderSigns(new PoseStack(), builder, 0, 0, up, down, zOffset);
-            } catch (Exception e) {
-                Supplementaries.error();
-            }
+            emitter.ambientOcclusion(false); //looks bad as they go beyond 1 block
+            SignPostBlockTileRenderer.emitSigns(emitter, random, up, down, zOffset);
+
+            emitter.transform((Matrix4f) null);
         }
     }
 

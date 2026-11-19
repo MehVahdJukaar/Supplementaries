@@ -1,6 +1,5 @@
 package net.mehvahdjukaar.supplementaries.common.block.placeable_book;
 
-import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.misc.MapRegistry;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.minecraft.core.HolderLookup;
@@ -19,7 +18,7 @@ public class PlaceableBookManagerClient extends SimpleJsonResourceReloadListener
     private static final MapRegistry<List<BookModelVisuals.VariantModelList>> bookVisuals = new MapRegistry<>("placeable_books_visuals");
     private static final Identifier FALLBACK_VISUALS = Supplementaries.res("normal_book");
     private static final BookModelVisuals missingModel = new BookModelVisuals(
-            RenderUtil.getStandaloneModelLocation(Supplementaries.res("special_models/block/books/book_brown")),
+            Supplementaries.res("special_models/block/books/book_brown"),
             -1, 0, false);
 
     private PlaceableBookManagerClient() {

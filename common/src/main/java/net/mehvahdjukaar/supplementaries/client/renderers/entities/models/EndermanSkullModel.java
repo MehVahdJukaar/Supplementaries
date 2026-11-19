@@ -2,6 +2,7 @@ package net.mehvahdjukaar.supplementaries.client.renderers.entities.models;
 
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.object.skull.SkullModelBase;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
@@ -22,14 +23,17 @@ public class EndermanSkullModel extends SkullWithEyesModel {
         return LayerDefinition.create(meshDefinition, 64, 32);
     }
 
-    @Override
-    public void setupAnim(float mouthAnim, float g, float h) {
-        super.setupAnim(mouthAnim, g, h); //mouth anim is walk anim. we cant use it.
-        this.hat.yRot = this.head.yRot;
+    public static class State extends SkullModelBase.State {
+        public float jaw;
     }
 
-    public void setupJawAnimation(float mouthAnim) {
-        this.head.y = mouthAnim * -6;
-        this.hat.y = 0;
+    @Override
+    public void setupAnim(SkullModelBase.State state) {
+        super.setupAnim(state); //mouth anim is walk anim. we cant use it.
+        this.hat.yRot = this.head.yRot;
+        if (state instanceof State es) {
+            this.head.y = es.jaw * -6;
+            hat.y = 0;
+        }
     }
 }

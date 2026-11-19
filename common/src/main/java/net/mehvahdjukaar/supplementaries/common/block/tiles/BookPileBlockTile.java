@@ -1,12 +1,9 @@
 package net.mehvahdjukaar.supplementaries.common.block.tiles;
 
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.mehvahdjukaar.moonlight.api.block.ItemDisplayTile;
 import net.mehvahdjukaar.moonlight.api.client.model.ExtraModelData;
 import net.mehvahdjukaar.moonlight.api.client.model.IExtraModelDataProvider;
 import net.mehvahdjukaar.moonlight.api.client.model.ModelDataKey;
-import net.mehvahdjukaar.supplementaries.client.ModMaterials;
-import net.mehvahdjukaar.supplementaries.client.SpriteCoordinateUnExpander;
 import net.mehvahdjukaar.supplementaries.common.block.ModBlockProperties;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.BookPileBlock;
 import net.mehvahdjukaar.supplementaries.common.block.placeable_book.BookModelVisuals;
@@ -14,13 +11,9 @@ import net.mehvahdjukaar.supplementaries.common.block.placeable_book.BookType;
 import net.mehvahdjukaar.supplementaries.common.block.placeable_book.PlaceableBookManager;
 import net.mehvahdjukaar.supplementaries.common.block.placeable_book.PlaceableBookManagerClient;
 import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
-import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
-import net.mehvahdjukaar.supplementaries.integration.EnchantRedesignCompat;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.Identifier;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
@@ -224,27 +217,16 @@ public class BookPileBlockTile extends ItemDisplayTile implements IExtraModelDat
             this.type = looksGood.get(rand.nextInt(looksGood.size()));
         }
 
-        @SuppressWarnings("ConstantConditions")
-        public VertexConsumer getBuilder(MultiBufferSource buffer) {
-            if (this.type.hasGlint() && ClientConfigs.Tweaks.BOOK_GLINT.get()) {
-                VertexConsumer foilBuilder = null;
-                if (CompatHandler.ENCHANTEDBOOKREDESIGN) {
-                    foilBuilder = EnchantRedesignCompat.getBookColoredFoil(this.stack, buffer);
-                }
-                if (foilBuilder == null) {
-                    foilBuilder = new SpriteCoordinateUnExpander(buffer.getBuffer(RenderType.entityGlint()),
-                            ModMaterials.BOOK_GLINT_MATERIAL.sprite());
-                }
-                return foilBuilder;
-            }
-            return null;// buffer.getBuffer(RenderType.cutout());
+        //TODO: enchanted book redesign colored foil
+        public boolean hasGlint() {
+            return type.hasGlint() && ClientConfigs.Tweaks.BOOK_GLINT.get();
         }
 
         public float getAngle() {
             return yAngle;
         }
 
-        public ModelResourceLocation getModel() {
+        public Identifier getModel() {
             return this.type.model();
         }
 

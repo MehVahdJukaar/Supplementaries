@@ -12,7 +12,7 @@ import net.mehvahdjukaar.supplementaries.integration.CCCompat;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.mehvahdjukaar.supplementaries.integration.ExposureCompat;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -64,7 +64,7 @@ public class NoticeBoardBlockTile extends ItemDisplayTile implements Nameable, I
     private List<FormattedCharSequence> cachedPageLines = Collections.emptyList();
     //used to tell renderer when it has to slit new line(have to do it there cause i need fontrenderer function)
     private boolean needsVisualRefresh = true;
-    private Material cachedPattern = null;
+    private SpriteId cachedPattern = null;
 
     private boolean isNormalItem = false;
 
@@ -237,7 +237,7 @@ public class NoticeBoardBlockTile extends ItemDisplayTile implements Nameable, I
         return getBlockState().getValue(NoticeBoardBlock.CULLED) || !getBlockState().getValue(NoticeBoardBlock.HAS_BOOK);
     }
 
-    public Material getCachedPattern() {
+    public SpriteId getCachedPattern() {
         return cachedPattern;
     }
 

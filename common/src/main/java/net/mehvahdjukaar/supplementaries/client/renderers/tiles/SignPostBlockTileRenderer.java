@@ -1,9 +1,9 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.tiles;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
+import net.mehvahdjukaar.moonlight.api.client.model.QuadEmitter;
 import net.mehvahdjukaar.moonlight.api.client.util.LOD;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
 import net.mehvahdjukaar.moonlight.api.client.util.TextUtil;
@@ -11,63 +11,75 @@ import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.SignPostBlockTile;
 import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.block.ModelBlockRenderer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelManager;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import java.util.IdentityHashMap;
 import java.util.Map;
 
 
-public class SignPostBlockTileRenderer implements BlockEntityRenderer<SignPostBlockTile> {
-    public static final Map<WoodType, BakedModel> MODELS = new IdentityHashMap<>();
-    private static ModelBlockRenderer renderer;
+public class SignPostBlockTileRenderer implements BlockEntityRenderer<SignPostBlockTile, SignPostBlockTileRenderer.State> {
+    public static final Map<WoodType, BlockStateModel> MODELS = new IdentityHashMap<>();
     private final Font font;
 
     public SignPostBlockTileRenderer(BlockEntityRendererProvider.Context context) {
-        this.font = context.getFont();
-        ModelManager manager = Minecraft.getInstance().getModelManager();
+        font = context.font();
         MODELS.clear();
         for (var e : ClientRegistry.WAY_SIGN_MODELS.get().entrySet()) {
-            MODELS.put(e.getKey(), ClientHelper.getModel(manager, e.getValue()));
+            MODELS.put(e.getKey(), ClientHelper.getStandaloneModel(e.getValue()));
         }
-        renderer = Minecraft.getInstance().getBlockRenderer().getModelRenderer();
-
     }
 
-    public static void renderSigns(PoseStack poseStack, VertexConsumer builder, int combinedLightIn, int combinedOverlayIn,
-                                   SignPostBlockTile.Sign signUp, SignPostBlockTile.Sign signDown, Float zOffset) {
+    public record SignText(SignPostBlockTile.Sign sign, FormattedCharSequence text,
+                           TextUtil.RenderProperties properties) {
+    }
+
+    public static class State extends BlockEntityRenderState {
+        @Nullable
+        public SignText up;
+        @Nullable
+        public SignText down;
+        public float offset;
+    }
+
+    public static void emitSigns(QuadEmitter emitter, RandomSource random,
+                                 SignPostBlockTile.Sign signUp, SignPostBlockTile.Sign signDown, Float zOffset) {
 
         boolean up = signUp.active();
         boolean down = signDown.active();
         //render signs
         if (up || down) {
-            poseStack.pushPose();
+            PoseStack poseStack = new PoseStack();
 
             if (down) {
-                renderSign(poseStack, builder, combinedLightIn, combinedOverlayIn, signDown, zOffset);
+                emitSign(poseStack, emitter, random, signDown, zOffset);
             }
 
             if (up) {
                 poseStack.translate(0, 0.5, 0);
-                renderSign(poseStack, builder, combinedLightIn, combinedOverlayIn, signUp, zOffset);
+                emitSign(poseStack, emitter, random, signUp, zOffset);
             }
-
-            poseStack.popPose();
         }
     }
 
-    public static void renderSign(
-            PoseStack posestack, VertexConsumer builder,
-            int light, int overlay, SignPostBlockTile.Sign sign, Float zOffset) {
+    public static void emitSign(PoseStack posestack, QuadEmitter emitter, RandomSource random,
+                                SignPostBlockTile.Sign sign, Float zOffset) {
+        BlockStateModel model = MODELS.get(sign.woodType());
+        if (model == null) return;
         posestack.pushPose();
 
         boolean left = sign.left();
@@ -88,12 +100,8 @@ public class SignPostBlockTileRenderer implements BlockEntityRenderer<SignPostBl
             posestack.translate(0, 0, -0.3125);
         }
         posestack.translate(-0.5, -0.5, -0.25);
-        renderer.renderModel(posestack.last(),
-                builder,
-                null,
-                MODELS.get(sign.woodType()),
-                1.0F, 1.0F, 1.0F,
-                light, overlay);
+        emitter.transform(new Matrix4f(posestack.last().pose()));
+        emitter.emitAll(model, null, null, null, random);
 
         posestack.popPose();
     }
@@ -109,70 +117,73 @@ public class SignPostBlockTileRenderer implements BlockEntityRenderer<SignPostBl
     }
 
     @Override
-    public void render(SignPostBlockTile tile, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int combinedLightIn,
-                       int combinedOverlayIn) {
+    public State createRenderState() {
+        return new State();
+    }
+
+    @Override
+    public void extractRenderState(SignPostBlockTile tile, State state, float partialTicks, Vec3 cameraPos,
+                                   ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+        BlockEntityRenderer.super.extractRenderState(tile, state, partialTicks, cameraPos, breakProgress);
+        state.up = null;
+        state.down = null;
 
         var signUp = tile.getSignUp();
         var signDown = tile.getSignDown();
+        if (!signUp.active() && !signDown.active()) return;
 
-        boolean up = signUp.active();
-        boolean down = signDown.active();
-        //render signs
-        if (up || down) {
+        //don't render signs from far away
+        LOD lod = LOD.at(tile);
+        if (!lod.isNear()) return;
 
-            //don't render signs from far away
-            LOD lod = LOD.at(tile);
+        float offset = (tile.getOffset() - 0.5f + 1 / 16f);
+        state.offset = offset;
 
-            if (!lod.isNear()) return;
+        if (signUp.active() && !lod.isPlaneCulled(signUp.getNormal(), offset, 0)) {
+            var v = new Vector3f(1, 0, 0);
+            v.rotateY(signUp.yaw() * Mth.DEG_TO_RAD);
+            var textProperties = tile.getTextHolder(0).computeRenderProperties(state.lightCoords, v, lod::isVeryNear);
+            state.up = new SignText(signUp, tile.getTextHolder(0).getRenderMessages(0, font), textProperties);
+        }
 
-            poseStack.pushPose();
-            poseStack.translate(0.5, 0.5, 0.5);
+        if (signDown.active() && !lod.isPlaneCulled(signDown.getNormal(), offset, 0)) {
+            Vector3f normalVector = new Vector3f(1, 0, 0);
+            normalVector.rotateY(signUp.yaw() * Mth.DEG_TO_RAD);
 
-            float offset = (tile.getOffset() - 0.5f + 1 / 16f);
-
-            if (up) {
-
-                if (!lod.isPlaneCulled(signUp.getUnitVec3i(), offset, 0)) {
-                    var v = new Vector3f(1, 0, 0);
-                    v.rotateY(signUp.yaw() * Mth.DEG_TO_RAD);
-                    var textProperties = tile.getTextHolder(0).computeRenderProperties(combinedLightIn, v, lod::isVeryNear);
-
-                    renderSignText(tile, poseStack, bufferIn, signUp, textProperties, 0);
-                }
-            }
-
-            if (down) {
-                if (!lod.isPlaneCulled(signDown.getUnitVec3i(), offset, 0)) {
-
-                    Vector3f normalVector = new Vector3f(1, 0, 0);
-                    normalVector.rotateY(signUp.yaw() * Mth.DEG_TO_RAD);
-                    var textProperties = tile.getTextHolder(1).computeRenderProperties(combinedLightIn, normalVector, lod::isVeryNear);
-
-                    poseStack.translate(0, -0.5, 0);
-                    renderSignText(tile, poseStack, bufferIn, signDown, textProperties, 1);
-                }
-            }
-            poseStack.popPose();
+            var textProperties = tile.getTextHolder(1).computeRenderProperties(state.lightCoords, normalVector, lod::isVeryNear);
+            //  state.down = new SignText(signDown, tile.getTextHolder(0).getRenderMessages(0, font), textProperties);
+            state.down = new SignText(signDown, tile.getTextHolder(1).getRenderMessages(0, font), textProperties);
         }
     }
 
-    private void renderSignText(SignPostBlockTile tile,
-                                PoseStack matrixStackIn, MultiBufferSource bufferIn,
-                                SignPostBlockTile.Sign sign,
-                                TextUtil.RenderProperties textProperties, int line) {
+    @Override
+    public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        if ((state.up == null) && state.down == null) return;
+
+        poseStack.pushPose();
+        poseStack.translate(0.5, 0.5, 0.5);
+
+        if (state.up != null) {
+            submitSignText(state.up, state.offset, poseStack, collector);
+        }
+        if (state.down != null) {
+            poseStack.translate(0, -0.5, 0);
+            submitSignText(state.down, state.offset, poseStack, collector);
+        }
+        poseStack.popPose();
+    }
+
+    private void submitSignText(SignText text, float zOffset, PoseStack matrixStackIn, SubmitNodeCollector collector) {
 
         matrixStackIn.pushPose();
-        boolean left = sign.left();
-        int o = left ? 1 : -1;
+        int o = text.sign.left() ? 1 : -1;
 
-        matrixStackIn.mulPose(Axis.YP.rotationDegrees(sign.yaw() - 90));
+        matrixStackIn.mulPose(Axis.YP.rotationDegrees(text.sign.yaw() - 90));
 
-        float zOffset = tile.getOffset() - 0.5f + 1 / 16f;
         matrixStackIn.translate(-0.03125 * o, 0.28125, zOffset + 0.005);
         matrixStackIn.scale(0.010416667F, -0.010416667F, 0.010416667F);
 
-        TextUtil.renderLine(tile.getTextHolder(line).getRenderMessages(0, font), font,
-                -4, matrixStackIn, bufferIn, textProperties);
+        TextUtil.submitLine(text.text, font, -4, matrixStackIn, collector, text.properties);
         matrixStackIn.popPose();
 
     }

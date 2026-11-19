@@ -1,49 +1,79 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.tiles;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Transformation;
 import net.mehvahdjukaar.supplementaries.client.renderers.entities.models.EndermanSkullModel;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.EndermanSkullBlockTile;
 import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.WallSkullBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
 
-import static net.minecraft.client.renderer.blockentity.SkullBlockRenderer.renderSkull;
-
-public class EndermanSkullBlockTileRenderer implements BlockEntityRenderer<EndermanSkullBlockTile> {
+public class EndermanSkullBlockTileRenderer implements BlockEntityRenderer<EndermanSkullBlockTile, EndermanSkullBlockTileRenderer.State> {
 
     private final EndermanSkullModel model;
 
     public EndermanSkullBlockTileRenderer(BlockEntityRendererProvider.Context context) {
-        this.model = new EndermanSkullModel(context.getModelSet().bakeLayer(ClientRegistry.ENDERMAN_HEAD_MODEL));
+        model = new EndermanSkullModel(context.entityModelSet().bakeLayer(ClientRegistry.ENDERMAN_HEAD_MODEL));
+    }
+
+    public static class State extends BlockEntityRenderState {
+        public final EndermanSkullModel.State model = new EndermanSkullModel.State();
+        public Transformation transformation = Transformation.IDENTITY;
+        @Nullable
+        public Vector3f wallOffset;
     }
 
     @Override
-    public void render(EndermanSkullBlockTile blockEntity, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
+    public State createRenderState() {
+        return new State();
+    }
 
-
+    @Override
+    public void extractRenderState(EndermanSkullBlockTile blockEntity, State state, float partialTick, Vec3 cameraPos,
+                                   ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+        BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTick, cameraPos, breakProgress);
         BlockState blockState = blockEntity.getBlockState();
-        boolean wall = blockState.getBlock() instanceof WallSkullBlock;
-        Direction direction = wall ? blockState.getValue(WallSkullBlock.FACING) : null;
-        float rotation = 22.5F * (wall ? (2 + direction.get2DDataValue()) * 4 : blockState.getValue(SkullBlock.ROTATION));
-        RenderType renderType = RenderType.entityCutoutNoCull(ModTextures.ENDERMAN_HEAD);
+        state.wallOffset = null;
+
+        if (blockState.getBlock() instanceof WallSkullBlock) {
+            Direction direction = blockState.getValue(WallSkullBlock.FACING);
+            state.transformation = SkullBlockRenderer.TRANSFORMATIONS.wallTransformation(direction);
+            state.wallOffset = direction.step().mul(0.001f);
+        } else {
+            state.transformation = SkullBlockRenderer.TRANSFORMATIONS.freeTransformations(blockState.getValue(SkullBlock.ROTATION));
+        }
+        //state.model.animationPos = blockEntity.getMouthAnimation(partialTick);
+        state.model.animationPos = blockEntity.getAnimation(partialTick);
+        state.model.jaw = blockEntity.getMouthAnimation(partialTick);
+    }
+
+    @Override
+    public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         poseStack.pushPose();
-        if (direction != null) {
-            var v = direction.step();
-            v.mul(0.001f);
+        if (state.wallOffset != null) {
+            var v = state.wallOffset;
             poseStack.translate(v.x(), v.y(), v.z());
         }
-        float oldJawAnim = blockEntity.getAnimation(partialTick);
-        float jawAim = blockEntity.getMouthAnimation(partialTick);
+        poseStack.mulPose(state.transformation);
 
-        model.setupJawAnimation(jawAim);
-        renderSkull(direction, rotation, oldJawAnim, poseStack, bufferSource, packedLight, model, renderType);
+        collector.submitModel(model, state.model, poseStack, RenderTypes.entityCutout(ModTextures.ENDERMAN_HEAD),
+                state.lightCoords, OverlayTexture.NO_OVERLAY, 0, state.breakProgress);
+        model.submitEyes(poseStack, collector, state.model);
 
         poseStack.popPose();
     }

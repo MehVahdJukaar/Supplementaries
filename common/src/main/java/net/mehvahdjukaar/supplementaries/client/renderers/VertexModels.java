@@ -7,7 +7,10 @@ import net.mehvahdjukaar.moonlight.api.client.util.VertexUtil;
 import net.mehvahdjukaar.supplementaries.client.ModMaterials;
 import net.mehvahdjukaar.supplementaries.client.renderers.color.ColorHelper;
 import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
@@ -131,15 +134,23 @@ public class VertexModels {
 
     //RendererUtil.renderFish(builder, matrixStackIn, wo, ho, fishType,240 , combinedOverlayIn);
 
-    public static void renderFish(MultiBufferSource buffers, PoseStack poseStack, float wo, float ho, int fishType, int combinedLightIn) {
+
+    public static void submitFish(PoseStack poseStack, SubmitNodeCollector collector, float wo, float ho, int fishType, int combinedLightIn) {
+        TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager().get(ModMaterials.FISHIES);
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(sprite.atlasLocation()), (pose, buffer) -> {
+            PoseStack ps = new PoseStack();
+            ps.last().set(pose);
+            renderFish(sprite.wrap(buffer), ps, wo, ho, fishType, combinedLightIn);
+        });
+    }
+
+    public static void renderFish(VertexConsumer builder, PoseStack poseStack, float wo, float ho, int fishType, int combinedLightIn) {
         int textW = 64;
         int textH = 32;
         int fishW = 5;
         int fishH = 4;
         int fishv = fishType % (textH / fishH);
         int fishu = fishType / (textH / fishH);
-
-        VertexConsumer builder = ModMaterials.FISHIES.buffer(buffers, RenderType::entityCutout);
 
         float w = fishW / (float) textW;
         float h = fishH / (float) textH;
