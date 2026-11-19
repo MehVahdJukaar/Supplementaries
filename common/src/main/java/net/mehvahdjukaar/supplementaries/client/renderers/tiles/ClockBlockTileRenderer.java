@@ -1,7 +1,6 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.tiles;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
 import net.mehvahdjukaar.supplementaries.client.ModMaterials;
@@ -14,18 +13,29 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.sprite.SpriteGetter;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 
-public class ClockBlockTileRenderer implements BlockEntityRenderer<ClockBlockTile> {
+public class ClockBlockTileRenderer implements BlockEntityRenderer<ClockBlockTile, ClockBlockTileRenderer.State> {
 
     public final ModelPart hourHand;
     public final ModelPart minuteHand;
+    private final SpriteGetter sprites;
 
     public ClockBlockTileRenderer(BlockEntityRendererProvider.Context context) {
+        this.sprites = context.sprites();
         ModelPart model = context.bakeLayer(ClientRegistry.CLOCK_HANDS_MODEL);
         this.minuteHand = model.getChild("minute");
         this.hourHand = model.getChild("hour");
@@ -47,43 +57,67 @@ public class ClockBlockTileRenderer implements BlockEntityRenderer<ClockBlockTil
         return LayerDefinition.create(mesh, 16, 16);
     }
 
+    public static class State extends BlockEntityRenderState {
+
+        public Direction dir = Direction.NORTH;
+        public boolean twoFaced;
+        public float hourRoll;
+        public float minuteRoll;
+    }
+
     @Override
-    public void render(ClockBlockTile tile, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int combinedLightIn,
-                       int combinedOverlayIn) {
-        VertexConsumer builder = ModMaterials.CLOCK_HAND.buffer(bufferIn, RenderType::entityCutout);
+    public State createRenderState() {
+        return new State();
+    }
+
+
+    @Override
+    public void extractRenderState(ClockBlockTile tile, State state, float partialTicks, Vec3 cameraPos,
+                                   ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+        BlockEntityRenderer.super.extractRenderState(tile, state, partialTicks, cameraPos, breakProgress);
+        state.dir = tile.getDirection();
+        state.twoFaced = tile.getBlockState().getValue(ClockBlock.TWO_FACED);
+        state.hourRoll = tile.getRoll(partialTicks);
+        state.minuteRoll = tile.getRollS(partialTicks);
+    }
+
+    @Override
+    public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        TextureAtlasSprite sprite = sprites.get(ModMaterials.CLOCK_HAND);
 
         poseStack.pushPose();
         poseStack.translate(0.5d, 0.5d, 0.5d);
-        poseStack.mulPose(RotHlpr.rot(tile.getDirection()));
+        poseStack.mulPose(RotHlpr.rot(state.dir));
         poseStack.scale(-1, -1, 1);
 
-        renderHands(tile, partialTicks, poseStack, combinedLightIn, combinedOverlayIn, builder);
-        if (tile.getBlockState().getValue(ClockBlock.TWO_FACED)) {
+        submitHands(state, poseStack, collector, sprite);
+        if (state.twoFaced) {
             poseStack.mulPose(RotHlpr.Y180);
-            renderHands(tile, partialTicks, poseStack, combinedLightIn, combinedOverlayIn, builder);
+            submitHands(state, poseStack, collector, sprite);
         }
 
         poseStack.popPose();
     }
 
-    private void renderHands(ClockBlockTile tile, float partialTicks, PoseStack poseStack, int combinedLightIn, int combinedOverlayIn, VertexConsumer builder) {
+    private void submitHands(State state, PoseStack poseStack, SubmitNodeCollector collector, TextureAtlasSprite sprite) {
+        var renderType = RenderTypes.entityCutout(sprite.atlasLocation());
         //hours
         poseStack.pushPose();
 
-        poseStack.mulPose(Axis.ZP.rotationDegrees(tile.getRoll(partialTicks)));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(state.hourRoll));
         poseStack.translate(0, -1.5, -0.5 + 0.02083333);
 
-        this.hourHand.render(poseStack, builder, combinedLightIn, combinedOverlayIn, -1);
+        collector.submitModelPart(this.hourHand, poseStack, renderType, state.lightCoords, OverlayTexture.NO_OVERLAY, sprite);
 
         poseStack.popPose();
 
         //minutes
         poseStack.pushPose();
 
-        poseStack.mulPose(Axis.ZP.rotationDegrees(tile.getRollS(partialTicks)));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(state.minuteRoll));
         poseStack.translate(0, -1.5, -0.5 + 0.04166667);
 
-        this.minuteHand.render(poseStack, builder, combinedLightIn, combinedOverlayIn, -1);
+        collector.submitModelPart(minuteHand, poseStack, renderType, state.lightCoords, OverlayTexture.NO_OVERLAY, sprite);
 
         poseStack.popPose();
     }

@@ -9,33 +9,40 @@ import net.mehvahdjukaar.supplementaries.common.block.blocks.HourGlassBlock;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.HourGlassBlockTile;
 import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
 
 
-public class HourGlassBlockTileRenderer implements BlockEntityRenderer<HourGlassBlockTile> {
+public class HourGlassBlockTileRenderer implements BlockEntityRenderer<HourGlassBlockTile, HourGlassBlockTileRenderer.State> {
+
+    private final SpriteGetter sprites;
 
     public HourGlassBlockTileRenderer(BlockEntityRendererProvider.Context context) {
+        this.sprites = context.sprites();
     }
 
-    public static void renderSand(PoseStack poseStack, MultiBufferSource bufferIn, int combinedLightIn,
-                                  Identifier texture, float height, Direction dir) {
+    public static class State extends BlockEntityRenderState {
+        @Nullable
+        public Identifier texture;
+        public float progress;
+        public Direction dir = Direction.UP;
+    }
 
-        int color = 0xffffff;
-        if (MiscUtils.getFestivity().isAprilsFool()) {
-            color = ColorHelper.getRainbowColor(1);
-            texture = ModTextures.WHITE_CONCRETE_TEXTURE;
-        }
-
-        Material mat = ModMaterials.get(texture);
-        VertexConsumer builder = mat.buffer(bufferIn, RenderType::entityTranslucentCull);
-
+    public static void renderSand(PoseStack poseStack, VertexConsumer builder, int combinedLightIn,
+                                  int color, float height, Direction dir) {
         poseStack.pushPose();
         poseStack.translate(0.5, 0.5, 0.5);
         Quaternionf q = dir.getRotation();
@@ -82,12 +89,42 @@ public class HourGlassBlockTileRenderer implements BlockEntityRenderer<HourGlass
     }
 
     @Override
-    public void render(HourGlassBlockTile tile, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int combinedLightIn,
-                       int combinedOverlayIn) {
-        if (tile.getSandData().isEmpty()) return;
+    public State createRenderState() {
+        return new State();
+    }
 
-        Direction dir = tile.getBlockState().getValue(HourGlassBlock.FACING);
+    @Override
+    public void extractRenderState(HourGlassBlockTile tile, State state, float partialTicks, Vec3 cameraPos,
+                                   ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+        BlockEntityRenderer.super.extractRenderState(tile, state, partialTicks, cameraPos, breakProgress);
+        if (tile.getSandData().isEmpty()) {
+            state.texture = null;
 
-        renderSand(poseStack, bufferIn, combinedLightIn, tile.getTexture(), tile.getProgress(partialTicks), dir);
+            return;
+        }
+        state.texture = tile.getTexture();
+        state.progress = tile.getProgress(partialTicks);
+        state.dir = tile.getBlockState().getValue(HourGlassBlock.FACING);
+    }
+
+    @Override
+    public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        if (state.texture == null) return;
+        Identifier texture = state.texture;
+        int color = 0xffffff;
+        if (MiscUtils.getFestivity().isAprilsFool()) {
+            color = ColorHelper.getRainbowColor(1);
+            // texture = ModTextures.SAND_TEXTURE;
+            texture = ModTextures.WHITE_CONCRETE_TEXTURE;
+        }
+        TextureAtlasSprite sprite = sprites.get(ModMaterials.get(texture));
+
+        int light = state.lightCoords;
+        int c = color;
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(sprite.atlasLocation()), (pose, buffer) -> {
+            PoseStack ps = new PoseStack();
+            ps.last().set(pose);
+            renderSand(ps, sprite.wrap(buffer), light, c, state.progress, state.dir);
+        });
     }
 }

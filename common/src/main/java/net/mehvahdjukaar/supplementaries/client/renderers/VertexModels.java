@@ -14,6 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 public class VertexModels {
@@ -24,9 +25,13 @@ public class VertexModels {
         return ARGB.color(255, (int) (col[0] * 255), (int) (col[1] * 255), (int) (col[2] * 255));
     }
 
-    public static void renderBubble(VertexConsumer builder, PoseStack poseStack,
-                                    int combinedLightIn, BlockPos pos, Level level, float partialTicks) {
-        TextureAtlasSprite sprite = ModMaterials.BUBBLE_BLOCK_MATERIAL.sprite();
+    public static float getBubbleTime(BlockPos pos, @Nullable Level level, float partialTicks) {
+        long t = level == null ? System.currentTimeMillis() / 50 : level.getGameTime();
+        return (Math.floorMod((pos.getX() * 7L + pos.getY() * 9L + pos.getZ() * 13L) + t, 100L) + partialTicks) / 100.0f;
+    }
+
+    public static void renderBubble(VertexConsumer builder, PoseStack.Pose pose, TextureAtlasSprite sprite,
+                                    int combinedLightIn, float time) {
         builder = sprite.wrap(builder);
 
         int lu = VertexUtil.lightU(combinedLightIn);
@@ -37,9 +42,6 @@ public class VertexModels {
         float maxV = 1;
 
         float w = 1;
-
-        long t = level == null ? System.currentTimeMillis() / 50 : level.getGameTime();
-        float time = (Math.floorMod((pos.getX() * 7L + pos.getY() * 9L + pos.getZ() * 13L) + t, 100L) + partialTicks) / 100.0F;
 
         // w = (1-Mth.sin((float) (time*Math.PI*2)));
 
@@ -72,58 +74,58 @@ public class VertexModels {
 
         //addQuadTop(builder, poseStack, -l+dx1, w, l, l, w, -l, minU, minV, maxU, maxV2, r, g, b, a, lu, lv, 0, 1, 0);
         //top
-        vert(builder, poseStack, -l - usw, l + usw, l + usw, minU, maxV, cUsw, lu, lv, 0, 1, 0);
-        vert(builder, poseStack, l + use, l + use, l + use, maxU, maxV, cUse, lu, lv, 0, 1, 0);
-        vert(builder, poseStack, l + une, l + une, -l - une, maxU, minV, cUne, lu, lv, 0, 1, 0);
-        vert(builder, poseStack, -l - unw, l + unw, -l - unw, minU, minV, cUnw, lu, lv, 0, 1, 0);
+        vert(builder, pose, -l - usw, l + usw, l + usw, minU, maxV, cUsw, lu, lv, 0, 1, 0);
+        vert(builder, pose, l + use, l + use, l + use, maxU, maxV, cUse, lu, lv, 0, 1, 0);
+        vert(builder, pose, l + une, l + une, -l - une, maxU, minV, cUne, lu, lv, 0, 1, 0);
+        vert(builder, pose, -l - unw, l + unw, -l - unw, minU, minV, cUnw, lu, lv, 0, 1, 0);
 
 
         //addQuadTop(builder, poseStack, -l, 0, -l, l, 0, l, minU, minV, maxU, maxV2, r5, g5, b5, a, lu, lv, 0, -1, 0);
         //bottom
-        vert(builder, poseStack, -l - dnw, -l - dnw, -l - dnw, minU, maxV, cDnw, lu, lv, 0, -1, 0);
-        vert(builder, poseStack, l + dne, -l - dne, -l - dne, maxU, maxV, cDne, lu, lv, 0, -1, 0);
-        vert(builder, poseStack, l + dse, -l - dse, l + dse, maxU, minV, cDse, lu, lv, 0, -1, 0);
-        vert(builder, poseStack, -l - dsw, -l - dsw, l + dsw, minU, minV, cDsw, lu, lv, 0, -1, 0);
+        vert(builder, pose, -l - dnw, -l - dnw, -l - dnw, minU, maxV, cDnw, lu, lv, 0, -1, 0);
+        vert(builder, pose, l + dne, -l - dne, -l - dne, maxU, maxV, cDne, lu, lv, 0, -1, 0);
+        vert(builder, pose, l + dse, -l - dse, l + dse, maxU, minV, cDse, lu, lv, 0, -1, 0);
+        vert(builder, pose, -l - dsw, -l - dsw, l + dsw, minU, minV, cDsw, lu, lv, 0, -1, 0);
 
         // north z-
         // x y z u v r g b a lu lv
         //addQuadSide(builder, poseStack, l, 0, -l, -l, w, -l, minU, minV, maxU, maxV, r8, g8, b8, a, lu, lv, 0, 0, 1);
-        vert(builder, poseStack, l + dne, -l - dne, -l - dne, minU, maxV, cDne, lu, lv, 0, 0, -1);
-        vert(builder, poseStack, -l - dnw, -l - dnw, -l - dnw, maxU, maxV, cDnw, lu, lv, 0, 0, -1);
-        vert(builder, poseStack, -l - unw, l + unw, -l - unw, maxU, minV, cUnw, lu, lv, 0, 0, -1);
-        vert(builder, poseStack, l + une, l + une, -l - une, minU, minV, cUne, lu, lv, 0, 0, -1);
+        vert(builder, pose, l + dne, -l - dne, -l - dne, minU, maxV, cDne, lu, lv, 0, 0, -1);
+        vert(builder, pose, -l - dnw, -l - dnw, -l - dnw, maxU, maxV, cDnw, lu, lv, 0, 0, -1);
+        vert(builder, pose, -l - unw, l + unw, -l - unw, maxU, minV, cUnw, lu, lv, 0, 0, -1);
+        vert(builder, pose, l + une, l + une, -l - une, minU, minV, cUne, lu, lv, 0, 0, -1);
         // west
         //addQuadSide(builder, poseStack, -l, 0, -l, -l, w, l, minU, minV, maxU, maxV, r6, g6, b6, a, lu, lv, -1, 0, 0);
-        vert(builder, poseStack, -l - dnw, -l - dnw, -l - dnw, minU, maxV, cDnw, lu, lv, -1, 0, 0);
-        vert(builder, poseStack, -l - dsw, -l - dsw, l + dsw, maxU, maxV, cDsw, lu, lv, -1, 0, 0);
-        vert(builder, poseStack, -l - usw, l + usw, l + usw, maxU, minV, cUsw, lu, lv, -1, 0, 0);
-        vert(builder, poseStack, -l - unw, l + unw, -l - unw, minU, minV, cUnw, lu, lv, -1, 0, 0);
+        vert(builder, pose, -l - dnw, -l - dnw, -l - dnw, minU, maxV, cDnw, lu, lv, -1, 0, 0);
+        vert(builder, pose, -l - dsw, -l - dsw, l + dsw, maxU, maxV, cDsw, lu, lv, -1, 0, 0);
+        vert(builder, pose, -l - usw, l + usw, l + usw, maxU, minV, cUsw, lu, lv, -1, 0, 0);
+        vert(builder, pose, -l - unw, l + unw, -l - unw, minU, minV, cUnw, lu, lv, -1, 0, 0);
         // south
         //addQuadSide(builder, poseStack, -l, 0, l, l, w, l, minU, minV, maxU, maxV, r8, g8, b8, a, lu, lv, 0, 0, -1);
-        vert(builder, poseStack, -l - dsw, -l - dsw, l + dsw, minU, maxV, cDsw, lu, lv, 0, 0, 1);
-        vert(builder, poseStack, l + dse, -l - dse, l + dse, maxU, maxV, cDse, lu, lv, 0, 0, 1);
-        vert(builder, poseStack, l + use, l + use, l + use, maxU, minV, cUse, lu, lv, 0, 0, 1);
-        vert(builder, poseStack, -l - usw, l + usw, l + usw, minU, minV, cUsw, lu, lv, 0, 0, 1);
+        vert(builder, pose, -l - dsw, -l - dsw, l + dsw, minU, maxV, cDsw, lu, lv, 0, 0, 1);
+        vert(builder, pose, l + dse, -l - dse, l + dse, maxU, maxV, cDse, lu, lv, 0, 0, 1);
+        vert(builder, pose, l + use, l + use, l + use, maxU, minV, cUse, lu, lv, 0, 0, 1);
+        vert(builder, pose, -l - usw, l + usw, l + usw, minU, minV, cUsw, lu, lv, 0, 0, 1);
         // east
         //addQuadSide(builder, poseStack, l, 0, l, l, w, -l, minU, minV, maxU, maxV, r6, g6, b6, a, lu, lv, 1, 0, 0);
-        vert(builder, poseStack, l + dse, -l - dse, l + dse, minU, maxV, cDse, lu, lv, 1, 0, 0);
-        vert(builder, poseStack, l + dne, -l - dne, -l - dne, maxU, maxV, cDne, lu, lv, 1, 0, 0);
-        vert(builder, poseStack, l + une, l + une, -l - une, maxU, minV, cUne, lu, lv, 1, 0, 0);
-        vert(builder, poseStack, l + use, l + use, l + use, minU, minV, cUse, lu, lv, 1, 0, 0);
+        vert(builder, pose, l + dse, -l - dse, l + dse, minU, maxV, cDse, lu, lv, 1, 0, 0);
+        vert(builder, pose, l + dne, -l - dne, -l - dne, maxU, maxV, cDne, lu, lv, 1, 0, 0);
+        vert(builder, pose, l + une, l + une, -l - une, maxU, minV, cUne, lu, lv, 1, 0, 0);
+        vert(builder, pose, l + use, l + use, l + use, minU, minV, cUse, lu, lv, 1, 0, 0);
     }
 
-    public static void vert(VertexConsumer builder, PoseStack poseStack,
+    public static void vert(VertexConsumer builder, PoseStack.Pose pose,
                             float x, float y, float z,
                             float u, float v,
                             int color,
                             int lu, int lv, float nx, float ny, float nz) {
         //not chained because of MC263524
-        builder.addVertex(poseStack.last(), x, y, z);
+        builder.addVertex(pose, x, y, z);
         builder.setColor(color);
         builder.setUv(u, v);
         builder.setUv1(0, 10);
         builder.setUv2(lu, lv);
-        builder.setNormal(poseStack.last(), nx, ny, nz);
+        builder.setNormal(pose, nx, ny, nz);
     }
 
 
