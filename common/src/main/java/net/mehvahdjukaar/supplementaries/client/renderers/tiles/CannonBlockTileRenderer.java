@@ -1,51 +1,102 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.tiles;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.util.math.EntityAngles;
 import net.mehvahdjukaar.moonlight.api.util.math.MthUtils;
 import net.mehvahdjukaar.supplementaries.client.ModMaterials;
+import net.mehvahdjukaar.supplementaries.client.cannon.CannonController;
 import net.mehvahdjukaar.supplementaries.client.cannon.CannonTrajectoryRenderer;
-import net.mehvahdjukaar.supplementaries.client.renderers.VertexModels;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.CannonBlock;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.CannonBlockTile;
 import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
+import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.sprite.SpriteGetter;
+import net.minecraft.client.resources.model.sprite.SpriteId;
+import net.minecraft.gizmos.Gizmos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-public class CannonBlockTileRenderer implements BlockEntityRenderer<CannonBlockTile> {
+public class CannonBlockTileRenderer implements BlockEntityRenderer<CannonBlockTile, CannonBlockTileRenderer.State> {
 
-    private final ModelPart head;
-    private final ModelPart legs;
-    private final ModelPart pivot;
-    private final ModelPart model;
+    private final CannonModel model;
+    private final SpriteGetter sprites;
 
     public CannonBlockTileRenderer(BlockEntityRendererProvider.Context context) {
-        ModelPart model = context.bakeLayer(ClientRegistry.CANNON_MODEL);
-        this.legs = model.getChild("legs");
-        this.pivot = legs.getChild("head_pivot");
-        this.head = pivot.getChild("head");
-        this.model = model;
+        this.model = new CannonModel(context.bakeLayer(ClientRegistry.CANNON_MODEL));
+        this.sprites = context.sprites();
     }
 
-    public static void renderCannonModel(CannonBlockTileRenderer renderer,
-                                         CannonBlockTile tile, float partialTick, PoseStack poseStack,
-                                         MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
 
-        poseStack.pushPose();
+    public record Anim(Quaternionf baseRot, Quaternionf headRot, float yaw, float pitch,
+                       float cooldown, float firing, SpriteId material) {
+    }
 
+
+    public static class CannonModel extends Model<Anim> {
+
+        private final ModelPart head;
+        private final ModelPart legs;
+        private final ModelPart pivot;
+
+        public CannonModel(ModelPart root) {
+            super(root, RenderTypes::entityCutout);
+            this.legs = root.getChild("legs");
+            this.pivot = legs.getChild("head_pivot");
+            this.head = pivot.getChild("head");
+        }
+
+        @Override
+        public void setupAnim(Anim anim) {
+            super.setupAnim(anim);
+            legs.yRot = -anim.yaw;
+
+            pivot.xRot = anim.pitch;
+
+            // cannon can't roll
+            pivot.zRot = 0;
+            // model is built facing backwards
+            head.yRot = Mth.PI;
+
+            //write equation of sawtooth wave with same period as that sine wave
+            float squish = MthUtils.asymmetricTriangleWave(1 - anim.cooldown, 0.01f, 0.15f) * 0.2f;
+
+            float wobble = Mth.sin(anim.firing * 20f * (float) Math.PI) * 0.005f;
+            float scale = wobble + 1f + squish * 0.7f;
+            head.xScale = scale;
+            head.yScale = scale;
+
+            head.zScale = 1 - squish;
+            head.z = 1 - squish * 5.675f;
+        }
+    }
+
+    public static class State extends BlockEntityRenderState {
+
+        public Anim anim;
+        @Nullable
+        public CannonBlockTile trajectoryTile;
+        public float partialTick;
+    }
+
+    public static Anim extractAnim(CannonBlockTile tile, float partialTick) {
         // Base rotation (block orientation)
         Quaternionf cannonBaseRot =
                 tile.getBlockState()
@@ -56,69 +107,31 @@ public class CannonBlockTileRenderer implements BlockEntityRenderer<CannonBlockT
         // Head local rot
         Quaternionf cannonHeadRot = tile.getLocalOrientation(partialTick);
 
-        // Debug (world space)
-        if (PlatHelper.isDev()) {
-            poseStack.pushPose();
-            poseStack.translate(0, 0.02, 0);
-            renderDebug(poseStack, bufferSource, cannonHeadRot, 0xff00ffff);
-            poseStack.popPose();
-        }
-
-        // Move into base space
-        poseStack.mulPose(cannonBaseRot);
-
         // Compute head rotation relative to base
         Quaternionf localRot = new Quaternionf(cannonBaseRot)
                 .invert()
                 .mul(cannonHeadRot);
 
-        // Debug (should overlap with world debug)
-        if (PlatHelper.isDev()) {
-            renderDebug(poseStack, bufferSource, localRot, 0xffff00ff);
-        }
-
         EntityAngles angles = EntityAngles.fromQuaternion(localRot);
 
-        float yaw = angles.yawRad();
-        float pitch = angles.pitchRad();
-
-        renderer.legs.yRot = -yaw;
-
-        renderer.pivot.xRot = pitch;
-
-        // cannon can't roll
-        renderer.pivot.zRot = 0;
-
-        // model is built facing backwards
-        renderer.head.yRot = Mth.PI;
-        // animation
-        float cooldownCounter = tile.getCooldownAnimation(partialTick);
-        float fireCounter = tile.getFiringAnimation(partialTick);
-
-        //write equation of sawtooth wave with same period as that sine wave
-        float squish = MthUtils.asymmetricTriangleWave(1 - cooldownCounter, 0.01f, 0.15f) * 0.2f;
-
-        float wobble = Mth.sin(fireCounter * 20f * (float) Math.PI) * 0.005f;
-        float scale = wobble + 1f + squish * 0.7f;
-        renderer.head.xScale = scale;
-        renderer.head.yScale = scale;
-
-        renderer.head.zScale = 1 - squish;
-        renderer.head.z = 1 - squish * 5.675f;
-
         // texture state, matching bedrock: igniting > loaded (gunpowder) > default
-        Material material = tile.isFiring() ? ModMaterials.CANNON_LIT_MATERIAL
+        SpriteId material = tile.isFiring() ? ModMaterials.CANNON_LIT_MATERIAL
                 : (!tile.getFuel().isEmpty() ? ModMaterials.CANNON_LOADED_MATERIAL : ModMaterials.CANNON_MATERIAL);
-        VertexConsumer builder = material.buffer(bufferSource, RenderType::entityCutout);
-        renderer.model.render(poseStack, builder, packedLight, packedOverlay);
-        poseStack.popPose();
+
+        return new Anim(cannonBaseRot, cannonHeadRot, angles.yawRad(), angles.pitchRad(),
+                tile.getCooldownAnimation(partialTick), tile.getFiringAnimation(partialTick), material);
     }
 
-    private static void renderDebug(PoseStack poseStack, MultiBufferSource bufferSource, Quaternionf quat, int color) {
+    public static void submitCannonModel(CannonModel model, SpriteGetter sprites, Anim anim, PoseStack poseStack,
+                                         SubmitNodeCollector collector, int packedLight, int packedOverlay) {
         poseStack.pushPose();
-        Vector3f forward = new Vector3f(0, 0, 2);
-        forward.rotate(quat);
-        VertexModels.renderDebugLine(poseStack, bufferSource, color, forward);
+
+        // Move into base space
+        poseStack.mulPose(anim.baseRot);
+
+        TextureAtlasSprite sprite = sprites.get(anim.material);
+        collector.submitModel(model, anim, poseStack, RenderTypes.entityCutout(sprite.atlasLocation()), packedLight, packedOverlay,
+                -1, sprite, 0, null);
         poseStack.popPose();
     }
 
@@ -159,20 +172,40 @@ public class CannonBlockTileRenderer implements BlockEntityRenderer<CannonBlockT
     }
 
     @Override
-    public boolean shouldRenderOffScreen(CannonBlockTile blockEntity) {
+    public boolean shouldRenderOffScreen() {
         return true;
     }
 
     @Override
-    public void render(CannonBlockTile tile, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource,
-                       int packedLight, int packedOverlay) {
+    public State createRenderState() {
+        return new State();
+    }
 
+
+    @Override
+    public void extractRenderState(CannonBlockTile tile, State state, float partialTick, Vec3 cameraPos,
+                                   ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+        BlockEntityRenderer.super.extractRenderState(tile, state, partialTick, cameraPos, breakProgress);
+        state.anim = extractAnim(tile, partialTick);
+        state.trajectoryTile = CannonController.isControlling(tile) ? tile : null;
+        state.partialTick = partialTick;
+    }
+
+    @Override
+    public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        if (PlatHelper.isDev()) {
+            Vector3f forward = new Vector3f(0, 0, 2).rotate(state.anim.headRot());
+            Vec3 center = state.blockPos.getCenter();
+            Gizmos.arrow(center, center.add(forward.x, forward.y, forward.z), 0xff00ffff);
+        }
 
         poseStack.pushPose();
         poseStack.translate(0.5, 0.5, 0.5);
-        CannonTrajectoryRenderer.render(tile, poseStack, bufferSource, packedLight, packedOverlay, partialTick);
+        if (state.trajectoryTile != null) {
+            CannonTrajectoryRenderer.submit(state.trajectoryTile, poseStack, collector, camera.pos, state.partialTick);
+        }
 
-        renderCannonModel(this, tile, partialTick, poseStack, bufferSource, packedLight, packedOverlay);
+        submitCannonModel(model, sprites, state.anim, poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
 
     }

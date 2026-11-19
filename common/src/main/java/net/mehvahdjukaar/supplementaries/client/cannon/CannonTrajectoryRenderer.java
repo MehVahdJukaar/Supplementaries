@@ -13,17 +13,18 @@ import net.mehvahdjukaar.supplementaries.common.block.cannon.ShootingMode;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.CannonBlockTile;
 import net.mehvahdjukaar.supplementaries.integration.SableCompatClient;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.core.BlockPos;
+import net.minecraft.client.gui.components.debug.DebugScreenEntries;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.Direction;
+import net.minecraft.gizmos.GizmoStyle;
+import net.minecraft.gizmos.Gizmos;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
@@ -33,15 +34,15 @@ import static net.mehvahdjukaar.supplementaries.client.cannon.CannonController.*
 public class CannonTrajectoryRenderer {
 
 
-    public static void render(CannonBlockTile tile, PoseStack poseStack, MultiBufferSource buffer,
-                              int packedLight, int packedOverlay, float partialTicks) {
+    public static void submit(CannonBlockTile tile, PoseStack poseStack, SubmitNodeCollector collector,
+                              Vec3 camPos, float partialTicks) {
         if (cannon != tile) return;
         if (hit == null || trajectory == null || !showsTrajectory) return;
 
         boolean rendersRed = !tile.readyToFire();
 
         Minecraft mc = Minecraft.getInstance();
-        boolean debug = PlatHelper.isDev() || !mc.showOnlyReducedInfo() && mc.getEntityRenderDispatcher().shouldRenderHitBoxes();
+        boolean debug = PlatHelper.isDev() || !mc.showOnlyReducedInfo() && mc.debugEntries.isCurrentlyEnabled(DebugScreenEntries.ENTITY_HITBOXES);
 
         //trajectory and hit are both in the cannon's own space, so the block lookup has to stay there too
         Vec3 localPos = cannon.getGlobalPosition(partialTicks);
@@ -55,15 +56,12 @@ public class CannonTrajectoryRenderer {
         boolean onSubLevel = world.onSubLevel();
         float yaw = EntityAngles.fromQuaternion(world.orientation()).yawRad();
 
-        Vec3 camPos = mc.gameRenderer.getMainCamera().getPosition();
-
         poseStack.pushPose();
         if (onSubLevel) resetPoseToWorld(poseStack, world.pos(), camPos);
         //rotate so we can work in 2d. yaw is entity like so its inverted
         poseStack.mulPose(Axis.YP.rotation(-yaw));
 
-        renderArrows(poseStack, buffer, partialTicks,
-                trajectory, hitAir, rendersRed);
+        submitArrows(poseStack, collector, trajectory, hitAir, rendersRed);
 
         poseStack.popPose();
 
@@ -71,7 +69,7 @@ public class CannonTrajectoryRenderer {
             if (bh.getDirection() == Direction.UP) {
                 poseStack.pushPose();
                 if (onSubLevel) resetPoseToWorld(poseStack, world.pos(), camPos);
-                renderTargetCircle(poseStack, buffer, rendersRed, trajectory.getHitLocation(Vec3.ZERO, yaw), partialTicks);
+                submitTargetCircle(poseStack, collector, rendersRed, trajectory.getHitLocation(Vec3.ZERO, yaw));
                 poseStack.popPose();
             }
         }
@@ -79,9 +77,7 @@ public class CannonTrajectoryRenderer {
         if (!hitAir && debug && hit instanceof BlockHitResult bh) {
             //TODO: multiply by inverse rot
             //poseStack.mulPose(Axis.YP.rotationDegrees(-cannon.getCannonGlobalYawOffset(partialTicks)));
-            poseStack.pushPose();
-            renderBlockReticule(poseStack, buffer, localPos, bh);
-            poseStack.popPose();
+            Gizmos.cuboid(new AABB(bh.getBlockPos()).inflate(0.01), GizmoStyle.stroke(0xffff0000));
         }
     }
 
@@ -91,58 +87,40 @@ public class CannonTrajectoryRenderer {
         poseStack.translate(cannonPos.x - camPos.x, cannonPos.y - camPos.y, cannonPos.z - camPos.z);
     }
 
-    private static void renderBlockReticule(PoseStack poseStack, MultiBufferSource buffer,
-                                            Vec3 pos, BlockHitResult bh) {
+    private static void submitTargetCircle(PoseStack poseStack, SubmitNodeCollector collector,
+                                           boolean red, Vec3 targetPos) {
         poseStack.pushPose();
 
-        BlockPos targetPos = bh.getBlockPos();
-        VertexConsumer lines = buffer.getBuffer(RenderType.lines());
-        Vec3 relative = new Vec3(targetPos.getX(), targetPos.getY(), targetPos.getZ()).subtract(pos);
-
-        AABB bb = new AABB(relative, relative.add(1, 1, 1)).inflate(0.01);
-        LevelRenderer.renderLineBox(poseStack, lines, bb, 1.0F, 0, 0, 1.0F);
-
-        poseStack.popPose();
-    }
-
-    private static void renderTargetCircle(PoseStack poseStack, MultiBufferSource buffer,
-                                           boolean red, Vec3 targetPos, float partialTicks) {
-        poseStack.pushPose();
-
-        Material circleMaterial = red ? ModMaterials.CANNON_TARGET_RED_MATERIAL : ModMaterials.CANNON_TARGET_MATERIAL;
-        VertexConsumer circleBuilder = circleMaterial.buffer(buffer, RenderType::entityCutout);
+        SpriteId circleMaterial = (red ? ModMaterials.CANNON_TARGET_RED_MATERIAL : ModMaterials.CANNON_TARGET_MATERIAL);
+        TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager().get(circleMaterial);
 
         poseStack.translate(targetPos.x, targetPos.y + 0.05, targetPos.z);
 
         poseStack.mulPose(Axis.XP.rotationDegrees(90));
-        int lu = LightCoordsUtil.FULL_BLOCK;
-        int lv = LightCoordsUtil.FULL_SKY;
-        VertexUtil.addQuad(circleBuilder, poseStack, -2f, -2f, 2f, 2f, lu, lv);
+        int lu = 240;
+        int lv = 240;
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(sprite.atlasLocation()), (pose, buffer) -> {
+            PoseStack ps = new PoseStack();
+            ps.last().set(pose);
+            VertexUtil.addQuad(sprite.wrap(buffer), ps, -2f, -2f, 2f, 2f, lu, lv);
+        });
         poseStack.popPose();
     }
 
-    private static void renderTargetLine(PoseStack poseStack, MultiBufferSource buffer, Vec2 target) {
-        VertexConsumer consumer = buffer.getBuffer(RenderType.lines());
-        var pose = poseStack.last();
-        consumer.addVertex(pose, 0, 0, 0).setColor(255, 0, 0, 255).setNormal(pose, 0.0F, 1.0F, 0.0F);
-        consumer.addVertex(pose, 0, target.y, target.x).setColor(255, 0, 0, 255).setNormal(pose, 0.0F, 1.0F, 0.0F);
-        consumer.addVertex(pose, 0.01f, target.y, target.x).setColor(255, 0, 0, 255).setNormal(pose, 0.0F, 0.0F, 1.0F);
-        consumer.addVertex(pose, 0.01f, 0, 0).setColor(255, 0, 0, 255).setNormal(pose, 0.0F, 0.0F, 1.0F);
+    private static void submitArrows(PoseStack poseStack, SubmitNodeCollector collector,
+                                     BallisticTrajectory trajectory, boolean hitAir, boolean red) {
+        collector.submitCustomGeometry(poseStack, red ? ModRenderTypes.CANNON_TRAJECTORY_RED : ModRenderTypes.CANNON_TRAJECTORY,
+                (pose, consumer) -> renderArrows(pose.pose(), consumer, trajectory, hitAir));
     }
 
-
-    private static void renderArrows(PoseStack poseStack, MultiBufferSource buffer, float partialTicks,
-                                     BallisticTrajectory trajectory, boolean hitAir, boolean red) {
+    private static void renderArrows(Matrix4f matrix, VertexConsumer consumer,
+                                     BallisticTrajectory trajectory, boolean hitAir) {
 
         float finalTime = (float) trajectory.finalTime();
         finalTime = Math.clamp(finalTime, 1, 100000);
 
-        poseStack.pushPose();
-
         float scale = 1;
         float size = 2.5f / 16f * scale;
-        VertexConsumer consumer = buffer.getBuffer(red ? ModRenderTypes.CANNON_TRAJECTORY_RED : ModRenderTypes.CANNON_TRAJECTORY);
-        Matrix4f matrix = poseStack.last().pose();
         //use triangle strips instead?
         float py = 0;
         float px = 0;
@@ -181,7 +159,5 @@ public class CannonTrajectoryRenderer {
                     .setLight(LightCoordsUtil.FULL_BRIGHT)
                     .setUv(0, textEnd);
         }
-
-        poseStack.popPose();
     }
 }

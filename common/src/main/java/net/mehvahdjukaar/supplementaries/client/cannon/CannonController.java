@@ -88,6 +88,11 @@ public class CannonController {
         return cannon != null;
     }
 
+
+    public static boolean isControlling(CannonBlockTile tile) {
+        return cannon == tile;
+    }
+
     public static boolean setupCamera(Camera camera, BlockGetter level, Entity entity,
                                       boolean detached, boolean thirdPersonReverse, float partialTick) {
 

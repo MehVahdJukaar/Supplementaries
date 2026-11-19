@@ -11,11 +11,18 @@ import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
@@ -25,54 +32,41 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 
-public class BuntingBlockTileRenderer implements BlockEntityRenderer<BuntingBlockTile> {
+public class BuntingBlockTileRenderer implements BlockEntityRenderer<BuntingBlockTile, BuntingBlockTileRenderer.State> {
 
     private static ModelPart MODEL;
     private static ModelPart FLAG;
     private static ModelPart BOX;
 
+    private final SpriteGetter sprites;
+
     public BuntingBlockTileRenderer(BlockEntityRendererProvider.Context context) {
+        this.sprites = context.sprites();
         MODEL = context.bakeLayer(ClientRegistry.BUNTING_MODEL);
         FLAG = MODEL.getChild("flag");
         BOX = MODEL.getChild("box");
+        BOX.xScale = 1F;
+
+        BOX.yScale = 1.1F;
+        BOX.zScale = 1.1F;
     }
 
-    public static void renderBunting(DyeColor color, Direction dir, float partialTicks, PoseStack poseStack,
-                                     @Nullable VertexConsumer vertexConsumer, @Nullable MultiBufferSource buffer,
-                                     int combinedLightIn,
-                                     int combinedOverlayIn, BlockPos pos, long l) {
-        if (color != null) {
-            poseStack.pushPose();
+    public static class State extends BlockEntityRenderState {
+        public final DyeColor[] colors = new DyeColor[4];
+        public final float[] sway = new float[4];
+    }
 
-            var step = dir.step().mul(0.25f);
-            poseStack.mulPose(RotHlpr.rot(dir));
-            poseStack.translate(0, 0, -0.25);
-            poseStack.scale(1, -1, -1);
+    public static void renderBunting(DyeColor color, Direction dir, PoseStack poseStack, VertexConsumer vertexConsumer,
+                                     int combinedLightIn, int combinedOverlayIn) {
+        poseStack.pushPose();
 
-            Material mat = ModMaterials.BUNTING_MATERIAL.get(color);
-            VertexConsumer wrapped;
-            if (buffer != null) {
-                float h = ((float) Math.floorMod((long) (
-                        (pos.getX() + step.x) * 7 +
-                                (pos.getY() + step.y) * 9 +
-                                (pos.getZ() + step.z) * 13) + l, 100L)
-                        + partialTicks) / 100.0F;
+        poseStack.mulPose(RotHlpr.rot(dir));
+        poseStack.translate(0, 0, -0.25);
+        poseStack.scale(1, -1, -1);
 
-                int i = dir.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 : -1;
-                FLAG.zRot = i * 0.01F * Mth.cos(6.2831855F * h) * 3.1415927F;
-
-                wrapped = mat.buffer(buffer, RenderType::entityCutout);
-
-            } else {
-                FLAG.xRot = 0;
-                wrapped = mat.sprite().wrap(vertexConsumer);
-            }
-            BOX.xScale = 1F;
-            BOX.yScale = 1.1F;
-            BOX.zScale = 1.1F;
-            MODEL.render(poseStack, wrapped, combinedLightIn, combinedOverlayIn);
-            poseStack.popPose();
-        }
+        TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager().get(ModMaterials.BUNTING_MATERIAL.get(color));
+        MODEL.render(poseStack, sprite.wrap(vertexConsumer), combinedLightIn, combinedOverlayIn);
+        poseStack.popPose();
     }
 
     public static LayerDefinition createMesh() {
@@ -101,22 +95,63 @@ public class BuntingBlockTileRenderer implements BlockEntityRenderer<BuntingBloc
     }
 
     @Override
-    public void render(BuntingBlockTile tile, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn,
-                       int combinedLightIn, int combinedOverlayIn) {
-        poseStack.pushPose();
-        poseStack.translate(0.5, 0.5, 0.5);
+    public State createRenderState() {
+        return new State();
+    }
+
+    @Override
+    public void extractRenderState(BuntingBlockTile tile, State state, float partialTicks, Vec3 cameraPos,
+                                   ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+        BlockEntityRenderer.super.extractRenderState(tile, state, partialTicks, cameraPos, breakProgress);
         BlockPos pos = tile.getBlockPos();
         long l = tile.getLevel().getGameTime();
         for (Direction d : Direction.Plane.HORIZONTAL) {
+            int i = d.get2DDataValue();
             DyeColor color = tile.getBunting(d);
+            state.colors[i] = color;
             if (color == null) continue;
-            renderBunting(color, d, partialTicks, poseStack,
-                    null, bufferIn, combinedLightIn,
-                    combinedOverlayIn, pos, l);
+
+            var step = d.step().mul(0.25f);
+            float h = ((float) Math.floorMod((long) (
+                    (pos.getX() + step.x) * 7 +
+                            (pos.getY() + step.y) * 9 +
+                            (pos.getZ() + step.z) * 13) + l, 100L)
+                    + partialTicks) / 100.0f;
+
+            int s = d.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 : -1;
+            state.sway[i] = s * 0.01F * Mth.cos(6.2831855F * h) * 3.1415927F;
         }
+    }
 
+    @Override
+    public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        poseStack.pushPose();
+        poseStack.translate(0.5, 0.5, 0.5);
+        int light = state.lightCoords;
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            int i = d.get2DDataValue();
+            DyeColor color = state.colors[i];
+            if (color == null) continue;
+
+            TextureAtlasSprite sprite = sprites.get(ModMaterials.BUNTING_MATERIAL.get(color));
+            var rt = RenderTypes.entityCutout(sprite.atlasLocation());
+
+            poseStack.pushPose();
+            poseStack.mulPose(RotHlpr.rot(d));
+            poseStack.translate(0, 0, -0.25);
+            poseStack.scale(1, -1, -1);
+
+            collector.submitModelPart(BOX, poseStack, rt, light, OverlayTexture.NO_OVERLAY, sprite);
+
+            //same as setting FLAG.zRot
+            poseStack.translate(0, -2 / 16f, 0);
+            poseStack.mulPose(Axis.ZP.rotation(state.sway[i]));
+            poseStack.translate(0, 2 / 16f, 0);
+            collector.submitModelPart(FLAG, poseStack, rt, light, OverlayTexture.NO_OVERLAY, sprite);
+
+            poseStack.popPose();
+        }
         poseStack.popPose();
-
     }
 
 }

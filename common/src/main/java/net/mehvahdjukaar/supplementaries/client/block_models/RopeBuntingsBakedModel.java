@@ -36,24 +36,20 @@ public class RopeBuntingsBakedModel implements CustomBlockModel {
 
             try (var builder = emitter.asVertexConsumer()) {
                 if (north != null) {
-                    BuntingBlockTileRenderer.renderBunting(north, Direction.NORTH,
-                            0, poseStack, builder, null,
-                            0, OverlayTexture.NO_OVERLAY, BlockPos.ZERO, 0);
+                    BuntingBlockTileRenderer.renderBunting(north, Direction.NORTH, poseStack, builder,
+                            0, OverlayTexture.NO_OVERLAY);
                 }
                 if (south != null) {
-                    BuntingBlockTileRenderer.renderBunting(south, Direction.SOUTH,
-                            0, poseStack, builder, null,
-                            0, OverlayTexture.NO_OVERLAY, BlockPos.ZERO, 0);
+                    BuntingBlockTileRenderer.renderBunting(south, Direction.SOUTH, poseStack, builder,
+                            0, OverlayTexture.NO_OVERLAY);
                 }
                 if (east != null) {
-                    BuntingBlockTileRenderer.renderBunting(east, Direction.EAST,
-                            0, poseStack, builder, null,
-                            0, OverlayTexture.NO_OVERLAY, BlockPos.ZERO, 0);
+                    BuntingBlockTileRenderer.renderBunting(east, Direction.EAST, poseStack, builder,
+                            0, OverlayTexture.NO_OVERLAY);
                 }
                 if (west != null) {
-                    BuntingBlockTileRenderer.renderBunting(west, Direction.WEST,
-                            0, poseStack, builder, null,
-                            0, OverlayTexture.NO_OVERLAY, BlockPos.ZERO, 0);
+                    BuntingBlockTileRenderer.renderBunting(west, Direction.WEST, poseStack, builder,
+                            0, OverlayTexture.NO_OVERLAY);
                 }
             } catch (Exception ignored) {
                 Supplementaries.error();
