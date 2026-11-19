@@ -14,6 +14,8 @@ import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -39,7 +41,8 @@ public class PedestalBlockTileRenderer implements BlockEntityRenderer<PedestalBl
         this.entityRenderer = minecraft.getEntityRenderDispatcher();
     }
 
-    public static void renderName(Component name, float h, PoseStack poseStack, MultiBufferSource bufferIn, int combinedLightIn) {
+    public static void submitName(Component name, float h, PoseStack poseStack, SubmitNodeCollector collector,
+                                  int combinedLightIn, CameraRenderState camera) {
         Minecraft mc = Minecraft.getInstance();
 
         int s = "Dinnerbone".equals(name.getString()) ? -1 : 1;
@@ -49,15 +52,15 @@ public class PedestalBlockTileRenderer implements BlockEntityRenderer<PedestalBl
         poseStack.pushPose();
 
         poseStack.translate(0, h, 0);
-        poseStack.mulPose(mc.getEntityRenderDispatcher().cameraOrientation());
+        poseStack.mulPose(camera.orientation);
         poseStack.scale(0.025F, -0.025F, -0.025F);
-        Matrix4f matrix4f = poseStack.last().pose();
         float f1 = mc.options.getBackgroundOpacity(0.25F);
         int j = (int) (f1 * 255.0F) << 24;
 
         float f2 = (-mc.font.width(name) / 2f);
 
-        mc.font.drawInBatch(name, f2, i, -1, false, matrix4f, bufferIn, Font.DisplayMode.NORMAL, j, combinedLightIn);
+        collector.submitText(poseStack, f2, i, name.getVisualOrderText(), false, Font.DisplayMode.NORMAL,
+                combinedLightIn, -1, j, 0);
         poseStack.popPose();
     }
 

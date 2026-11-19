@@ -8,7 +8,7 @@ import net.mehvahdjukaar.supplementaries.common.block.TextHolder;
 import net.mehvahdjukaar.supplementaries.common.utils.Credits;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -42,15 +42,15 @@ public class TextUtils {
         creditsGeneration = -1;
     }
 
-    public static void renderBeeMovie(PoseStack matrixStack, MultiBufferSource bufferIn, int light,
+    public static void submitBeeMovie(PoseStack matrixStack, SubmitNodeCollector collector, int light,
                                       Font fontRenderer, float side) {
         if (BEE_MOVIE.isEmpty()) {
             BEE_MOVIE.addAll(splitToLines(readTextFile(BEE_MOVIE_SCRIPT)));
         }
-        renderScrollingText(matrixStack, bufferIn, light, fontRenderer, side, BEE_MOVIE);
+        submitScrollingText(matrixStack, collector, light, fontRenderer, side, BEE_MOVIE);
     }
 
-    public static void renderCredits(PoseStack matrixStack, MultiBufferSource bufferIn, int light,
+    public static void submitCredits(PoseStack matrixStack, SubmitNodeCollector collector, int light,
                                      Font fontRenderer, float side) {
         // credits are fetched in the background, so they can show up long after the first time this runs
         if (creditsGeneration != Credits.generation()) {
@@ -58,7 +58,7 @@ public class TextUtils {
             CREDITS.clear();
             CREDITS.addAll(splitToLines(Credits.INSTANCE.createCreditsText()));
         }
-        renderScrollingText(matrixStack, bufferIn, light, fontRenderer, side, CREDITS);
+        submitScrollingText(matrixStack, collector, light, fontRenderer, side, CREDITS);
     }
 
     private static List<FormattedCharSequence> splitToLines(String text) {
@@ -77,7 +77,7 @@ public class TextUtils {
         return "";
     }
 
-    private static void renderScrollingText(PoseStack matrixStack, MultiBufferSource bufferIn, int light,
+    private static void submitScrollingText(PoseStack matrixStack, SubmitNodeCollector collector, int light,
                                             Font fontRenderer, float side, List<FormattedCharSequence> text) {
         if (text.isEmpty()) return;
 
@@ -107,23 +107,23 @@ public class TextUtils {
             int col = (int) (255 * side);
             int rgba = ARGB.color(a, col, col, col);
 
-            fontRenderer.drawInBatch(str, dx, borderY * SCALING_FACTOR - (offset) + 8 * n, rgba, false,
-                    matrixStack.last().pose(), bufferIn, Font.DisplayMode.NORMAL, 0, light);
+            collector.submitText(matrixStack, dx, borderY * SCALING_FACTOR - (offset) + 8 * n, str, false,
+                    Font.DisplayMode.NORMAL, light, rgba, 0, 0);
         }
         matrixStack.popPose();
     }
 
-    public static void renderTextHolderLines(TextHolder textHolder, int ySeparation, Font font, PoseStack poseStack, MultiBufferSource buffer,
+    public static void submitTextHolderLines(TextHolder textHolder, int ySeparation, Font font, PoseStack poseStack, SubmitNodeCollector collector,
                                              TextUtil.RenderProperties properties) {
         for (int i = 0; i < textHolder.size(); i++) {
-            TextUtil.renderLine(textHolder.getRenderMessages(i, font), font, ySeparation * i, poseStack, buffer, properties);
+            TextUtil.submitLine(textHolder.getRenderMessages(i, font), font, ySeparation * i, poseStack, collector, properties);
         }
 
 
     }
 
-    public static void renderSignText(SignText signText, Font font, PoseStack poseStack,
-                                      MultiBufferSource buffer,
+    public static void submitSignText(SignText signText, Font font, PoseStack poseStack,
+                                      SubmitNodeCollector collector,
                                       int light, Vector3f normal, LOD lod, boolean filtered,
                                       int lineHeight, int lineWidth,
                                       float colorMult) {
@@ -135,7 +135,7 @@ public class TextUtils {
             return list.isEmpty() ? FormattedCharSequence.EMPTY : list.getFirst();
         });
         for (int i = 0; i < formattedCharSequences.length; i++) {
-            TextUtil.renderLine(formattedCharSequences[i], font, lineHeight * i, poseStack, buffer, properties);
+            TextUtil.submitLine(formattedCharSequences[i], font, lineHeight * i, poseStack, collector, properties);
         }
 
     }

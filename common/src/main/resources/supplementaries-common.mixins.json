@@ -89,6 +89,7 @@
     "PageButtonMixin",
     "ParrotMixin",
     "PistonHeadRendererMixin",
+    "PistonHeadRenderStateMixin",
     "PlayerSocialManagerMixin",
     "RemotePlayerMixin",
     "SkullBlockRendererMixin",
