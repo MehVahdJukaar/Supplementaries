@@ -30,7 +30,6 @@ import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.mehvahdjukaar.supplementaries.reg.ModConstants;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.client.renderer.block.model.ItemOverride;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -42,7 +41,6 @@ import java.io.IOException;
 import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
-import java.util.Optional;
 import java.util.function.Consumer;
 
 
@@ -443,9 +441,8 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
         String bambooSpikes = lang.getEntry("item.supplementaries.bamboo_spikes_tipped.effect");
         if (bambooSpikes == null) return;
         for (var p : BuiltInRegistries.POTION) {
-            Optional<Holder<Potion>> holder = Optional.of(BuiltInRegistries.POTION.wrapAsHolder(p));
-            String key = Potion.getName(holder, "item.supplementaries.bamboo_spikes_tipped.effect.");
-            String arrowName = lang.getEntry(Potion.getName(holder, "item.minecraft.tipped_arrow.effect."));
+            String key = "item.supplementaries.bamboo_spikes_tipped.effect." + p.name();
+            String arrowName = lang.getEntry("item.minecraft.tipped_arrow.effect." + p.name());
             if (arrowName == null) {
                 lang.addEntry(key, String.format(bambooSpikes, TextHelper.getReadableName(Utils.getID(p).getPath())));
             } else lang.addEntry(key, String.format(bambooSpikes,
