@@ -87,10 +87,12 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ChargedProjectiles;
-import net.minecraft.world.item.component.DyedItemColor;
+import net.minecraft.client.color.block.BlockTintSource;
+import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.world.level.lighting.LevelLightEngine;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -178,7 +180,7 @@ public class ClientRegistry {
         ClientHelper.addEntityLayersRegistration(ClientRegistry::registerEntityLayers);
         ClientHelper.addBlockEntityRenderersRegistration(ClientRegistry::registerBlockEntityRenderers);
         ClientHelper.addBlockColorsRegistration(ClientRegistry::registerBlockColors);
-        ClientHelper.addItemColorsRegistration(ClientRegistry::registerItemColors);
+        ClientHelper.addItemTintSourceRegistration(ClientRegistry::registerItemTintSources);
         ClientHelper.addParticleRegistration(ClientRegistry::registerParticles);
         ClientHelper.addModelLayerRegistration(ClientRegistry::registerModelLayers);
         ClientHelper.addTooltipComponentRegistration(ClientRegistry::registerTooltipComponent);
@@ -510,28 +512,27 @@ public class ClientRegistry {
 
     @EventCalled
     private static void registerBlockColors(ClientHelper.BlockColorEvent event) {
-        event.register(new TippedSpikesColor(), ModRegistry.BAMBOO_SPIKES.get());
-        event.register(new DefaultWaterColor(), ModRegistry.JAR_BOAT.get());
-        event.register(new MimicBlockColor(), ModRegistry.WAY_SIGN.get(), ModRegistry.TIMBER_BRACE.get(),
+        BlockTintSource blank = BlockTintSources.constant(-1);
+        event.register(List.of(new TippedSpikesColor(0), new TippedSpikesColor(1), new TippedSpikesColor(2)),
+                ModRegistry.BAMBOO_SPIKES.get());
+        event.register(List.of(blank, BlockTintSources.water()), ModRegistry.JAR_BOAT.get());
+        event.register(List.of(new MimicBlockColor(0), new MimicBlockColor(1), new MimicBlockColor(2)),
+                ModRegistry.WAY_SIGN.get(), ModRegistry.TIMBER_BRACE.get(),
                 ModRegistry.TIMBER_FRAME.get(), ModRegistry.TIMBER_CROSS_BRACE.get(),
                 ModRegistry.ROPE_KNOT.get());
-        event.register(new CogBlockColor(), ModRegistry.COG_BLOCK.get());
-        event.register(new GunpowderBlockColor(), ModRegistry.GUNPOWDER_BLOCK.get());
-        event.register(new FlowerBoxColor(), ModRegistry.FLOWER_BOX.get());
-        event.register(new FluidColor(false), ModRegistry.GOBLET.get(), ModRegistry.JAR.get());
-        event.register(new LunchBasketColor(), ModRegistry.LUNCH_BASKET.get());
+        event.register(List.of(blank, new CogBlockColor()), ModRegistry.COG_BLOCK.get());
+        event.register(List.of(new GunpowderBlockColor()), ModRegistry.GUNPOWDER_BLOCK.get());
+        event.register(List.of(new FlowerBoxColor(0), new FlowerBoxColor(1), new FlowerBoxColor(2)),
+                ModRegistry.FLOWER_BOX.get());
+        event.register(List.of(blank, new FluidColor(false)), ModRegistry.GOBLET.get(), ModRegistry.JAR.get());
+        event.register(List.of(blank, new LunchBasketColor()), ModRegistry.LUNCH_BASKET.get());
     }
 
+    //TODO: tints go in item jsons
     @EventCalled
-    private static void registerItemColors(ClientHelper.ItemColorEvent event) {
-        event.register(new TippedSpikesColor(), ModRegistry.BAMBOO_SPIKES_TIPPED_ITEM.get());
-        event.register(new DefaultWaterColor(), ModRegistry.JAR_BOAT.get());
-        event.register((itemStack, i) -> i == 0 ? -1 :
-                        DyedItemColor.getOrDefault(itemStack, -6265536),
-                ModRegistry.QUIVER_ITEM.get());
-        event.register((itemStack, i) -> i == 0 ? -1 :
-                        DyedItemColor.getOrDefault(itemStack, DyeColor.RED.getMapColor().col),
-                ModRegistry.LUNCH_BASKET_ITEM.get());
+    private static void registerItemTintSources(ClientHelper.ItemTintSourceEvent event) {
+        event.register(Supplementaries.res("tipped_spikes"), TippedSpikesColor.CODEC); //todo: verify ingame
+        event.register(Supplementaries.res("fluid"), FluidColor.CODEC);
     }
 
     @EventCalled

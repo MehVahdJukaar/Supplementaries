@@ -1,28 +1,28 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.color;
 
 import net.mehvahdjukaar.moonlight.api.block.IBlockHolder;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.block.BlockColor;
+import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-public class FlowerBoxColor implements BlockColor {
+public record FlowerBoxColor(int slot) implements BlockTintSource {
 
     @Override
-    public int getColor(BlockState state, @Nullable BlockAndTintGetter world, @Nullable BlockPos pos, int tint) {
-        if (world != null && pos != null) {
-            if (world.getBlockEntity(pos) instanceof IBlockHolder bh) {
-                if (tint < 3 && tint >= 0) {
-                    BlockState mimic = bh.getHeldBlock(tint);
-                    if (mimic != null) {
-                        return Minecraft.getInstance().getBlockColors().getColor(mimic, world, pos, 1);
-                    }
-                }
+    public int color(BlockState state) {
+        return -1;
+    }
+
+    @Override
+    public int colorInWorld(BlockState state, BlockAndTintGetter world, BlockPos pos) {
+        if (world.getBlockEntity(pos) instanceof IBlockHolder bh) {
+            BlockState mimic = bh.getHeldBlock(slot);
+
+            if (mimic != null) {
+                return MimicBlockColor.getMimicColor(mimic, world, pos, 0);
             }
         }
         return -1;
     }
 }
-

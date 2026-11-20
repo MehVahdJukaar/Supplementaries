@@ -1,44 +1,56 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.color;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.mehvahdjukaar.moonlight.api.fluids.client.SoftFluidColors;
 import net.mehvahdjukaar.moonlight.api.block.ISoftFluidTankProvider;
 import net.mehvahdjukaar.supplementaries.common.items.components.SoftFluidTankView;
 import net.mehvahdjukaar.supplementaries.reg.ModComponents;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.block.BlockColor;
-import net.minecraft.client.color.item.ItemColor;
+import net.minecraft.client.color.block.BlockTintSource;
+import net.minecraft.client.color.item.ItemTintSource;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.ARGB;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-public record FluidColor(boolean flowing) implements BlockColor, ItemColor {
+public record FluidColor(boolean flowing) implements BlockTintSource, ItemTintSource {
+
+    public static final MapCodec<FluidColor> CODEC = Codec.BOOL.fieldOf("flowing").xmap(FluidColor::new, FluidColor::flowing);
+
 
     @Override
-    public int getColor(BlockState state, @Nullable BlockAndTintGetter level, @Nullable BlockPos pos, int tint) {
-        if (level != null && pos != null) {
-            if (level.getBlockEntity(pos) instanceof ISoftFluidTankProvider bh) {
-                if (tint == 1) {
-                    var tank = bh.getSoftFluidTank();
-                    return flowing ? SoftFluidColors.getCachedFlowingColor(tank, (BlockAndTintGetter) level, pos) : SoftFluidColors.getCachedStillColor(tank, (BlockAndTintGetter) level, pos);
-                }
-            }
+    public int color(BlockState state) {
+        return -1;
+    }
+
+
+    @Override
+    public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof ISoftFluidTankProvider bh) {
+            var t = bh.getSoftFluidTank();
+
+            return ARGB.opaque(flowing ? SoftFluidColors.getCachedFlowingColor(t, level, pos) : SoftFluidColors.getCachedStillColor(t, level, pos));
         }
         return -1;
     }
 
     @Override
-    public int getColor(ItemStack itemStack, int i) {
+    public int calculate(ItemStack itemStack, @Nullable ClientLevel level, @Nullable LivingEntity owner) {
         SoftFluidTankView tank = itemStack.get(ModComponents.SOFT_FLUID_CONTENT.get());
-        Level level = Minecraft.getInstance().level;
         if (tank != null && level != null) {
             var inner = tank.getTankUnsafe();
-            return flowing ? SoftFluidColors.getCachedFlowingColor(inner, (BlockAndTintGetter) level, null) :
-                    SoftFluidColors.getCachedStillColor(inner, (BlockAndTintGetter) level, null);
+            return ARGB.opaque(flowing ? SoftFluidColors.getCachedFlowingColor(inner, (BlockAndTintGetter) level, null) :
+                    SoftFluidColors.getCachedStillColor(inner, (BlockAndTintGetter) level, null));
         }
-        return 0;
+        return ARGB.opaque(0);
+    }
+
+    @Override
+    public MapCodec<FluidColor> type() {
+        return CODEC;
     }
 }
-
