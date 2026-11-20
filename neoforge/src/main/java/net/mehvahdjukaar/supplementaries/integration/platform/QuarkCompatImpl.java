@@ -9,6 +9,7 @@ import net.mehvahdjukaar.supplementaries.common.items.SackItem;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.mehvahdjukaar.supplementaries.integration.quark.CartographersQuillItem;
 import net.mehvahdjukaar.supplementaries.integration.quark.TaterInAJarBlock;
+import net.mehvahdjukaar.supplementaries.reg.ModComponents;
 import net.mehvahdjukaar.supplementaries.reg.RegUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -181,7 +182,8 @@ public class QuarkCompatImpl {
         Level world = context.getLevel();
         if (world.getBlockEntity(pos) instanceof TinyPotatoBlockEntity te && te.getType() != TATER_IN_A_JAR_TILE.get()) {
             ItemStack stack = context.getItemInHand();
-            if (!stack.has(DataComponents.BLOCK_ENTITY_DATA)) {
+            boolean emptyJar = !item.isFull(stack) && !stack.has(DataComponents.CONTAINER) && !stack.has(ModComponents.SOFT_FLUID_CONTENT.get());
+            if (emptyJar) {
                 if (!world.isClientSide) {
                     Player player = context.getPlayer();
                     item.playCatchSound(player);
