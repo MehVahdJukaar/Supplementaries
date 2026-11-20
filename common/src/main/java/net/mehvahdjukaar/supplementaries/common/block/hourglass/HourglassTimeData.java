@@ -4,8 +4,9 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.mehvahdjukaar.candlelight.api.ClientOnly;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.entity.ItemRenderer;
-import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistryCodecs;
@@ -16,6 +17,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -49,10 +51,11 @@ public record HourglassTimeData(HolderSet<Item> dusts, int duration, int light, 
     @ClientOnly
     public Identifier computeTexture(ItemStack i, Level world) {
         if (this.texture.isEmpty()) {
-            Minecraft mc = Minecraft.getInstance();
-            ItemRenderer itemRenderer = mc.getItemRenderer();
-            BakedModel model = itemRenderer.getModel(i, world, null, 0);
-            return model.getParticleIcon().contents().name();
+            ItemStackRenderState state = new ItemStackRenderState();
+            Minecraft.getInstance().getItemModelResolver().updateForTopItem(state, i, ItemDisplayContext.NONE, world, null, 0);
+            Material.Baked p = state.pickParticleMaterial(world.getRandom());
+            if (p != null) return p.sprite().contents().name();
+            return MissingTextureAtlasSprite.getLocation();
         }
         return this.texture.get();
     }

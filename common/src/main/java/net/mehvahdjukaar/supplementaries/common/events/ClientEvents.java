@@ -25,7 +25,12 @@ import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.minecraft.ChatFormatting;
+import com.mojang.blaze3d.platform.Lighting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
@@ -121,11 +126,15 @@ public class ClientEvents {
 
     public static RenderableDynamicTexture requestFlatItemTexture(Identifier id, Item item, int size, @Nullable Consumer<NativeImage> postProcessing, boolean updateEachFrame) {
         return DynamicTextureRenderer.requestTexture(id, size, (t) -> {
-            DynamicTextureRenderer.drawAsInGUI(t, (g) -> {
-                g.pose().translate(8, 8, 0);
-                g.pose().scale(16 / 18f, 16 / 18f, 1);
-                g.pose().translate(-8, -8, 0);
-                g.renderFakeItem(item.getDefaultInstance(), 0, 0);
+            DynamicTextureRenderer.drawAsInGUI(t, (pose, collector) -> {
+                Minecraft mc = Minecraft.getInstance();
+                ItemStackRenderState itemState = new ItemStackRenderState();
+                mc.getItemModelResolver().updateForTopItem(itemState, item.getDefaultInstance(), ItemDisplayContext.GUI, mc.level, mc.player, 0);
+                mc.gameRenderer.getLighting().setupFor(itemState.usesBlockLight() ? Lighting.Entry.ITEMS_3D : Lighting.Entry.ITEMS_FLAT);
+                pose.translate(8, 8, 0);
+                pose.scale(16 / 18f, 16 / 18f, 1);
+                pose.scale(16, -16, 16);
+                itemState.submit(pose, collector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
             });
             if (postProcessing != null) {
                 t.download();

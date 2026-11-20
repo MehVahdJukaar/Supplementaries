@@ -1,12 +1,10 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.items;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
-import net.mehvahdjukaar.moonlight.api.item.IItemDecoratorRenderer;
+import net.mehvahdjukaar.moonlight.api.client.gui.IItemDecoratorRenderer;
 import net.mehvahdjukaar.supplementaries.reg.ModTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -17,24 +15,21 @@ public class ProjectileWeaponOverlayRenderer implements IItemDecoratorRenderer {
 
     private ItemStack clientCurrentAmmo = ItemStack.EMPTY;
 
-    public static void renderAmmo(GuiGraphics graphics, int x, int y, ItemStack ammo) {
+    public static void renderAmmo(GuiGraphicsExtractor graphics, int x, int y, ItemStack ammo) {
         if (!ammo.isEmpty()) {
-            PoseStack poseStack = graphics.pose();
-            poseStack.pushPose();
+            var pose = graphics.pose();
+            pose.pushMatrix();
             float xOff = 22;
             float yOff = 8;
-            poseStack.translate(16.0F * (-0.25D) + (xOff + x) * (1 - 0.4f),
-                    16.0F * (0.25D + 0.025) + (yOff + y) * (1 - 0.4f),
-                    16.0F + (200.0F) * (1 - 0.4f));
-            poseStack.scale(0.4f, 0.4f, 0.4f);
+            pose.translate(16f * -0.25f + (xOff + x) * (1 - 0.4f),
+                    16f * (0.25f + 0.025f) + (yOff + y) * (1 - 0.4f));
+            pose.scale(0.4f, 0.4f);
 
             //0.4 scale
-            RenderSystem.applyModelViewMatrix();
+            graphics.nextStratum();
+            graphics.fakeItem(ammo, x, y);
 
-            graphics.renderFakeItem(ammo, x, y);
-
-            poseStack.popPose();
-            RenderSystem.applyModelViewMatrix();
+            pose.popMatrix();
         }
     }
 
@@ -54,7 +49,7 @@ public class ProjectileWeaponOverlayRenderer implements IItemDecoratorRenderer {
     }
 
     @Override
-    public boolean render(GuiGraphics graphics, Font font, ItemStack stack, int x, int y) {
+    public boolean render(GuiGraphicsExtractor graphics, Font font, ItemStack stack, int x, int y) {
         if (stack.is(ModTags.WEAPON_PROJECTILE_OVERLAY_BLACKLIST)) return false;
         LocalPlayer player = Minecraft.getInstance().player;
 

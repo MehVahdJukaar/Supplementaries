@@ -8,17 +8,14 @@ import net.mehvahdjukaar.supplementaries.client.ModMaterials;
 import net.mehvahdjukaar.supplementaries.client.renderers.color.ColorHelper;
 import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3f;
 
 public class VertexModels {
 
@@ -181,26 +178,6 @@ public class VertexModels {
             maxu += (1 / 2f);
 
         }
-    }
-
-
-    public static void renderDebugLine(PoseStack pose, MultiBufferSource bufferSource,
-                                       int color, Vector3f forward) {
-        renderDebugLine(pose, bufferSource, color, forward.x, forward.y, forward.z);
-    }
-
-    public static void renderDebugLine(PoseStack pose, MultiBufferSource buffer,
-                                       int color, float x, float y, float z) {
-        var vc = buffer.getBuffer(RenderType.lines());
-
-        PoseStack.Pose last = pose.last();
-        vc.addVertex(last, 0.0F, 0, 0.0F)
-                .setColor(color)
-                .setNormal(last, 0, 1, 0);
-        vc.addVertex(last, x, y, z)
-                .setColor(color)
-                .setNormal(last, 0, 1, 0);
-
     }
 
 }

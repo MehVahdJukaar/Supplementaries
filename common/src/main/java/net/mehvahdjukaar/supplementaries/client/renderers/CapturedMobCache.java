@@ -6,6 +6,7 @@ import com.google.common.cache.LoadingCache;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.level.Level;
@@ -46,7 +47,7 @@ public class CapturedMobCache {
     @Nullable
     public static Entity createEntityFromNBT(CompoundTag tag, @Nullable UUID id, Level world) {
         if (tag != null && tag.contains("id")) {
-            Entity entity = EntityType.loadEntityRecursive(tag, world, o -> o);
+            Entity entity = EntityType.loadEntityRecursive(tag, world, EntitySpawnReason.LOAD, o -> o);
             if (id != null && entity != null) {
                 entity.setUUID(id);
                 if (entity.hasCustomName()) entity.setCustomName(entity.getCustomName());

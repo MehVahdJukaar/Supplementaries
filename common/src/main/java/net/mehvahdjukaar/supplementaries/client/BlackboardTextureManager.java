@@ -4,18 +4,19 @@ package net.mehvahdjukaar.supplementaries.client;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
-import com.mojang.blaze3d.systems.RenderSystem;
-import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
+import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.BlackboardBlock;
 import net.mehvahdjukaar.supplementaries.common.items.components.BlackboardData;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.mehvahdjukaar.moonlight.api.client.model.QuadBatch;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import org.jetbrains.annotations.NotNull;
@@ -34,7 +35,7 @@ public class BlackboardTextureManager {
             .removalListener(i -> {
                 BlackboardVisuals value = (BlackboardVisuals) i.getValue();
                 if (value != null) {
-                    RenderSystem.recordRenderCall(value::close);
+                    Minecraft.getInstance().execute(value::close);
                 }
             })
             .build(new CacheLoader<>() {
@@ -59,6 +60,7 @@ public class BlackboardTextureManager {
 
     public static class BlackboardVisuals implements AutoCloseable {
         private static final int WIDTH = 16;
+        private static int textureCounter = 0;
 
         //models for each direction
         private final Map<Direction, QuadBatch> quadsCache = new EnumMap<>(Direction.class);
@@ -81,7 +83,7 @@ public class BlackboardTextureManager {
         private static int getColoredPixel(byte i, int x, int y) {
             int offset = i > 0 ? 16 : 0;
             int tint = BlackboardBlock.colorFromByte(i);
-            TextureAtlas textureMap = Minecraft.getInstance().getModelManager().getAtlas(TextureAtlas.LOCATION_BLOCKS);
+            TextureAtlas textureMap = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS);
             TextureAtlasSprite sprite = textureMap.getSprite(ModTextures.BLACKBOARD_TEXTURE);
             return getTintedColor(sprite, x, y, offset, tint);
         }
@@ -92,7 +94,7 @@ public class BlackboardTextureManager {
             int tintG = ARGB.green(tint);
             int tintB = ARGB.red(tint);
 
-            int pixel = ClientHelper.getPixelRGBA(sprite, 0, Math.min(sprite.contents().width() - 1, x + offset), Math.min(sprite.contents().height() - 1, y));
+            int pixel = sprite.contents().originalImage.getPixelABGR(Math.min(sprite.contents().width() - 1, x + offset), Math.min(sprite.contents().height() - 1, y));
 
             int totalB = ARGB.blue(pixel);
             int totalG = ARGB.green(pixel);
@@ -113,7 +115,7 @@ public class BlackboardTextureManager {
 
         private void initializeTexture() {
             //no need for mipmap, we use block sheet
-            this.texture = new DynamicTexture(WIDTH, WIDTH, false);
+            this.texture = new DynamicTexture("blackboard", WIDTH, WIDTH, false);
             for (int y = 0; y < pixels.length && y < WIDTH; y++) {
                 for (int x = 0; x < pixels[y].length && x < WIDTH; x++) { //getColoredPixel(BlackboardBlock.colorFromByte(pixels[x][y]),x,y)
                     this.texture.getPixels().setPixelABGR(x, y, getColoredPixel(pixels[x][y], x, y));
@@ -121,10 +123,9 @@ public class BlackboardTextureManager {
             }
             this.texture.upload();
 
-            //texture manager has its own internal id
-            this.textureLocation = Minecraft.getInstance().getTextureManager()
-                    .register("blackboard/", this.texture);
-            this.renderType = RenderType.entitySolid(textureLocation);
+            this.textureLocation = Supplementaries.res("dynamic/blackboard_" + textureCounter++);
+            Minecraft.getInstance().getTextureManager().register(textureLocation, this.texture);
+            this.renderType = RenderTypes.entitySolid(textureLocation);
         }
 
         @NotNull

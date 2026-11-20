@@ -6,7 +6,6 @@ import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.packs.resources.ResourceMetadata;
 
 public class DummySprite extends TextureAtlasSprite {
     protected static final Identifier LOCATION = Supplementaries.res("dummy");
@@ -15,8 +14,7 @@ public class DummySprite extends TextureAtlasSprite {
     private DummySprite() {
         super(LOCATION, new SpriteContents(LOCATION,
                 new FrameSize(1, 1),
-                new NativeImage(1, 1, false),
-                ResourceMetadata.EMPTY), 1, 1, 0, 0);
+                new NativeImage(1, 1, false)), 1, 1, 0, 0, 0);
     }
 
     @Override

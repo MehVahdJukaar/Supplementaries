@@ -10,6 +10,7 @@ import net.mehvahdjukaar.supplementaries.integration.SableCompatClient;
 import net.minecraft.client.Camera;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.client.player.ClientInput;
 import net.minecraft.world.phys.Vec2;
@@ -59,7 +60,7 @@ public class CannonController {
                 mc.options.keyShift.getTranslatedKeyMessage(),
                 mc.options.keyAttack.getTranslatedKeyMessage());
         mc.gui.setOverlayMessage(message, false);
-        mc.getNarrator().sayNow(message);
+        mc.getNarrator().saySystemNow(message);
 
     }
 
@@ -102,22 +103,22 @@ public class CannonController {
                 cannon.getGlobalPosition(partialTick), partialTick);
 
         if (lastCameraPos == null) {
-            lastCameraPos = camera.getPosition();
-            lastCameraYaw = camera.getYRot();
-            lastCameraPitch = camera.getXRot();
+            lastCameraPos = camera.position();
+            lastCameraYaw = camera.yRot();
+            lastCameraPitch = camera.xRot();
         }
 
         // lerp camera
         Vec3 targetCameraPos = centerCannonPos.add(0, 2, 0);
-        float targetYRot = camera.getYRot() + yawIncrease;
-        float targetXRot = Mth.clamp(camera.getXRot() + pitchIncrease, -90, 90);
+        float targetYRot = camera.yRot() + yawIncrease;
+        float targetXRot = Mth.clamp(camera.xRot() + pitchIncrease, -90, 90);
 
         camera.setPosition(targetCameraPos);
         camera.setRotation(targetYRot, targetXRot);
 
-        lastCameraPos = camera.getPosition();
-        lastCameraYaw = camera.getYRot();
-        lastCameraPitch = camera.getXRot();
+        lastCameraPos = camera.position();
+        lastCameraYaw = camera.yRot();
+        lastCameraPitch = camera.xRot();
         lastZoomOut = camera.getMaxZoom(4);
 
         float horizontalOffset = -1;
@@ -130,9 +131,9 @@ public class CannonController {
         if (!cannon.isFiring()) {
 
             // find hit result
-            Vec3 lookDir2 = new Vec3(camera.getLookVector());
+            Vec3 lookDir2 = new Vec3(camera.forwardVector());
             float maxRange = 128;
-            Vec3 actualCameraPos = camera.getPosition().add(lookDir2.normalize());
+            Vec3 actualCameraPos = camera.position().add(lookDir2.normalize());
             Vec3 endPos = actualCameraPos.add(lookDir2.scale(maxRange));
 
             hit = SableCompatClient.clipIncludingSubLevels(level, entity, actualCameraPos, endPos, partialTick);
@@ -253,18 +254,19 @@ public class CannonController {
         var options = Minecraft.getInstance().options;
 
         if (action != GLFW.GLFW_PRESS) return false;
+        KeyEvent event = new KeyEvent(key, scanCode, modifiers);
         if (key == GLFW.GLFW_KEY_ESCAPE) {
             stopControllingAndSync();
             return true;
-        } else if (options.keyInventory.matches(key, scanCode)) {
+        } else if (options.keyInventory.matches(event)) {
             onKeyInventory();
             return true;
         }
-        if (options.keyJump.matches(key, scanCode)) {
+        if (options.keyJump.matches(event)) {
             onKeyJump();
             return true;
         }
-        if (options.keyShift.matches(key, scanCode)) {
+        if (options.keyShift.matches(event)) {
             onKeyShift();
             return true;
         }

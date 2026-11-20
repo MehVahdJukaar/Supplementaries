@@ -1,9 +1,7 @@
 package net.mehvahdjukaar.supplementaries.client;
 
-import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.mehvahdjukaar.moonlight.api.client.PostShadersHelper;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
@@ -15,6 +13,7 @@ import net.mehvahdjukaar.supplementaries.integration.QuarkCompat;
 import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
@@ -37,7 +36,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class MobHeadShadersManager extends SimpleJsonResourceReloadListener {
+public class MobHeadShadersManager extends SimpleJsonResourceReloadListener<MobHeadShadersManager.MobHeadEffect> {
 
     private static final PostShadersHelper.Group MOB_HEAD_SHADER_GROUP = new PostShadersHelper.Group(
             Supplementaries.res("mob_heads_shaders"), -20);
@@ -48,18 +47,14 @@ public class MobHeadShadersManager extends SimpleJsonResourceReloadListener {
     private final Map<EntityType<?>, Identifier> entityEffects = new HashMap<>();
 
     public MobHeadShadersManager() {
-        super(new Gson(), "mob_head_effects");
+        super(MobHeadEffect.CODEC, FileToIdConverter.json("mob_head_effects"));
     }
 
     @Override
-    protected void apply(Map<Identifier, JsonElement> object, ResourceManager resourceManager, ProfilerFiller profiler) {
+    protected void apply(Map<Identifier, MobHeadEffect> object, ResourceManager resourceManager, ProfilerFiller profiler) {
         effects.clear();
         entityEffects.clear();
-        for (var entry : object.entrySet()) {
-            //   RegistryOps<JsonElement> ops = ForgeHelper.conditionalOps(JsonOps.INSTANCE, null, this);
-
-            var effect = MobHeadEffect.CODEC.parse(JsonOps.INSTANCE, entry.getValue()).getOrThrow();
-
+        for (var effect : object.values()) {
             Identifier shaderPath = effect.getShaderPath();
             for (Item item : effect.items) {
                 if (item == Items.AIR)
