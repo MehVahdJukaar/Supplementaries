@@ -1,15 +1,14 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.entities.models;
 
-import net.mehvahdjukaar.supplementaries.common.entities.PlundererEntity;
+import net.mehvahdjukaar.supplementaries.client.renderers.entities.PlundererRenderer;
 import net.minecraft.client.model.monster.illager.IllagerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 
-public class PlundererModel extends IllagerModel<PlundererEntity> {
+public class PlundererModel extends IllagerModel<PlundererRenderer.State> {
     private final ModelPart skirt;
     private final ModelPart rightArm;
     private final ModelPart leftArm;
@@ -82,24 +81,17 @@ public class PlundererModel extends IllagerModel<PlundererEntity> {
     }
 
     @Override
-    public void prepareMobModel(PlundererEntity entity, float limbSwing, float limbSwingAmount, float partialTick) {
-        super.prepareMobModel(entity, limbSwing, limbSwingAmount, partialTick);
+    public void setupAnim(PlundererRenderer.State state) {
+        super.setupAnim(state);
+        this.skirt.visible = !state.isRiding;
 
-        this.skirt.visible = !entity.isPassenger();
-    }
-
-    @Override
-    public void setupAnim(PlundererEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-
-        if (entity.isUsingSpyglass()) {
-            boolean rightHanded = entity.getMainArm() == HumanoidArm.RIGHT;
-            boolean useHand = entity.getUsedItemHand() == InteractionHand.MAIN_HAND;
-            if (useHand == rightHanded) {
-                this.rightArm.xRot = Mth.clamp(this.head.xRot - 1.9198622F - (entity.isCrouching() ? 0.2617994F : 0.0F), -2.4F, 3.3F);
+        if (state.isUsingSpyglass) {
+            boolean rightHanded = state.mainArm == HumanoidArm.RIGHT;
+            if (state.spyglassInMainHand == rightHanded) {
+                this.rightArm.xRot = Mth.clamp(this.head.xRot - 1.9198622F - (state.isCrouching ? 0.2617994F : 0.0F), -2.4F, 3.3F);
                 this.rightArm.yRot = this.head.yRot - 0.2617994F;
             } else {
-                this.leftArm.xRot = Mth.clamp(this.head.xRot - 1.9198622F - (entity.isCrouching() ? 0.2617994F : 0.0F), -2.4F, 3.3F);
+                this.leftArm.xRot = Mth.clamp(this.head.xRot - 1.9198622F - (state.isCrouching ? 0.2617994F : 0.0F), -2.4F, 3.3F);
                 this.leftArm.yRot = this.head.yRot + 0.2617994F;
             }
         }

@@ -1,7 +1,6 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.entities;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
@@ -10,18 +9,18 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.Projectile;
 
 import static net.mehvahdjukaar.supplementaries.client.renderers.entities.ImprovedThrownItemRenderer.MIN_CAMERA_DISTANCE_SQUARED;
 
-public class CannonballRenderer<T extends Projectile> extends EntityRenderer<T> {
+public class CannonballRenderer<T extends Projectile> extends EntityRenderer<T, CannonballRenderer.State> {
     private final ModelPart model;
     private final float scale;
 
@@ -41,28 +40,39 @@ public class CannonballRenderer<T extends Projectile> extends EntityRenderer<T> 
     }
 
     @Override
-    public void render(T entity, float pEntityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int light) {
-        if (entity.tickCount < 2 && this.entityRenderDispatcher.camera.getPosition().distanceToSqr(entity.position()) < MIN_CAMERA_DISTANCE_SQUARED) {
-            return;
-        }
-        poseStack.pushPose();
-        poseStack.translate(0, entity.getBbHeight() / 2, 0);
-
-        poseStack.mulPose(Axis.YN.rotationDegrees(180 - Mth.rotLerp(partialTicks, entity.yRotO, entity.getYRot())));
-        poseStack.mulPose(Axis.XN.rotationDegrees(-Mth.rotLerp(partialTicks, entity.xRotO, entity.getXRot())));
-
-        poseStack.scale(scale, scale, scale);
-        VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityCutout(this.getTextureLocation(entity)));
-
-        model.render(poseStack, vertexConsumer, light, OverlayTexture.NO_OVERLAY);
-        poseStack.popPose();
-        super.render(entity, pEntityYaw, partialTicks, poseStack, buffer, light);
-
+    public State createRenderState() {
+        return new State();
     }
 
     @Override
-    public Identifier getTextureLocation(T entity) {
-        return ModTextures.CANNONBALL_TEXTURE;
+    public void extractRenderState(T entity, State state, float partialTicks) {
+        super.extractRenderState(entity, state, partialTicks);
+        state.xRot = entity.getXRot(partialTicks);
+        state.yRot = entity.getYRot(partialTicks);
+    }
+
+    @Override
+    public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        if (state.ageInTicks < 2 && state.distanceToCameraSq < MIN_CAMERA_DISTANCE_SQUARED) {
+            return;
+        }
+        poseStack.pushPose();
+        poseStack.translate(0, state.boundingBoxHeight / 2, 0);
+
+        poseStack.mulPose(Axis.YN.rotationDegrees(180 - state.yRot));
+        poseStack.mulPose(Axis.XN.rotationDegrees(-state.xRot));
+
+        poseStack.scale(scale, scale, scale);
+        collector.submitModelPart(model, poseStack, RenderTypes.entityCutout(ModTextures.CANNONBALL_TEXTURE),
+                state.lightCoords, OverlayTexture.NO_OVERLAY, null);
+        poseStack.popPose();
+        super.submit(state, poseStack, collector, camera);
+
+    }
+
+    public static class State extends EntityRenderState {
+
+        public float xRot;
+        public float yRot;
     }
 }
-
