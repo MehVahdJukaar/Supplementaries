@@ -6,7 +6,7 @@
 		"1": "supplementaries:block/jar_top",
 		"2": "supplementaries:block/jar_cork",
 		"3": "supplementaries:block/jar_bottom",
-		"4": "quark:model/tiny_potato/default",
+		"4": "quark:block/tiny_potato/default",
 		"particle": "supplementaries:block/jar_side"
 	},
 	"elements": [
