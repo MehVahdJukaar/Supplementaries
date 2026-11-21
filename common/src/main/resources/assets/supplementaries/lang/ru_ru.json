@@ -549,7 +549,7 @@
   "supplementaries.display_source.notice_board": "Копировать информационную доску",
   "supplementaries.display_source.time_of_day": "Время суток",
   "supplementaries.display_source.world_position": "Положение в мире",
-  "supplementaries.gui.controls": "Supplementaries",
+  "key.category.supplementaries.controls": "Supplementaries",
   "supplementaries.keybind.quiver": "Колчан",
   "supplementaries.virtual_resourcepack.description": "Динамически сгенерированные ресурсы",
   "supplementaries.virtual_resourcepack.title": "Виртуальный набор ресурсов",

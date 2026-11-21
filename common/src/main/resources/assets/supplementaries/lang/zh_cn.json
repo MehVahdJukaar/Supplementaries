@@ -554,7 +554,7 @@
   "supplementaries.display_source.weather.rain": "降雨",
   "supplementaries.display_source.weather.thunder": "雷暴",
   "supplementaries.display_source.weather.wind_charged": "多风",
-  "supplementaries.gui.controls": "锦致装饰（Supplementaries）",
+  "key.category.supplementaries.controls": "锦致装饰（Supplementaries）",
   "supplementaries.keybind.quiver": "箭袋",
   "supplementaries.nautilus_studio.catchable_mob": "可捕获的生物",
   "supplementaries.nautilus_studio.faucet_interaction": "水龙头交互",

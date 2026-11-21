@@ -396,8 +396,7 @@
  "block.supplementaries.gunpowder": "ko pi seli pakala",
 
  "item.supplementaries.pancake_disc": "pan lipu",
-
- "supplementaries.gui.controls": "ante Supplementaries",
+ "key.category.supplementaries.controls": "ante Supplementaries",
  "supplementaries.keybind.quiver": "poki pi palisa alasa",
 
 

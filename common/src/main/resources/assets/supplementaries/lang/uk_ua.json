@@ -407,8 +407,7 @@
   "supplementaries.display_source.notice_board": "Копія дошки оголошень",
   "supplementaries.display_source.time_of_day": "Час доби",
   "supplementaries.display_source.world_position": "Позиція світу",
-
-  "supplementaries.gui.controls": "Supplementaries",
+  "key.category.supplementaries.controls": "Supplementaries",
 
   "supplementaries.keybind.quiver": "Сагайдак",
 

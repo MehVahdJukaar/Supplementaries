@@ -506,7 +506,7 @@
   "supplementaries.display_source.notice_board": "Salin Papan Pemberitahuan",
   "supplementaries.display_source.time_of_day": "Waktu Hari",
   "supplementaries.display_source.world_position": "Posisi Dunia",
-  "supplementaries.gui.controls": "Supplementaries",
+  "key.category.supplementaries.controls": "Supplementaries",
   "supplementaries.keybind.quiver": "Beg Anak Panah",
   "supplementaries.virtual_resourcepack.description": "sumber masa jalan dinamik",
   "supplementaries.virtual_resourcepack.title": "Pek Sumber Virtual",

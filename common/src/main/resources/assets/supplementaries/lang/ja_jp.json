@@ -562,7 +562,7 @@
   "supplementaries.display_source.notice_board": "掲示板の内容をコピー",
   "supplementaries.display_source.time_of_day": "時間",
   "supplementaries.display_source.world_position": "座標",
-  "supplementaries.gui.controls": "Supplementaries",
+  "key.category.supplementaries.controls": "Supplementaries",
   "supplementaries.keybind.quiver": "矢筒",
   "supplementaries.virtual_resourcepack.description": "ダイナミックランタイムリソース",
   "supplementaries.virtual_resourcepack.title": "仮想リソースパック",

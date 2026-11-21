@@ -550,7 +550,7 @@
   "supplementaries.display_source.notice_board": "Kopioi ilmoitustaululta",
   "supplementaries.display_source.time_of_day": "Päivänaika",
   "supplementaries.display_source.world_position": "Sijainti maailmassa",
-  "supplementaries.gui.controls": "Supplementaries",
+  "key.category.supplementaries.controls": "Supplementaries",
   "supplementaries.keybind.quiver": "Nuolikotelo",
   "supplementaries.virtual_resourcepack.description": "dynamic runtime resources",
   "supplementaries.virtual_resourcepack.title": "Virtuaaliset resurssipaketit",

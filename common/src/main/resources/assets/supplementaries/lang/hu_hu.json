@@ -555,7 +555,7 @@
   "supplementaries.display_source.notice_board": "Hírdetőtábla másolása",
   "supplementaries.display_source.time_of_day": "Idő",
   "supplementaries.display_source.world_position": "Világ pozíció",
-  "supplementaries.gui.controls": "Supplementaries",
+  "key.category.supplementaries.controls": "Supplementaries",
   "supplementaries.keybind.quiver": "Tegez",
   "supplementaries.virtual_resourcepack.description": "dinamikus futásidőbeli erőforrások",
   "supplementaries.virtual_resourcepack.title": "virtuális forráscsomag",

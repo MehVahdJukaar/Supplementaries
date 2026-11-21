@@ -156,7 +156,7 @@ public class ClientRegistry {
     public static final KeyMapping QUIVER_KEYBIND = new KeyMapping("supplementaries.keybind.quiver",
             InputConstants.Type.KEYSYM,
             InputConstants.getKey("key.keyboard.v").getValue(),
-            "supplementaries.gui.controls");
+            KeyMapping.Category.register(Supplementaries.res("controls")));
 
     private static ModelLayerLocation loc(String name) {
         return new ModelLayerLocation(Supplementaries.res(name), name);
@@ -201,65 +201,7 @@ public class ClientRegistry {
         //map markers
         ModMapMarkersClient.init();
 
-        RenderType cutoutMipped = RenderType.cutoutMipped();
-        ClientHelper.registerRenderType(ModRegistry.COG_BLOCK.get(), cutoutMipped);
-        ModRegistry.AWNINGS.values().forEach(c -> ClientHelper.registerRenderType(c.get(), cutoutMipped));
-        ClientHelper.registerRenderType(ModRegistry.CRYSTAL_DISPLAY.get(), cutoutMipped);
-
-        RenderType cutout = RenderType.cutout();
-        ClientHelper.registerRenderType(ModRegistry.WIND_VANE.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.CONFETTI_LITTER.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.FIRE_PIT.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.BUNTING_ROPE_BLOCK.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.BOOK_PILE.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.BOOK_PILE_H.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.GLOBE.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.GLOBE_SEPIA.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.CRANK.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.WAY_SIGN.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.BELLOWS.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.SCONCE_WALL.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.SCONCE.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.SCONCE_WALL_SOUL.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.SCONCE_SOUL.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.SCONCE_WALL_GREEN.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.SCONCE_GREEN.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.ITEM_SHELF.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.CAGE.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.SCONCE_LEVER.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.HOURGLASS.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.BLACKBOARD.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.GOLD_DOOR.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.GOLD_TRAPDOOR.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.BAMBOO_SPIKES.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.NETHERITE_DOOR.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.NETHERITE_TRAPDOOR.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.ROPE.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.FLAX.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.FLAX_WILD.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.FLAX_POT.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.BARNACLES.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.JAR_BOAT.get(), RenderType.translucent());
-        ClientHelper.registerRenderType(ModRegistry.GOBLET.get(), RenderType.translucent(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.FAUCET.get(), RenderType.translucent(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.JAR.get(), RenderType.translucent(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.FLOWER_BOX.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.TIMBER_FRAME.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.TIMBER_BRACE.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.TIMBER_CROSS_BRACE.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.IRON_GATE.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.GOLD_GATE.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.GOLD_BARS.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.GUNPOWDER_BLOCK.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.CANNON.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.ROPE_KNOT.get(), cutout);
-        ClientHelper.registerRenderType(ModRegistry.LUNCH_BASKET.get(), cutout);
-        ModRegistry.CANDLE_HOLDERS.values().forEach(c -> ClientHelper.registerRenderType(c.get(), cutout));
-        ModRegistry.BUNTING_BLOCKS.values().forEach(c -> ClientHelper.registerRenderType(c.get(), cutout));
-        ModRegistry.BUNTING_WALL_BLOCKS.values().forEach(c -> ClientHelper.registerRenderType(c.get(), cutout));
-
-        ClientHelper.registerRenderType(ModFluids.LUMISENE_BLOCK.get(), cutoutMipped);
-        ClientHelper.registerFluidRenderType(ModFluids.LUMISENE_FLUID.get(), RenderType.translucent());
+        //TODO: lumisene fluid model needs force_translucent on still/flowing sprites
 
         ItemProperties.register(Items.CROSSBOW, Supplementaries.res("rope_arrow"),
                 new CrossbowProperty(ModRegistry.ROPE_ARROW_ITEM.get()));
@@ -385,7 +327,7 @@ public class ClientRegistry {
         }
         event.register(ModEntities.PLUNDERER.get(), PlundererRenderer::new);
         event.register(ModEntities.SLINGSHOT_PROJECTILE.get(), SlingshotProjectileRenderer::new);
-        event.register(ModEntities.DISPENSER_MINECART.get(), c -> new MinecartRenderer<>(c, ModelLayers.HOPPER_MINECART));
+        event.register(ModEntities.DISPENSER_MINECART.get(), c -> new MinecartRenderer(c, ModelLayers.HOPPER_MINECART));
         event.register(ModEntities.RED_MERCHANT.get(), RedMerchantRenderer::new);
         event.register(ModEntities.HAT_STAND.get(), HatStandRenderer::new);
         event.register(ModEntities.ROPE_ARROW.get(), RopeArrowRenderer::new);

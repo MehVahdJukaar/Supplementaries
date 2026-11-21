@@ -594,7 +594,7 @@
   "supplementaries.display_source.notice_board": "Copier le Tableau d'affichage",
   "supplementaries.display_source.time_of_day": "Heure de la journée",
   "supplementaries.display_source.world_position": "Position dans le monde",
-  "supplementaries.gui.controls": "Supplementaries",
+  "key.category.supplementaries.controls": "Supplementaries",
   "supplementaries.keybind.quiver": "Carquois",
   "supplementaries.virtual_resourcepack.description": "Resources d'éxecution dynamique",
   "supplementaries.virtual_resourcepack.title": "Resourcepack Virtuel",

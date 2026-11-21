@@ -465,7 +465,7 @@
   "supplementaries.display_source.notice_board": "Copier la notice",
   "supplementaries.display_source.time_of_day": "Heure de la journée",
   "supplementaries.display_source.world_position": "Position dans le monde",
-  "supplementaries.gui.controls": "Supplementaries",
+  "key.category.supplementaries.controls": "Supplementaries",
   "supplementaries.gui.info": "Ouvrez Supplementaries sur la page de CurseForge",
   "supplementaries.keybind.quiver": "Carquois",
   "supplementaries.virtual_resourcepack.description": "Ressources d'exécution dynamique",

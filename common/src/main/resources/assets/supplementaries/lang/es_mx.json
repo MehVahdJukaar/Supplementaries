@@ -467,7 +467,7 @@
   "supplementaries.display_source.notice_board": "Copiar tablón de anuncios",
   "supplementaries.display_source.time_of_day": "Hora del día",
   "supplementaries.display_source.world_position": "Posición en el mundo",
-  "supplementaries.gui.controls": "Supplementaries",
+  "key.category.supplementaries.controls": "Supplementaries",
   "supplementaries.keybind.quiver": "Carcaj",
   "supplementaries.virtual_resourcepack.description": "recursos en runtimes dinámicos",
   "supplementaries.virtual_resourcepack.title": "Paquete de recursos virtual",

@@ -562,7 +562,7 @@
   "supplementaries.display_source.notice_board": "Copiar Quadro de Avisos",
   "supplementaries.display_source.time_of_day": "Hora do Dia",
   "supplementaries.display_source.world_position": "Posição no Mundo",
-  "supplementaries.gui.controls": "Supplementaries",
+  "key.category.supplementaries.controls": "Supplementaries",
   "supplementaries.keybind.quiver": "Aljava",
   "supplementaries.virtual_resourcepack.description": "recursos de tempo de execução dinâmicos",
   "supplementaries.virtual_resourcepack.title": "Pacote de Recursos Virtual",

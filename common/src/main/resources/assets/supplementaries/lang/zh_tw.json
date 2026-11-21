@@ -471,7 +471,7 @@
   "supplementaries.display_source.notice_board": "複製佈告欄",
   "supplementaries.display_source.time_of_day": "時間",
   "supplementaries.display_source.world_position": "世界位置",
-  "supplementaries.gui.controls": "Supplementaries 《補充物》",
+  "key.category.supplementaries.controls": "Supplementaries 《補充物》",
   "supplementaries.keybind.quiver": "箭袋",
   "supplementaries.virtual_resourcepack.description": "動態運行時資源",
   "supplementaries.virtual_resourcepack.title": "虛擬資源包",

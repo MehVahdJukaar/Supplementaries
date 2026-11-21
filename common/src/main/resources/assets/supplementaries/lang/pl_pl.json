@@ -562,7 +562,7 @@
   "supplementaries.display_source.notice_board": "Skopiuj tablicę informacyjną",
   "supplementaries.display_source.time_of_day": "Czas",
   "supplementaries.display_source.world_position": "Pozycja na świecie",
-  "supplementaries.gui.controls": "Supplementaries",
+  "key.category.supplementaries.controls": "Supplementaries",
   "supplementaries.keybind.quiver": "Kołczan",
   "supplementaries.virtual_resourcepack.description": "dynamiczne zasoby czasu działania",
   "supplementaries.virtual_resourcepack.title": "Wirtualna paczka zasobów",

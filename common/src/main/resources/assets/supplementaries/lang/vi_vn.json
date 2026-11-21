@@ -364,8 +364,7 @@
   "block.supplementaries.gunpowder": "Thuốc súng",
 
   "item.supplementaries.pancake_disc": "Bánh kếp",
-
-  "supplementaries.gui.controls": "Supplementaries",
+  "key.category.supplementaries.controls": "Supplementaries",
   "supplementaries.keybind.quiver": "Ống tên",
 
 

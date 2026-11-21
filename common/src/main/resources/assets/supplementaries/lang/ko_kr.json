@@ -550,7 +550,7 @@
     "supplementaries.display_source.notice_board": "게시판 복사",
     "supplementaries.display_source.time_of_day": "시간",
     "supplementaries.display_source.world_position": "월드 위치",
-    "supplementaries.gui.controls": "부가 설정",
+  "key.category.supplementaries.controls": "부가 설정",
     "supplementaries.keybind.quiver": "화살통",
     "supplementaries.virtual_resourcepack.description": "동적 런타임 리소스",
     "supplementaries.virtual_resourcepack.title": "가상 리소스팩",

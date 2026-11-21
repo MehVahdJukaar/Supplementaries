@@ -342,8 +342,7 @@
   "block.supplementaries.lapis_bricks_stairs": "Escaleras de ladrillos de lapislázuli",
   "block.supplementaries.lapis_bricks_slab": "Losa de ladrillos de lapislázuli",
   "block.supplementaries.lapis_bricks_vertical_slab": "Losa vertical de ladrillos de lapislázuli",
-
-  "supplementaries.gui.controls": "Supplementaries",
+  "key.category.supplementaries.controls": "Supplementaries",
   "supplementaries.keybind.quiver": "Carcaj - Menú de selección de flechas",
 
 

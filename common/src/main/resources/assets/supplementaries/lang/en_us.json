@@ -554,7 +554,7 @@
   "supplementaries.display_source.weather.rain": "Rainy",
   "supplementaries.display_source.weather.thunder": "Stormy",
   "supplementaries.display_source.weather.wind_charged": "Windy",
-  "supplementaries.gui.controls": "Supplementaries",
+  "key.category.supplementaries.controls": "Supplementaries",
   "supplementaries.keybind.quiver": "Quiver",
   "supplementaries.nautilus_studio.catchable_mob": "Catchable Mob",
   "supplementaries.nautilus_studio.faucet_interaction": "Faucet Interaction",
