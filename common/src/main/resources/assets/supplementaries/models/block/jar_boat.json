@@ -6,7 +6,10 @@
 		"1": "supplementaries:block/jar_top",
 		"2": "supplementaries:block/jar_cork",
 		"3": "supplementaries:block/jar_bottom",
-		"4": "block/water_still",
+		"4": {
+			"sprite": "block/water_still",
+			"force_translucent": true
+		},
 		"9": "supplementaries:block/jar_boat_base",
 		"particle": "supplementaries:block/jar_side"
 	},
