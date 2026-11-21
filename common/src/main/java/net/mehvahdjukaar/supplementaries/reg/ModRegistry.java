@@ -1082,7 +1082,7 @@ public class ModRegistry {
 
     //redstone lantern
     public static final Supplier<Block> REDSTONE_LANTERN = regWithItem(REDSTONE_LANTERN_NAME, () -> new RedstoneLanternBlock(
-            BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).strength(0.5f)
+            BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN)
     ));
 
     //flower box
