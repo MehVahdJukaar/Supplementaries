@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.integration;
 
+//TODO: add back when emi updates
+/*
 import dev.emi.emi.EmiPort;
 import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
@@ -124,3 +126,4 @@ public class EMICompat implements EmiPlugin {
     }
 
 }
+*/
