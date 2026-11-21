@@ -20,7 +20,8 @@ import static net.mehvahdjukaar.supplementaries.client.renderers.tiles.JarBlockT
 
 public class JarItemRenderer extends CageItemRenderer {
 
-    private static final RandomSource RAND = RandomSource.createNewThreadLocalInstance();
+    private static final RandomSource RAND = RandomSource.createThreadLocalInstance();
+
 
     private static float getVisualHeight(float count, float maxHeight) {
         return maxHeight * count / (float) CommonConfigs.Functional.JAR_CAPACITY.get();

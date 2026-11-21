@@ -1,10 +1,8 @@
 package net.mehvahdjukaar.supplementaries.integration;
 
-import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.SconceBlock;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.SconceWallBlock;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.StandingAndWallBlockItem;
@@ -32,8 +30,4 @@ public class InfernalExpCompat {
         ModRegistry.SCONCES.add(SCONCE_ITEM_GLOW);
     }
 
-    public static void setupClient() {
-        ClientHelper.registerRenderType(SCONCE_GLOW.get(), RenderType.cutout());
-        ClientHelper.registerRenderType(SCONCE_WALL_GLOW.get(), RenderType.cutout());
-    }
 }

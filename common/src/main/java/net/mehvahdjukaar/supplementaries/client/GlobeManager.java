@@ -223,11 +223,11 @@ public class GlobeManager {
         private TextureInstance(Identifier palette, @Nullable GlobeData data, boolean sepia, String name) {
             this.sepiaColored = sepia;
             this.dimensionId = palette;
-            RenderUtil.setDynamicTexturesToUseMipmap(true);
-            this.texture = new DynamicTexture(32, 16, false);
-            RenderUtil.setDynamicTexturesToUseMipmap(false);
+            //TODO: mipmap is a sampler thing now, do it in render type or something
+            this.texture = new DynamicTexture("globe", 32, 16, false);
             this.updateTexture(data);
-            this.textureLocation = Minecraft.getInstance().getTextureManager().register(name, this.texture);
+            this.textureLocation = Supplementaries.res("dynamic/" + name);
+            Minecraft.getInstance().getTextureManager().register(this.textureLocation, this.texture);
         }
 
         private static int getRGBA(byte b, Identifier dimension, boolean sepia) {
@@ -255,9 +255,7 @@ public class GlobeManager {
                             getRGBA(data.getPixel(x, y), this.dimensionId, this.sepiaColored));
                 }
             }
-            RenderUtil.setDynamicTexturesToUseMipmap(true);
             this.texture.upload();
-            RenderUtil.setDynamicTexturesToUseMipmap(false);
         }
 
         @Override
