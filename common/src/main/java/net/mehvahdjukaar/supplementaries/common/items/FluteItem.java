@@ -18,7 +18,10 @@ import net.mehvahdjukaar.supplementaries.reg.ModTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.*;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -293,19 +296,18 @@ public class FluteItem extends SongInstrumentItem implements IThirdPersonAnimati
     }
 
     @Override
-    public <T extends Player, M extends EntityModel<T> & ArmedModel & HeadedModel> void renderThirdPersonItem(
-            M parentModel, LivingEntity entity, ItemStack stack, HumanoidArm humanoidArm,
-            PoseStack poseStack, MultiBufferSource bufferSource, int light) {
+    public void renderThirdPersonItem(HumanoidModel<AvatarRenderState> parentModel, AvatarRenderState state, ItemStack stack,
+                                      HumanoidArm humanoidArm, PoseStack poseStack, SubmitNodeCollector collector, int light) {
 
         if (!stack.isEmpty()) {
-
-            ItemDisplayContext transform;
 
             poseStack.pushPose();
 
             boolean leftHand = humanoidArm == HumanoidArm.LEFT;
+            ItemStackRenderState itemState;
             // entity.swingTime == 0
-            if (entity.getUseItem() == stack) {
+            if (state.getUseItemStackForArm(humanoidArm) == stack) {
+                parentModel.root().translateAndRotate(poseStack);
                 ModelPart head = parentModel.getHead();
 
                 //hax
@@ -314,28 +316,29 @@ public class FluteItem extends SongInstrumentItem implements IThirdPersonAnimati
                 head.translateAndRotate(poseStack);
                 head.xRot = oldRot;
 
-                CustomHeadLayer.translateToHead(poseStack, false);
+                CustomHeadLayer.translateToHead(poseStack, CustomHeadLayer.Transforms.DEFAULT);
 
                 poseStack.translate(0, -4.25 / 16f, -8.5 / 16f);
                 if (leftHand) poseStack.mulPose(RotHlpr.XN90);
 
-                transform = ItemDisplayContext.HEAD;
+                Minecraft mc = Minecraft.getInstance();
+                itemState = new ItemStackRenderState();
+                mc.getItemModelResolver().updateForTopItem(itemState, stack, ItemDisplayContext.HEAD, mc.level, null, 0);
             } else {
                 //default rendering
-                parentModel.translateToHand(humanoidArm, poseStack);
+                parentModel.translateToHand(state, humanoidArm, poseStack);
                 poseStack.mulPose(RotHlpr.XN90);
                 poseStack.mulPose(RotHlpr.Y180);
 
                 poseStack.translate((leftHand ? -1 : 1) / 16.0F, 0.125D, -0.625D);
 
-                transform = leftHand ? ItemDisplayContext.THIRD_PERSON_LEFT_HAND : ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
+                itemState = leftHand ? state.leftHandItemState : state.rightHandItemState;
             }
 
             //let the model handle it
             //poseStack.translate(0, -0.0625D, 0.0D);
             //poseStack.mulPose(Axis.XP.rotationDegrees(-30));
-            Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().renderItem(entity, stack, transform,
-                    leftHand, poseStack, bufferSource, light);
+            itemState.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
 
             poseStack.popPose();
         }

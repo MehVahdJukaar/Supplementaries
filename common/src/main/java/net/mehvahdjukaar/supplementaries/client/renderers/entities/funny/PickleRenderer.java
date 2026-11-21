@@ -4,170 +4,105 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.ArmorModelSet;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.layers.ArrowLayer;
 import net.minecraft.client.renderer.entity.layers.BeeStingerLayer;
 import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
 import net.minecraft.client.renderer.entity.layers.PlayerItemInHandLayer;
-import net.minecraft.network.chat.Component;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.scores.DisplaySlot;
-import net.minecraft.world.scores.Objective;
-import net.minecraft.world.scores.ScoreAccess;
 import net.minecraft.world.scores.Scoreboard;
 
-public class PickleRenderer extends LivingEntityRenderer<AbstractClientPlayer, PickleModel<AbstractClientPlayer>> {
+public class PickleRenderer extends LivingEntityRenderer<AbstractClientPlayer, AvatarRenderState, PickleModel> {
 
     public static PickleRenderer INSTANCE = null;
-    protected float axisFacing = 0;
-    protected boolean wasCrouching = false;
-    public PickleRenderer(EntityRendererProvider.Context context) {
-        super(context, new PickleModel<>(context.bakeLayer(ClientRegistry.PICKLE_MODEL)), 0.0125F);
 
-        this.shadowStrength = 0;
-        this.shadowRadius = 0;
-        this.addLayer(new PlayerItemInHandLayer<>(this, context.getItemInHandRenderer()));
+    public PickleRenderer(EntityRendererProvider.Context context) {
+        super(context, new PickleModel(context.bakeLayer(ClientRegistry.PICKLE_MODEL)), 0);
+
+        this.addLayer(new PlayerItemInHandLayer<>(this));
 
         this.addLayer(new PickleModel.PickleArmor<>(this,
-                new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)),
-                context.getModelManager()));
+                ArmorModelSet.bake(ModelLayers.PLAYER_ARMOR, context.getModelSet(), PickleModel.ArmorModel::new),
+                context.getEquipmentRenderer()));
 
-        this.addLayer(new ArrowLayer<>(context, this));
+        this.addLayer(new ArrowLayer<>(this, context));
 
-        this.addLayer(new PickleModel.PickleElytra<>(this, context.getModelSet()));
-        this.addLayer(new BeeStingerLayer<>(this));
-        this.addLayer(new CustomHeadLayer<>(this, context.getModelSet(), context.getItemInHandRenderer()));
-    }
-
-    protected static HumanoidModel.ArmPose getArmPose(AbstractClientPlayer player, InteractionHand hand) {
-        return JarredRenderer.getArmPose(player, hand);
+        this.addLayer(new PickleModel.PickleElytra<>(this, context.getModelSet(), context.getEquipmentRenderer()));
+        this.addLayer(new BeeStingerLayer<>(this, context));
+        this.addLayer(new CustomHeadLayer<>(this, context.getModelSet(), context.getPlayerSkinRenderCache()));
     }
 
     @Override
-    public Identifier getTextureLocation(AbstractClientPlayer player) {
+    public AvatarRenderState createRenderState() {
+        return new AvatarRenderState();
+    }
+
+    @Override
+    public Identifier getTextureLocation(AvatarRenderState state) {
         return ModTextures.SEA_PICKLE_RICK;
     }
 
     @Override
-    protected boolean shouldShowName(AbstractClientPlayer player) {
-        return !player.isCrouching() && super.shouldShowName(player);
-    }
-
-    @Override
-    protected void scale(AbstractClientPlayer player, PoseStack stack, float partialTickTime) {
+    protected void scale(AvatarRenderState state, PoseStack stack) {
         stack.scale(0.5f, 0.5f, 0.5f);
     }
 
     @Override
-    public void render(AbstractClientPlayer player, float entityYaw, float partialTicks, PoseStack matrixStack, MultiBufferSource buffer, int packedLight) {
-        this.setModelProperties(player);
-
-        if (this.wasCrouching) {
-            float f = (Mth.rotLerp(partialTicks, player.yBodyRotO, player.yBodyRot) + axisFacing) % 360;
-            matrixStack.mulPose(Axis.YP.rotationDegrees(f));
+    public void submit(AvatarRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
+        PicklePlayer.RenderData data = PicklePlayer.getRenderData(state);
+        if (data != null && data.crouching()) {
+            float f = (state.bodyRot + data.crouchYRot()) % 360;
+            poseStack.mulPose(Axis.YP.rotationDegrees(f));
         }
-        super.render(player, entityYaw, partialTicks, matrixStack, buffer, packedLight);
+        super.submit(state, poseStack, submitNodeCollector, camera);
     }
 
     @Override
-    public Vec3 getRenderOffset(AbstractClientPlayer player, float partialTicks) {
+    public Vec3 getRenderOffset(AvatarRenderState state) {
         return new Vec3(0.0D, -0.25D, 0.0D);
     }
 
-    private void setModelProperties(AbstractClientPlayer player) {
-        PlayerModel<AbstractClientPlayer> pickleModel = this.getModel();
-        pickleModel.setAllVisible(false);
-        boolean c = player.isCrouching();
-        pickleModel.body.visible = true;
-        pickleModel.leftArm.visible = !c;
-        pickleModel.rightArm.visible = !c;
-        pickleModel.leftLeg.visible = !c;
-        pickleModel.rightLeg.visible = !c;
-        pickleModel.head.visible = !c;
-        pickleModel.hat.visible = !c;
-
-        if (this.wasCrouching != c && c) this.axisFacing = -player.getDirection().toYRot();
-        this.wasCrouching = c;
-
-        //playermodel.crouching = player.isCrouching();
-
-        HumanoidModel.ArmPose poseRightArm = getArmPose(player, InteractionHand.MAIN_HAND);
-        HumanoidModel.ArmPose poseLeftArm = getArmPose(player, InteractionHand.OFF_HAND);
-
-        if (poseRightArm.isTwoHanded()) {
-            poseLeftArm = player.getOffhandItem().isEmpty() ? HumanoidModel.ArmPose.EMPTY : HumanoidModel.ArmPose.ITEM;
-        }
-
-        if (player.getMainArm() == HumanoidArm.RIGHT) {
-            pickleModel.rightArmPose = poseRightArm;
-            pickleModel.leftArmPose = poseLeftArm;
-        } else {
-            pickleModel.rightArmPose = poseLeftArm;
-            pickleModel.leftArmPose = poseRightArm;
-        }
-    }
-
     @Override
-    protected void renderNameTag(AbstractClientPlayer player, Component displayName, PoseStack poseStack, MultiBufferSource buffer,
-                                 int packedLight, float partialTick) {
-        double d0 = this.entityRenderDispatcher.distanceToSqr(player);
-        poseStack.pushPose();
-        if (d0 < 100.0D) {
-            Scoreboard scoreboard = player.getScoreboard();
-            Objective objective = scoreboard.getDisplayObjective(DisplaySlot.BELOW_NAME);
-            if (objective != null) {
-                ScoreAccess score = scoreboard.getOrCreatePlayerScore(player, objective);
-                super.renderNameTag(player, (Component.literal(Integer.toString(score.get()))).append(" ").append(objective.getDisplayName()), poseStack, buffer, packedLight, partialTick);
-                poseStack.translate(0.0D, 9.0F * 1.15F * 0.025F, 0.0D);
-            }
-        }
-
-        super.renderNameTag(player, displayName, poseStack, buffer, packedLight, partialTick);
-
-        poseStack.popPose();
+    protected void submitNameDisplay(AvatarRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
+        if (state.isCrouching) return;
+        super.submitNameDisplay(state, poseStack, submitNodeCollector, camera);
     }
 
     //same as vanilla
     @Override
-    protected void setupRotations(AbstractClientPlayer player, PoseStack poseStack, float bob, float yBodyRot, float partialTicks, float scale) {
-        float f = player.getSwimAmount(partialTicks);
-        if (player.isFallFlying()) {
-            super.setupRotations(player, poseStack, bob, yBodyRot, partialTicks, scale);
-            float f1 = player.getFallFlyingTicks() + partialTicks;
-            float inclination = Mth.clamp(f1 * f1 / 100.0F, 0.0F, 1.0F);
-            if (!player.isAutoSpinAttack()) {
-                poseStack.mulPose(Axis.XP.rotationDegrees(inclination * (-90.0F - player.getXRot())));
+    protected void setupRotations(AvatarRenderState state, PoseStack poseStack, float bodyRot, float entityScale) {
+        float swimAmount = state.swimAmount;
+        float xRot = state.xRot;
+        if (state.isFallFlying) {
+            super.setupRotations(state, poseStack, bodyRot, entityScale);
+            float scale = state.fallFlyingScale();
+            if (!state.isAutoSpinAttack) {
+                poseStack.mulPose(Axis.XP.rotationDegrees(scale * (-90.0F - xRot)));
             }
 
-            Vec3 vector3d = player.getViewVector(partialTicks);
-            Vec3 vector3d1 = player.getDeltaMovement();
-            double d0 = vector3d1.horizontalDistanceSqr();
-            double d1 = vector3d.horizontalDistanceSqr();
-            if (d0 > 0.0D && d1 > 0.0D) {
-                double d2 = (vector3d1.x * vector3d.x + vector3d1.z * vector3d.z) / Math.sqrt(d0 * d1);
-                double d3 = vector3d1.x * vector3d.z - vector3d1.z * vector3d.x;
-                poseStack.mulPose(Axis.YP.rotation((float) (Math.signum(d3) * Math.acos(d2))));
+            if (state.shouldApplyFlyingYRot) {
+                poseStack.mulPose(Axis.YP.rotation(state.flyingYRot));
             }
-        } else if (f > 0.0F) {
-            super.setupRotations(player, poseStack, bob, yBodyRot, partialTicks, scale);
-            float f3 = player.isInWater() ? -90.0F - player.getXRot() : -90.0F;
-            float f4 = Mth.lerp(f, 0.0F, f3);
-            poseStack.mulPose(Axis.XP.rotationDegrees(f4));
-            if (player.isVisuallySwimming()) {
+        } else if (swimAmount > 0.0F) {
+            super.setupRotations(state, poseStack, bodyRot, entityScale);
+            float targetXRot = state.isInWater ? -90.0F - xRot : -90.0F;
+            float xAngle = Mth.lerp(swimAmount, 0.0F, targetXRot);
+            poseStack.mulPose(Axis.XP.rotationDegrees(xAngle));
+            if (state.isVisuallySwimming) {
                 poseStack.translate(0.0D, -0.25, 0.25);
             }
         } else {
-            super.setupRotations(player, poseStack, bob, yBodyRot, partialTicks, scale);
+            //super.setupRotations(player, poseStack, bob, yBodyRot, partialTicks, scale);
+            super.setupRotations(state, poseStack, bodyRot, entityScale);
         }
     }
 

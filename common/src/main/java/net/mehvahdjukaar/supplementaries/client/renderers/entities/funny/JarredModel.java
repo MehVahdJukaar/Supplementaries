@@ -2,17 +2,16 @@ package net.mehvahdjukaar.supplementaries.client.renderers.entities.funny;
 
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.entity.LivingEntity;
 
-public class JarredModel<T extends LivingEntity> extends PlayerModel<T> {
+public class JarredModel extends PlayerModel {
     private final ModelPart eyeLeft;
     private final ModelPart eyeRight;
 
@@ -66,51 +65,43 @@ public class JarredModel<T extends LivingEntity> extends PlayerModel<T> {
                         .addBox(1.0F, 0.0F, -2.499F, 2.0F, 2.0F, 2.0F, false)
                 , PartPose.ZERO);
 
+        PickleModel.clearOverlays(root);
         return LayerDefinition.create(mesh, 64, 64);
     }
 
     @Override
-    public void translateToHand(HumanoidArm handSide, PoseStack matrixStack) {
+    public void translateToHand(AvatarRenderState state, HumanoidArm handSide, PoseStack matrixStack) {
         matrixStack.translate(0, 0.8, -0.5);
         matrixStack.mulPose(RotHlpr.X90);
         matrixStack.scale(0.5f, 0.5f, 0.5f);
-        ModelPart arm = this.getArm(handSide);
-
-        float f = 1F * (handSide == HumanoidArm.RIGHT ? 1 : -1);
-        arm.x += f;
-        arm.y -= 1;
-        arm.z += 1;
-        //arm.translateAndRotate(matrixStack);
-        arm.z -= 1;
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack matrixStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
-
-        matrixStack.pushPose();
-        matrixStack.translate(0, this.riding ? -0.5 : 0.5f, 0);
-
-        super.renderToBuffer(matrixStack, buffer, packedLight, packedOverlay, color);
-        matrixStack.popPose();
     }
 
 
     @Override
-    public void setupAnim(T player, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        super.setupAnim(player, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-        if (swimAmount > 0 && player.isVisuallySwimming()) {
-            this.body.yRot = this.rotlerpRad(limbSwing, this.body.yRot, (-(float) Math.PI / 30F));
+    public void setupAnim(AvatarRenderState state) {
+        super.setupAnim(state);
+        boolean c = state.isCrouching;
+        if (c) this.body.resetPose();
+        this.leftArm.visible = false;
+        this.rightArm.visible = false;
+        this.leftLeg.visible = !c;
+        this.rightLeg.visible = !c;
+
+        if (state.swimAmount > 0 && state.isVisuallySwimming) {
+            this.body.yRot = Mth.rotLerpRad(state.walkAnimationPos, this.body.yRot, (-(float) Math.PI / 30F));
         }
         //this.head.copyFrom(this.body);
 
-        head.y = 6f + Mth.sin(limbSwing / 3f) / 2f;
+        head.y = 6f + Mth.sin(state.walkAnimationPos / 3f) / 2f;
 
+        float ageInTicks = state.ageInTicks;
         eyeRight.x = Mth.cos(ageInTicks / 16f) / 4f;
         eyeRight.y = Mth.sin(ageInTicks / 7f) / 4f;
 
         eyeLeft.x = Mth.cos(ageInTicks / 12f) / 4f;
         eyeLeft.y = Mth.cos(ageInTicks / 7f) / 4f;
 
+        this.root().y += state.isPassenger ? -8 : 8;
         //float f = (MathHelper.rotLerp(limbSwingAmount, player.yBodyRotO, player.yBodyRot))%360;
         //this.body.yRot = -f / (180F / (float) Math.PI);
     }

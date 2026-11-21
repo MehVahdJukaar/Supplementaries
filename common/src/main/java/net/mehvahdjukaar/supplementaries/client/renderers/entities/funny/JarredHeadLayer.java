@@ -1,12 +1,9 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.entities.funny;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.HeadedModel;
-import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -14,26 +11,21 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.player.Player;
 
-public class JarredHeadLayer<T extends Player, M extends HumanoidModel<T> & HeadedModel> extends RenderLayer<T, M> {
-    private final ModelPart eyeLeft;
-    private final ModelPart eyeRight;
-    private final ModelPart head;
-    private final ModelPart model;
+public class JarredHeadLayer<M extends PlayerModel> extends RenderLayer<AvatarRenderState, M> {
+    private final JarHeadModel model;
 
-    public JarredHeadLayer(RenderLayerParent<T, M> renderLayerParent, EntityModelSet entityModelSet) {
+    public JarredHeadLayer(RenderLayerParent<AvatarRenderState, M> renderLayerParent, EntityModelSet entityModelSet) {
         super(renderLayerParent);
-        this.model = entityModelSet.bakeLayer(ClientRegistry.JAR_MODEL);
-        this.head = model.getChild("head");
-        this.eyeLeft = head.getChild("left_eye");
-        this.eyeRight = head.getChild("right_eye");
+        this.model = new JarHeadModel(entityModelSet.bakeLayer(ClientRegistry.JAR_MODEL));
     }
 
     public static LayerDefinition createMesh() {
@@ -70,73 +62,56 @@ public class JarredHeadLayer<T extends Player, M extends HumanoidModel<T> & Head
     }
 
     @Override
-    public void render(PoseStack matrixStack, MultiBufferSource buffer, int packedLight,
-                       T player, float limbSwing, float limbSwingAmount, float partialTick,
-                       float ageInTicks, float netHeadYaw, float headPitch) {
-        if (!PickleData.isActive(player.getGameProfile().getId())) return;
+    public void submit(PoseStack matrixStack, SubmitNodeCollector submitNodeCollector, int lightCoords,
+                       AvatarRenderState state, float yRot, float xRot) {
+        if (!PicklePlayer.hasJarHead(state)) return;
 
         matrixStack.pushPose();
 
-        M parent = this.getParentModel();
-        ModelPart parentHead = parent.getHead();
-        float bodyYRot = Mth.rotLerp(partialTick, player.yRotO, player.getYRot()) * Mth.DEG_TO_RAD;
-        float bodyXRot = Mth.rotLerp(partialTick, player.xRotO, player.getXRot()) * Mth.DEG_TO_RAD;
-        parentHead.translateAndRotate(matrixStack);
+        this.getParentModel().getHead().translateAndRotate(matrixStack);
 
-        float deltaTime = Minecraft.getInstance().getTimer().getGameTimeDeltaTicks();
-
-        float viscosity = 0.17f;
-        head.yRot = rotlerpRad(deltaTime * viscosity, head.yRot, bodyYRot + parentHead.yRot);
-        head.xRot = rotlerpRad(deltaTime * viscosity, head.xRot, bodyXRot + parentHead.xRot);
-        float k = -Mth.PI * 2;
-        head.yRot = -bodyYRot - parentHead.yRot + head.yRot + k;
-        head.xRot = -bodyXRot - parentHead.xRot + head.xRot + k;
         float g = 14 / 16f;
         matrixStack.scale(-g, -g, g);
         matrixStack.translate(-0.5, 0.5, -0.5);
 
-        VertexConsumer vc = buffer.getBuffer(RenderType.entityTranslucent(ModTextures.JAR_MAN));
-
-        matrixStack.pushPose();
         matrixStack.translate(0.5F, 0.0F, 0.5F);
         matrixStack.scale(-1.0F, -1.0F, 1.0F);
 
-        this.model.yRot = 0;
-        if (parent.swimAmount > 0 && player.isVisuallySwimming()) {
-            //this.model.yRot = this.rotlerpRad(limbSwing, this.model.yRot, (-(float) Math.PI / 30F));
-        }
-        //this.head.copyFrom(this.body);
-
-        this.head.y = 3.5f + Mth.sin((ageInTicks / 11 + limbSwing / 5)) / 2.5f;
-
-        eyeRight.x = Mth.cos(ageInTicks / 16f) / 4f;
-        eyeRight.y = Mth.sin(ageInTicks / 7f) / 4f;
-
-        eyeLeft.x = Mth.cos(ageInTicks / 12f) / 4f;
-        eyeLeft.y = Mth.cos(ageInTicks / 7f) / 4f;
-
-        model.render(matrixStack, vc, packedLight, OverlayTexture.NO_OVERLAY, -1);
-        matrixStack.popPose();
+        submitNodeCollector.submitModel(this.model, state, matrixStack, ModTextures.JAR_MAN, lightCoords,
+                OverlayTexture.NO_OVERLAY, state.outlineColor, null);
 
         matrixStack.popPose();
-
-        //compensates for this
-        head.yRot += (parentHead.yRot + bodyYRot - k);
-        head.xRot += parentHead.xRot + bodyXRot - k;
     }
 
+    private static class JarHeadModel extends Model<AvatarRenderState> {
+        private final ModelPart head;
+        private final ModelPart eyeLeft;
+        private final ModelPart eyeRight;
 
-    protected float rotlerpRad(float angle, float maxAngle, float mul) {
-        float f = (mul - maxAngle) % 6.2831855F;
-        if (f < -3.1415927F) {
-            f += 6.2831855F;
+        public JarHeadModel(ModelPart root) {
+            super(root, RenderTypes::entityTranslucent);
+            this.head = root.getChild("head");
+            this.eyeLeft = head.getChild("left_eye");
+            this.eyeRight = head.getChild("right_eye");
         }
 
-        if (f >= 3.1415927F) {
-            f -= 6.2831855F;
-        }
+        @Override
+        public void setupAnim(AvatarRenderState state) {
+            super.setupAnim(state);
+            PicklePlayer.RenderData data = PicklePlayer.getRenderData(state);
+            if (data != null) {
+                this.head.yRot = data.jarHeadYRot();
+                this.head.xRot = data.jarHeadXRot();
+            }
+            float ageInTicks = state.ageInTicks;
 
-        return maxAngle + angle * f;
+            this.head.y = 3.5f + Mth.sin((ageInTicks / 11 + state.walkAnimationPos / 5)) / 2.5f;
+
+            eyeRight.x = Mth.cos(ageInTicks / 16f) / 4f;
+            eyeRight.y = Mth.sin(ageInTicks / 7f) / 4f;
+
+            eyeLeft.x = Mth.cos(ageInTicks / 12f) / 4f;
+            eyeLeft.y = Mth.cos(ageInTicks / 7f) / 4f;
+        }
     }
 }
-

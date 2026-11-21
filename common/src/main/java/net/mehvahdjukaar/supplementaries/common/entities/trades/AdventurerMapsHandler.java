@@ -30,11 +30,11 @@ public class AdventurerMapsHandler {
                                              int zoom, @Nullable Identifier mapMarker,
                                              @Nullable String name, int color, boolean useQuill) {
 
-        if (!serverLevel.getServer().getWorldData().worldGenOptions().generateStructures())
+        if (!serverLevel.getServer().getWorldGenSettings().options().generateStructures())
             return ItemStack.EMPTY;
 
         if (targets == null) {
-            targets = serverLevel.registryAccess().lookupOrThrow(Registries.STRUCTURE).getTag(ModTags.ADVENTURE_MAP_DESTINATIONS)
+            targets = serverLevel.registryAccess().lookupOrThrow(Registries.STRUCTURE).get(ModTags.ADVENTURE_MAP_DESTINATIONS)
                     .orElse(null);
         }
 

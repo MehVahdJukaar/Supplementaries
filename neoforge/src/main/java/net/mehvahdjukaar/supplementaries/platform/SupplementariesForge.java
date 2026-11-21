@@ -41,7 +41,7 @@ public class SupplementariesForge {
 
         PlatHelper.getPhysicalSide().ifClient(() -> {
             ClientRegistry.init();
-            ClientEventsForge.init();
+            ClientEventsForge.init(bus);
         });
 
         SuppPlatformStuffImpl.init();
