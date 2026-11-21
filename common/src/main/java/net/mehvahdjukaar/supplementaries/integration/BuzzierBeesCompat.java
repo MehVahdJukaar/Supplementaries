@@ -1,11 +1,9 @@
 package net.mehvahdjukaar.supplementaries.integration;
 
 import net.minecraft.world.item.Item;
-import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
 import net.mehvahdjukaar.moonlight.api.platform.RegHelper;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.CandleHolderBlock;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
@@ -46,8 +44,5 @@ public class BuzzierBeesCompat {
         ModRegistry.ALL_CANDLE_HOLDERS.add(b);
     }
 
-    public static void setupClient() {
-        BB_CANDLES.forEach(b -> ClientHelper.registerRenderType(b.get(), RenderType.cutout()));
-    }
 
 }

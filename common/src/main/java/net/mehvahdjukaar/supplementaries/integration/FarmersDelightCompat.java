@@ -2,13 +2,11 @@ package net.mehvahdjukaar.supplementaries.integration;
 
 import com.google.common.base.Suppliers;
 import net.mehvahdjukaar.moonlight.api.misc.ModSoundType;
-import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
 import net.mehvahdjukaar.moonlight.api.platform.RegHelper;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.PlanterBlock;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -78,10 +76,6 @@ public class FarmersDelightCompat {
         return STICK_TOMATOES.get();
     }
 
-    public static void setupClient() {
-        ClientHelper.registerRenderType(ROPE_TOMATO.get(), RenderType.cutout());
-        ClientHelper.registerRenderType(STICK_TOMATOES.get(), RenderType.cutout());
-    }
 
     public static boolean canAddStickToTomato(BlockState blockstate, BooleanProperty axis) {
         if (blockstate.getBlock() == getStickTomato()) {
