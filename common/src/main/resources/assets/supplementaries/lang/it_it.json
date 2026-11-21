@@ -915,7 +915,7 @@
   "supplementaries.display_source.notice_board": "Copy Notice Board",
   "supplementaries.display_source.time_of_day": "Time of Day",
   "supplementaries.display_source.world_position": "World Position",
-  "supplementaries.gui.controls": "Supplementaries",
+  "key.category.supplementaries.controls": "Supplementaries",
   "supplementaries.keybind.quiver": "Quiver",
   "supplementaries.virtual_resourcepack.description": "dynamic runtime resources",
   "supplementaries.virtual_resourcepack.title": "Virtual Resourcepack",
