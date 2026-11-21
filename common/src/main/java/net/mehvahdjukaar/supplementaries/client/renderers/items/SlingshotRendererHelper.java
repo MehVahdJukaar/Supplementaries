@@ -6,9 +6,11 @@ import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
+import net.minecraft.util.profiling.Profiler;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
@@ -45,13 +47,13 @@ public class SlingshotRendererHelper {
 
             Player player = mc.player;
             Level level = player.level();
-            level.getProfiler().popPush("outline");
+            Profiler.get().popPush("outline");
             BlockPos pos = lookPos;
             BlockState blockstate = level.getBlockState(pos);
             if (!blockstate.isAir() && level.getWorldBorder().isWithinBounds(pos)) {
-                VertexConsumer builder = Minecraft.getInstance().renderBuffers().bufferSource().getBuffer(RenderType.lines());
+                VertexConsumer builder = Minecraft.getInstance().renderBuffers().bufferSource().getBuffer(RenderTypes.lines());
 
-                Vec3 vector3d = camera.getPosition();
+                Vec3 vector3d = camera.position();
                 double pX = vector3d.x();
                 double pY = vector3d.y();
                 double pZ = vector3d.z();
@@ -63,7 +65,7 @@ public class SlingshotRendererHelper {
                 float b = ARGB.blue(color) / 255f;
                 float a = ARGB.alpha(color) / 255f;
 
-                renderVoxelShape(matrixStack, builder, blockstate.getShape(level, pos, CollisionContext.of(camera.getEntity())),
+                renderVoxelShape(matrixStack, builder, blockstate.getShape(level, pos, CollisionContext.of(camera.entity())),
                         pos.getX() - pX, pos.getY() - pY, pos.getZ() - pZ, r, g, b, a);
             }
         }

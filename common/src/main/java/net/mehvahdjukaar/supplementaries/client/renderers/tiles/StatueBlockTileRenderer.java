@@ -1,64 +1,81 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.tiles;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
-import net.mehvahdjukaar.supplementaries.client.GlobeManager;
-import net.mehvahdjukaar.supplementaries.client.GlobeRenderData;
 import net.mehvahdjukaar.supplementaries.client.renderers.entities.models.StatueEntityModel;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.StatueBlockTile;
 import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import net.minecraft.client.renderer.PlayerSkinRenderCache;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
-import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.item.ItemModelResolver;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.world.entity.player.PlayerSkin;
-import net.minecraft.client.resources.SkinManager;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.ClientAsset;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.player.PlayerModelType;
+import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ResolvableProfile;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 
-public class StatueBlockTileRenderer implements BlockEntityRenderer<StatueBlockTile> {
-    private final ItemRenderer itemRenderer;
+public class StatueBlockTileRenderer implements BlockEntityRenderer<StatueBlockTile, StatueBlockTileRenderer.State> {
+    private final ItemModelResolver itemModelResolver;
+    private final PlayerSkinRenderCache skinCache;
     private final StatueEntityModel model;
-    private final BlockRenderDispatcher blockRenderer;
-    private final EntityRenderDispatcher entityRenderer;
-    private final SkinManager skinManager;
+    private final StatueEntityModel.Cape capeModel;
+    private final RandomSource random = RandomSource.create();
 
     public StatueBlockTileRenderer(BlockEntityRendererProvider.Context context) {
-        itemRenderer = Minecraft.getInstance().getItemRenderer();
+        itemModelResolver = context.itemModelResolver();
+        skinCache = context.playerSkinRenderCache();
         model = new StatueEntityModel(context);
-        blockRenderer = Minecraft.getInstance().getBlockRenderer();
-        entityRenderer = Minecraft.getInstance().getEntityRenderDispatcher();
-        skinManager = Minecraft.getInstance().getSkinManager();
+        capeModel = new StatueEntityModel.Cape(context);
+    }
+
+    public static class State extends BlockEntityRenderState {
+
+        public final StatueEntityModel.State model = new StatueEntityModel.State();
+        public final ItemStackRenderState item = new ItemStackRenderState();
+        public final ItemStackRenderState headItem = new ItemStackRenderState();
+        public boolean pumpkinHead;
+        public Identifier skin;
+        @Nullable
+        public Identifier cape;
+        @Nullable
+        public Component name;
+        @Nullable
+        public BlockState candle;
     }
 
     //same as entity logic
-    protected boolean canRenderName(StatueBlockTile tile) {
+    protected boolean canRenderName(StatueBlockTile tile, Vec3 cameraPos) {
         if (Minecraft.renderNames()) {
             HitResult hit = Minecraft.getInstance().hitResult;
             if (hit != null && hit.getType() == HitResult.Type.BLOCK) {
                 BlockPos pos = tile.getBlockPos();
                 BlockPos hitPos = ((BlockHitResult) hit).getBlockPos();
                 if (pos.equals(hitPos)) {
-                    double d0 = entityRenderer.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
+                    double d0 = cameraPos.distanceToSqr(pos.getCenter());
                     return d0 < 16 * 16;
                 }
             }
@@ -67,88 +84,117 @@ public class StatueBlockTileRenderer implements BlockEntityRenderer<StatueBlockT
     }
 
     @Override
-    public void render(StatueBlockTile tile, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int combinedLightIn,
-                       int combinedOverlayIn) {
+    public State createRenderState() {
+        return new State();
+    }
 
-        poseStack.pushPose();
-        poseStack.translate(0.5, 0.5, 0.5);
+
+    @Override
+    public void extractRenderState(StatueBlockTile tile, State state, float partialTicks, Vec3 cameraPos,
+                                   ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+        BlockEntityRenderer.super.extractRenderState(tile, state, partialTicks, cameraPos, breakProgress);
         ResolvableProfile gameProfile = tile.getPlayerSkin();
 
-        if (gameProfile != null && this.canRenderName(tile)) {
-            var name = gameProfile.gameProfile().getName();
-            if (name != null) {
-                PedestalBlockTileRenderer.renderName(Component.literal(name), 0.875f, poseStack, bufferIn, combinedLightIn);
+        state.name = null;
+        if (gameProfile != null && this.canRenderName(tile, cameraPos)) {
+            var name = gameProfile.name();
+            if (name.isPresent()) {
+                state.name = Component.literal(name.get());
             }
         }
-        Identifier skinTexture;
-        Identifier capeTexture;
-        boolean slim;
         if (gameProfile == null) {
-            skinTexture = ModTextures.STATUE;
-            slim = false;
-            capeTexture = null;
+            state.skin = ModTextures.STATUE;
+            state.model.slim = false;
+            state.cape = null;
         } else {
-            PlayerSkin playerSkin = skinManager.getInsecureSkin(gameProfile.gameProfile());
-            skinTexture = playerSkin.texture();
-            slim = playerSkin.model() == PlayerSkin.Model.SLIM;
-            capeTexture = playerSkin.capeTexture();
+            PlayerSkin playerSkin = skinCache.getOrDefault(gameProfile).playerSkin();
+            state.skin = playerSkin.body().texturePath();
+            state.model.slim = playerSkin.model() == PlayerModelType.SLIM;
+            ClientAsset.Texture cape = playerSkin.cape();
+            state.cape = cape == null ? null : cape.texturePath();
         }
-
-        Direction dir = tile.getDirection();
-        poseStack.mulPose(RotHlpr.rot(dir));
-        poseStack.scale(-1, -1, 1);
-
-        poseStack.translate(0, -0.25, 0);
-
-        RenderType renderType = RenderType.entityTranslucent(skinTexture);
 
         StatueBlockTile.StatuePose pose = tile.getPose();
         ItemStack stack = tile.getDisplayedItem();
+        int seed = (int) tile.getBlockPos().asLong();
 
+        state.model.showHead = true;
+        state.pumpkinHead = false;
+        state.headItem.clear();
         if (MiscUtils.getFestivity().isHalloween()) {
-            this.model.head.visible = false;
-            this.model.hat.visible = false;
+            state.model.showHead = false;
             if (pose == StatueBlockTile.StatuePose.STANDING) {
                 pose = StatueBlockTile.StatuePose.HOLDING;
                 stack = Items.JACK_O_LANTERN.getDefaultInstance();
             } else {
-                poseStack.pushPose();
-                poseStack.scale(-0.625f, -0.625f, 0.625f);
-
-                poseStack.translate(0, 0.1875, 0);
-                itemRenderer.renderStatic(Items.CARVED_PUMPKIN.getDefaultInstance(), ItemDisplayContext.FIXED,
-                        combinedLightIn, combinedOverlayIn, poseStack, bufferIn, tile.getLevel(), 0);
-                poseStack.popPose();
+                state.pumpkinHead = true;
+                itemModelResolver.updateForTopItem(state.headItem, Items.CARVED_PUMPKIN.getDefaultInstance(),
+                        ItemDisplayContext.FIXED, tile.getLevel(), null, seed);
             }
         } else if (MiscUtils.getFestivity().isChristmas() || MiscUtils.getFestivity().isBirthday() ||
                 MiscUtils.getFestivity().isAprilsFool()) {
-            poseStack.pushPose();
-            float scale = 0.5f;
-            poseStack.translate(0, -1 / 16f, 0);
-            poseStack.scale(-scale, -scale, scale);
+            itemModelResolver.updateForTopItem(state.headItem, ModRegistry.CONFETTI_POPPER.get().getDefaultInstance(),
+                    ItemDisplayContext.HEAD, tile.getLevel(), null, seed);
+        }
 
-            itemRenderer.renderStatic(ModRegistry.CONFETTI_POPPER.get().getDefaultInstance(),
-                    ItemDisplayContext.HEAD, combinedLightIn, combinedOverlayIn,
-                    poseStack, bufferIn, tile.getLevel(), 0);
+        long gameTime = tile.getLevel().getGameTime();
+        BlockPos pos = tile.getBlockPos();
+        state.model.ticks = gameTime;
+        state.model.partialTicks = partialTicks;
+        state.model.dir = tile.getDirection();
+        state.model.pose = pose;
+        state.model.waving = tile.isWaving();
+        state.model.capeTime = ((float) Math.floorMod((pos.getX() * 7L + pos.getY() * 9L + pos.getZ() * 13L) + gameTime, 100L) + partialTicks) / 100.0F;
+
+        state.candle = pose == StatueBlockTile.StatuePose.CANDLE ? tile.hasCandle() : null;
+        state.item.clear();
+        if (pose != StatueBlockTile.StatuePose.STANDING && pose != StatueBlockTile.StatuePose.CANDLE && !pose.isGlobe()) {
+            itemModelResolver.updateForTopItem(state.item, stack, ItemDisplayContext.FIXED, tile.getLevel(), null, seed);
+        }
+    }
+
+    @Override
+    public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        int light = state.lightCoords;
+
+        poseStack.pushPose();
+        poseStack.translate(0.5, 0.5, 0.5);
+
+        if (state.name != null) {
+            PedestalBlockTileRenderer.submitName(state.name, 0.875f, poseStack, collector, light, camera);
+        }
+
+        poseStack.mulPose(RotHlpr.rot(state.model.dir));
+        poseStack.scale(-1, -1, 1);
+
+        poseStack.translate(0, -0.25, 0);
+
+        StatueBlockTile.StatuePose pose = state.model.pose;
+
+        if (!state.headItem.isEmpty()) {
+            poseStack.pushPose();
+            if (state.pumpkinHead) {
+                poseStack.scale(-0.625f, -0.625f, 0.625f);
+                poseStack.translate(0, 0.1875, 0);
+            } else {
+                float scale = 0.5f;
+                poseStack.translate(0, -1 / 16f, 0);
+                poseStack.scale(-scale, -scale, scale);
+            }
+            state.headItem.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, 0);
             poseStack.popPose();
-        } else {
-            this.model.head.visible = true;
-            this.model.hat.visible = true;
         }
 
 
         poseStack.pushPose();
         poseStack.scale(0.5f, +0.499f, 0.5f);
-        VertexConsumer buffer = bufferIn.getBuffer(renderType);
 
-        this.model.setupAnim(tile.getLevel().getGameTime(), partialTicks, dir, pose, tile.isWaving(), slim);
-        this.model.renderToBuffer(poseStack, buffer, combinedLightIn, OverlayTexture.NO_OVERLAY, -1);
+        collector.submitModel(model, state.model, poseStack, RenderTypes.entityTranslucent(state.skin),
+                light, OverlayTexture.NO_OVERLAY, 0, state.breakProgress);
 
-        if (capeTexture != null) {
-            RenderType capeType = RenderType.entityTranslucent(capeTexture);
-            VertexConsumer capeBuffer = bufferIn.getBuffer(capeType);
-            this.model.renderCloak(poseStack, capeBuffer, combinedLightIn, combinedOverlayIn,
-                    tile, partialTicks);
+        if (state.cape != null) {
+            collector.submitModel(capeModel, state.model, poseStack, RenderTypes.entityTranslucent(state.cape),
+                    light, OverlayTexture.NO_OVERLAY, 0, null);
         }
 
         poseStack.popPose();
@@ -160,12 +206,12 @@ public class StatueBlockTileRenderer implements BlockEntityRenderer<StatueBlockT
             case CANDLE:
                 poseStack.scale(1f, -1f, -1f);
                 poseStack.translate(-0.5, -0.6875, -0.3125);
-                blockRenderer.renderSingleBlock(tile.hasCandle(), poseStack, bufferIn, combinedLightIn, combinedOverlayIn);
+                RenderUtil.submitBlockModel(poseStack, collector, RenderUtil.getBlockModel(state.candle), null, null, state.candle,
+                        random, true, light, OverlayTexture.NO_OVERLAY);
                 break;
             default:
                 //holding
                 poseStack.scale(-0.5f, -0.5f, 0.5f);
-                BakedModel itemModel = itemRenderer.getModel(stack, tile.getLevel(), null, 0);
 
                 if (pose == StatueBlockTile.StatuePose.SWORD) {
                     poseStack.translate(-0.35, -1.0625, 0.0);
@@ -177,18 +223,9 @@ public class StatueBlockTileRenderer implements BlockEntityRenderer<StatueBlockT
 
                 poseStack.translate(0, -0.5, -0.5);
                 if (pose.isGlobe()) {
-                    if (GlobeBlockTileRenderer.INSTANCE != null) {
-
-                        boolean sepia = pose == StatueBlockTile.StatuePose.SEPIA_GLOBE;
-                        GlobeRenderData data = GlobeManager.computeRenderData(false, stack.get(DataComponents.CUSTOM_NAME));
-
-                        GlobeBlockTileRenderer.INSTANCE.renderGlobe(data, poseStack, bufferIn,
-                                combinedLightIn, combinedOverlayIn, sepia, tile.getLevel());
-                    }
+                    //TODO: globe
                 } else {
-                    this.itemRenderer.render(stack, ItemDisplayContext.FIXED, true, poseStack, bufferIn, combinedLightIn,
-                            combinedOverlayIn, itemModel);
-
+                    state.item.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, 0);
                 }
 
         }

@@ -9,12 +9,14 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.MultiLineLabel;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import org.jetbrains.annotations.Nullable;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -24,13 +26,13 @@ public class WelcomeMessageScreen extends Screen {
     private static final Component OF_TEXT = Component.translatable("gui.supplementaries.optifine.message");
     private static final Component OF_URL = Component.translatable("gui.supplementaries.optifine.suggestions")
             .withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).applyFormat(ChatFormatting.UNDERLINE)
-                    .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, "https://optifine.alternatives.lambdaurora.dev/")));
+                    .withClickEvent(new ClickEvent.OpenUrl(URI.create("https://optifine.alternatives.lambdaurora.dev/"))));
     private static final Component OF_TITLE = Component.translatable("gui.supplementaries.optifine.title")
             .withStyle(ChatFormatting.RED).withStyle(ChatFormatting.BOLD);
     private static final Component AM_TEXT = Component.translatable("gui.supplementaries.amendments.message");
     private static final Component AM_URL = Component.translatable("gui.supplementaries.amendments.suggestions")
             .withStyle(Style.EMPTY.withColor(ChatFormatting.GREEN).applyFormat(ChatFormatting.UNDERLINE)
-                    .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, "https://legacy.curseforge.com/minecraft/mc-mods/amendments")));
+                    .withClickEvent(new ClickEvent.OpenUrl(URI.create("https://legacy.curseforge.com/minecraft/mc-mods/amendments"))));
     private static final Component IM_TITLE = Component.translatable("gui.supplementaries.incompatible_mods.title")
             .withStyle(ChatFormatting.GOLD).withStyle(ChatFormatting.BOLD);
 
@@ -142,15 +144,15 @@ public class WelcomeMessageScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double pMouseX, double pMouseY, int pButton) {
-        if (pMouseY > 180.0 && pMouseY < 190.0 && this.url != null) {
-            Style style = this.getClickedComponentStyleAt((int) pMouseX);
-            if (url != null && style != null && style.getClickEvent() != null && style.getClickEvent().getAction() == ClickEvent.Action.OPEN_URL) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (event.y() > 180.0 && event.y() < 190.0 && this.url != null) {
+            Style style = this.getClickedComponentStyleAt((int) event.x());
+            if (url != null && style != null && style.getClickEvent() instanceof ClickEvent.OpenUrl) {
                 this.handleComponentClicked(style);
                 return false;
             }
         }
-        return super.mouseClicked(pMouseX, pMouseY, pButton);
+        return super.mouseClicked(event, doubleClick);
     }
 
     private @Nullable Style getClickedComponentStyleAt(int xPos) {

@@ -22,6 +22,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -97,7 +98,7 @@ public class ModFluids {
     }
 
 
-    public static int getLumiseneFaceLight(BlockAndTintGetter level, BlockPos pos, Operation<Integer> original) {
+    public static int getLumiseneFaceLight(BlockAndLightGetter level, BlockPos pos, Operation<Integer> original) {
         if (level.getFluidState(pos).is(ModFluids.LUMISENE_FLUID.get())) {
             int i = level.getBrightness(LightLayer.SKY, pos);
             int j = level.getBrightness(LightLayer.BLOCK, pos);
