@@ -6,14 +6,13 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
-import net.mehvahdjukaar.moonlight.api.client.util.VertexUtil;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.reg.ModParticles;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
-import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.ParticleOptions;
@@ -21,17 +20,20 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.ARGB;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 import java.util.List;
 import java.util.function.Supplier;
 
-public class CannonFireParticle extends TextureSheetParticle {
+public class CannonFireParticle extends SingleQuadParticle {
     private final SpriteSet ringSprites;
     private final SpriteSet boomSprites;
     private final double yaw;
@@ -42,7 +44,7 @@ public class CannonFireParticle extends TextureSheetParticle {
     private CannonFireParticle(ClientLevel world, double x, double y, double z, double pitch, double yaw,
                                SpriteSet ringSprites, SpriteSet boomSprites, float size,
                                double xSpeed, double ySpeed, double zSpeed) {
-        super(world, x, y, z, xSpeed, ySpeed, zSpeed);
+        super(world, x, y, z, xSpeed, ySpeed, zSpeed, ringSprites.first());
         this.setParticleSpeed(xSpeed, ySpeed, zSpeed);
         this.pitch = pitch;
         this.yaw = yaw;
@@ -72,8 +74,8 @@ public class CannonFireParticle extends TextureSheetParticle {
     }
 
     @Override
-    public void render(VertexConsumer buffer, Camera renderInfo, float partialTicks) {
-        Vec3 vec3 = renderInfo.getPosition();
+    public void extract(QuadParticleRenderState state, Camera renderInfo, float partialTicks) {
+        Vec3 vec3 = renderInfo.position();
         float px = (float) (Mth.lerp(partialTicks, this.xo, this.x) - vec3.x());
         float py = (float) (Mth.lerp(partialTicks, this.yo, this.y) - vec3.y());
         float pz = (float) (Mth.lerp(partialTicks, this.zo, this.z) - vec3.z());
@@ -92,9 +94,10 @@ public class CannonFireParticle extends TextureSheetParticle {
         float u1 = this.getU1();
         float v0 = this.getV0();
         float v1 = this.getV1();
-        int light = this.getLightColor(partialTicks);
+        int light = this.getLightCoords(partialTicks);
 
-        drawDoubleQuad(buffer, mat, 1, 0, u0, u1, v0, v1, light);
+        //drawDoubleQuad(buffer, mat, 1, 0, u0, u1, v0, v1, light);
+        addDoubleQuad(state, mat, scale, 0, u0, u1, v0, v1, light);
 
         mat.translate(0, 0, 0.25f);
         // the boom quads below fan around the matrix's X axis, forming a square tube along X.
@@ -115,36 +118,30 @@ public class CannonFireParticle extends TextureSheetParticle {
         for (int j = 0; j < 4; j++) {
             mat.rotate(RotHlpr.X90);
 
-            drawDoubleQuad(buffer, mat, s, d, U0, U1, V0, V1, light);
+            addDoubleQuad(state, mat, s * scale, d, U0, U1, V0, V1, light);
         }
     }
 
-    private void drawDoubleQuad(VertexConsumer buffer, Matrix4f mat, float w, float o, float u0, float u1, float v0,
-                                float v1, int light) {
+    private void addDoubleQuad(QuadParticleRenderState state, Matrix4f mat, float w, float o, float u0, float u1, float v0,
+                               float v1, int light) {
+        Vector3f center = mat.transformPosition(new Vector3f(0, 0, o));
 
-        int lU = VertexUtil.lightU(light);
-        int lV = VertexUtil.lightV(light);
+        Quaternionf rot = mat.getNormalizedRotation(new Quaternionf());
+        int color = ARGB.colorFromFloat(this.alpha, this.rCol, this.gCol, this.bCol);
 
-        buffer.addVertex(mat, -w, -w, o).setUv(u1, v1).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(lU, lV);
-        buffer.addVertex(mat, -w, w, o).setUv(u1, v0).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(lU, lV);
-        buffer.addVertex(mat, w, w, o).setUv(u0, v0).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(lU, lV);
-        buffer.addVertex(mat, w, -w, o).setUv(u0, v1).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(lU, lV);
-
+        state.add(this.getLayer(), center.x, center.y, center.z, rot.x, rot.y, rot.z, rot.w, w, u1, u0, v0, v1, color, light);
 
         // Second quad (mirrored)
-        buffer.addVertex(mat, w, -w, o).setUv(u0, v1).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(lU, lV);
-        buffer.addVertex(mat, w, w, o).setUv(u0, v0).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(lU, lV);
-        buffer.addVertex(mat, -w, w, o).setUv(u1, v0).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(lU, lV);
-        buffer.addVertex(mat, -w, -w, o).setUv(u1, v1).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(lU, lV);
-
+        rot.rotateY(Mth.PI);
+        state.add(this.getLayer(), center.x, center.y, center.z, rot.x, rot.y, rot.z, rot.w, w, u0, u1, v0, v1, color, light);
     }
 
     @Override
-    public int getLightColor(float partialTick) {
+    public int getLightCoords(float partialTick) {
         if (true) return LightCoordsUtil.FULL_BRIGHT;
         float f = ((float) this.age + partialTick) / (float) this.lifetime;
         f = Mth.clamp(f, 0.0F, 1.0F);
-        int i = super.getLightColor(partialTick);
+        int i = super.getLightCoords(partialTick);
         int j = i & 255;
         int k = i >> 16 & 255;
         j += (int) (f * 15.0F * 16.0F);
@@ -156,8 +153,8 @@ public class CannonFireParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_LIT;
+    protected Layer getLayer() {
+        return Layer.OPAQUE;
     }
 
     public static class Factory implements ParticleProvider<Options> {
@@ -179,7 +176,7 @@ public class CannonFireParticle extends TextureSheetParticle {
 
         @Override
         public @Nullable Particle createParticle(Options type, ClientLevel level, double x, double y, double z,
-                                                 double xSpeed, double ySpeed, double zSpeed) {
+                                                 double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
             float pitch = type.pitch();
             float yaw = type.yaw();
             float size = type.size();
@@ -204,6 +201,10 @@ public class CannonFireParticle extends TextureSheetParticle {
 
         public TextureAtlasSprite get(RandomSource random) {
             return this.sprites.get(random.nextInt(this.sprites.size()));
+        }
+
+        public TextureAtlasSprite first() {
+            return this.sprites.getFirst();
         }
     }
 

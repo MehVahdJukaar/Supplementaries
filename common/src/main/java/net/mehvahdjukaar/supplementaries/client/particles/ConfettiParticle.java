@@ -1,22 +1,24 @@
 package net.mehvahdjukaar.supplementaries.client.particles;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.mehvahdjukaar.moonlight.api.client.util.VertexUtil;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
+import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.synth.PerlinSimplexNoise;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
-import org.joml.Vector3f;
 
 import java.util.List;
 
-public class ConfettiParticle extends TextureSheetParticle {
+public class ConfettiParticle extends SingleQuadParticle {
 
     //TODO: wilder wild compat here
     // yes we sample 36 perlin noises per tick per particle
@@ -33,10 +35,9 @@ public class ConfettiParticle extends TextureSheetParticle {
     private float dPitch = 0;
     private float dYaw = 0;
     private float dRoll = 0;
-    private ConfettiParticle(ClientLevel world, double x, double y, double z, double motionX, double motionY, double motionZ, SpriteSet sprites) {
-        super(world, x, y, z);
 
-        this.pickSprite(sprites);
+    private ConfettiParticle(ClientLevel world, double x, double y, double z, double motionX, double motionY, double motionZ, TextureAtlasSprite sprite) {
+        super(world, x, y, z, sprite);
 
         this.particleRandom = random.nextInt();
         this.xd = motionX;
@@ -66,8 +67,8 @@ public class ConfettiParticle extends TextureSheetParticle {
     }
 
     @Override
-    public void render(VertexConsumer buffer, Camera renderInfo, float partialTicks) {
-        Vec3 vec3 = renderInfo.getPosition();
+    public void extract(QuadParticleRenderState state, Camera renderInfo, float partialTicks) {
+        Vec3 vec3 = renderInfo.position();
         float f = (float) (Mth.lerp(partialTicks, this.xo, this.x) - vec3.x());
         float g = (float) (Mth.lerp(partialTicks, this.yo, this.y) - vec3.y());
         float h = (float) (Mth.lerp(partialTicks, this.zo, this.z) - vec3.z());
@@ -76,35 +77,22 @@ public class ConfettiParticle extends TextureSheetParticle {
         quaternionf.rotateY(Mth.lerp(partialTicks, this.oYaw, this.yaw));
         quaternionf.rotateX(Mth.lerp(partialTicks, this.oPitch, this.pitch));
 
-        Vector3f[] vector3fs = new Vector3f[]{new Vector3f(-1.0F, -1.0F, 0.0F), new Vector3f(-1.0F, 1.0F, 0.0F), new Vector3f(1.0F, 1.0F, 0.0F), new Vector3f(1.0F, -1.0F, 0.0F)};
         float i = this.getQuadSize(partialTicks);
-
-        for (int j = 0; j < 4; ++j) {
-            Vector3f vector3f = vector3fs[j];
-            vector3f.rotate(quaternionf);
-            vector3f.mul(i);
-            vector3f.add(f, g, h);
-        }
 
         float u0 = this.getU0();
         float u1 = this.getU1();
         float v0 = this.getV0();
         float v1 = this.getV1();
-        int light = this.getLightColor(partialTicks);
+        int color = ARGB.colorFromFloat(this.alpha, this.rCol, this.gCol, this.bCol);
+        int light = this.getLightCoords(partialTicks);
 
-        int lu = VertexUtil.lightU(light);
-        int lv = VertexUtil.lightV(light);
+        // one quad per side, particles get culled
+        state.add(this.getLayer(), f, g, h, quaternionf.x, quaternionf.y, quaternionf.z, quaternionf.w,
+                i, u1, u0, v0, v1, color, light);
 
-
-        buffer.addVertex(vector3fs[0].x(), vector3fs[0].y(), vector3fs[0].z()).setUv(u1, v1).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(lu, lv);
-        buffer.addVertex(vector3fs[1].x(), vector3fs[1].y(), vector3fs[1].z()).setUv(u1, v0).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(lu, lv);
-        buffer.addVertex(vector3fs[2].x(), vector3fs[2].y(), vector3fs[2].z()).setUv(u0, v0).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(lu, lv);
-        buffer.addVertex(vector3fs[3].x(), vector3fs[3].y(), vector3fs[3].z()).setUv(u0, v1).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(lu, lv);
-
-        buffer.addVertex(vector3fs[3].x(), vector3fs[3].y(), vector3fs[3].z()).setUv(u0, v1).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(lu, lv);
-        buffer.addVertex(vector3fs[2].x(), vector3fs[2].y(), vector3fs[2].z()).setUv(u0, v0).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(lu, lv);
-        buffer.addVertex(vector3fs[1].x(), vector3fs[1].y(), vector3fs[1].z()).setUv(u1, v0).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(lu, lv);
-        buffer.addVertex(vector3fs[0].x(), vector3fs[0].y(), vector3fs[0].z()).setUv(u1, v1).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(lu, lv);
+        quaternionf.rotateY(Mth.PI);
+        state.add(this.getLayer(), f, g, h, quaternionf.x, quaternionf.y, quaternionf.z, quaternionf.w,
+                i, u0, u1, v0, v1, color, light);
     }
 
     @Override
@@ -143,8 +131,8 @@ public class ConfettiParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    protected Layer getLayer() {
+        return Layer.TRANSLUCENT;
     }
 
     public static class Factory implements ParticleProvider<SimpleParticleType> {
@@ -155,8 +143,8 @@ public class ConfettiParticle extends TextureSheetParticle {
         }
 
         @Override
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
-            return new ConfettiParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, sprite);
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
+            return new ConfettiParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, sprite.get(random));
         }
     }
 
@@ -168,8 +156,8 @@ public class ConfettiParticle extends TextureSheetParticle {
         }
 
         @Override
-        public Particle createParticle(ColorParticleOption opt, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
-            var p = new ConfettiParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, sprite);
+        public Particle createParticle(ColorParticleOption opt, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
+            var p = new ConfettiParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, sprite.get(random));
             p.setColor(opt.getRed(), opt.getGreen(), opt.getBlue());
             return p;
         }

@@ -4,7 +4,9 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SpriteSet;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
@@ -12,9 +14,8 @@ public class BombChargeParticle extends DirectionOrientedBillboardParticle {
 
     private final Entity entity;
 
-    protected BombChargeParticle(ClientLevel level, double xOff, double yOff, double zOff, Entity trackingEntity, SpriteSet sprites) {
-        super(level, trackingEntity.xo + xOff, trackingEntity.yo + yOff, trackingEntity.zo + zOff);
-        this.pickSprite(sprites);
+    protected BombChargeParticle(ClientLevel level, double xOff, double yOff, double zOff, Entity trackingEntity, TextureAtlasSprite sprite) {
+        super(level, trackingEntity.xo + xOff, trackingEntity.yo + yOff, trackingEntity.zo + zOff, sprite);
         this.entity = trackingEntity;
 
         this.lifetime = 200;
@@ -72,10 +73,10 @@ public class BombChargeParticle extends DirectionOrientedBillboardParticle {
 
         @Override
         public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z,
-                                       double entityId, double a, double b) {
+                                       double entityId, double a, double b, RandomSource random) {
             Entity entity = worldIn.getEntity((int) entityId);
             if (entity != null)
-                return new BombChargeParticle(worldIn, x, y, z, entity, sprite);
+                return new BombChargeParticle(worldIn, x, y, z, entity, sprite.get(random));
             return null;
         }
     }

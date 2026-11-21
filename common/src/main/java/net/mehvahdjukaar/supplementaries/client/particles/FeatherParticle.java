@@ -1,16 +1,18 @@
 package net.mehvahdjukaar.supplementaries.client.particles;
 
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
+import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 
-public class FeatherParticle extends TextureSheetParticle {
+public class FeatherParticle extends SingleQuadParticle {
 
     //each feather texture is drawn at a different tilt. this cancels it out so they all spin around the same axis
     private static final float[] SPRITE_TILTS = {43, 0, -16};
@@ -27,8 +29,8 @@ public class FeatherParticle extends TextureSheetParticle {
     private float rotOffset = 0;
     private int groundTime = 0;
 
-    private FeatherParticle(ClientLevel worldIn, double xCoordIn, double yCoordIn, double zCoordIn, double speedX, double speedY, double speedZ) {
-        super(worldIn, xCoordIn, yCoordIn, zCoordIn);
+    private FeatherParticle(ClientLevel worldIn, double xCoordIn, double yCoordIn, double zCoordIn, double speedX, double speedY, double speedZ, TextureAtlasSprite sprite) {
+        super(worldIn, xCoordIn, yCoordIn, zCoordIn, sprite);
         this.quadSize *= (float) (1.3125F + this.random.nextFloat() * 0.15);
         this.lifetime = 360 + this.random.nextInt(60);
         this.rotSpeed = Mth.clamp(2f * (0.045f + this.random.nextFloat() * 0.08f) + ((float) speedY - 0.03f), 0.02f, 0.5f);
@@ -44,8 +46,8 @@ public class FeatherParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    protected Layer getLayer() {
+        return Layer.TRANSLUCENT;
     }
 
     @Override
@@ -100,7 +102,7 @@ public class FeatherParticle extends TextureSheetParticle {
     }
 
     @Override
-    public void render(VertexConsumer builder, Camera camera, float partialTicks) {
+    public void extract(QuadParticleRenderState state, Camera camera, float partialTicks) {
         Quaternionf quaternion;
         if (this.roll == 0.0F && this.rotOffset == 0.0F) {
             quaternion = camera.rotation();
@@ -112,19 +114,19 @@ public class FeatherParticle extends TextureSheetParticle {
             quaternion.mul(Axis.ZP.rotation(f3 / p));
         }
 
-        this.renderRotatedQuad(builder, camera, quaternion, partialTicks);
+        this.extractRotatedQuad(state, camera, quaternion, partialTicks);
     }
 
     @Override
-    protected void renderRotatedQuad(VertexConsumer vertexConsumer, Camera camera, Quaternionf quaternionf, float f) {
-        Vec3 vec3 = camera.getPosition();
+    protected void extractRotatedQuad(QuadParticleRenderState state, Camera camera, Quaternionf quaternionf, float f) {
+        Vec3 vec3 = camera.position();
         //lift by the half extent so a landed feather rests on the surface instead of sinking into it
         float lift = this.getQuadSize(f);
 
         float g = (float) (Mth.lerp(f, this.xo, this.x) - vec3.x());
         float h = (float) (Mth.lerp(f, this.yo, this.y) - vec3.y()) + lift;
         float i = (float) (Mth.lerp(f, this.zo, this.z) - vec3.z());
-        this.renderRotatedQuad(vertexConsumer, quaternionf, g, h, i, f);
+        this.extractRotatedQuad(state, quaternionf, g, h, i, f);
     }
 
 
@@ -136,11 +138,11 @@ public class FeatherParticle extends TextureSheetParticle {
         }
 
         @Override
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
-            FeatherParticle particle = new FeatherParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed);
-            int i = particle.random.nextInt(SPRITE_TILTS.length);
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
+            int i = random.nextInt(SPRITE_TILTS.length);
+            FeatherParticle particle = new FeatherParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed,
+                    spriteSet.get(i, SPRITE_TILTS.length - 1));
             particle.setRotOffset(i);
-            particle.setSprite(spriteSet.get(i, SPRITE_TILTS.length - 1));
             return particle;
         }
     }
