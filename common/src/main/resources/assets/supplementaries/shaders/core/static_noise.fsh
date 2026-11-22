@@ -1,29 +1,22 @@
-#version 150
+#version 330
 
-#moj_import <fog.glsl>
+#moj_import <minecraft:fog.glsl>
+#moj_import <minecraft:dynamictransforms.glsl>
+#moj_import <minecraft:globals.glsl>
 
 uniform sampler2D Sampler0;
 
-uniform vec4 ColorModulator;
-uniform float FogStart;
-uniform float FogEnd;
-uniform vec4 FogColor;
-
-
-uniform float GameTime;
-
-uniform int NoiseSpeed;
-uniform int NoiseScale;
-uniform float Intensity;
-
-in float vertexDistance;
+in float sphericalVertexDistance;
+in float cylindricalVertexDistance;
 in vec4 vertexColor;
 in vec4 lightMapColor;
 in vec4 overlayColor;
 in vec2 texCoord0;
-in vec4 normal;
 
 out vec4 fragColor;
+
+const int NoiseSpeed = 10;
+const int NoiseScale = 10000;
 
 const float PHI = 1.61803398874989484820459; // Φ = Golden Ratio
 
@@ -41,11 +34,12 @@ void main() {
 
     vec4 textColor = texture(Sampler0, texCoord0);
 
-    textColor *= vertexColor * ColorModulator;
+    // hack: vertex alpha is how much noise we want, nothing blends here
+    float intensity = vertexColor.a;
+
+    textColor.rgb *= vertexColor.rgb * ColorModulator.rgb;
+    textColor.rgb = mix(overlayColor.rgb, textColor.rgb, overlayColor.a);
     textColor *= lightMapColor;
-    textColor = linear_fog(textColor, vertexDistance, FogStart, FogEnd, FogColor);
-    fragColor.rgb = mix(textColor.rgb, color.rgb, Intensity);
+    textColor = apply_fog(textColor, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
+    fragColor = vec4(mix(textColor.rgb, color.rgb, intensity), 1.0);
 }
-
-
-

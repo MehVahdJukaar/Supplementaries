@@ -1,11 +1,9 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.tiles;
 
 
-import com.mojang.blaze3d.shaders.Uniform;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
 import net.mehvahdjukaar.supplementaries.client.GlobeManager;
 import net.mehvahdjukaar.supplementaries.client.GlobeRenderData;
@@ -14,8 +12,6 @@ import net.mehvahdjukaar.supplementaries.client.renderers.SphereRenderType;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.GlobeBlockTile;
 import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
-import net.minecraft.client.Camera;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -23,19 +19,29 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.Direction;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
+import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 import java.util.EnumMap;
 import java.util.Map;
 
 
-public class GlobeBlockTileRenderer implements BlockEntityRenderer<GlobeBlockTile> {
+public class GlobeBlockTileRenderer implements BlockEntityRenderer<GlobeBlockTile, GlobeBlockTileRenderer.State> {
 
     public static GlobeBlockTileRenderer INSTANCE = null;
     private final Map<GlobeManager.Model, ModelPart> models = new EnumMap<>(GlobeManager.Model.class);
@@ -145,18 +151,15 @@ public class GlobeBlockTileRenderer implements BlockEntityRenderer<GlobeBlockTil
         return new Vector3f(pitch, yaw, roll);
     }
 
-    private static void addSphereQuad(PoseStack stack, VertexConsumer consumer, float radius, int light) {
-        Matrix4f matrix = stack.last().pose();
+    private static void addSphereQuad(PoseStack.Pose pose, VertexConsumer consumer, float radius, int light, Quaternionf cameraRot) {
+        Matrix4f matrix = pose.pose();
 
         Vector3f sphereRot = getPitchAndYaw(matrix);
         var spherePos = matrix.transformPosition(new Vector3f(0, 0, 0));
 
         matrix.setRotationYXZ(0, 0, 0);
 
-        Minecraft mc = Minecraft.getInstance();
-        Camera cam = mc.gameRenderer.getMainCamera();
-
-        matrix.rotate(cam.rotation());
+        matrix.rotate(cameraRot);
         //matrix.translate(0, 0, 0.08f);
 
         Vector3f v1 = matrix.transformPosition(new Vector3f(radius, radius, 0));
@@ -206,37 +209,62 @@ public class GlobeBlockTileRenderer implements BlockEntityRenderer<GlobeBlockTil
         return new short[]{high, low};
     }
 
+    public static class State extends BlockEntityRenderState {
+        public GlobeRenderData data;
+        public Direction dir = Direction.NORTH;
+        public float rotation;
+        public boolean sepia;
+    }
+
     @Override
-    public void render(GlobeBlockTile tile, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int combinedLightIn,
-                       int combinedOverlayIn) {
+    public State createRenderState() {
+        return new State();
+    }
+
+    @Override
+    public void extractRenderState(GlobeBlockTile tile, State state, float partialTicks, Vec3 cameraPos,
+                                   ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+        BlockEntityRenderer.super.extractRenderState(tile, state, partialTicks, cameraPos, breakProgress);
+        state.data = tile.getRenderData();
+        state.dir = tile.getDirection();
+        state.rotation = tile.getRotation(partialTicks);
+        state.sepia = tile.isSepia();
+    }
+
+    @Override
+    public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
 
         poseStack.pushPose();
         poseStack.translate(0.5, 0.5, 0.5);
-        poseStack.mulPose(RotHlpr.rot(tile.getDirection()));
+        poseStack.mulPose(RotHlpr.rot(state.dir));
         poseStack.translate(0, 0.0625, 0);
         poseStack.mulPose(RotHlpr.X22);
-        poseStack.mulPose(Axis.YP.rotationDegrees(90 - tile.getRotation(partialTicks)));
+        poseStack.mulPose(Axis.YP.rotationDegrees(90 - state.rotation));
 
-        this.renderGlobe(tile.getRenderData(), poseStack, bufferIn, combinedLightIn, combinedOverlayIn,
-                tile.isSepia(), tile.getLevel());
+        this.submitGlobe(state.data, poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY,
+                state.sepia, camera);
 
         poseStack.popPose();
     }
 
-    public void renderGlobe(GlobeRenderData data, PoseStack poseStack, MultiBufferSource buffer,
-                            int light, int overlay, boolean isSepia, Level level) {
+    public void submitGlobe(GlobeRenderData data, PoseStack poseStack, SubmitNodeCollector collector,
+                            int light, int overlay, boolean isSepia, CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.mulPose(RotHlpr.X180);
 
         GlobeManager.Model globeModel = data.getModel(isSepia);
 
-        VertexConsumer builder;
+        RenderType renderType;
+        int color = -1;
 
         if (globeModel == GlobeManager.Model.ROUND || (noise && isSepia)) {
             poseStack.mulPose(RotHlpr.Z180);
-            builder = buffer.getBuffer(SphereRenderType.RENDER_TYPE.apply(data.getTexture(isSepia)));
+            //builder = buffer.getBuffer(SphereRenderType.RENDER_TYPE.apply(data.getTexture(isSepia)));
 
-            addSphereQuad(poseStack, builder, 0.65f, light);
+            renderType = SphereRenderType.RENDER_TYPE.apply(data.getTexture(isSepia));
+
+            collector.submitCustomGeometry(poseStack, renderType, (pose, builder) ->
+                    addSphereQuad(pose, builder, 0.65f, light, camera.orientation));
             poseStack.popPose();
             return;
         }
@@ -245,22 +273,20 @@ public class GlobeBlockTileRenderer implements BlockEntityRenderer<GlobeBlockTil
             double si = Math.sin(System.currentTimeMillis() / 8000.0) * 30;
             float v = (float) Mth.clamp(si, -0.5, 0.5);
             float c = (float) Mth.clamp(si, -2, 2);
-            Uniform intensity = ClientRegistry.NOISE_SHADER.get().getUniform("Intensity");
-            if (intensity != null) intensity.set(Mth.cos(Mth.PI * c / 4f));
+            //noise shader reads its intensity from vertex alpha
+            color = ARGB.colorFromFloat(Mth.cos(Mth.PI * c / 4f), 1, 1, 1);
             poseStack.scale(v + 0.5f + 0.01f, 1, 1);
-            builder = buffer.getBuffer(NoiseRenderType.RENDER_TYPE.apply(data.getTexture(isSepia)));
+            renderType = NoiseRenderType.RENDER_TYPE.apply(data.getTexture(isSepia));
         } else if (globeModel == GlobeManager.Model.FLAT) {
             poseStack.scale(0.01f, 1, 1);
             globeModel = GlobeManager.DEFAULT_DATA.getModel(isSepia);
-            RenderType renderType = RenderUtil.getEntityCutoutMipmapRenderType(GlobeManager.DEFAULT_DATA.getTexture(isSepia));
-            builder = buffer.getBuffer(renderType);
+            renderType = RenderTypes.entityCutout(GlobeManager.DEFAULT_DATA.getTexture(isSepia));
         } else {
-            RenderType renderType = RenderUtil.getEntityCutoutMipmapRenderType(data.getTexture(isSepia));
-            builder = buffer.getBuffer(renderType);
+            renderType = RenderTypes.entityCutout(data.getTexture(isSepia));
         }
         ModelPart model = this.models.get(globeModel);
 
-        model.render(poseStack, builder, light, overlay, -1);
+        collector.submitModelPart(model, poseStack, renderType, light, overlay, null, color, null);
         poseStack.popPose();
     }
 

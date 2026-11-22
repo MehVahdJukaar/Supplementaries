@@ -1,23 +1,18 @@
-#version 150
-#moj_import <fog.glsl>
-#moj_import <light.glsl>
+#version 330
+#moj_import <minecraft:fog.glsl>
+#moj_import <minecraft:light.glsl>
+#moj_import <minecraft:dynamictransforms.glsl>
+#moj_import <minecraft:projection.glsl>
 
 
-uniform mat4 ModelViewMat;
-uniform mat4 ProjMat;
-uniform vec4 ColorModulator;
-uniform vec3 Light0_Direction;
-uniform vec3 Light1_Direction;
-uniform float FogStart;
-uniform float FogEnd;
-uniform vec4 FogColor;
 uniform sampler2D Sampler0;
 
 in vec4 lightMapColor;
 
 in vec3 spherePos;
 flat in mat3 sphereRot;
-in float vertexDistance;
+in float sphericalVertexDistance;
+in float cylindricalVertexDistance;
 in vec3 vertexPos;
 
 out vec4 fragColor;
@@ -135,7 +130,7 @@ void main() {
     baseColor *= minecraft_mix_light(Light0_Direction, Light1_Direction, normal_world, vec4(1.0, 1.0, 1.0, 1.0));
     baseColor *= ColorModulator;
     baseColor *= lightMapColor;
-    baseColor = linear_fog(baseColor, vertexDistance, FogStart, FogEnd, FogColor);
+    baseColor = apply_fog(baseColor, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
 
     fragColor = baseColor;
     // Optional fog, comment in if you want
