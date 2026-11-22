@@ -167,7 +167,8 @@ public class ClientRegistry {
     }
 
     private static ModelResourceLocation modelRes(String name) {
-        return RenderUtil.getStandaloneModelLocation(Supplementaries.res("special_models/" + name));
+        var id = Supplementaries.res("special_models/" + name);
+        return RenderUtil.getStandaloneModelLocation(id);
     }
 
     public static void init() {
@@ -176,8 +177,8 @@ public class ClientRegistry {
         // a spinnable globe instead of the mod icon on the config screen
         ConfigScreenExtensions.registerShowcase(Supplementaries.MOD_ID, GlobeShowcaseWidget.SHOWCASE);
         ClientHelper.addClientReloadListener(() -> MobHeadShadersManager.INSTANCE, Supplementaries.res("mob_head_effects"));
-        ClientHelper.addClientReloadListener(() -> FlowerBoxModelsManager.INSTANCE, Supplementaries.res("flower_box_plants"));
         ClientHelper.addClientReloadListener(() -> PlaceableBookManagerClient.INSTANCE, Supplementaries.res("placeable_books_visuals"));
+        ClientHelper.addClientReloadListener(() -> FlowerBoxModelsManager.INSTANCE, Supplementaries.res("flower_box_plants"));
 
 
         ClientHelper.addEntityRenderersRegistration(ClientRegistry::registerEntityRenderers);

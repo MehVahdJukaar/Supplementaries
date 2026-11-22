@@ -20,33 +20,31 @@ import java.util.Map;
 
 public class PlaceableBookManagerClient extends SimpleJsonResourceReloadListener {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    public static final PlaceableBookManagerClient INSTANCE = new PlaceableBookManagerClient();
     private static final MapRegistry<List<BookModelVisuals.VariantModelList>> bookVisuals = new MapRegistry<>("placeable_books_visuals");
     private static final ResourceLocation FALLBACK_VISUALS = Supplementaries.res("normal_book");
-    private static final BookModelVisuals missingModel = new BookModelVisuals(
-            RenderUtil.getStandaloneModelLocation(Supplementaries.res("special_models/block/books/book_brown")),
-            -1, 0, false);
+    private static final BookModelVisuals MISSING_MODEL = new BookModelVisuals(RenderUtil.getStandaloneModelLocation(
+            Supplementaries.res("special_models/block/books/book_brown")), -1, 0, false);
+
+    public static final PlaceableBookManagerClient INSTANCE = new PlaceableBookManagerClient();
 
     private PlaceableBookManagerClient() {
         super(GSON, "placeable_books_visuals");
     }
 
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> js, ResourceManager resourceManager, ProfilerFiller profiler) {
+    protected void apply(Map<ResourceLocation, JsonElement> jsons, ResourceManager manager, ProfilerFiller profiler) {
         bookVisuals.clear();
         DynamicOps<JsonElement> ops = JsonOps.INSTANCE;
-        for (var entry : js.entrySet()) {
+        for (var entry : jsons.entrySet()) {
             var m = BookModelVisuals.VariantModelList.LIST_CODEC.parse(ops, entry.getValue()).getOrThrow();
             bookVisuals.register(entry.getKey(), m);
         }
     }
 
     private static List<BookModelVisuals> getFallbackModels() {
-        var list = bookVisuals.getValue(FALLBACK_VISUALS);
-        if (list != null && !list.isEmpty()) {
-            return list.getFirst().models();
-        }
-        return List.of(missingModel);
+        var f = bookVisuals.getValue(FALLBACK_VISUALS);
+        if (f == null || f.isEmpty()) return List.of(MISSING_MODEL);
+        return f.getFirst().models();
     }
 
     //client stuff. Ugly
