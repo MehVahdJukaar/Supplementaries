@@ -1,8 +1,9 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.entities.funny;
 
+import net.mehvahdjukaar.supplementaries.Supplementaries;
+import net.mehvahdjukaar.moonlight.api.client.ExtraEntityRenderDataKey;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
-import net.mehvahdjukaar.supplementaries.SuppClientPlatformStuff;
 import net.mehvahdjukaar.supplementaries.common.network.PicklePacket;
 import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import net.minecraft.client.Minecraft;
@@ -55,9 +56,11 @@ public class PicklePlayer {
         return false;
     }
 
+    public static final ExtraEntityRenderDataKey<RenderData> RENDER_DATA = ExtraEntityRenderDataKey.create(Supplementaries.res("pickle"));
+
     @Nullable
     public static RenderData getRenderData(EntityRenderState state) {
-        return SuppClientPlatformStuff.getPickleRenderData(state);
+        return RENDER_DATA.get(state);
     }
 
     public static boolean hasJarHead(AvatarRenderState state) {
@@ -67,7 +70,7 @@ public class PicklePlayer {
 
 
     @Nullable
-    public static RenderData extractRenderData(Avatar avatar, AvatarRenderState state) {
+    public static RenderData extractRenderData(Avatar avatar, AvatarRenderState state, float partialTicks) {
         if (!(avatar instanceof Player player)) return null;
         PickleData.PickleValues values = PickleData.get(player.getUUID());
         Mode mode;

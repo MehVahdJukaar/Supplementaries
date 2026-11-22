@@ -1,36 +1,46 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.entities.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.mehvahdjukaar.moonlight.api.client.ExtraEntityRenderDataKey;
 import net.mehvahdjukaar.moonlight.api.client.model.IModelPartExtension;
+import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.client.renderers.SlimedRenderTypes;
 import net.mehvahdjukaar.supplementaries.common.entities.data.SlimedData;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.mehvahdjukaar.supplementaries.integration.EMFCompat;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.LivingEntity;
+import org.jetbrains.annotations.Nullable;
 
 
-public class SlimedLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
+public class SlimedLayer<S extends LivingEntityRenderState, M extends EntityModel<S>> extends RenderLayer<S, M> {
 
-    public SlimedLayer(RenderLayerParent<T, M> parent) {
+    public static final ExtraEntityRenderDataKey<Float> SLIME_ALPHA = ExtraEntityRenderDataKey.create(Supplementaries.res("slime_alpha"));
+
+    public SlimedLayer(RenderLayerParent<S, M> parent) {
         super(parent);
     }
 
-    @Override
-    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T entity,
-                       float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks,
-                       float netHeadYaw, float headPitch) {
-
+    @Nullable
+    public static Float extractAlpha(LivingEntity entity, LivingEntityRenderState state, float partialTicks) {
         float alpha = SlimedData.getAlpha(entity, partialTicks);
+        return alpha == 0 ? null : alpha;
+    }
 
-        if (alpha == 0) return;
+    @Override
+    public void submit(PoseStack poseStack, SubmitNodeCollector collector, int packedLight, S state,
+                       float yRot, float xRot) {
+
+        Float alpha = SLIME_ALPHA.get(state);
+
+        if (alpha == null) return;
 
         int width = 64;
         int height = 64;
@@ -49,13 +59,10 @@ public class SlimedLayer<T extends LivingEntity, M extends EntityModel<T>> exten
             width = part.moonlight$getTextWidth();
         }
 
-        VertexConsumer consumer = buffer.getBuffer(SlimedRenderTypes.get(width, height));
-
         poseStack.pushPose();
-        model.renderToBuffer(poseStack, consumer, packedLight,
-                LivingEntityRenderer.getOverlayCoords(entity, 0.0F),
-                ARGB.color((int) (alpha * 255f), 255, 255, 255));
+        collector.submitModel(model, state, poseStack, SlimedRenderTypes.get(width, height), packedLight,
+                LivingEntityRenderer.getOverlayCoords(state, 0.0F),
+                ARGB.color((int) (alpha * 255F), 255, 255, 255), null, 0, null);
         poseStack.popPose();
     }
 }
-

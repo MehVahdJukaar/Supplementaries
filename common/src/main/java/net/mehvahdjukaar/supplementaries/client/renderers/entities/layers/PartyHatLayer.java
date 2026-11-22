@@ -1,12 +1,14 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.entities.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.mehvahdjukaar.moonlight.api.client.ExtraEntityRenderDataKey;
 import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.common.entities.IPartyCreeper;
 import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.monster.creeper.CreeperModel;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
@@ -14,25 +16,28 @@ import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.client.renderer.ItemInHandRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.state.CreeperRenderState;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
-public abstract class PartyHatLayer<E extends LivingEntity, M extends EntityModel<E>> extends RenderLayer<E, M> {
+public abstract class PartyHatLayer<S extends LivingEntityRenderState, M extends EntityModel<S>> extends RenderLayer<S, M> {
 
     protected final ModelPart string;
     protected final ModelPart parentHead;
 
-    public PartyHatLayer(RenderLayerParent<E, M> renderer, EntityModelSet entityModels) {
+    public PartyHatLayer(RenderLayerParent<S, M> renderer, EntityModelSet entityModels) {
         super(renderer);
         this.string = entityModels.bakeLayer(ClientRegistry.PARTY_CREEPER_MODEL);
         this.parentHead = getParentHead(renderer);
@@ -61,34 +66,33 @@ public abstract class PartyHatLayer<E extends LivingEntity, M extends EntityMode
     }
 
     @Override
-    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, E entity, float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
-        if (!entity.isInvisible() && hasHat(entity)) {
-            VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityCutoutNoCullZOffset(ModTextures.PARTY_CREEPER));
+    public void submit(PoseStack poseStack, SubmitNodeCollector collector, int packedLight, S state, float yRot, float xRot) {
+        if (!state.isInvisible && hasHat(state)) {
             poseStack.pushPose();
 
-            this.string.copyFrom(this.parentHead);
-            this.string.render(poseStack, vertexConsumer, packedLight, LivingEntityRenderer.getOverlayCoords(entity, 0.0F));
-            this.renderExtra(poseStack, buffer, packedLight, entity);
+            this.string.loadPose(this.parentHead.storePose());
+            collector.submitModelPart(string, poseStack, RenderTypes.entityCutoutZOffset(ModTextures.PARTY_CREEPER),
+                    packedLight, LivingEntityRenderer.getOverlayCoords(state, 0.0F), null);
+            this.submitExtra(poseStack, collector, packedLight, state);
             poseStack.popPose();
         }
     }
 
-    protected void renderExtra(PoseStack poseStack, MultiBufferSource buffer, int packedLight, E entity) {
+    protected void submitExtra(PoseStack poseStack, SubmitNodeCollector collector, int packedLight, S state) {
     }
 
-    protected abstract ModelPart getParentHead(RenderLayerParent<E, M> renderer);
+    protected abstract ModelPart getParentHead(RenderLayerParent<S, M> renderer);
 
-    protected abstract boolean hasHat(E livingEntity);
+    protected abstract boolean hasHat(S state);
 
-    public static class Generic<P extends LivingEntity> extends PartyHatLayer<P, HumanoidModel<P>> {
-
+    public static class Generic<P extends HumanoidRenderState> extends PartyHatLayer<P, HumanoidModel<P>> {
         public Generic(RenderLayerParent<P, HumanoidModel<P>> renderer, EntityModelSet entityModels) {
             super(renderer, entityModels);
         }
 
         @Override
-        protected boolean hasHat(P livingEntity) {
-            return livingEntity.getItemBySlot(EquipmentSlot.HEAD).getItem() == ModRegistry.CONFETTI_POPPER.get();
+        protected boolean hasHat(P state) {
+            return state.headEquipment.getItem() == ModRegistry.CONFETTI_POPPER.get();
         }
 
         @Override
@@ -98,35 +102,42 @@ public abstract class PartyHatLayer<E extends LivingEntity, M extends EntityMode
 
     }
 
-    public static class Creeper<C extends net.minecraft.world.entity.monster.Creeper & IPartyCreeper> extends PartyHatLayer<C, CreeperModel<C>> {
+    public static class Creeper extends PartyHatLayer<CreeperRenderState, CreeperModel> {
+        // only there when creeper is festive
+        public static final ExtraEntityRenderDataKey<ItemStackRenderState> HAT = ExtraEntityRenderDataKey.create(Supplementaries.res("party_creeper_hat"));
 
-        private final ItemInHandRenderer itemRenderer;
-        private final ItemStack stack;
         private final boolean rendersItem;
 
-        public Creeper(RenderLayerParent<C, CreeperModel<C>> renderer, EntityModelSet entityModels, ItemInHandRenderer itemRenderer) {
+        public Creeper(RenderLayerParent<CreeperRenderState, CreeperModel> renderer, EntityModelSet entityModels) {
             super(renderer, entityModels);
-            this.itemRenderer = itemRenderer;
-            this.stack = ModRegistry.CONFETTI_POPPER.get().getDefaultInstance();
             this.rendersItem = PlatHelper.getPlatform().isForge();
         }
 
-        @Override
-        protected boolean hasHat(C livingEntity) {
-            return livingEntity.supplementaries$isFestive();
+        @Nullable
+        public static ItemStackRenderState extractHat(net.minecraft.world.entity.monster.Creeper creeper, CreeperRenderState state, float partialTicks) {
+            if (!(creeper instanceof IPartyCreeper pc) || !pc.supplementaries$isFestive()) return null;
+            ItemStackRenderState item = new ItemStackRenderState();
+            Minecraft.getInstance().getItemModelResolver().updateForLiving(item,
+                    ModRegistry.CONFETTI_POPPER.get().getDefaultInstance(), ItemDisplayContext.HEAD, creeper);
+            return item;
         }
 
         @Override
-        protected ModelPart getParentHead(RenderLayerParent<C, CreeperModel<C>> renderer) {
+        protected boolean hasHat(CreeperRenderState state) {
+            return HAT.get(state) != null;
+        }
+
+        @Override
+        protected ModelPart getParentHead(RenderLayerParent<CreeperRenderState, CreeperModel> renderer) {
             return getParentModel().root().getChild("head");
         }
 
         @Override
-        protected void renderExtra(PoseStack poseStack, MultiBufferSource buffer, int packedLight, C entity) {
+        protected void submitExtra(PoseStack poseStack, SubmitNodeCollector collector, int packedLight, CreeperRenderState state) {
             if (this.rendersItem) {
                 parentHead.translateAndRotate(poseStack);
-                CustomHeadLayer.translateToHead(poseStack, false);
-                itemRenderer.renderItem(entity, stack, ItemDisplayContext.HEAD, false, poseStack, buffer, packedLight);
+                CustomHeadLayer.translateToHead(poseStack, CustomHeadLayer.Transforms.DEFAULT);
+                HAT.get(state).submit(poseStack, collector, packedLight, OverlayTexture.NO_OVERLAY, state.outlineColor);
             }
         }
     }

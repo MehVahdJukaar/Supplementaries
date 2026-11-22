@@ -3,7 +3,6 @@ package net.mehvahdjukaar.supplementaries.reg;
 import com.google.common.base.Suppliers;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import net.mehvahdjukaar.moonlight.api.client.CoreShaderContainer;
 import net.mehvahdjukaar.moonlight.api.client.gui.ConfigScreenExtensions;
 import net.mehvahdjukaar.moonlight.api.client.model.CustomUnbakedModel;
 import net.mehvahdjukaar.moonlight.api.client.model.NestedUnbakedModel;
@@ -83,6 +82,15 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.util.RandomSource;
+import net.mehvahdjukaar.supplementaries.client.renderers.entities.funny.PicklePlayer;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.entity.state.CreeperRenderState;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.world.entity.Avatar;
+import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.*;
@@ -108,9 +116,6 @@ public class ClientRegistry {
     public static final Identifier BLACK_AND_WHITE_SHADER = Supplementaries.res("shaders/post/black_and_white.json");
     public static final Identifier DESATURATE_SHADER = Supplementaries.res("shaders/post/desaturate.json");
     // core shaders
-    public static final CoreShaderContainer ENTITY_OFFSET_SHADER = new CoreShaderContainer(GameRenderer::getRendertypeEntityCutoutShader);
-    public static final CoreShaderContainer NOISE_SHADER = new CoreShaderContainer(GameRenderer::getRendertypeEntitySolidShader);
-    public static final CoreShaderContainer SPHERE_SHADER = new CoreShaderContainer(GameRenderer::getRendertypeEntitySolidShader);
     //entity models
     public static final ModelLayerLocation BELLOWS_MODEL = loc("bellows");
     public static final ModelLayerLocation CLOCK_HANDS_MODEL = loc("clock_hands");
@@ -178,6 +183,7 @@ public class ClientRegistry {
 
         ClientHelper.addEntityRenderersRegistration(ClientRegistry::registerEntityRenderers);
         ClientHelper.addEntityLayersRegistration(ClientRegistry::registerEntityLayers);
+        ClientHelper.addEntityRenderDataRegistration(ClientRegistry::registerEntityRenderData);
         ClientHelper.addBlockEntityRenderersRegistration(ClientRegistry::registerBlockEntityRenderers);
         ClientHelper.addBlockColorsRegistration(ClientRegistry::registerBlockColors);
         ClientHelper.addItemTintSourceRegistration(ClientRegistry::registerItemTintSources);
@@ -187,7 +193,6 @@ public class ClientRegistry {
         ClientHelper.addBlockModelRegistration(ClientRegistry::registerBlockModels);
         ClientHelper.addItemDecoratorsRegistration(ClientRegistry::registerItemDecorators);
         ClientHelper.addKeyBindRegistration(ClientRegistry::registerKeyBinds);
-        ClientHelper.addShaderRegistration(ClientRegistry::registerShaders);
         ClientHelper.addRenderPipelineRegistration(ModRenderTypes::registerPipelines);
         ClientHelper.addItemRenderersRegistration(ClientRegistry::registerItemRenderers);
         ClientHelper.addMenuScreensRegistration(ClientRegistry::registerMenuScreens);
@@ -338,8 +343,16 @@ public class ClientRegistry {
     }
 
     @EventCalled
+    private static void registerEntityRenderData(ClientHelper.EntityRenderDataEvent event) {
+        event.register(LivingEntity.class, LivingEntityRenderState.class, SlimedLayer.SLIME_ALPHA, SlimedLayer::extractAlpha);
+        event.register(LivingEntity.class, HumanoidRenderState.class, QuiverLayer.QUIVER, QuiverLayer::extractQuiver);
+        event.register(Creeper.class, CreeperRenderState.class, PartyHatLayer.Creeper.HAT, PartyHatLayer.Creeper::extractHat);
+        event.register(Avatar.class, AvatarRenderState.class, PicklePlayer.RENDER_DATA, PicklePlayer::extractRenderData);
+    }
+
+    @EventCalled
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private static void registerEntityLayers(EntityType<? extends LivingEntity> type, LivingEntityRenderer<?, ?> renderer,
+    private static void registerEntityLayers(EntityType<? extends LivingEntity> type, LivingEntityRenderer<?, ?, ?> renderer,
                                              ClientHelper.EntityLayerEvent.LayerAdder adder,
                                              EntityRendererProvider.Context context) {
         var models = context.getModelSet();
@@ -350,11 +363,11 @@ public class ClientRegistry {
         } else if (type == EntityType.SKELETON || type == EntityType.STRAY) {
             adder.add(new QuiverLayer(renderer, true));
         } else if (type == EntityType.CREEPER) {
-            adder.add(new PartyHatLayer.Creeper(renderer, models, context.getItemInHandRenderer()));
+            adder.add(new PartyHatLayer.Creeper((RenderLayerParent) renderer, models));
         }
         //dragon has no head to slime
         if (type != EntityType.ENDER_DRAGON) {
-            adder.add(new SlimedLayer<>(renderer));
+            adder.add(new SlimedLayer(renderer));
         }
     }
 
@@ -385,13 +398,6 @@ public class ClientRegistry {
         event.register(ModRegistry.BUNTING_TILE.get(), BuntingBlockTileRenderer::new);
         event.register(ModRegistry.MOVING_SLIDY_BLOCK_TILE.get(), SlidyBlockRenderer::new);
         event.register(ModRegistry.MOVING_PULLEY_BLOCK_TILE.get(), MovingPulleyRenderer::new);
-    }
-
-    @EventCalled
-    private static void registerShaders(ClientHelper.ShaderEvent event) {
-        event.register(Supplementaries.res("static_noise"), DefaultVertexFormat.NEW_ENTITY, NOISE_SHADER::assign);
-        event.register(Supplementaries.res("spherify"), DefaultVertexFormat.NEW_ENTITY, SPHERE_SHADER::assign);
-        event.register(Supplementaries.res("entity_cutout_texture_offset"), DefaultVertexFormat.NEW_ENTITY, ENTITY_OFFSET_SHADER::assign);
     }
 
     @EventCalled
@@ -554,9 +560,9 @@ public class ClientRegistry {
 
         @Override
         public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z,
-                                       double r, double g, double b) {
-            var p = super.createParticle(type, level, x, y, z, 0, 0, 0);
-            p.setColor((float) r, (float) g, (float) b);
+                                       double r, double g, double b, RandomSource random) {
+            var p = super.createParticle(type, level, x, y, z, 0, 0, 0, random);
+            ((SingleQuadParticle) p).setColor((float) r, (float) g, (float) b);
             return p;
         }
     }
@@ -567,11 +573,12 @@ public class ClientRegistry {
         }
 
         @Override
-        public Particle createParticle(SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed) {
-            Particle p = super.createParticle(pType, pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed);
-            if (p != null) {
+        public Particle createParticle(SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, RandomSource random) {
+            Particle p = super.createParticle(pType, pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, random);
+
+            if (p instanceof SingleQuadParticle sp) {
                 float yellow = pLevel.getRandom().nextFloat() * 0.05f;
-                p.setColor(108 / 255f
+                sp.setColor(108 / 255f
                         + yellow, 103 / 255f + yellow, 103 / 255f);
             }
             return p;
