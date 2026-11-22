@@ -7,6 +7,7 @@ import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
 import net.mehvahdjukaar.moonlight.api.client.util.VertexUtil;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.mehvahdjukaar.supplementaries.client.ModMaterials;
+import net.mehvahdjukaar.supplementaries.client.renderers.NoiseRenderType;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.BlackboardBlock;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.BlackboardBlockTile;
 import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
@@ -50,6 +51,7 @@ public class BlackboardBlockTileRenderer implements BlockEntityRenderer<Blackboa
         public Direction dir = Direction.NORTH;
         @Nullable
         public Vector2i hoveredPixel;
+        public boolean hasNoise;
     }
 
     @Override
@@ -67,8 +69,8 @@ public class BlackboardBlockTileRenderer implements BlockEntityRenderer<Blackboa
                                    ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(tile, state, partialTicks, cameraPos, breakProgress);
         state.hoveredPixel = null;
-        //TODO: april fools noise quad, needs noise shader as a pipeline
-        if (!CommonConfigs.Building.BLACKBOARD_MODE.get().canManualDraw() || noise) return;
+        state.hasNoise = false;
+        if ((!CommonConfigs.Building.BLACKBOARD_MODE.get().canManualDraw()) && !noise) return;
 
         Direction dir = tile.getDirection();
         BlockPos pos = tile.getBlockPos();
@@ -77,6 +79,12 @@ public class BlackboardBlockTileRenderer implements BlockEntityRenderer<Blackboa
         LOD lod = LOD.at(tile);
 
         if (lod.isPlaneCulled(dir, WIDTH / 16f)) return;
+
+        if (noise) {
+            state.hasNoise = true;
+            return;
+        }
+
 
         HitResult hit = mc.hitResult;
         Player player = mc.player;
@@ -93,6 +101,32 @@ public class BlackboardBlockTileRenderer implements BlockEntityRenderer<Blackboa
 
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        if (state.hasNoise) {
+            int lu = VertexUtil.lightU(state.lightCoords);
+            int lv = VertexUtil.lightV(state.lightCoords);
+
+            poseStack.pushPose();
+            poseStack.translate(0.5, 0.5, 0.5);
+            poseStack.mulPose(RotHlpr.rot(state.dir));
+            poseStack.translate(-0.5, -0.5, 0.1875 - 0.001);
+
+
+            TextureAtlasSprite sprite = sprites.get(ModMaterials.BLACKBOARD_OUTLINE);
+
+            collector.submitCustomGeometry(poseStack, NoiseRenderType.RENDER_TYPE.apply(sprite.atlasLocation()), (pose, buffer) -> {
+                PoseStack ps = new PoseStack();
+                ps.last().set(pose);
+                VertexUtil.addQuad(sprite.wrap(buffer), ps, 0, 0, 1, 1,
+                        0, 0, 1, 1,
+                        255, 255, 255, 255,
+                        lu, lv);
+            });
+
+            poseStack.popPose();
+
+            return;
+        }
+
         Vector2i pair = state.hoveredPixel;
         if (pair == null) return;
 
