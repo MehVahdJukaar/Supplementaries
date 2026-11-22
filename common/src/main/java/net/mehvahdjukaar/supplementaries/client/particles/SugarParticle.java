@@ -1,37 +1,16 @@
 package net.mehvahdjukaar.supplementaries.client.particles;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
-import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.RandomSource;
 
 public class SugarParticle extends TerrainParticle {
 
     //TODO:this is crap, make it snap to water surface
-
-    public static final ParticleRenderType TERRAIN_SHEET_OPAQUE = new ParticleRenderType() {
-        @Override
-        public BufferBuilder begin(Tesselator tesselator, TextureManager textureManager) {
-            RenderSystem.disableBlend();
-            RenderSystem.defaultBlendFunc();
-            RenderSystem.depthMask(true);
-            RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_BLOCKS);
-            return tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
-        }
-
-        public String toString() {
-            return "TERRAIN_SHEET_OPAQUE";
-        }
-    };
 
     public SugarParticle(ClientLevel clientLevel, double x, double y, double z, double speedX, double speedY, double speedZ) {
         super(clientLevel, x, y, z, speedX, speedY, speedZ, ModRegistry.SUGAR_CUBE.get().defaultBlockState());
@@ -78,8 +57,8 @@ public class SugarParticle extends TerrainParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return TERRAIN_SHEET_OPAQUE;
+    public Layer getLayer() {
+        return Layer.OPAQUE_TERRAIN;
     }
 
     public static class Factory implements ParticleProvider<SimpleParticleType> {
@@ -87,7 +66,7 @@ public class SugarParticle extends TerrainParticle {
         public Factory(SpriteSet set) {
         }
 
-        public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
             return new SugarParticle(level, x, y, z, xSpeed, ySpeed, zSpeed);
         }
     }

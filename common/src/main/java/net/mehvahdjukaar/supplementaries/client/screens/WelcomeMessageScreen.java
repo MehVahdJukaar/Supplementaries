@@ -5,7 +5,9 @@ import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.minecraft.util.CommonColors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.TextAlignment;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.MultiLineLabel;
 import net.minecraft.client.gui.screens.Screen;
@@ -120,8 +122,13 @@ public class WelcomeMessageScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         graphics.centeredText(this.font, this.title, this.width / 2, 30, CommonColors.WHITE);
-        this.message.renderCentered(graphics, this.width / 2, 55);
-        this.suggestions.renderCentered(graphics, this.width / 2, 180);
+        this.visitText(graphics.textRenderer());
+    }
+
+    private void visitText(ActiveTextCollector output) {
+        this.message.visitLines(TextAlignment.CENTER, this.width / 2, 55, 9, output);
+
+        this.suggestions.visitLines(TextAlignment.CENTER, this.width / 2, 180, 9, output);
     }
 
     @Override
@@ -145,21 +152,16 @@ public class WelcomeMessageScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.y() > 180.0 && event.y() < 190.0 && this.url != null) {
-            Style style = this.getClickedComponentStyleAt((int) event.x());
-            if (url != null && style != null && style.getClickEvent() instanceof ClickEvent.OpenUrl) {
-                this.handleComponentClicked(style);
+        if (this.url != null) {
+            var finder = new ActiveTextCollector.ClickableStyleFinder(this.font, (int) event.x(), (int) event.y());
+            this.visitText(finder);
+            Style style = finder.result();
+            if (style != null && (style.getClickEvent() instanceof ClickEvent.OpenUrl openUrl)) {
+                clickUrlAction(this.minecraft, this, openUrl.uri());
                 return false;
             }
         }
         return super.mouseClicked(event, doubleClick);
-    }
-
-    private @Nullable Style getClickedComponentStyleAt(int xPos) {
-        int wid = Minecraft.getInstance().font.width(url);
-        int left = this.width / 2 - wid / 2;
-        int right = this.width / 2 + wid / 2;
-        return xPos >= left && xPos <= right ? Minecraft.getInstance().font.getSplitter().componentStyleAtWidth(url, xPos - left) : null;
     }
 
 }

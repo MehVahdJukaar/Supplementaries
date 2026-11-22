@@ -5,8 +5,10 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.synth.PerlinSimplexNoise;
 
@@ -18,8 +20,8 @@ public class StreamerParticle extends DirectionOrientedBillboardParticle {
     protected static final PerlinSimplexNoise NOISE = noise(404);
     private final int particleRandom;
 
-    private StreamerParticle(ClientLevel world, double x, double y, double z, double motionX, double motionY, double motionZ) {
-        super(world, x, y, z);
+    private StreamerParticle(ClientLevel world, double x, double y, double z, double motionX, double motionY, double motionZ, TextureAtlasSprite sprite) {
+        super(world, x, y, z, sprite);
         this.particleRandom = random.nextInt();
         this.xd = motionX;
         this.yd = motionY;
@@ -55,8 +57,8 @@ public class StreamerParticle extends DirectionOrientedBillboardParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    protected Layer getLayer() {
+        return Layer.TRANSLUCENT;
     }
 
     public static class Factory implements ParticleProvider<SimpleParticleType> {
@@ -67,10 +69,8 @@ public class StreamerParticle extends DirectionOrientedBillboardParticle {
         }
 
         @Override
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
-            var p = new StreamerParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed);
-            p.pickSprite(sprite);
-            return p;
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
+            return new StreamerParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, sprite.get(random));
         }
     }
 
@@ -82,9 +82,8 @@ public class StreamerParticle extends DirectionOrientedBillboardParticle {
         }
 
         @Override
-        public Particle createParticle(ColorParticleOption opt, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
-            var p = new StreamerParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed);
-            p.pickSprite(sprite);
+        public Particle createParticle(ColorParticleOption opt, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
+            var p = new StreamerParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, sprite.get(random));
             p.setColor(opt.getRed(), opt.getGreen(), opt.getBlue());
             return p;
         }
