@@ -14,14 +14,14 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.Items;
+import org.jetbrains.annotations.Nullable;
 
 public class PlundererRenderer extends IllagerRenderer<PlundererEntity, PlundererRenderer.State> {
 
     public PlundererRenderer(EntityRendererProvider.Context context) {
         super(context, new PlundererModel(context.bakeLayer(ClientRegistry.PLUNDERER_MODEL)), 0.5F);
         this.addLayer(new PlundererItemInHandRenderer(this));
-        //TODO: shoulder parrots
-        //this.addLayer(new PlundererParrotOnShoulderLayer<>(this, context.getModelSet()));
+        this.addLayer(new PlundererParrotOnShoulderLayer(this, context.getModelSet()));
     }
 
     @Override
@@ -34,6 +34,8 @@ public class PlundererRenderer extends IllagerRenderer<PlundererEntity, Plundere
         super.extractRenderState(entity, state, partialTicks);
         state.isUsingSpyglass = entity.isUsingSpyglass();
         state.spyglassInMainHand = entity.getUsedItemHand() == InteractionHand.MAIN_HAND;
+        state.parrotLeft = PlundererParrotOnShoulderLayer.ShoulderParrot.of(entity.getShoulderEntityLeft());
+        state.parrotRight = PlundererParrotOnShoulderLayer.ShoulderParrot.of(entity.getShoulderEntityRight());
         if (state.isUsingSpyglass) {
             this.itemModelResolver.updateForLiving(state.spyglass, Items.SPYGLASS.getDefaultInstance(),
                     ItemDisplayContext.HEAD, entity);
@@ -54,6 +56,10 @@ public class PlundererRenderer extends IllagerRenderer<PlundererEntity, Plundere
         public boolean isUsingSpyglass;
         public boolean spyglassInMainHand;
         public final ItemStackRenderState spyglass = new ItemStackRenderState();
+        @Nullable
+        public PlundererParrotOnShoulderLayer.ShoulderParrot parrotLeft;
+        @Nullable
+        public PlundererParrotOnShoulderLayer.ShoulderParrot parrotRight;
     }
 
 }

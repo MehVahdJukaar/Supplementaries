@@ -1,59 +1,65 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.entities.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.mehvahdjukaar.supplementaries.common.entities.PlundererEntity;
-import net.minecraft.client.model.EntityModel;
+import net.mehvahdjukaar.supplementaries.client.renderers.entities.PlundererRenderer;
 import net.minecraft.client.model.animal.parrot.ParrotModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.model.monster.illager.IllagerModel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.ParrotRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.state.ParrotRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.parrot.Parrot;
+import org.jetbrains.annotations.Nullable;
 
-public class PlundererParrotOnShoulderLayer<T extends PlundererEntity, A extends EntityModel<T>> extends RenderLayer<T, A> {
+public class PlundererParrotOnShoulderLayer extends RenderLayer<PlundererRenderer.State, IllagerModel<PlundererRenderer.State>> {
     private final ParrotModel model;
 
-    public PlundererParrotOnShoulderLayer(RenderLayerParent<T, A> renderer, EntityModelSet modelSet) {
+    public PlundererParrotOnShoulderLayer(RenderLayerParent<PlundererRenderer.State, IllagerModel<PlundererRenderer.State>> renderer, EntityModelSet modelSet) {
         super(renderer);
         this.model = new ParrotModel(modelSet.bakeLayer(ModelLayers.PARROT));
     }
 
-    public static void renderDancing(ParrotModel model, PoseStack poseStack, VertexConsumer buffer,
-                                     int packedLight, int packedOverlay, float limbSwing, float limbSwingAmount,
-                                     float netHeadYaw, float headPitch, int tickCount, float bob) {
-        model.prepare(ParrotModel.State.PARTY);
-        model.setupAnim(ParrotModel.State.PARTY, tickCount, limbSwing, limbSwingAmount, bob, netHeadYaw, headPitch);
-        model.root().render(poseStack, buffer, packedLight, packedOverlay);
+    public record ShoulderParrot(Parrot.Variant variant, boolean dancing) {
+        @Nullable
+        public static ShoulderParrot of(CompoundTag compoundTag) {
+            var type = EntityType.byString(compoundTag.getStringOr("id", ""));
+            if (type.isEmpty() || type.get() != EntityType.PARROT) {
+                return null;
+            }
+            return new ShoulderParrot(Parrot.Variant.byId(compoundTag.getIntOr("Variant", 0)),
+                    compoundTag.getBooleanOr("record_playing", false));
+        }
     }
 
     @Override
-    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T livingEntity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-        this.render(poseStack, buffer, packedLight, livingEntity, limbSwing, limbSwingAmount, netHeadYaw, headPitch, true);
-        this.render(poseStack, buffer, packedLight, livingEntity, limbSwing, limbSwingAmount, netHeadYaw, headPitch, false);
+    public void submit(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, PlundererRenderer.State state, float yRot, float xRot) {
+        if (state.parrotLeft != null) {
+            this.submitOnShoulder(poseStack, collector, lightCoords, state, state.parrotLeft, yRot, xRot, true);
+        }
+        if (state.parrotRight != null) {
+            this.submitOnShoulder(poseStack, collector, lightCoords, state, state.parrotRight, yRot, xRot, false);
+        }
     }
 
-    private void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T livingEntity, float limbSwing, float limbSwingAmount, float netHeadYaw, float headPitch, boolean leftShoulder) {
-        CompoundTag compoundTag = leftShoulder ? livingEntity.getShoulderEntityLeft() : livingEntity.getShoulderEntityRight();
-        EntityType.byString(compoundTag.getStringOr("id", "")).filter((entityType) -> entityType == EntityType.PARROT).ifPresent((entityType) -> {
-            poseStack.pushPose();
-            poseStack.translate(leftShoulder ? 0.4F : -0.4F, livingEntity.isCrouching() ? -1.3F : -1.5F, 0.0F);
-            Parrot.Variant variant = Parrot.Variant.byId(compoundTag.getIntOr("Variant", 0));
-            VertexConsumer vertexConsumer = buffer.getBuffer(this.model.renderType(ParrotRenderer.getVariantTexture(variant)));
-
-            if (compoundTag.getBooleanOr("record_playing", false)) {
-                renderDancing(model, poseStack, vertexConsumer, packedLight,
-                        OverlayTexture.NO_OVERLAY, limbSwing, limbSwingAmount, netHeadYaw, headPitch,
-                        livingEntity.tickCount, 0);
-            } else {
-                this.model.renderOnShoulder(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, limbSwing, limbSwingAmount, netHeadYaw, headPitch, livingEntity.tickCount);
-            }
-            poseStack.popPose();
-        });
+    private void submitOnShoulder(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, PlundererRenderer.State state,
+                                  ShoulderParrot parrot, float yRot, float xRot, boolean leftShoulder) {
+        poseStack.pushPose();
+        poseStack.translate(leftShoulder ? 0.4F : -0.4F, state.isCrouching ? -1.3F : -1.5F, 0.0F);
+        ParrotRenderState parrotState = new ParrotRenderState();
+        parrotState.pose = (parrot.dancing) ? ParrotModel.Pose.PARTY : ParrotModel.Pose.ON_SHOULDER;
+        parrotState.ageInTicks = state.ageInTicks;
+        parrotState.walkAnimationPos = state.walkAnimationPos;
+        parrotState.walkAnimationSpeed = state.walkAnimationSpeed;
+        parrotState.yRot = yRot;
+        parrotState.xRot = xRot;
+        collector.submitModel(this.model, parrotState, poseStack, ParrotRenderer.getVariantTexture(parrot.variant),
+                lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+        poseStack.popPose();
     }
 }
