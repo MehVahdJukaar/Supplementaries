@@ -188,6 +188,7 @@ public class ClientRegistry {
         ClientHelper.addBlockColorsRegistration(ClientRegistry::registerBlockColors);
         ClientHelper.addItemTintSourceRegistration(ClientRegistry::registerItemTintSources);
         ClientHelper.addParticleRegistration(ClientRegistry::registerParticles);
+        ClientHelper.addParticleGroupRegistration(ClientRegistry::registerParticleGroups);
         ClientHelper.addModelLayerRegistration(ClientRegistry::registerModelLayers);
         ClientHelper.addTooltipComponentRegistration(ClientRegistry::registerTooltipComponent);
         ClientHelper.addBlockModelRegistration(ClientRegistry::registerBlockModels);
@@ -281,6 +282,11 @@ public class ClientRegistry {
     @EventCalled
     private static void registerKeyBinds(ClientHelper.KeyBindEvent event) {
         event.register(QUIVER_KEYBIND);
+    }
+
+    @EventCalled
+    private static void registerParticleGroups(ClientHelper.ParticleGroupEvent event) {
+        event.register(WindSwirlParticle.RENDER_TYPE, WindSwirlParticle.Group::new);
     }
 
     @EventCalled

@@ -31,7 +31,7 @@ dependencies {
 
     modCompileOnly("curse.maven:farmers-delight-398521:8083481")
     modCompileOnly("com.misterpemodder:shulkerboxtooltip-neoforge:${shulker_box_tooltip_version}")
-    modCompileOnly("net.mehvahdjukaar:amendments-neoforge:26.1.2-3.0.2")
+    modCompileOnly("net.mehvahdjukaar:amendments-common:26.1.2-3.0.2")
     modCompileOnly("curse.maven:entity-model-features-844662:9188544")
     modCompileOnly("dev.emi:emi-xplat-mojmap:${emi_version}")
     modImplementation("curse.maven:jei-238222:9729608")

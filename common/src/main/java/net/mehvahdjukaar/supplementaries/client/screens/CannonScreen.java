@@ -130,7 +130,15 @@ public class CannonScreen extends AbstractContainerScreen<CannonContainerMenu> i
             super(font, x, y, width, height, Component.empty());
             this.setMaxLength(4);
             this.setBordered(false);
-            this.setFilter(this::isValidAngle);
+        }
+
+        @Override
+        public void insertText(String input) {
+            String old = this.getValue();
+            super.insertText(input);
+            if (!isValidAngle(this.getValue())) {
+                this.setValue(old);
+            }
         }
 
         private boolean isValidAngle(String str) {

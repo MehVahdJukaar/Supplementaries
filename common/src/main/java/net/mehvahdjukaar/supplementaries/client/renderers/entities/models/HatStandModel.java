@@ -1,11 +1,10 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.entities.models;
 
-import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.mehvahdjukaar.moonlight.api.client.anim.KeyframeAnimationHandler;
-import net.mehvahdjukaar.moonlight.api.client.model.RootModel;
+import net.mehvahdjukaar.supplementaries.client.renderers.entities.HatStandRenderer;
 import net.mehvahdjukaar.supplementaries.client.renderers.entities.funny.SkibidiAnimations;
 import net.mehvahdjukaar.supplementaries.common.entities.HatStandEntity;
+import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -16,24 +15,26 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 
-public class HatStandModel extends HumanoidModel<HatStandEntity> implements RootModel {
+import java.util.Set;
+
+public class HatStandModel extends HumanoidModel<HatStandRenderer.State> {
 
     private final ModelPart basePlate;
     private final ModelPart neck;
     private final ModelPart neckJoint;
-    private final ModelPart root;
 
     private final ModelPart dummyHead;
+    private final KeyframeAnimation skibidiAnimation;
 
     public HatStandModel(ModelPart modelPart) {
         super(modelPart);
         this.basePlate = modelPart.getChild("base_plate");
-        this.root = modelPart;
         this.neckJoint = modelPart.getChild("neck_joint");
         this.neck = neckJoint.getChild("neck");
 
         this.dummyHead = neckJoint.getChild("dummy_head");
         this.dummyHead.visible = false;
+        this.skibidiAnimation = SkibidiAnimations.DEFAULT.bake(modelPart);
     }
 
     public static LayerDefinition createMesh() {
@@ -64,31 +65,48 @@ public class HatStandModel extends HumanoidModel<HatStandEntity> implements Root
                         .addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F),
                 PartPose.offset(0.0F, -3, 0.0F));
 
+        partDefinition.retainPartsAndChildren(Set.of("head", "base_plate", "neck_joint"));
+        partDefinition.getChild("head").clearChild("hat");
 
         return LayerDefinition.create(meshDefinition, 64, 32);
     }
 
     public static LayerDefinition createArmorMesh() {
         MeshDefinition meshDefinition = HumanoidModel.createMesh(new CubeDeformation(1), 0);
+        PartDefinition partDefinition = meshDefinition.getRoot();
+        partDefinition.retainPartsAndChildren(Set.of("head"));
+        partDefinition.getChild("head").clearChild("hat");
+
+        // same bones as stand so helmet follows its head
+        partDefinition.addOrReplaceChild("base_plate", CubeListBuilder.create(), PartPose.ZERO);
+        var neck = partDefinition.addOrReplaceChild("neck_joint", CubeListBuilder.create(), PartPose.ZERO);
+        neck.addOrReplaceChild("neck", CubeListBuilder.create(), PartPose.ZERO);
+        neck.addOrReplaceChild("dummy_head", CubeListBuilder.create(), PartPose.offset(0.0F, -3, 0.0F));
         return LayerDefinition.create(meshDefinition, 64, 32);
     }
 
     @Override
-    public ModelPart root() {
-        return root;
-    }
+    public void setupAnim(HatStandRenderer.State state) {
+        this.resetPose();
 
-    @Override
-    public ModelPart getHead() {
-        return head;
-    }
+        this.basePlate.visible = !state.noBasePlate;
+        basePlate.yRot = Mth.DEG_TO_RAD * -state.yRot;
 
-    @Override
-    public void setupAnim(HatStandEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        Pose pose = entity.getPose();
+        float xAngle = Mth.DEG_TO_RAD * state.headPose.x();
+        float zAngle = Mth.DEG_TO_RAD * state.headPose.z();
+
+        zAngle += state.swingAngle * Mth.DEG_TO_RAD;
+
+        neckJoint.y += 23f;
+
+        neckJoint.zRot += zAngle;
+        neckJoint.xRot += xAngle;
+
+
+        Pose pose = state.pose;
         if (pose != Pose.STANDING) {
 
-            KeyframeAnimationHandler.animate(this, entity.skibidiAnimation, SkibidiAnimations.DEFAULT, ageInTicks, 1.24f);
+            this.skibidiAnimation.apply(state.skibidiAnimation, state.ageInTicks, 1.24F);
 
             dummyHead.y += pose == Pose.SPIN_ATTACK ? 0 : 9;
 
@@ -106,7 +124,7 @@ public class HatStandModel extends HumanoidModel<HatStandEntity> implements Root
         translateAndRotate(neckJoint, poseStack);
         poseStack.last().pose().transform(newPivot);
         var in = head.getInitialPose();
-        head.offsetPos(new Vector3f(newPivot.x - in.x, newPivot.y - in.y, newPivot.z - in.z));
+        head.offsetPos(new Vector3f(newPivot.x - in.x(), newPivot.y - in.y(), newPivot.z - in.z()));
 
         head.setRotation(neckJoint.xRot + dummyHead.xRot,
                 neckJoint.yRot + dummyHead.yRot, neckJoint.zRot + dummyHead.zRot);
@@ -114,35 +132,6 @@ public class HatStandModel extends HumanoidModel<HatStandEntity> implements Root
         neck.yScale = (-dummyHead.y) / 3;
     }
 
-
-    @Override
-    public void prepareMobModel(HatStandEntity entity, float limbSwing, float limbSwingAmount, float partialTick) {
-
-        this.basePlate.visible = !entity.isNoBasePlate();
-        this.basePlate.xRot = 0.0F;
-        this.basePlate.yRot = Mth.DEG_TO_RAD * -Mth.rotLerp(partialTick, entity.yRotO, entity.getYRot());
-        this.basePlate.zRot = 0.0F;
-
-
-        float xAngle = Mth.DEG_TO_RAD * entity.getHeadPose().getX();
-        this.head.yRot = Mth.DEG_TO_RAD * entity.getHeadPose().getY();
-        float zAngle = Mth.DEG_TO_RAD * entity.getHeadPose().getZ();
-        this.hat.copyFrom(this.head);
-
-        zAngle += entity.swingAnimation.getAngle(partialTick) * Mth.DEG_TO_RAD;
-
-
-        head.resetPose();
-        neck.resetPose();
-        neckJoint.resetPose();
-        dummyHead.resetPose();
-        neckJoint.y += 23f;
-
-        neckJoint.zRot += zAngle;
-        neckJoint.xRot += xAngle;
-
-
-    }
 
     public void translateAndRotate(ModelPart modelPart, PoseStack poseStack) {
         poseStack.translate(modelPart.x, modelPart.y, modelPart.z);
@@ -154,11 +143,6 @@ public class HatStandModel extends HumanoidModel<HatStandEntity> implements Root
             poseStack.scale(modelPart.xScale, modelPart.yScale, modelPart.zScale);
         }
 
-    }
-
-    @Override
-    protected Iterable<ModelPart> bodyParts() {
-        return ImmutableList.of(this.head, this.basePlate, this.neckJoint);
     }
 
 }
