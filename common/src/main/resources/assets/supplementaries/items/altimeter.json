@@ -1,0 +1,18 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "supplementaries:special_models/item/altimeter_template"
+      },
+      {
+        "type": "minecraft:special",
+        "base": "supplementaries:special_models/item/altimeter_template",
+        "model": {
+          "type": "supplementaries:altimeter"
+        }
+      }
+    ]
+  }
+}

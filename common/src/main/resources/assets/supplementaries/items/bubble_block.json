@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "supplementaries:item/bubble_block",
+    "model": {
+      "type": "supplementaries:bubble_block"
+    }
+  }
+}

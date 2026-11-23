@@ -1,5 +1,5 @@
 {
-	"parent": "builtin/entity",
+  "parent": "supplementaries:block/cage",
 	"textures": {
 		"particle": "supplementaries:block/cage_side"
 	},

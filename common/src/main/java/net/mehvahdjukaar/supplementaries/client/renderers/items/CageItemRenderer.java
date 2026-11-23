@@ -1,80 +1,112 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.items;
 
-
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.mehvahdjukaar.moonlight.api.client.ItemStackRenderer;
+import com.mojang.serialization.MapCodec;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
 import net.mehvahdjukaar.moonlight.api.fluids.SoftFluid;
 import net.mehvahdjukaar.supplementaries.client.renderers.VertexModels;
 import net.mehvahdjukaar.supplementaries.client.renderers.tiles.CageBlockTileRenderer;
+import net.mehvahdjukaar.supplementaries.client.renderers.tiles.JarBlockTileRenderer;
 import net.mehvahdjukaar.supplementaries.common.items.components.MobContainerView;
 import net.mehvahdjukaar.supplementaries.reg.ModComponents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.special.SpecialModelRenderer;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
 
-import static net.mehvahdjukaar.supplementaries.client.renderers.tiles.JarBlockTileRenderer.renderFluid;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
 
+public class CageItemRenderer implements SpecialModelRenderer<CageItemRenderer.Content> {
 
-public class CageItemRenderer extends ItemStackRenderer {
+    public static class Content {
+        @Nullable
+        public JarBlockTileRenderer.Fluid mobFluid;
+        public int fishTexture;
+        @Nullable
+        public CageBlockTileRenderer.MobState mob;
 
-    @Override
-    public void renderByItem(ItemStack stack, ItemDisplayContext transformType, PoseStack matrixStackIn, MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
-        //render block
-        matrixStackIn.pushPose();
-        BlockItem item = ((BlockItem) stack.getItem());
-        BlockState state = item.getBlock().defaultBlockState();
-        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(state, matrixStackIn, bufferIn, combinedLightIn, combinedOverlayIn);
-        matrixStackIn.popPose();
-        this.renderContent(stack, transformType, matrixStackIn, bufferIn, combinedLightIn, combinedOverlayIn);
+        //jar only
+        @Nullable
+        public JarBlockTileRenderer.Fluid fluid;
+        public final List<JarBlockTileRenderer.Cookie> cookies = new ArrayList<>();
     }
 
-    protected void renderContent(ItemStack stack, ItemDisplayContext transformType, PoseStack poseStack,
-                                 MultiBufferSource buffer, int light, int overlay) {
+    @Override
+    public void submit(@Nullable Content content, PoseStack poseStack, SubmitNodeCollector collector,
+                       int light, int overlay, boolean hasFoil, int outlineColor) {
+        if (content == null) return;
+        if (content.mobFluid != null) {
+            JarBlockTileRenderer.submitFluid(content.mobFluid, poseStack, collector, light);
+        }
+        if (content.fishTexture > 0) {
+            poseStack.pushPose();
+            poseStack.translate(0.5, 0.3125, 0.5);
+            poseStack.mulPose(RotHlpr.YN45);
+            poseStack.scale(1.5f, 1.5f, 1.5f);
+            VertexModels.submitFish(poseStack, collector, 0, 0, content.fishTexture, light);
+            poseStack.popPose();
+        }
+        if (content.mob != null) {
+            poseStack.pushPose();
+            poseStack.translate(0.5, 0.5, 0.5);
+            poseStack.mulPose(RotHlpr.Y180);
+            poseStack.translate(-0.5, -0.5, -0.5);
+            content.mob.state().lightCoords = light;
+            CageBlockTileRenderer.submitMob(content.mob, poseStack, collector, new CameraRenderState());
+            poseStack.popPose();
+        }
+    }
 
+    @Override
+    public void getExtents(Consumer<Vector3fc> output) {
+        output.accept(new Vector3f(0, 0, 0));
+        output.accept(new Vector3f(1, 1, 1));
+    }
+
+    @Override
+    public Content extractArgument(ItemStack stack) {
+        Content content = new Content();
         MobContainerView mobContent = stack.get(ModComponents.MOB_HOLDER_CONTENT.get());
         if (mobContent != null) {
             Holder<SoftFluid> visualFluid = mobContent.getVisualFluid();
             if (visualFluid != null) {
                 SoftFluid s = visualFluid.value();
-                renderFluid(9 / 12f, s.getTintColor(), 0, s.getStillTexture(),
-                        poseStack, buffer, light, overlay);
+                content.mobFluid = new JarBlockTileRenderer.Fluid(9 / 12f, s.getTintColor(), 0, s.getStillTexture());
             }
-            int fishTexture = mobContent.getFishTexture();
-            if (fishTexture > 0) {
-                poseStack.pushPose();
-                poseStack.translate(0.5, 0.3125, 0.5);
-                poseStack.mulPose(RotHlpr.YN45);
-                poseStack.scale(1.5f, 1.5f, 1.5f);
-                VertexModels.renderFish(buffer, poseStack, 0, 0, fishTexture, light);
-                poseStack.popPose();
-            }
+            content.fishTexture = mobContent.getFishTexture();
+
             var level = Minecraft.getInstance().level;
-            if (level == null) return;
+            // if (level == null) return;
+            if (level == null) return content;
             Entity e = mobContent.getVisualEntity(level);
             if (e != null) {
-                float s = mobContent.getRenderScale();
-                poseStack.pushPose();
-
-                EntityRenderDispatcher entityRenderer = Minecraft.getInstance().getEntityRenderDispatcher();
-
-                poseStack.translate(0.5, 0.5, 0.5);
-                poseStack.mulPose(RotHlpr.Y180);
-                poseStack.translate(-0.5, -0.5, -0.5);
-
-                CageBlockTileRenderer.renderMobStatic(e, s, entityRenderer, poseStack, 1, buffer, light, -90);
-
-                poseStack.popPose();
+                content.mob = CageBlockTileRenderer.extractMob(e, mobContent.getRenderScale(), -90, 1, 0);
             }
         }
+
+        return content;
     }
 
+    public record Unbaked() implements SpecialModelRenderer.Unbaked<Content> {
 
+        public static final MapCodec<Unbaked> CODEC = MapCodec.unit(new Unbaked());
+
+        @Override
+        public SpecialModelRenderer<Content> bake(BakingContext context) {
+            return new CageItemRenderer();
+        }
+
+        @Override
+        public MapCodec<Unbaked> type() {
+            return CODEC;
+        }
+    }
 }
-

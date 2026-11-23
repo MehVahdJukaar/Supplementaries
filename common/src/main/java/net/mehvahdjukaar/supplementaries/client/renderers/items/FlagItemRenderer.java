@@ -1,53 +1,94 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.items;
 
-
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.mehvahdjukaar.moonlight.api.client.ItemStackRenderer;
+import com.mojang.serialization.MapCodec;
+import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
-import net.mehvahdjukaar.supplementaries.client.renderers.entities.models.LazyModelPart;
 import net.mehvahdjukaar.supplementaries.client.renderers.tiles.FlagBlockTileRenderer;
 import net.mehvahdjukaar.supplementaries.common.items.FlagItem;
 import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.special.SpecialModelRenderer;
+import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
 
-import static net.mehvahdjukaar.supplementaries.client.renderers.tiles.FlagBlockTileRenderer.renderBanner;
+import java.util.function.Consumer;
 
-
-public class FlagItemRenderer extends ItemStackRenderer {
+public class FlagItemRenderer implements SpecialModelRenderer<FlagItemRenderer.Flag> {
 
     private final BlockState state = ModRegistry.FLAGS.get(DyeColor.BLACK).get().defaultBlockState();
-    private final LazyModelPart bannerModel = LazyModelPart.of(ModelLayers.BANNER, "flag");
+    private final FlagBlockTileRenderer.FlagBannerModel bannerModel;
+    private final SpriteGetter sprites;
+
+
+    public FlagItemRenderer(BakingContext context) {
+        this.bannerModel = new FlagBlockTileRenderer.FlagBannerModel(context.entityModelSet().bakeLayer(ModelLayers.STANDING_BANNER_FLAG));
+        sprites = context.sprites();
+    }
+
+    public record Flag(BannerPatternLayers patterns, DyeColor color) {
+    }
 
     @Override
-    public void renderByItem(ItemStack stack, ItemDisplayContext transformType, PoseStack matrixStackIn, MultiBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn) {
+    public void submit(@Nullable Flag flag, PoseStack matrixStackIn, SubmitNodeCollector collector,
+                       int combinedLightIn, int combinedOverlayIn, boolean hasFoil, int outlineColor) {
+        if (flag == null) {
+            return;
+        }
+        matrixStackIn.pushPose();
+        matrixStackIn.translate(-0.71875, 0, 0);
+        RenderUtil.submitBlockModel(matrixStackIn, collector, RenderUtil.getBlockModel(state), null, null, state,
+                RandomSource.create(), true, combinedLightIn, combinedOverlayIn);
+        matrixStackIn.translate(0.5 + 0.0625, 0, 0.5);
+        matrixStackIn.mulPose(RotHlpr.Y90);
+        if (ClientConfigs.Blocks.FLAG_BANNER.get()) {
+            FlagBlockTileRenderer.submitBanner(bannerModel, sprites, 0, matrixStackIn, collector, combinedLightIn,
+                    combinedOverlayIn, flag.patterns, flag.color);
+        } else {
+            FlagBlockTileRenderer.submitPatterns(sprites, matrixStackIn, collector, flag.patterns, combinedLightIn,
+                    flag.color);
+        }
+        matrixStackIn.popPose();
+    }
 
+    @Override
+    public void getExtents(Consumer<Vector3fc> output) {
+        output.accept(new Vector3f(-0.71875f, 0, 0));
+        output.accept(new Vector3f(1, 1, 1));
+    }
+
+    @Nullable
+    @Override
+    public Flag extractArgument(ItemStack stack) {
         BannerPatternLayers patterns = stack.get(DataComponents.BANNER_PATTERNS);
-        if (patterns != null) {
-            matrixStackIn.pushPose();
-            DyeColor color = ((FlagItem) stack.getItem()).getColor();
+        if (patterns != null && stack.getItem() instanceof FlagItem fi) {
+            return new Flag(patterns, fi.getColor());
+        }
+        return null;
+    }
 
-            matrixStackIn.translate(-0.71875, 0, 0);
-            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(state, matrixStackIn, bufferIn, combinedLightIn, combinedOverlayIn);
-            matrixStackIn.translate(0.5 + 0.0625, 0, 0.5);
-            matrixStackIn.mulPose(RotHlpr.Y90);
-            if (ClientConfigs.Blocks.FLAG_BANNER.get()) {
-                renderBanner(bannerModel.get(), 0, matrixStackIn, bufferIn, combinedLightIn, combinedOverlayIn, patterns, color);
-            } else {
-                FlagBlockTileRenderer.renderPatterns(matrixStackIn, bufferIn, patterns, combinedLightIn,
-                        color);
-            }
+    public record Unbaked() implements SpecialModelRenderer.Unbaked<Flag> {
 
-            matrixStackIn.popPose();
+        public static final MapCodec<Unbaked> CODEC = MapCodec.unit(new Unbaked());
+
+        @Override
+        public SpecialModelRenderer<Flag> bake(BakingContext context) {
+            return new FlagItemRenderer(context);
         }
 
+        @Override
+        public MapCodec<Unbaked> type() {
+            return CODEC;
+        }
     }
 }

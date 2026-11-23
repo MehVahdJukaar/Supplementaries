@@ -1,6 +1,6 @@
 {
 	"credit": "Made with Blockbench",
-	"parent": "builtin/entity",
+	"parent": "supplementaries:block/jar",
 	"textures": {
 		"particle": "supplementaries:block/jar_side"
 	},

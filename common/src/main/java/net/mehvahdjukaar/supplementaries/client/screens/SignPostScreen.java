@@ -73,7 +73,8 @@ public class SignPostScreen extends TextHolderEditScreen<SignPostBlockTile> {
 
                     poseStack.popPose();
 
-                    poseStack.translate(-0.5, -0.5, -0.5); //render fence
+                    //render fence
+                    poseStack.translate(-0.5, -0.5, -0.5);
                     BlockState fence = this.tile.getHeldBlock();
                     if (CompatHandler.FRAMEDBLOCKS && tile.isFramed()) fence = FramedBlocksCompat.getFramedFence();
                     if (fence != null) {

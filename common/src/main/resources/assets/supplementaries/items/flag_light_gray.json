@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "supplementaries:item/flag_light_gray",
+    "model": {
+      "type": "supplementaries:flag"
+    }
+  }
+}

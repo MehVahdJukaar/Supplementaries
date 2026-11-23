@@ -1,0 +1,18 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "supplementaries:item/jar"
+      },
+      {
+        "type": "minecraft:special",
+        "base": "supplementaries:item/jar",
+        "model": {
+          "type": "supplementaries:jar_content"
+        }
+      }
+    ]
+  }
+}

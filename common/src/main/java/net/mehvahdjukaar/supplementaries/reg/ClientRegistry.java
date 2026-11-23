@@ -195,7 +195,7 @@ public class ClientRegistry {
         ClientHelper.addItemDecoratorsRegistration(ClientRegistry::registerItemDecorators);
         ClientHelper.addKeyBindRegistration(ClientRegistry::registerKeyBinds);
         ClientHelper.addRenderPipelineRegistration(ModRenderTypes::registerPipelines);
-        ClientHelper.addItemRenderersRegistration(ClientRegistry::registerItemRenderers);
+        ClientHelper.addSpecialModelRegistration(ClientRegistry::registerSpecialModels);
         ClientHelper.addMenuScreensRegistration(ClientRegistry::registerMenuScreens);
     }
 
@@ -407,17 +407,13 @@ public class ClientRegistry {
     }
 
     @EventCalled
-    private static void registerItemRenderers(ClientHelper.ItemRendererEvent event) {
-        event.register(ModRegistry.ALTIMETER_ITEM.get(), new AltimeterItemRenderer());
-        event.register(ModRegistry.CAGE_ITEM.get(), new CageItemRenderer());
-        event.register(ModRegistry.JAR_ITEM.get(), new JarItemRenderer());
-        event.register(ModRegistry.BLACKBOARD_ITEM.get(), new BlackboardItemRenderer());
-        event.register(ModRegistry.BUBBLE_BLOCK_ITEM.get(), new BubbleBlockItemRenderer());
-        event.register(ModRegistry.LUNCH_BASKET_ITEM.get(), new LunchBoxItemRenderer());
-        var renderer = new FlagItemRenderer();
-        for (var f : ModRegistry.FLAGS.values()) {
-            event.register(f.get(), renderer);
-        }
+    private static void registerSpecialModels(ClientHelper.SpecialModelEvent event) {
+        event.register(Supplementaries.res("altimeter"), AltimeterItemRenderer.Unbaked.CODEC);
+        event.register(Supplementaries.res("cage_content"), CageItemRenderer.Unbaked.CODEC);
+        event.register(Supplementaries.res("jar_content"), JarItemRenderer.Unbaked.CODEC);
+        event.register(Supplementaries.res("blackboard"), BlackboardItemRenderer.Unbaked.CODEC);
+        event.register(Supplementaries.res("bubble_block"), BubbleBlockItemRenderer.Unbaked.CODEC);
+        event.register(Supplementaries.res("flag"), FlagItemRenderer.Unbaked.CODEC);
     }
 
     @EventCalled
