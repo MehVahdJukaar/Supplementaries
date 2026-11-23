@@ -1,20 +1,20 @@
 package net.mehvahdjukaar.supplementaries.client.renderers;
 
 import com.mojang.blaze3d.platform.Lighting;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.mehvahdjukaar.moonlight.api.client.LoomItemRenderer;
-import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
+import net.mehvahdjukaar.moonlight.api.client.gui.QuickPictureInPicture;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
 import net.mehvahdjukaar.supplementaries.client.ModMaterials;
 import net.mehvahdjukaar.supplementaries.client.renderers.tiles.FlagBlockTileRenderer;
 import net.mehvahdjukaar.supplementaries.common.items.FlagItem;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.Holder;
-import net.minecraft.util.ARGB;
+import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BannerPattern;
@@ -34,55 +34,50 @@ public class FlagLoomRenderer implements LoomItemRenderer {
     private static final int ICON_HEIGHT = 8;
 
     @Override
-    public boolean render(GuiGraphics graphics, ItemStack bannerSlotStack, ItemStack result,
+    public boolean render(GuiGraphicsExtractor graphics, ItemStack bannerSlotStack, ItemStack result,
                           @Nullable BannerPatternLayers patterns, int leftPos, int topPos, float partialTicks) {
         if (patterns == null || !(bannerSlotStack.getItem() instanceof FlagItem flag)) return true;
 
-        MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-        PoseStack pose = graphics.pose();
-        pose.pushPose();
-        pose.translate(leftPos + 139d, topPos + 52d, 0.0D);
-        pose.scale(24.0F, -24.0F, 1.0F);
-        pose.translate(0.5D, 0.5D, 0.5D);
-        pose.mulPose(RotHlpr.Y90);
-        pose.mulPose(RotHlpr.X90);
-        pose.scale(1.125F, 1.125F, 1.125F);
-        pose.translate(-1, -0.5, -1.1875);
-        Lighting.setupForFlatItems();
+        var sprites = Minecraft.getInstance().getAtlasManager();
+        int cx = leftPos + 139 + 12;
+        int cy = topPos + 52 - 12;
+        QuickPictureInPicture.submit(graphics, cx - 24, cy - 24, cx + 24, cy + 24, 24, Lighting.Entry.ITEMS_FLAT,
+                (pose, collector) -> {
+                    pose.translate(0, 0, 0.5D);
+                    pose.mulPose(RotHlpr.Y90);
+                    pose.mulPose(RotHlpr.X90);
+                    pose.scale(1.125f, 1.125F, 1.125F);
+                    pose.translate(-1, -0.5, -1.1875);
 
-        FlagBlockTileRenderer.renderPatterns(pose, buffer, patterns, 15728880, flag.getColor());
-
-        pose.popPose();
-        buffer.endBatch();
-        Lighting.setupFor3DItems();
+                    FlagBlockTileRenderer.submitPatterns(sprites, pose, collector, patterns, LightCoordsUtil.FULL_BRIGHT, flag.getColor());
+                });
         return true;
     }
 
     @Override
-    public boolean renderPatternIcon(GuiGraphics graphics, ItemStack bannerSlotStack,
+    public boolean renderPatternIcon(GuiGraphicsExtractor graphics, ItemStack bannerSlotStack,
                                      Holder<BannerPattern> pattern, int x, int y) {
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        PoseStack pose = graphics.pose();
-        pose.pushPose();
+        var pose = graphics.pose();
+        pose.pushMatrix();
         float cx = x + ICON_X + ICON_WIDTH / 2f;
         float cy = y + ICON_Y + ICON_HEIGHT / 2f;
-        pose.translate(cx, cy, 0);
-        pose.mulPose(RotHlpr.Z90);
-        pose.translate(-cx, -cy, 0);
+        pose.translate(cx, cy);
+        pose.rotate(Mth.HALF_PI);
+        pose.translate(-cx, -cy);
         blitFace(graphics, ModMaterials.FLAG_BASE_MATERIAL, DyeColor.GRAY, x, y);
         blitFace(graphics, ModMaterials.FLAG_MATERIALS.apply(pattern.value()), DyeColor.WHITE, x, y);
-        pose.popPose();
-        graphics.setColor(1, 1, 1, 1);
-        RenderSystem.disableBlend();
+        pose.popMatrix();
         return true;
     }
 
-    private static void blitFace(GuiGraphics graphics, Material material, DyeColor color, int x, int y) {
-        int tint = color.getTextureDiffuseColor();
-        graphics.setColor(ARGB.red(tint) / 255f, ARGB.green(tint) / 255f,
-                ARGB.blue(tint) / 255f, 1);
-        RenderUtil.blitSpriteSection(graphics, x + ICON_X, y + ICON_Y, ICON_WIDTH, ICON_HEIGHT,
-                0, 0, FACE_WIDTH, FACE_HEIGHT, material.sprite());
+    private static void blitFace(GuiGraphicsExtractor graphics, SpriteId material, DyeColor color, int x, int y) {
+        TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager().get(material);
+        //same as RenderUtil.blitSpriteSection but tinted
+        var c = sprite.contents();
+        int width = (int) (c.width() / (sprite.getU1() - sprite.getU0()));
+        int height = (int) (c.height() / (sprite.getV1() - sprite.getV0()));
+        graphics.blit(RenderPipelines.GUI_TEXTURED, sprite.atlasLocation(), x + ICON_X, y + ICON_Y,
+                sprite.getU(0) * width, sprite.getV(0) * height, ICON_WIDTH, ICON_HEIGHT, FACE_WIDTH, FACE_HEIGHT,
+                width, height, color.getTextureDiffuseColor());
     }
 }

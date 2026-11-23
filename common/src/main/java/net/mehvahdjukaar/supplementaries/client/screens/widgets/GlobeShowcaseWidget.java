@@ -1,25 +1,28 @@
 package net.mehvahdjukaar.supplementaries.client.screens.widgets;
 
 import com.mojang.blaze3d.platform.Lighting;
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.mehvahdjukaar.moonlight.api.client.gui.ConfigScreenExtensions;
+import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.util.math.MthUtils;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.client.GlobeManager;
 import net.mehvahdjukaar.supplementaries.client.GlobeRenderData;
+import net.mehvahdjukaar.moonlight.api.client.gui.QuickPictureInPicture;
+import net.mehvahdjukaar.supplementaries.client.renderers.tiles.GlobeBlockTileRenderer;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.GlobeBlockTile;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModSounds;
 import net.mehvahdjukaar.moonlight.api.client.gui.FrameClock;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -27,6 +30,8 @@ import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 public class GlobeShowcaseWidget extends AbstractWidget {
 
@@ -74,8 +79,8 @@ public class GlobeShowcaseWidget extends AbstractWidget {
     }
 
     @Override
-    protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        BlockEntityRenderer<GlobeBlockTile> renderer = Minecraft.getInstance()
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        BlockEntityRenderer<GlobeBlockTile, GlobeBlockTileRenderer.State> renderer = Minecraft.getInstance()
                 .getBlockEntityRenderDispatcher().getRenderer(this.tile);
         if (renderer == null) return;
 
@@ -83,22 +88,24 @@ public class GlobeShowcaseWidget extends AbstractWidget {
 
         float slot = Math.min(this.width, this.height) * SLOT_FILL;
 
-        PoseStack pose = graphics.pose();
-        pose.pushPose();
-        pose.translate(this.getX() + this.width / 2f, this.getY() + this.height / 2f, 150);
-        pose.scale(slot, -slot, slot);
-        pose.mulPose(Axis.XP.rotationDegrees(GUI_TILT));
-        pose.mulPose(Axis.YP.rotationDegrees(GUI_YAW + this.dragYaw));
-        pose.scale(GUI_SCALE, GUI_SCALE, GUI_SCALE);
-        pose.translate(-0.5f, -MODEL_CENTER_Y, -0.5f);   // both renderers start from the block corner
+        var state = renderer.createRenderState();
+        renderer.extractRenderState(this.tile, state, this.advance(), Vec3.ZERO, null);
+        state.lightCoords = LightCoordsUtil.FULL_BRIGHT;
+        BlockState blockState = this.tile.getBlockState();
+        int cx = this.getX() + this.width / 2;
+        int cy = this.getY() + this.height / 2;
+        int r = (int) slot;
+        QuickPictureInPicture.submit(graphics, cx - r, cy - r, cx + r, cy + r, slot, Lighting.Entry.ITEMS_3D,
+                (pose, collector) -> {
+                    pose.mulPose(Axis.XP.rotationDegrees(GUI_TILT));
+                    pose.mulPose(Axis.YP.rotationDegrees(GUI_YAW + this.dragYaw));
+                    pose.scale(GUI_SCALE, GUI_SCALE, GUI_SCALE);
+                    pose.translate(-0.5f, -MODEL_CENTER_Y, -0.5f);   // both renderers start from the block corner
 
-        Lighting.setupFor3DItems();
-        MultiBufferSource.BufferSource buffer = graphics.bufferSource();
-        Minecraft.getInstance().getBlockRenderer().renderSingleBlock(this.tile.getBlockState(), pose, buffer,
-                LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-        renderer.render(this.tile, this.advance(), pose, buffer, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-        graphics.flush();
-        pose.popPose();
+                    RenderUtil.submitBlockModel(pose, collector, RenderUtil.getBlockModel(blockState), null, null, blockState,
+                            random, true, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                    renderer.submit(state, pose, collector, new CameraRenderState());
+                });
     }
 
     private float advance() {
@@ -111,18 +118,18 @@ public class GlobeShowcaseWidget extends AbstractWidget {
     }
 
     @Override
-    public void onClick(double mouseX, double mouseY) {
+    public void onClick(MouseButtonEvent event, boolean doubleClick) {
         this.dragged = 0;
     }
 
     @Override
-    protected void onDrag(double mouseX, double mouseY, double dragX, double dragY) {
+    protected void onDrag(MouseButtonEvent event, double dragX, double dragY) {
         this.dragYaw += (float) dragX * DEG_PER_PIXEL;
         this.dragged += Math.abs((float) dragX) + Math.abs((float) dragY);
     }
 
     @Override
-    public void onRelease(double mouseX, double mouseY) {
+    public void onRelease(MouseButtonEvent event) {
         if (this.dragged > DRAG_SLOP) return;
         this.tile.spin();
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(ModSounds.GLOBE_SPIN.get(),

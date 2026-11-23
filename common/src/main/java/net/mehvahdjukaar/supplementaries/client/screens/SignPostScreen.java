@@ -2,19 +2,19 @@ package net.mehvahdjukaar.supplementaries.client.screens;
 
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
 import net.mehvahdjukaar.moonlight.api.client.util.TextUtil;
+import net.mehvahdjukaar.moonlight.api.client.gui.QuickPictureInPicture;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.SignPostBlockTile;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.mehvahdjukaar.supplementaries.integration.FramedBlocksCompat;
 import net.minecraft.util.CommonColors;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
-import net.minecraft.client.renderer.block.ModelBlockRenderer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.util.RandomSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
@@ -43,22 +43,13 @@ public class SignPostScreen extends TextHolderEditScreen<SignPostBlockTile> {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        super.render(graphics, mouseX, mouseY, partialTicks);
-        graphics.drawCenteredString(this.font, this.title, this.width / 2, 40, CommonColors.WHITE);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        graphics.centeredText(this.font, this.title, this.width / 2, 40, CommonColors.WHITE);
+        int cx = this.width / 2;
+        int cy = 123;
+        float scale = 93.75F;
 
-        Lighting.setupForFlatItems();
-
-        PoseStack poseStack = graphics.pose();
-        var bufferSource = graphics.bufferSource();
-        poseStack.pushPose();
-        poseStack.translate(this.width / 2d, 0.0D, 50.0D);
-        poseStack.scale(93.75F, -93.75F, 93.75F);
-        poseStack.translate(0.0D, -1.3125D, 0.0D);
-        // renders sign
-        poseStack.pushPose();
-
-        BlockRenderDispatcher blockRenderer = Minecraft.getInstance().getBlockRenderer();
         var signUp = tile.getSignUp();
         var signDown = tile.getSignDown();
         boolean leftUp = signUp.left();
@@ -72,29 +63,33 @@ public class SignPostScreen extends TextHolderEditScreen<SignPostBlockTile> {
 
         boolean blink = this.updateCounter / 6 % 2 == 0;
 
-        var modelRenderer = blockRenderer.getModelRenderer();
-        poseStack.pushPose();
-        renderSign(poseStack, modelRenderer, bufferSource, signUp, leftUp);
+        QuickPictureInPicture.submit(graphics, cx - 120, cy - 94, cx + 120, cy + 94, scale, Lighting.Entry.ITEMS_FLAT,
+                (poseStack, collector) -> {
+                    poseStack.pushPose();
+                    renderSign(poseStack, collector, signUp, leftUp);
 
-        poseStack.translate(0, -0.5, 0);
-        renderSign(poseStack, modelRenderer, bufferSource, signDown, leftDown);
+                    poseStack.translate(0, -0.5, 0);
+                    renderSign(poseStack, collector, signDown, leftDown);
 
-        poseStack.popPose();
+                    poseStack.popPose();
 
-        //render fence
-        poseStack.translate(-0.5, -0.5, -0.5);
-        BlockState fence = this.tile.getHeldBlock();
-        if (CompatHandler.FRAMEDBLOCKS && tile.isFramed()) fence = FramedBlocksCompat.getFramedFence();
-        if (fence != null) {
-            blockRenderer.renderSingleBlock(fence, poseStack, bufferSource, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-        }
-        poseStack.popPose();
+                    poseStack.translate(-0.5, -0.5, -0.5); //render fence
+                    BlockState fence = this.tile.getHeldBlock();
+                    if (CompatHandler.FRAMEDBLOCKS && tile.isFramed()) fence = FramedBlocksCompat.getFramedFence();
+                    if (fence != null) {
+                        RenderUtil.submitBlockModel(poseStack, collector, RenderUtil.getBlockModel(fence), null, null, fence,
+                                RandomSource.create(), true, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                    }
+                });
 
         //renders text
 
         if (signUp.active() || signDown.active()) {
-            poseStack.translate(-3 * 0.010416667F * o[0], 0.21875, 0.1875 + 0.005);
-            poseStack.scale(0.010416667F, -0.010416667F, 0.010416667F);
+            var pose = graphics.pose();
+            pose.pushMatrix();
+            float textScale = scale * 0.010416667f;
+            pose.translate(cx - 3 * textScale * o[0], cy - scale * 0.21875f);
+            pose.scale(textScale);
 
             int cursorPos = this.textInputUtil.getCursorPos();
             int selectionPos = this.textInputUtil.getSelectionPos();
@@ -105,18 +100,16 @@ public class SignPostScreen extends TextHolderEditScreen<SignPostBlockTile> {
                         cursorPos, selectionPos, this.textHolderIndex == 0, blink, -10, font.lineHeight);
             }
             if (signDown.active()) {
-                poseStack.translate(-3 * o[1], 0, 0);
+                pose.translate(-3 * o[1], 0);
                 var properties = tile.getTextHolder(1).getGUIRenderTextProperties();
                 TextUtil.renderGuiLine(properties, this.messages[1][0], font, graphics,
                         cursorPos, selectionPos, this.textHolderIndex == 1, blink, 48 - 10, font.lineHeight);
             }
+            pose.popMatrix();
         }
-
-        poseStack.popPose();
-        Lighting.setupFor3DItems();
     }
 
-    private void renderSign(PoseStack poseStack, ModelBlockRenderer renderer, MultiBufferSource bufferSource, SignPostBlockTile.Sign sign, boolean leftDown) {
+    private void renderSign(PoseStack poseStack, SubmitNodeCollector collector, SignPostBlockTile.Sign sign, boolean leftDown) {
         if (sign.active()) {
 
             poseStack.pushPose();
@@ -130,12 +123,8 @@ public class SignPostScreen extends TextHolderEditScreen<SignPostBlockTile> {
             }
             poseStack.translate(-0.5, 0, 0);
 
-            renderer.renderModel(poseStack.last(),
-                    bufferSource.getBuffer(RenderType.cutout()),
-                    null,
-                    MODELS.get(sign.woodType()),
-                    1.0F, 1.0F, 1.0F,
-                    LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            RenderUtil.submitBlockModel(poseStack, collector, MODELS.get(sign.woodType()), null, null, null,
+                    RandomSource.create(), true, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
 
             poseStack.popPose();
         }
