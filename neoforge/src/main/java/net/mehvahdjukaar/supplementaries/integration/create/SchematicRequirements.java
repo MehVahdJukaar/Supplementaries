@@ -39,9 +39,14 @@ public class SchematicRequirements {
     }
 
     private static ItemRequirement fromDrops(BlockState state, @Nullable BlockEntity be) {
-        MinecraftServer server = PlatHelper.getCurrentServer();
-        if (server == null) return ItemRequirement.INVALID;
-        ServerLevel level = server.overworld();
+        ServerLevel level;
+        if (be != null && be.getLevel() instanceof ServerLevel sl) {
+            level = sl;
+        } else {
+            MinecraftServer server = PlatHelper.getCurrentServer();
+            if (server == null) return ItemRequirement.INVALID;
+            level = server.overworld();
+        }
         BlockPos pos = be != null ? be.getBlockPos() : BlockPos.ZERO;
         LootParams.Builder params = new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))

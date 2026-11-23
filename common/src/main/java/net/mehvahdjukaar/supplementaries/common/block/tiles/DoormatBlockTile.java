@@ -46,7 +46,7 @@ public class DoormatBlockTile extends ItemDisplayTile implements ITextHolderProv
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        this.textHolder.load(input, this.getBlockPos());
+        this.textHolder.load(input, this.level, this.getBlockPos());
         this.isWaxed = input.getBooleanOr("Waxed", false);
     }
 

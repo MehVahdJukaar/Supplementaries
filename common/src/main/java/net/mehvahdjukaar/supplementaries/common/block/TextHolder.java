@@ -6,7 +6,6 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
 import net.mehvahdjukaar.candlelight.api.ClientOnly;
 import net.mehvahdjukaar.moonlight.api.client.util.TextUtil;
 import net.mehvahdjukaar.moonlight.api.platform.ForgeHelper;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
@@ -26,7 +25,6 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.*;
 import net.minecraft.network.chat.contents.PlainTextContents;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.FilteredText;
@@ -92,7 +90,7 @@ public class TextHolder implements IAntiquable {
     }
 
     //removing command source crap
-    public void load(ValueInput input, BlockPos pos) {
+    public void load(ValueInput input, @Nullable Level level, BlockPos pos) {
         var child = input.child("TextHolder");
         if (child.isPresent()) {
 
@@ -104,12 +102,12 @@ public class TextHolder implements IAntiquable {
                 try {
                     var message = com.read("message", compCodec(lines));
                     if (message.isPresent()) {
-                        var v = updateForEntity(message.get(), pos);
+                        var v = updateForEntity(message.get(), level, pos);
                         System.arraycopy(v, 0, messages, 0, v.length);
                     }
                     var filtered = com.read("filtered_message", compCodec(lines));
                     if (filtered.isPresent()) {
-                        var v = updateForEntity(filtered.get(), pos);
+                        var v = updateForEntity(filtered.get(), level, pos);
                         System.arraycopy(v, 0, filteredMessages, 0, v.length);
                     } else {
                         System.arraycopy(messages, 0, filteredMessages, 0, messages.length);
@@ -124,10 +122,9 @@ public class TextHolder implements IAntiquable {
         }
     }
 
-    private Component[] updateForEntity(Component[] decoded, BlockPos pos) {
+    private Component[] updateForEntity(Component[] decoded, @Nullable Level level, BlockPos pos) {
         return Arrays.stream(decoded).map(c -> {
-            MinecraftServer currentServer = PlatHelper.getCurrentServer();
-            if (currentServer != null && currentServer.overworld() instanceof ServerLevel sl) {
+            if (level instanceof ServerLevel sl) {
                 try {
                     return ComponentUtils.resolve(
                             ResolutionContext.create(createCommandSourceStack(null, sl, pos)), c);

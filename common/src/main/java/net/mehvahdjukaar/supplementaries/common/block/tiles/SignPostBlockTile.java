@@ -118,8 +118,8 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         this.framed = input.getBooleanOr("Framed", false);
-        this.signUp.load(input.childOrEmpty("SignUp"), this.worldPosition);
-        this.signDown.load(input.childOrEmpty("SignDown"), this.worldPosition);
+        this.signUp.load(input.childOrEmpty("SignUp"), this.level, this.worldPosition);
+        this.signDown.load(input.childOrEmpty("SignDown"), this.level, this.worldPosition);
         this.isWaxed = input.getBooleanOr("Waxed", false);
         if (this.level != null) {
             if (this.level.isClientSide()) this.requestModelReload();
@@ -305,12 +305,12 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
             this.text = new TextHolder(1, 90);
         }
 
-        public void load(ValueInput input, BlockPos pos) {
+        public void load(ValueInput input, @Nullable Level level, BlockPos pos) {
             this.active = input.getBooleanOr("Active", false);
             this.left = input.getBooleanOr("Left", false);
             this.setYaw(input.getFloatOr("Yaw", 0));
             this.woodType = WoodTypeRegistry.INSTANCE.get(Identifier.parse(input.getStringOr("WoodType", "")));
-            this.text.load(input, pos);
+            this.text.load(input, level, pos);
         }
 
         public void save(ValueOutput output) {

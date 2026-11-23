@@ -35,7 +35,6 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -89,14 +88,14 @@ public class AshLayerBlock extends ColoredFallingBlock implements ISimpleBrushab
 
         //no ash from non-solid blocks
         if (chance != 0 && state.isSolid()) {
-            LevelAccessor level = event.getLevel();
+            if (!(event.getLevel() instanceof Level level)) return;
             BlockPos pos = event.getPos();
 
             //IW stuff
             if (event.getFinalState() != null) return;
 
             Item i = state.getBlock().asItem();
-            int count = PlatHelper.getBurnTime(i.getDefaultInstance()) / 100;
+            int count = PlatHelper.getBurnTime(i.getDefaultInstance(), level) / 100;
             if (i.builtInRegistryHolder().is(ItemTags.LOGS_THAT_BURN)) count += 2;
 
             if (count > 0) {

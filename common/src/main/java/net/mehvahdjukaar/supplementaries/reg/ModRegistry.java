@@ -197,7 +197,7 @@ public class ModRegistry {
 
 
     //altimeter
-    public static final Supplier<Item> ALTIMETER_ITEM = regItem(DEPTH_METER_NAME, p -> new AltimeterItem(p), new Item.Properties());
+    public static final RegSupplier<Item> ALTIMETER_ITEM = regItem(DEPTH_METER_NAME, p -> new AltimeterItem(p), new Item.Properties());
 
     public static final Supplier<Item> SLICE_MAP = regItem(SLICE_MAP_NAME, p -> new EmptySliceMapItem(p), new Item.Properties());
 

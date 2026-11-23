@@ -98,7 +98,7 @@ public class RegUtils {
         return RegHelper.registerItem(Supplementaries.res(name), factory);
     }
 
-    public static <T extends Item> Supplier<T> regItem(String name, Function<Item.Properties, T> factory, Item.Properties properties) {
+    public static <T extends Item> RegSupplier<T> regItem(String name, Function<Item.Properties, T> factory, Item.Properties properties) {
         return RegHelper.registerItem(Supplementaries.res(name), factory, properties);
     }
 
