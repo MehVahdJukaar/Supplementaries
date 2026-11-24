@@ -15,6 +15,7 @@ import net.mehvahdjukaar.supplementaries.integration.TFCompat;
 import net.mehvahdjukaar.supplementaries.reg.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.FrontAndTop;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
@@ -150,6 +151,11 @@ public class BlockUtil {
             var res = getRotatedHorizontalFaceBlock(state, dir, ccw);
             if (res.isPresent()) return res;
         }
+        if (state.hasProperty(BlockStateProperties.ORIENTATION)) {
+            FrontAndTop o = state.getValue(BlockStateProperties.ORIENTATION);
+            return Optional.of(state.setValue(BlockStateProperties.ORIENTATION,
+                    FrontAndTop.fromFrontAndTop(rotateAround(o.front(), dir, ccw), rotateAround(o.top(), dir, ccw))));
+        }
         // 6 dir blocks blocks
         if (state.hasProperty(BlockStateProperties.FACING)) {
             return Utils.getRotatedDirectionalBlock(state, dir, ccw);
@@ -197,8 +203,17 @@ public class BlockUtil {
         return Optional.empty();
     }
 
+    private static Direction rotateAround(Direction d, Direction axis, boolean ccw) {
+        if (d.getAxis() == axis.getAxis()) return d;
+        boolean clockwise = (axis.getAxisDirection() == Direction.AxisDirection.POSITIVE) ^ ccw;
+        return clockwise ? d.getClockWise(axis.getAxis()) : d.getCounterClockWise(axis.getAxis());
+    }
+
     private static BlockState rotateVerticalStandard(BlockState state, BlockState rotated, Rotation rot) {
-        if (state.hasProperty(BlockStateProperties.FACING)) {
+        if (state.hasProperty(BlockStateProperties.ORIENTATION)) {
+            rotated = state.setValue(BlockStateProperties.ORIENTATION,
+                    rot.rotation().rotate(state.getValue(BlockStateProperties.ORIENTATION)));
+        } else if (state.hasProperty(BlockStateProperties.FACING)) {
             rotated = state.setValue(BlockStateProperties.FACING,
                     rot.rotate(state.getValue(BlockStateProperties.FACING)));
         } else if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
