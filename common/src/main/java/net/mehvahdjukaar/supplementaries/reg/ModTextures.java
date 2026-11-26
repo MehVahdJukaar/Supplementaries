@@ -123,6 +123,8 @@ public class ModTextures {
     public static final Identifier SELECTABLE_ITEM_BAR = Supplementaries.res("hud/selectable_item_bar");
     public static final Identifier SELECTABLE_ITEM_OVERLAY = Supplementaries.res("hud/selectable_item_overlay");
     public static final Identifier SLOT_SPRITE = Supplementaries.res("slot");
+    public static final Identifier SLOT_HIGHLIGHT_BACK_SPRITE = Identifier.withDefaultNamespace("container/slot_highlight_back");
+    public static final Identifier SLOT_HIGHLIGHT_FRONT_SPRITE = Identifier.withDefaultNamespace("container/slot_highlight_front");
 
     public static final Identifier BOOK_ENCHANTED_TEXTURES = Supplementaries.res("block/books/book_enchanted");
     public static final Identifier BOOK_TOME_TEXTURES = Supplementaries.res("block/books/book_tome");

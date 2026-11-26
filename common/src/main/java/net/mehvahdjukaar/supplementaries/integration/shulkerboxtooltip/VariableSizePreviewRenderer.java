@@ -4,22 +4,19 @@ import com.misterpemodder.shulkerboxtooltip.api.PreviewContext;
 import com.misterpemodder.shulkerboxtooltip.api.PreviewType;
 import com.misterpemodder.shulkerboxtooltip.api.provider.PreviewProvider;
 import com.misterpemodder.shulkerboxtooltip.api.renderer.PreviewRenderer;
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.misterpemodder.shulkerboxtooltip.api.renderer.RenderContext;
+import com.misterpemodder.shulkerboxtooltip.impl.hook.GuiGraphicsExtensions;
 import net.mehvahdjukaar.supplementaries.common.inventories.VariableSizeContainerMenu;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 import java.util.function.Supplier;
 
-/**
- * A PreviewRenderer that mimics the way slots are placed within a variable-size container.
- * Delegates the rendering to the standard ModPreviewRenderer in COMPACT PreviewMode.
- */
 public class VariableSizePreviewRenderer implements PreviewRenderer {
 
     private static final PreviewRenderer DELEGATE = PreviewRenderer.getModRendererInstance();
@@ -76,35 +73,40 @@ public class VariableSizePreviewRenderer implements PreviewRenderer {
     }
 
     @Override
-    public void draw(int x, int y, GuiGraphics graphics, Font font, int mouseX, int mouseY) {
+    public void draw(RenderContext context) {
         if (this.previewType != PreviewType.FULL) {
-            DELEGATE.draw(x, y, graphics, font, mouseX, mouseY);
+            DELEGATE.draw(context);
             return;
         }
-        RenderSystem.enableDepthTest();
+        int x = context.x();
+        int y = context.y();
+        GuiGraphicsExtractor graphics = context.graphics();
+        Font font = context.font();
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
         this.renderBackground(x, y, graphics);
         this.renderSlots(x, y, graphics, font, mouseX, mouseY);
         this.renderInnerTooltip(x, y, graphics, font, mouseX, mouseY);
     }
 
-    private void renderBackground(int x, int y, GuiGraphics graphics) {
+    private void renderBackground(int x, int y, GuiGraphicsExtractor graphics) {
         int w = this.dims[0] * 18;
         int h = this.dims[1] * 18;
         int rEdgeOffset = 7 + w;
         int bEdgeOffset = 7 + h;
 
-        graphics.blit(texture, x, y, 0, 0, rEdgeOffset, 7);
-        graphics.blit(texture, x + rEdgeOffset, y, 7 + 9 * 18, 0, 7, 7);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, rEdgeOffset, 7, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + rEdgeOffset, y, 7 + 9 * 18, 0, 7, 7, 256, 256);
 
-        graphics.blit(texture, x, y + 7, 0, 7, rEdgeOffset, h);
-        graphics.blit(texture, x + rEdgeOffset, y + 7, 7 + 9 * 18, 7, 7, h);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y + 7, 0, 7, rEdgeOffset, h, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + rEdgeOffset, y + 7, 7 + 9 * 18, 7, 7, h, 256, 256);
 
-        graphics.blit(texture, x, y + bEdgeOffset, 0, 159, rEdgeOffset, 7);
-        graphics.blit(texture, x + rEdgeOffset, y + bEdgeOffset, 7 + 9 * 18, 159,
-                7, 7);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y + bEdgeOffset, 0, 159, rEdgeOffset, 7, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + rEdgeOffset, y + bEdgeOffset, 7 + 9 * 18, 159,
+                7, 7, 256, 256);
     }
 
-    private void renderSlots(int x, int y, GuiGraphics graphics, Font font, int mouseX, int mouseY) {
+    private void renderSlots(int x, int y, GuiGraphicsExtractor graphics, Font font, int mouseX, int mouseY) {
         int dimx;
         int slot = 0;
         int size = this.unlockedSlots.get();
@@ -114,16 +116,20 @@ public class VariableSizePreviewRenderer implements PreviewRenderer {
             for (int j = 0; j < dimx; ++j) {
                 int slotX = xp + x + j * 18;
                 int slotY = 7 + y + 18 * h;
-                graphics.blitSprite(ModTextures.SLOT_SPRITE, slotX, slotY, 18, 18);
+                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModTextures.SLOT_SPRITE, slotX, slotY, 18, 18);
 
-                if (mouseX >= slotX && mouseX < slotX + 18 && mouseY >= slotY && mouseY < slotY + 18) {
-                    AbstractContainerScreen.renderSlotHighlight(graphics, slotX + 1, slotY + 1, 0);
+                boolean hovered = mouseX >= slotX && mouseX < slotX + 18 && mouseY >= slotY && mouseY < slotY + 18;
+                if (hovered) {
+                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModTextures.SLOT_HIGHLIGHT_BACK_SPRITE, slotX - 3, slotY - 3, 24, 24);
                 }
 
                 if (slot < this.items.size()) {
                     ItemStack stack = this.items.get(slot);
-                    graphics.renderFakeItem(stack, slotX + 1, slotY + 1);
-                    graphics.renderItemDecorations(font, stack, slotX + 1, slotY + 1);
+                    graphics.fakeItem(stack, slotX + 1, slotY + 1);
+                    graphics.itemDecorations(font, stack, slotX + 1, slotY + 1);
+                }
+                if (hovered) {
+                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModTextures.SLOT_HIGHLIGHT_FRONT_SPRITE, slotX - 3, slotY - 3, 24, 24);
                 }
                 ++slot;
 
@@ -156,13 +162,14 @@ public class VariableSizePreviewRenderer implements PreviewRenderer {
     }
 
     private void renderInnerTooltip(
-            int x, int y, GuiGraphics graphics, Font font, int mouseX,
+            int x, int y, GuiGraphicsExtractor graphics, Font font, int mouseX,
             int mouseY
     ) {
         ItemStack stack = this.getStackAt(mouseX - x, mouseY - y);
 
         if (!stack.isEmpty()) {
-            graphics.renderTooltip(font, stack, mouseX, mouseY);
+            GuiGraphicsExtensions.renderTooltipImmediate(graphics,
+                    () -> graphics.setTooltipForNextFrame(font, stack, mouseX, mouseY));
         }
     }
 
