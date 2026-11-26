@@ -1,12 +1,6 @@
 {
-  "parent": "minecraft:block/cube",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "particle": "supplementaries:block/deepslate_lamp",
-    "north": "supplementaries:block/deepslate_lamp",
-    "south": "supplementaries:block/deepslate_lamp",
-    "east": "supplementaries:block/deepslate_lamp",
-    "west": "supplementaries:block/deepslate_lamp",
-    "up": "supplementaries:block/deepslate_lamp_top",
-    "down": "supplementaries:block/deepslate_lamp_top"
+    "all": "supplementaries:block/deepslate_lamp"
   }
 }

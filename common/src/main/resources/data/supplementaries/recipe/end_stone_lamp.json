@@ -13,16 +13,19 @@
   ],
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "000",
-    "010",
-    "000"
+    "CCC",
+    "BAB",
+    "CCC"
   ],
   "key": {
-    "0": {
-      "item": "minecraft:end_stone"
-    },
-    "1": {
+    "A": {
       "item": "minecraft:end_rod"
+    },
+    "B": {
+      "item": "minecraft:end_stone_bricks"
+    },
+    "C": {
+      "item": "minecraft:end_stone_brick_slab"
     }
   },
   "result": {

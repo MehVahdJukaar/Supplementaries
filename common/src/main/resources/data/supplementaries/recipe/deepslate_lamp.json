@@ -13,16 +13,19 @@
   ],
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "000",
-    "010",
-    "000"
+    "CCC",
+    "BAB",
+    "CCC"
   ],
   "key": {
-    "0": {
+    "A": {
+      "item": "minecraft:copper_torch"
+    },
+    "B": {
       "item": "minecraft:deepslate"
     },
-    "1": {
-      "item": "minecraft:torch"
+    "C": {
+      "item": "minecraft:deepslate_brick_slab"
     }
   },
   "result": {
