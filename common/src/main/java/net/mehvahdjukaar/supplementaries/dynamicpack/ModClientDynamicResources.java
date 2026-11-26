@@ -29,7 +29,6 @@ import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.mehvahdjukaar.supplementaries.reg.ModConstants;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
-import net.minecraft.client.renderer.block.model.ItemOverride;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -216,6 +215,8 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
                     ResType.ITEM_MODELS.getPath(Supplementaries.res("way_sign_oak")));
             StaticResource spBlockModel = StaticResource.getOrThrow(manager,
                     ResType.MODELS.getPath(Supplementaries.res("special_models/block/way_signs/way_sign_oak")));
+            StaticResource def = StaticResource.getOrThrow(manager,
+                    ResType.ITEMS.getPath(Supplementaries.res("way_sign_oak")));
             ModRegistry.WAY_SIGN_ITEMS.forEach((wood, sign) -> {
                 if (wood == VanillaWoodTypes.OAK) return;
                 String id = Utils.getID(sign).getPath();
@@ -224,6 +225,7 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
                 try {
                     sink.addSimilarJsonResource(manager, spItemModel, "way_sign_oak", id);
                     sink.addSimilarJsonResource(manager, spBlockModel, "way_sign_oak", id);
+                    sink.addSimilarJsonResource(manager, def, "way_sign_oak", id);
                 } catch (Exception e) {
                     Supplementaries.LOGGER.error("Failed to generate sign post models for {} : ", sign, e);
                 }
@@ -272,24 +274,45 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
 
     private void addTatteredBook(ResourceManager manager, ResourceSink sink) {
         if (CommonConfigs.Tools.ANTIQUE_INK_ENABLED.get()) {
-            sink.appendModelOverride(manager, Identifier.withDefaultNamespace("written_book"), e -> {
-                e.add(new ItemOverride(Identifier.withDefaultNamespace("item/written_book_tattered"),
-                        List.of(new ItemOverride.Predicate(Supplementaries.res("antique_ink"), 1))));
-            });
-            sink.appendModelOverride(manager, Identifier.withDefaultNamespace("filled_map"), e -> {
-                e.add(new ItemOverride(Identifier.withDefaultNamespace("item/antique_map"),
-                        List.of(new ItemOverride.Predicate(Supplementaries.res("antique_ink"), 1))));
-            });
+            JsonObject antique = new JsonObject();
+            antique.addProperty("property", "minecraft:has_component");
+            antique.addProperty("component", "supplementaries:antique_ink");
+            wrapItemModel(manager, sink, "written_book", antique, "item/written_book_tattered");
+            wrapItemModel(manager, sink, "filled_map", antique, "item/antique_map");
         }
     }
 
     private void addRopeArrowModel(ResourceManager manager, ResourceSink sink) {
         if (CommonConfigs.Tools.ROPE_ARROW_ENABLED.get()) {
-            sink.appendModelOverride(manager, Identifier.withDefaultNamespace("crossbow"), e -> {
-                e.add(new ItemOverride(Identifier.withDefaultNamespace("item/crossbow_rope_arrow"),
-                        List.of(new ItemOverride.Predicate(Identifier.withDefaultNamespace("charged"), 1f),
-                                new ItemOverride.Predicate(Supplementaries.res("rope_arrow"), 1f))));
-            });
+            JsonObject loaded = new JsonObject();
+
+            loaded.addProperty("property", "supplementaries:rope_arrow_loaded");
+            wrapItemModel(manager, sink, "crossbow", loaded, "item/crossbow_rope_arrow");
+        }
+    }
+
+    //this wraps whatever definition is there so we play nice with other packs. TODO: think about addong to moonlight lib
+    private static void wrapItemModel(ResourceManager manager, ResourceSink sink, String item, JsonObject condition,
+                                      String modelOnTrue) {
+        Identifier id = Identifier.withDefaultNamespace(item);
+        try (var stream = manager.getResourceOrThrow(ResType.ITEMS.getPath(id)).open()) {
+            JsonObject old = RPUtils.deserializeJson(stream).getAsJsonObject("model");
+
+            JsonObject onTrue = new JsonObject();
+            onTrue.addProperty("type", "minecraft:model");
+            onTrue.addProperty("model", Identifier.withDefaultNamespace(modelOnTrue).toString());
+            if (old.has("tints")) onTrue.add("tints", old.get("tints"));
+
+
+            JsonObject wrapped = condition.deepCopy();
+            wrapped.addProperty("type", "minecraft:condition");
+            wrapped.add("on_true", onTrue);
+            wrapped.add("on_false", old);
+            JsonObject root = new JsonObject();
+            root.add("model", wrapped);
+            sink.addItemModelDefinition(id, root);
+        } catch (Exception e) {
+            Supplementaries.LOGGER.error("Failed to add custom model to {} : ", id, e);
         }
     }
 
@@ -315,11 +338,15 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
     public void addBoatTextures(ResourceManager manager, ResourceSink sink) {
         StaticResource itemModel = StaticResource.getOrLog(manager,
                 ResType.ITEM_MODELS.getPath(Supplementaries.res("cannon_boat_oak")));
+        StaticResource itemDef = StaticResource.getOrLog(manager,
+                ResType.ITEMS.getPath(Supplementaries.res("cannon_boat_oak")));
 
         ModRegistry.CANNON_BOAT_ITEMS.forEach((wood, sled) -> {
             if (wood == VanillaWoodTypes.OAK) return;
             try {
-                sink.addSimilarJsonResource(manager, itemModel, "cannon_boat_oak", wood.getVariantId(ModConstants.cannonBoatBaseName(wood)));
+                String id = wood.getVariantId(ModConstants.cannonBoatBaseName(wood));
+                sink.addSimilarJsonResource(manager, itemModel, "cannon_boat_oak", id);
+                sink.addSimilarJsonResource(manager, itemDef, "cannon_boat_oak", id);
             } catch (Exception ex) {
                 Supplementaries.LOGGER.error("Failed to generate Cannon Boat item model for {} : {}", sled, ex);
             }

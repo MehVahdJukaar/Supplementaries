@@ -3,6 +3,8 @@ package net.mehvahdjukaar.supplementaries.reg;
 import com.google.common.base.Suppliers;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.mehvahdjukaar.moonlight.api.client.gui.ConfigScreenExtensions;
 import net.mehvahdjukaar.moonlight.api.client.model.CustomUnbakedModel;
 import net.mehvahdjukaar.moonlight.api.client.model.NestedUnbakedModel;
@@ -74,8 +76,12 @@ import net.minecraft.client.renderer.entity.FallingBlockRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.MinecartRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
-import net.minecraft.client.renderer.item.ClampedItemPropertyFunction;
-import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty;
+import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
+import net.minecraft.client.renderer.item.properties.numeric.UseDuration;
+import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty;
+import net.minecraft.world.entity.ItemOwner;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -101,6 +107,7 @@ import net.minecraft.world.level.lighting.LevelLightEngine;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -145,10 +152,6 @@ public class ClientRegistry {
     public static final Identifier QUIVER_2D_MODEL = modelRes("item/quiver_gui_dyed");
     public static final Identifier ALTIMETER_TEMPLATE = modelRes("item/altimeter_template");
     public static final Identifier ALTIMETER_OVERLAY = modelRes("item/altimeter_overlay");
-    public static final Identifier LUNCH_BOX_ITEM_MODEL = modelRes("item/lunch_basket_gui");
-    public static final Identifier LUNCH_BOX_DYED_ITEM_MODEL = modelRes("item/lunch_basket_gui_dyed");
-    public static final Identifier LUNCH_BOX_OPEN_ITEM_MODEL = modelRes("item/lunch_basket_gui_open");
-    public static final Identifier LUNCH_BOX_OPEN_DYED_ITEM_MODEL = modelRes("item/lunch_basket_gui_open_dyed");
 
     public static final Identifier BOAT_MODEL = modelRes("block/jar_boat_ship");
     public static final Identifier BLACKBOARD_FRAME = modelRes("block/blackboard_frame");
@@ -187,6 +190,8 @@ public class ClientRegistry {
         ClientHelper.addBlockEntityRenderersRegistration(ClientRegistry::registerBlockEntityRenderers);
         ClientHelper.addBlockColorsRegistration(ClientRegistry::registerBlockColors);
         ClientHelper.addItemTintSourceRegistration(ClientRegistry::registerItemTintSources);
+        ClientHelper.addItemModelPropertyRegistration(ClientRegistry::registerItemModelProperties);
+        ClientHelper.addItemModelRegistration(e -> e.register(Supplementaries.res("lunch_basket_selected"), LunchBoxSelectedItemRenderer.Unbaked.MAP_CODEC));
         ClientHelper.addParticleRegistration(ClientRegistry::registerParticles);
         ClientHelper.addParticleGroupRegistration(ClientRegistry::registerParticleGroups);
         ClientHelper.addModelLayerRegistration(ClientRegistry::registerModelLayers);
@@ -209,51 +214,6 @@ public class ClientRegistry {
 
         //TODO: lumisene fluid model needs force_translucent on still/flowing sprites
 
-        ItemProperties.register(Items.CROSSBOW, Supplementaries.res("rope_arrow"),
-                new CrossbowProperty(ModRegistry.ROPE_ARROW_ITEM.get()));
-
-        ClampedItemPropertyFunction antiqueProp = (itemStack, clientLevel, livingEntity, i) -> AntiqueInkItem.hasAntiqueInk(itemStack) ? 1 : 0;
-        ItemProperties.register(Items.WRITTEN_BOOK, Supplementaries.res("antique_ink"), antiqueProp);
-        ItemProperties.register(Items.FILLED_MAP, Supplementaries.res("antique_ink"), antiqueProp);
-
-        ItemProperties.register(ModRegistry.SLINGSHOT_ITEM.get(), Supplementaries.res("pull"),
-                (stack, world, entity, s) -> {
-                    if (entity == null || entity.getUseItem() != stack) {
-                        return 0.0F;
-                    } else {
-                        return (float) (stack.getUseDuration(entity) - entity.getUseItemRemainingTicks()) / SlingshotItem.getChargeDuration(stack, entity);
-                    }
-                });
-
-
-        ItemProperties.register(ModRegistry.SLINGSHOT_ITEM.get(), Supplementaries.res("pulling"),
-                (stack, world, entity, s) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
-
-
-        ItemProperties.register(ModRegistry.BUBBLE_BLOWER.get(), Supplementaries.res("using"),
-                (stack, world, entity, s) -> entity != null && entity.isUsingItem() && ItemStack.isSameItemSameComponents(stack, entity.getUseItem()) ? 1.0F : 0.0F);
-
-
-        ModRegistry.PRESENTS.values().forEach(i -> ItemProperties.register(i.get().asItem(), Supplementaries.res("packed"),
-                (stack, world, entity, s) -> 1));
-
-        ModRegistry.TRAPPED_PRESENTS.values().forEach(i -> ItemProperties.register(i.get().asItem(), Supplementaries.res("primed"),
-                (stack, world, entity, s) -> TrappedPresentBlockTile.isPrimed(stack) ? 1.0F : 0F));
-
-        ItemProperties.register(ModRegistry.CANDY_ITEM.get(), Supplementaries.res("wrapping"),
-                (stack, world, entity, s) -> MiscUtils.getFestivity().getCandyWrappingIndex());
-
-        ItemProperties.register(ModRegistry.QUIVER_ITEM.get(), Supplementaries.res("dyed"),
-                (stack, world, entity, s) -> stack.has(DataComponents.DYED_COLOR) ? 1 : 0);
-
-        ItemProperties.register(ModRegistry.LUNCH_BASKET_ITEM.get(), Supplementaries.res("dyed"),
-                (stack, world, entity, s) -> stack.has(DataComponents.DYED_COLOR) ? 1 : 0);
-
-        ItemProperties.register(ModRegistry.GLOBE_ITEM.get(), Supplementaries.res("type"),
-                new GlobeProperty());
-
-        //ItemModelsProperties.register(ModRegistry.SPEEDOMETER_ITEM.get(), new Identifier("speed"),
-        //       new SpeedometerItem.SpeedometerItemProperty());
     }
 
     private static void registerMenuScreens(ClientHelper.MenuScreenEvent event) {
@@ -478,11 +438,20 @@ public class ClientRegistry {
         event.register(List.of(blank, new LunchBasketColor()), ModRegistry.LUNCH_BASKET.get());
     }
 
-    //TODO: tints go in item jsons
     @EventCalled
     private static void registerItemTintSources(ClientHelper.ItemTintSourceEvent event) {
         event.register(Supplementaries.res("tipped_spikes"), TippedSpikesColor.CODEC); //todo: verify ingame
         event.register(Supplementaries.res("fluid"), FluidColor.CODEC);
+    }
+
+    @EventCalled
+    private static void registerItemModelProperties(ClientHelper.ItemModelPropertyEvent event) {
+        event.registerConditional(Supplementaries.res("rope_arrow_loaded"), RopeArrowLoaded.MAP_CODEC);
+        event.registerConditional(Supplementaries.res("trapped_present_primed"), PresentPrimed.MAP_CODEC);
+        event.registerConditional(Supplementaries.res("lunch_basket_open"), LunchBasketOpen.MAP_CODEC);
+        event.registerRangeSelect(Supplementaries.res("slingshot_pull"), SlingshotPull.MAP_CODEC);
+        //todo: verify this
+        event.registerSelect(Supplementaries.res("festivity"), FestivityProperty.TYPE);
     }
 
     @EventCalled
@@ -522,36 +491,86 @@ public class ClientRegistry {
         return Minecraft.getInstance().level.getLightEngine();
     }
 
-    private static class GlobeProperty implements ClampedItemPropertyFunction {
+    private record RopeArrowLoaded() implements ConditionalItemModelProperty {
+        private static final MapCodec<RopeArrowLoaded> MAP_CODEC = MapCodec.unit(new RopeArrowLoaded());
 
         @Override
-        public float call(ItemStack itemStack, @Nullable ClientLevel clientLevel, @Nullable LivingEntity livingEntity, int i) {
-            var customName = itemStack.get(DataComponents.CUSTOM_NAME);
-            if (customName != null) {
-                return GlobeManager.getNamedGlobeTextureID(customName.getString());
-            }
-            return Float.NEGATIVE_INFINITY;
+        public boolean get(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner, int seed, ItemDisplayContext context) {
+            ChargedProjectiles p = stack.get(DataComponents.CHARGED_PROJECTILES);
+            return p != null && p.contains(ModRegistry.ROPE_ARROW_ITEM.get());
         }
 
         @Override
-        public float unclampedCall(ItemStack itemStack, @Nullable ClientLevel clientLevel, @Nullable LivingEntity
-                livingEntity, int i) {
-            return call(itemStack, clientLevel, livingEntity, i);
+        public MapCodec<RopeArrowLoaded> type() {
+            return MAP_CODEC;
         }
-
     }
 
-    private record CrossbowProperty(Item projectile) implements ClampedItemPropertyFunction {
+    private record PresentPrimed() implements ConditionalItemModelProperty {
+        private static final MapCodec<PresentPrimed> MAP_CODEC = MapCodec.unit(new PresentPrimed());
 
         @Override
-        public float call(ItemStack stack, @Nullable ClientLevel world, @Nullable LivingEntity entity, int seed) {
-            ChargedProjectiles chargedProjectiles = stack.get(DataComponents.CHARGED_PROJECTILES);
-            return chargedProjectiles != null && chargedProjectiles.contains(projectile) ? 1.0F : 0.0F;
+        public boolean get(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner, int seed, ItemDisplayContext context) {
+            return TrappedPresentBlockTile.isPrimed(stack);
         }
 
         @Override
-        public float unclampedCall(ItemStack itemStack, @Nullable ClientLevel clientLevel, @Nullable LivingEntity livingEntity, int i) {
-            return 0;
+        public MapCodec<PresentPrimed> type() {
+            return MAP_CODEC;
+        }
+    }
+
+    private record LunchBasketOpen() implements ConditionalItemModelProperty {
+
+        private static final MapCodec<LunchBasketOpen> MAP_CODEC = MapCodec.unit(new LunchBasketOpen());
+
+        @Override
+        public boolean get(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner, int seed, ItemDisplayContext context) {
+            var data = stack.get(ModComponents.LUNCH_BASKET_CONTENT.get());
+            return data != null && data.canEatFrom();
+        }
+
+        @Override
+        public MapCodec<LunchBasketOpen> type() {
+            return MAP_CODEC;
+        }
+    }
+
+    private record SlingshotPull() implements RangeSelectItemModelProperty {
+
+        private static final MapCodec<SlingshotPull> MAP_CODEC = MapCodec.unit(new SlingshotPull());
+
+        @Override
+        public float get(ItemStack stack, @Nullable ClientLevel level, @Nullable ItemOwner owner, int seed) {
+            LivingEntity le = owner == null ? null : owner.asLivingEntity();
+            if (le == null) return 0;
+
+            return UseDuration.useDuration(stack, le) / (float) SlingshotItem.getChargeDuration(stack, le);
+        }
+
+        @Override
+        public MapCodec<SlingshotPull> type() {
+            return MAP_CODEC;
+        }
+    }
+
+    private record FestivityProperty() implements SelectItemModelProperty<String> {
+        private static final SelectItemModelProperty.Type<FestivityProperty, String> TYPE =
+                SelectItemModelProperty.Type.create(MapCodec.unit(new FestivityProperty()), Codec.STRING);
+
+        @Override
+        public String get(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner, int seed, ItemDisplayContext context) {
+            return MiscUtils.getFestivity().name().toLowerCase(Locale.ROOT);
+        }
+
+        @Override
+        public SelectItemModelProperty.Type<FestivityProperty, String> type() {
+            return TYPE;
+        }
+
+        @Override
+        public Codec<String> valueCodec() {
+            return Codec.STRING;
         }
     }
 

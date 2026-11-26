@@ -1,0 +1,26 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "supplementaries:festivity",
+    "cases": [
+      {
+        "when": "halloween",
+        "model": {
+          "type": "minecraft:model",
+          "model": "supplementaries:item/candy_halloween"
+        }
+      },
+      {
+        "when": "christmas",
+        "model": {
+          "type": "minecraft:model",
+          "model": "supplementaries:item/candy_christmas"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "supplementaries:item/candy"
+    }
+  }
+}

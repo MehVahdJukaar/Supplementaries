@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "supplementaries:trapped_present_primed",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "supplementaries:block/presents/trapped_present_closed_cyan"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "supplementaries:block/presents/trapped_present_opened_cyan"
+    }
+  }
+}

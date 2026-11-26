@@ -1,0 +1,118 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:using_item",
+    "on_true": {
+      "type": "minecraft:select",
+      "property": "minecraft:display_context",
+      "cases": [
+        {
+          "when": "gui",
+          "model": {
+            "type": "minecraft:condition",
+            "property": "supplementaries:lunch_basket_open",
+            "on_true": {
+              "type": "minecraft:condition",
+              "property": "minecraft:has_component",
+              "component": "minecraft:dyed_color",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "supplementaries:special_models/item/lunch_basket_gui_open_dyed",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:dye",
+                    "default": 10040115
+                  }
+                ]
+              },
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "supplementaries:special_models/item/lunch_basket_gui_open"
+              }
+            },
+            "on_false": {
+              "type": "minecraft:condition",
+              "property": "minecraft:has_component",
+              "component": "minecraft:dyed_color",
+              "on_true": {
+                "type": "minecraft:model",
+                "model": "supplementaries:special_models/item/lunch_basket_gui_dyed",
+                "tints": [
+                  {
+                    "type": "minecraft:constant",
+                    "value": -1
+                  },
+                  {
+                    "type": "minecraft:dye",
+                    "default": 10040115
+                  }
+                ]
+              },
+              "on_false": {
+                "type": "minecraft:model",
+                "model": "supplementaries:special_models/item/lunch_basket_gui"
+              }
+            }
+          }
+        }
+      ],
+      "fallback": {
+        "type": "supplementaries:lunch_basket_selected"
+      }
+    },
+    "on_false": {
+      "type": "minecraft:condition",
+      "property": "supplementaries:lunch_basket_open",
+      "on_true": {
+        "type": "minecraft:condition",
+        "property": "minecraft:has_component",
+        "component": "minecraft:dyed_color",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "supplementaries:special_models/item/lunch_basket_gui_open_dyed",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:dye",
+              "default": 10040115
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:model",
+          "model": "supplementaries:special_models/item/lunch_basket_gui_open"
+        }
+      },
+      "on_false": {
+        "type": "minecraft:condition",
+        "property": "minecraft:has_component",
+        "component": "minecraft:dyed_color",
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "supplementaries:special_models/item/lunch_basket_gui_dyed",
+          "tints": [
+            {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            {
+              "type": "minecraft:dye",
+              "default": 10040115
+            }
+          ]
+        },
+        "on_false": {
+          "type": "minecraft:model",
+          "model": "supplementaries:special_models/item/lunch_basket_gui"
+        }
+      }
+    }
+  }
+}
