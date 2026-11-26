@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.integration;
 
+/*
 import io.github.mortuusars.exposure.ExposureClient;
 import io.github.mortuusars.exposure.client.image.renderable.RenderableImage;
 import io.github.mortuusars.exposure.client.render.image.ImageRenderer;
@@ -13,6 +14,7 @@ import io.github.mortuusars.exposure.world.item.component.StackedPhotographs;
 import io.github.mortuusars.exposure.world.item.component.album.AlbumPage;
 import net.mehvahdjukaar.moonlight.api.misc.TField;
 import net.mehvahdjukaar.moonlight.api.misc.TMethod;
+*/
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -21,6 +23,7 @@ import java.util.List;
 
 public class ExposureCompatClient {
 
+    /*
     //why not public?
     private static final TMethod<ImageRenderer, RenderedImageInstance> GET_OR_CREATE_INSTANCE =
             TMethod.of(ImageRenderer.class, "getOrCreateInstance", RenderableImage.class);
@@ -47,8 +50,10 @@ public class ExposureCompatClient {
 
         return textureLocation;
     }
+    */
 
     public static Identifier getPictureTextureForRenderer(ItemStack stack, int page) {
+        /*
 
 
         Item item = stack.getItem();
@@ -88,6 +93,7 @@ public class ExposureCompatClient {
             default -> {
             }
         }
+        */
         return null;
     }
 

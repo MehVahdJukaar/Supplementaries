@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.integration.quark;
 
+/*
 import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.JarBlock;
 import net.mehvahdjukaar.supplementaries.integration.CompatObjects;
@@ -129,4 +130,4 @@ public class TaterInAJarBlock extends TinyPotatoBlock {
         }
     }
 }
-
+*/

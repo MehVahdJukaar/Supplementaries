@@ -18,6 +18,7 @@ public class TFCompatImpl {
 
     @Nullable
     public static BlockState tryRotateHollowLog(BlockState state, Direction face) {
+        /*
         if (state.is(VERTICAL) && face.getAxis() != Direction.Axis.Y) {
             Identifier newId = state.getBlockHolder().unwrapKey().orElseThrow().location()
                     .withPath(p -> p.replace("vertical", "horizontal"));
@@ -31,6 +32,8 @@ public class TFCompatImpl {
             Block newBlock = BuiltInRegistries.BLOCK.get(newId);
             return newBlock.withPropertiesOf(state);
         }
+        return null;
+        */
         return null;
     }
 }

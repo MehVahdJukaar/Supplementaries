@@ -1,6 +1,29 @@
 package net.mehvahdjukaar.supplementaries.integration.platform;
 
 import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
+
+public class QuarkClientCompatImpl {
+
+    public static void initClient() {
+    }
+
+    public static void registerEntityRenderers(ClientHelper.BlockEntityRendererEvent event) {
+    }
+
+    public static void setupClient() {
+    }
+
+    public static boolean canRenderBlackboardTooltip() {
+        return true;
+    }
+
+    public static boolean canRenderQuarkTooltip() {
+        return false;
+    }
+}
+
+/*
+import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
 import net.mehvahdjukaar.supplementaries.common.entities.IQuiverEntity;
 import net.mehvahdjukaar.supplementaries.common.items.LunchBoxItem;
 import net.mehvahdjukaar.supplementaries.common.items.QuiverItem;
@@ -51,41 +74,37 @@ public class QuarkClientCompatImpl {
         event.register(InventoryViewTooltip.class, InventoryTooltipComponent::new);
     }
 
-    /*
-    public static void onItemTooltipEvent(RenderTooltipEvent.GatherComponents event) {
-        ItemStack stack = event.getItemStack();
-        boolean quarkTooltip = QuarkClientCompat.canRenderQuarkTooltip();
-        boolean sbtTooltip = CompatHandler.SHULKER_BOX_TOOLTIP && ShulkerBoxTooltipCompat.hasPreviewProvider(stack);
-        if (quarkTooltip && !sbtTooltip) {
-            Item item = stack.getItem();
-            if (item instanceof SafeItem || item instanceof SackItem) {
-
-                ItemContainerContents contents = stack.get(DataComponents.CONTAINER);
-                if (contents == null) return;
-
-                if (item instanceof SafeItem) {
-                    // DUMMY_SAFE_TILE.get().load(cmp);
-                    Player player = Minecraft.getInstance().player;
-                    if (!(player == null || DUMMY_SAFE_TILE.get().canPlayerOpen(Minecraft.getInstance().player, false))) {
-                        return;
-                    }
-                }
-                List<Either<FormattedText, TooltipComponent>> tooltip = event.getTooltipElements();
-                List<Either<FormattedText, TooltipComponent>> tooltipCopy = new ArrayList<>(tooltip);
-
-                for (int i = 1; i < tooltipCopy.size(); i++) {
-                    Either<FormattedText, TooltipComponent> either = tooltipCopy.get(i);
-                    if (either.left().isPresent()) {
-                        String s = either.left().get().getString();
-                        if (!s.startsWith("§") || s.startsWith("§o"))
-                            tooltip.remove(either);
-                    }
-                }
-                if (ImprovedTooltipsModule.shulkerBoxRequireShift && !Screen.hasShiftDown())
-                    tooltip.add(1, Either.left(Component.translatable("quark.misc.shulker_box_shift")));
-            }
-        }
-    }*/
+        //public static void onItemTooltipEvent(RenderTooltipEvent.GatherComponents event) {
+        //ItemStack stack = event.getItemStack();
+        //boolean quarkTooltip = QuarkClientCompat.canRenderQuarkTooltip();
+        //boolean sbtTooltip = CompatHandler.SHULKER_BOX_TOOLTIP && ShulkerBoxTooltipCompat.hasPreviewProvider(stack);
+        //if (quarkTooltip && !sbtTooltip) {
+            //Item item = stack.getItem();
+            //if (item instanceof SafeItem || item instanceof SackItem) {
+                //ItemContainerContents contents = stack.get(DataComponents.CONTAINER);
+                //if (contents == null) return;
+                //if (item instanceof SafeItem) {
+                    //// DUMMY_SAFE_TILE.get().load(cmp);
+                    //Player player = Minecraft.getInstance().player;
+                    //if (!(player == null || DUMMY_SAFE_TILE.get().canPlayerOpen(Minecraft.getInstance().player, false))) {
+                        //return;
+                    //}
+                //}
+                //List<Either<FormattedText, TooltipComponent>> tooltip = event.getTooltipElements();
+                //List<Either<FormattedText, TooltipComponent>> tooltipCopy = new ArrayList<>(tooltip);
+                //for (int i = 1; i < tooltipCopy.size(); i++) {
+                    //Either<FormattedText, TooltipComponent> either = tooltipCopy.get(i);
+                    //if (either.left().isPresent()) {
+                        //String s = either.left().get().getString();
+                        //if (!s.startsWith("§") || s.startsWith("§o"))
+                            //tooltip.remove(either);
+                    //}
+                //}
+                //if (ImprovedTooltipsModule.shulkerBoxRequireShift && !Screen.hasShiftDown())
+                    //tooltip.add(1, Either.left(Component.translatable("quark.misc.shulker_box_shift")));
+            //}
+        //}
+    //}
 
 
     public static void usageTickerStack(UsageTickerEvent.GetStack event) {
@@ -133,3 +152,4 @@ public class QuarkClientCompatImpl {
 
 
 }
+*/
