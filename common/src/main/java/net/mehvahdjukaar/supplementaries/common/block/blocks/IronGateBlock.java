@@ -52,7 +52,7 @@ public class IronGateBlock extends FenceGateBlock implements SimpleWaterloggedBl
         level.gameEvent(player, open ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, pos);
     }
 
-    public static BlockState messWithIronBarsState(LevelAccessor level, BlockPos clickedPos, BlockState original) {
+    public static BlockState messWithIronBarsState(BlockGetter level, BlockPos clickedPos, BlockState original) {
         for (Direction d : Direction.Plane.HORIZONTAL) {
             BooleanProperty prop = CrossCollisionBlock.PROPERTY_BY_DIRECTION.get(d);
             if (!original.getValue(prop)) {

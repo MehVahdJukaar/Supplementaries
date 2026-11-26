@@ -39,7 +39,7 @@ public abstract class ExplorationMapFunctionMixin extends LootItemConditionalFun
     @Mutable
     @Shadow
     @Final
-    public static MapCodec<ExplorationMapFunction> CODEC;
+    public static MapCodec<ExplorationMapFunction> MAP_CODEC;
     @Shadow
     @Final
     public static TagKey<Structure> DEFAULT_DESTINATION;
@@ -72,7 +72,7 @@ public abstract class ExplorationMapFunctionMixin extends LootItemConditionalFun
     @SuppressWarnings("all")
     @Inject(method = "<clinit>", at = @At("RETURN"))
     private static void supp$modifyCodec(CallbackInfo ci) {
-        CODEC = RecordCodecBuilder.mapCodec(
+        MAP_CODEC = RecordCodecBuilder.mapCodec(
                 instance -> commonFields(instance)
                         .and(
                                 instance.group(

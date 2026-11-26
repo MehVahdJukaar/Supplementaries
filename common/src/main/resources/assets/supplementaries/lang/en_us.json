@@ -1364,5 +1364,21 @@
   "supplementaries.configuration.flute.note_particles": "Note Particles",
   "supplementaries.configuration.flute.note_particles.description": "Display visual particles when a playing a flute",
   "supplementaries.configuration.plunderer.galleon.description": "Galleons are automatically disabled if 'rope' feature is disabled",
-  "supplementaries.configuration.globe.sepia_globe.description": "Sepia globes are automatically disabled if 'antique_ink' feature is disabled"
+  "supplementaries.configuration.globe.sepia_globe.description": "Sepia globes are automatically disabled if 'antique_ink' feature is disabled",
+  "supplementaries.configuration.rope.replace_in_loot_tables": "Replace In Loot Tables",
+  "supplementaries.configuration.rope.replace_in_loot_tables.description": "Use this config to turn allow supplementaries to replace all items tagged as #supplementaries:ropes with supplementaries own rope or turn them to air instead. This is applied to all loot tables (chests and drops)",
+  "supplementaries.configuration.pedestal.crystal_enchanting": "Crystal Enchanting",
+  "supplementaries.configuration.pedestal.crystal_enchanting.description": "If enabled end crystals placed on a pedestals will provide an enchantment power bonus equivalent to 3 bookshelves",
+  "supplementaries.configuration.ash.ash_from_burning_mobs": "Ash From Burning Mobs",
+  "supplementaries.configuration.ash.ash_from_burning_mobs.description": "Burning mobs will drop ash when they die",
+  "supplementaries.configuration.map_tweaks.quill_adventurer_maps": "Quill Adventurer Maps",
+  "supplementaries.configuration.map_tweaks.quill_adventurer_maps.description": "If Quark is installed adventurer maps will be replaced by adventurer quills. These will not lag the server when generating",
+  "supplementaries.configuration.map_tweaks.quill_vanilla_maps": "Quill Vanilla Maps",
+  "supplementaries.configuration.map_tweaks.quill_vanilla_maps.description": "If Quark is installed replaces buried treasure and mansion maps with their equivalent quill form. This removes the lag spike they create when generating",
+  "supplementaries.configuration.map_tweaks.min_search_radius": "Min Search Radius",
+  "supplementaries.configuration.map_tweaks.min_search_radius.description": "Miminum search radius for quill. Used to incrase the radius of vanilla searches. For reference buried treasures are at 50 and locate is at 100 chunks",
+  "supplementaries.configuration.bad_luck_tweaks.cat_unluck": "Cat Unluck",
+  "supplementaries.configuration.bad_luck_tweaks.cat_unluck.description": "Hit a void cat, get the unluck",
+  "supplementaries.configuration.tweaks.send_chat_on_death": "Send Chat On Death",
+  "supplementaries.configuration.tweaks.send_chat_on_death.description": "Sends your current chat when you die while typing"
 }

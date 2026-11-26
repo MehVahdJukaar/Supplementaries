@@ -84,7 +84,7 @@ public class CannonBallExplosion implements Explosion {
         this.explosionAmountLeft = explosionBudget.get();
 
         //is this needed? idk if it's even correct or heck even misused
-        ForgeHelper.fireOnExplosionDetonate(this.level, this, new ArrayList<>(), this.radius * 2f);
+        ForgeHelper.fireOnExplosionDetonate(this.level, this, new ArrayList<>(), this.toBlow);
 
         breakBlocks();
     }

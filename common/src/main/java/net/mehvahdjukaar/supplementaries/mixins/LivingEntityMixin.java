@@ -1,8 +1,8 @@
 package net.mehvahdjukaar.supplementaries.mixins;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.llamalad7.mixinextras.sugar.Local;
-import com.llamalad7.mixinextras.sugar.ref.LocalRef;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.mehvahdjukaar.supplementaries.common.entities.data.SlimedData;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.mehvahdjukaar.supplementaries.reg.ModComponents;
@@ -82,14 +82,13 @@ public abstract class LivingEntityMixin extends Entity {
         }
     }
 
-    @Inject(method = "triggerItemUseEffects", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isUsingItem()Z"))
-    private void suppl$eatFromLunchBasket(ItemStack stack, int amount, CallbackInfo ci,
-                                          @Local(argsOnly = true) LocalRef<ItemStack> food) {
+    @WrapOperation(method = "updateUsingItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;onUseTick(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;I)V"))
+    private void suppl$eatFromLunchBasket(ItemStack stack, Level level, LivingEntity entity, int ticks, Operation<Void> op) {
         var data = stack.get(ModComponents.LUNCH_BASKET_CONTENT.get());
         if (data != null && data.canEatFrom()) {
-            food.set(data.getSelected());
+            stack = data.getSelected();
         }
-
+        op.call(stack, level, entity, ticks);
     }
 
     // yes thiscould be called with forge event instead. doesn't make much difference really. needed for fabric and couldn't be another make a fabric only mixin

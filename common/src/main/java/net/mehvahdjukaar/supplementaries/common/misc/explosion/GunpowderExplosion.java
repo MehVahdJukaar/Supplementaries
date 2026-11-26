@@ -78,9 +78,6 @@ public class GunpowderExplosion implements Explosion {
         int py = Mth.floor(this.center.y);
         int pz = Mth.floor(this.center.z);
 
-        //is this needed?
-        ForgeHelper.fireOnExplosionDetonate(this.level, this, new ArrayList<>(), RADIUS * 2F);
-
         explodeSingleBlock(px + 1, py, pz);
         explodeSingleBlock(px - 1, py, pz);
         explodeSingleBlock(px, py + 1, pz);
@@ -93,6 +90,7 @@ public class GunpowderExplosion implements Explosion {
         explodeSingleBlock(px + 1, py + 1, pz);
         explodeSingleBlock(px - 1, py + 1, pz);
 
+        ForgeHelper.fireOnExplosionDetonate(this.level, this, new ArrayList<>(), toBlow);
         for (BlockPos p : toBlow) {
             level.getBlockState(p).onExplosionHit(level, p, this,
                     (stack, dropPos) -> Block.popResource(level, dropPos, stack));

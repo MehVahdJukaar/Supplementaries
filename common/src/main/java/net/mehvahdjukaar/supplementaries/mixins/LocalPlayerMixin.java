@@ -46,7 +46,7 @@ public abstract class LocalPlayerMixin extends AbstractClientPlayer implements I
     }
 
     // prevents quiver slow
-    @ModifyExpressionValue(method = "aiStep",
+    @ModifyExpressionValue(method = {"modifyInput", "isSlowDueToUsingItem"},
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isUsingItem()Z"))
     private boolean suppl$preventQuiverSlow(boolean original) {
         if (this.getUseItem().getItem() == ModRegistry.QUIVER_ITEM.get() && CommonConfigs.Tools.QUIVER_PREVENTS_SLOWS.get()) {
