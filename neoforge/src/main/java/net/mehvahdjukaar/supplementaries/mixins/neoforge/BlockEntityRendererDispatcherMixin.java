@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.mixins.neoforge;
 
+/*
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.mehvahdjukaar.supplementaries.common.block.IAntiquable;
 import net.mehvahdjukaar.supplementaries.platform.CapabilityHandler;
@@ -49,3 +50,4 @@ public abstract class BlockEntityRendererDispatcherMixin {
         }
     }
 }
+*/

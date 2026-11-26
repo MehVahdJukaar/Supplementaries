@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.integration.create;
 
+/*
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.logistics.item.filter.attribute.ItemAttribute;
@@ -88,3 +89,4 @@ public class PresentRecipientAttribute implements ItemAttribute {
         }
     }
 }
+*/

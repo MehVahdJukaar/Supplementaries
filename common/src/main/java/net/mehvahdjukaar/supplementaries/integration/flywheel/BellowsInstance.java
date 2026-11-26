@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.integration.flywheel;
 
+/*
 import dev.engine_room.flywheel.api.instance.Instance;
 import dev.engine_room.flywheel.api.material.Material;
 import dev.engine_room.flywheel.api.visualization.VisualizationContext;
@@ -70,32 +71,30 @@ public class BellowsInstance extends AbstractBlockEntityVisual<BellowsBlockTile>
 
         float dh = blockEntity.getHeight(context.partialTick());
 
-        /*
-        this.stack.pushPose();
+        //this.stack.pushPose();
 
-        this.stack.translate(0, -1 + (3 / 16d) - dh, 0);
-        this.top.setTransform(this.stack);
+        //this.stack.translate(0, -1 + (3 / 16d) - dh, 0);
+        //this.top.setTransform(this.stack);
 
-        this.stack.popPose();
-
-
-        this.stack.pushPose();
-
-        this.stack.translate(0, dh, 0);
-        this.bottom.setTransform(this.stack);
-
-        this.stack.popPose();
+        //this.stack.popPose();
 
 
-        this.stack.pushPose();
+        //this.stack.pushPose();
 
-        float j = 3.2f;
-        this.stack.scale(1, 1 + j * dh, 1);
-        this.leather.setTransform(this.stack);
+        //this.stack.translate(0, dh, 0);
+        //this.bottom.setTransform(this.stack);
 
-        this.stack.popPose();
+        //this.stack.popPose();
 
-         */
+
+        //this.stack.pushPose();
+
+        //float j = 3.2f;
+        //this.stack.scale(1, 1 + j * dh, 1);
+        //this.leather.setTransform(this.stack);
+
+        //this.stack.popPose();
+
     }
 
     @Override
@@ -120,4 +119,4 @@ public class BellowsInstance extends AbstractBlockEntityVisual<BellowsBlockTile>
     }
 
 
-}
+}*/

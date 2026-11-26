@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.integration.create;
 
+/*
 import com.simibubi.create.api.behaviour.display.DisplayTarget;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
@@ -41,3 +42,4 @@ public class TextHolderDisplayTarget extends DisplayTarget {
         return new DisplayTargetStats(textHolder.size(), textHolder.getMaxLineCharacters(), this);
     }
 }
+*/

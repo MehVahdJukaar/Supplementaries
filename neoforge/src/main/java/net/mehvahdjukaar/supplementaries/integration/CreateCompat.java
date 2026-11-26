@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.integration;
 
+/*
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.api.behaviour.display.DisplayTarget;
 import com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour;
@@ -167,10 +168,9 @@ public class CreateCompat {
         }
     }
 
-    /**
-     * Client-side callback from the contraption interaction behaviour: enter cannon maneuver mode when the
-     * player sneak-uses a cannon block on a moving contraption.
-     */
+    //*
+     //* Client-side callback from the contraption interaction behaviour: enter cannon maneuver mode when the
+     //* player sneak-uses a cannon block on a moving contraption.
     public static boolean onContraptionInteractClient(@Nullable BlockEntity be, Entity contraption, BlockPos localPos,
                                                       boolean secondaryUse) {
         if (!secondaryUse || !(be instanceof CannonBlockTile cannon)) return false;
@@ -291,9 +291,8 @@ public class CreateCompat {
         return null;
     }
 
-    /**
-     * Bake a cannon's aim into the contraption's stored block NBT so it persists past the live render.
-     */
+    //*
+     //* Bake a cannon's aim into the contraption's stored block NBT so it persists past the live render.
     public static void persistCannonAim(Entity contraption, BlockPos localPos, Quaternionf localRot, byte firePower) {
         Contraption c = ((AbstractContraptionEntity) contraption).getContraption();
         StructureTemplate.StructureBlockInfo info = c.getBlocks().get(localPos);
@@ -311,3 +310,4 @@ public class CreateCompat {
         builder.addSelectionScrollInput(0, width, (si, l) -> si.forOptions(opts).titled(title), configKey);
     }
 }
+*/

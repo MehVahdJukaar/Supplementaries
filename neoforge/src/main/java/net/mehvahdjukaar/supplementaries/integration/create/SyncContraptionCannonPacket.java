@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.integration.create;
 
+/*
 import net.mehvahdjukaar.moonlight.api.platform.network.Message;
 import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
@@ -20,11 +21,7 @@ import org.joml.Quaternionf;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Aim sync for a cannon riding inside a Create contraption. A contraption has no server-side block entity, so
- * {@link net.mehvahdjukaar.supplementaries.common.network.SyncCannonPacket} (which addresses the cannon by block pos)
- * can't be used; this packet carries the contraption entity id + local pos instead.
- */
+//*
 public record SyncContraptionCannonPacket(
         UUID contraptionId, BlockPos localPos, Quaternionf localRot, byte firePower,
         boolean ignite, boolean stopControlling, Optional<BallisticData> ballisticData,
@@ -85,3 +82,4 @@ public record SyncContraptionCannonPacket(
         return CODEC.type();
     }
 }
+*/

@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.integration.create;
 
+/*
 import com.simibubi.create.api.schematic.requirement.SchematicRequirementRegistries;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
@@ -57,3 +58,4 @@ public class SchematicRequirements {
         return new ItemRequirement(ItemRequirement.ItemUseType.CONSUME, drops);
     }
 }
+*/
