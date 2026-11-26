@@ -257,7 +257,6 @@ public class ClientRegistry {
     @EventCalled
     private static void registerParticles(ClientHelper.ParticleEvent event) {
         event.register(ModParticles.SPEAKER_SOUND.get(), SpeakerSoundParticle.Factory::new);
-        event.register(ModParticles.GREEN_FLAME.get(), FlameParticle.Provider::new);
         event.register(ModParticles.DRIPPING_LIQUID.get(), DrippingLiquidParticle.Factory::new);
         event.register(ModParticles.FALLING_LIQUID.get(), FallingLiquidParticle.Factory::new);
         event.register(ModParticles.SPLASHING_LIQUID.get(), ColoredSplashingParticle::new);

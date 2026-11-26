@@ -20,7 +20,6 @@ public class ModParticles {
 
     //particles
     public static final Supplier<SimpleParticleType> SPEAKER_SOUND = reg("speaker_sound");
-    public static final Supplier<SimpleParticleType> GREEN_FLAME = reg("green_flame");
     public static final Supplier<SimpleParticleType> DRIPPING_LIQUID = reg("dripping_liquid");
     public static final Supplier<SimpleParticleType> FALLING_LIQUID = reg("falling_liquid");
     public static final Supplier<SimpleParticleType> SPLASHING_LIQUID = reg("splashing_liquid");

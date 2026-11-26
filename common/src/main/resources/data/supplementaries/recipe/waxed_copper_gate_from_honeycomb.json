@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "supplementaries:flag",
+      "flag": "iron_gate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "iron_gate"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "group": "waxed_copper_gate",
+  "ingredients": [
+    {
+      "item": "supplementaries:copper_gate"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    }
+  ],
+  "result": {
+    "id": "supplementaries:waxed_copper_gate",
+    "count": 1
+  }
+}

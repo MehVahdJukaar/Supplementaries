@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "supplementaries:block/oxidized_copper_sconce"
+    },
+    "lit=false": {
+      "model": "supplementaries:block/oxidized_copper_sconce_off"
+    }
+  }
+}

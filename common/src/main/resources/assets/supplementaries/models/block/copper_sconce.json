@@ -1,0 +1,8 @@
+{
+  "parent": "supplementaries:block/sconce",
+  "textures": {
+    "0": "supplementaries:block/copper_sconce",
+    "1": "supplementaries:block/sconce_fire_copper",
+    "particle": "supplementaries:block/copper_sconce"
+  }
+}

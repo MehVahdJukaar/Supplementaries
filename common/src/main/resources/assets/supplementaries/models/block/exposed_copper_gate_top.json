@@ -1,0 +1,7 @@
+{
+  "parent": "supplementaries:block/iron_gate_top",
+  "textures": {
+    "1": "supplementaries:block/exposed_copper_gate_top",
+    "particle": "supplementaries:block/exposed_copper_gate_top"
+  }
+}

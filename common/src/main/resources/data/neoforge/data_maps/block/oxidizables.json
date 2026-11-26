@@ -1,0 +1,32 @@
+{
+  "moonlight_parse_on_fabric": true,
+  "values": {
+    "supplementaries:copper_sconce": {
+      "next_oxidation_stage": "supplementaries:exposed_copper_sconce"
+    },
+    "supplementaries:exposed_copper_sconce": {
+      "next_oxidation_stage": "supplementaries:weathered_copper_sconce"
+    },
+    "supplementaries:weathered_copper_sconce": {
+      "next_oxidation_stage": "supplementaries:oxidized_copper_sconce"
+    },
+    "supplementaries:copper_sconce_wall": {
+      "next_oxidation_stage": "supplementaries:exposed_copper_sconce_wall"
+    },
+    "supplementaries:exposed_copper_sconce_wall": {
+      "next_oxidation_stage": "supplementaries:weathered_copper_sconce_wall"
+    },
+    "supplementaries:weathered_copper_sconce_wall": {
+      "next_oxidation_stage": "supplementaries:oxidized_copper_sconce_wall"
+    },
+    "supplementaries:copper_gate": {
+      "next_oxidation_stage": "supplementaries:exposed_copper_gate"
+    },
+    "supplementaries:exposed_copper_gate": {
+      "next_oxidation_stage": "supplementaries:weathered_copper_gate"
+    },
+    "supplementaries:weathered_copper_gate": {
+      "next_oxidation_stage": "supplementaries:oxidized_copper_gate"
+    }
+  }
+}

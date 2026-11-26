@@ -1,0 +1,41 @@
+{
+  "moonlight_parse_on_fabric": true,
+  "values": {
+    "supplementaries:copper_sconce": {
+      "waxed": "supplementaries:waxed_copper_sconce"
+    },
+    "supplementaries:exposed_copper_sconce": {
+      "waxed": "supplementaries:waxed_exposed_copper_sconce"
+    },
+    "supplementaries:weathered_copper_sconce": {
+      "waxed": "supplementaries:waxed_weathered_copper_sconce"
+    },
+    "supplementaries:oxidized_copper_sconce": {
+      "waxed": "supplementaries:waxed_oxidized_copper_sconce"
+    },
+    "supplementaries:copper_sconce_wall": {
+      "waxed": "supplementaries:waxed_copper_sconce_wall"
+    },
+    "supplementaries:exposed_copper_sconce_wall": {
+      "waxed": "supplementaries:waxed_exposed_copper_sconce_wall"
+    },
+    "supplementaries:weathered_copper_sconce_wall": {
+      "waxed": "supplementaries:waxed_weathered_copper_sconce_wall"
+    },
+    "supplementaries:oxidized_copper_sconce_wall": {
+      "waxed": "supplementaries:waxed_oxidized_copper_sconce_wall"
+    },
+    "supplementaries:copper_gate": {
+      "waxed": "supplementaries:waxed_copper_gate"
+    },
+    "supplementaries:exposed_copper_gate": {
+      "waxed": "supplementaries:waxed_exposed_copper_gate"
+    },
+    "supplementaries:weathered_copper_gate": {
+      "waxed": "supplementaries:waxed_weathered_copper_gate"
+    },
+    "supplementaries:oxidized_copper_gate": {
+      "waxed": "supplementaries:waxed_oxidized_copper_gate"
+    }
+  }
+}

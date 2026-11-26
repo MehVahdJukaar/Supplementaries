@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "supplementaries:block/exposed_copper_sconce"
+    },
+    "lit=false": {
+      "model": "supplementaries:block/exposed_copper_sconce_off"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "supplementaries:block/sconce_wall_off",
+  "textures": {
+    "0": "supplementaries:block/weathered_copper_sconce",
+    "particle": "supplementaries:block/weathered_copper_sconce"
+  }
+}

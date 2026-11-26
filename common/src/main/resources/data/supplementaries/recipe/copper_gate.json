@@ -1,0 +1,32 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "supplementaries:flag",
+      "flag": "iron_gate"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "iron_gate"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "   ",
+    "101",
+    "101"
+  ],
+  "key": {
+    "1": {
+      "item": "minecraft:copper_nugget"
+    },
+    "0": {
+      "tag": "c:ingots/copper"
+    }
+  },
+  "result": {
+    "id": "supplementaries:copper_gate",
+    "count": 2
+  }
+}
