@@ -51,7 +51,6 @@ public class ModSetup {
 
     @EventCalled
     public static void asyncSetup() {
-        RandomArrowFunction.setup();
         LootTablesInjects.setup();
         ModSetup.registerFrameBlocks();
         PlaceableBookManager.setup();
@@ -150,6 +149,7 @@ public class ModSetup {
 
         if (!client) {
             RoadSignStructure.recomputeValidStructureCache(registryAccess);
+            RandomArrowFunction.setup();
 
             try {
                 SoftFluidRegistry.get(registryAccess).get(MLBuiltinSoftFluids.EMPTY.getID());

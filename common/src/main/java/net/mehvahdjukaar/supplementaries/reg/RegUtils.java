@@ -271,11 +271,12 @@ public class RegUtils {
     //sign posts
     private static void registerSignPostItems(Registrator<Item> event) {
         for (WoodType wood : WoodTypeRegistry.INSTANCE) {
-            String name = wood.getVariantId(ModConstants.WAY_SIGN_NAME);
+            var id = Supplementaries.res(wood.getVariantId(ModConstants.WAY_SIGN_NAME));
             SignPostItem item = new SignPostItem(ModRegistry.WAY_SIGN_WALL.get(),
-                    new Item.Properties().stacksTo(16).useItemDescriptionPrefix(), wood);
+                    new Item.Properties().stacksTo(16).useItemDescriptionPrefix()
+                            .setId(ResourceKey.create(Registries.ITEM, id)), wood);
             wood.addChild("supplementaries:way_sign", item);
-            event.register(Supplementaries.res(name), item);
+            event.register(id, item);
             ModRegistry.WAY_SIGN_ITEMS.put(wood, item);
         }
     }
@@ -285,10 +286,11 @@ public class RegUtils {
             if (wood.getChild("boat") != null) {
                 // bamboo-like woods register as "cannon_raft" instead of "cannon_boat".
                 // the child key stays constant so block type swap recipes still resolve across woods.
-                String name = wood.getVariantId(ModConstants.cannonBoatBaseName(wood));
-                CannonBoatItem item = new CannonBoatItem(new Item.Properties().stacksTo(1), wood);
+                var id = Supplementaries.res(wood.getVariantId(ModConstants.cannonBoatBaseName(wood)));
+                CannonBoatItem item = new CannonBoatItem(new Item.Properties().stacksTo(1)
+                        .setId(ResourceKey.create(Registries.ITEM, id)), wood);
                 wood.addChild("supplementaries:cannon_boat", item);
-                event.register(Supplementaries.res(name), item);
+                event.register(id, item);
                 ModRegistry.CANNON_BOAT_ITEMS.put(wood, item);
             }
         }

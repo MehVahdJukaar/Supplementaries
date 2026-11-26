@@ -39,8 +39,9 @@ public class RandomArrowFunction extends LootItemConditionalFunction {
         this.max = max;
     }
 
-    //call on mod setup
+    //needs bound item components and tags. must be called on tag setup
     public static void setup() {
+        RANDOM_ARROWS.clear();
         for (Holder<Potion> potion : BuiltInRegistries.POTION.listElements().toList()) {
             if (potion.is(ModTags.QUIVER_POTION_BLACKLIST)) continue;
             boolean isNegative = false;
