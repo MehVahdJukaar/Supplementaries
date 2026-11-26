@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.entities.trades;
 
+/*
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -71,4 +72,4 @@ public record StructureMapListing(Item cost, int minPrice, int maxPrice, Optiona
     public int getLevel() {
         return level;
     }
-}
+}*/

@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.entities.trades;
 
+/*
 import com.mojang.serialization.MapCodec;
 import net.mehvahdjukaar.moonlight.api.trades.ModItemListing;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
@@ -60,4 +61,4 @@ public record PresentItemListing(ModItemListing original) implements ModItemList
         return original.getLevel();
     }
 
-}
+}*/

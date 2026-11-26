@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.integration.create;
 
+/*
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 import com.simibubi.create.content.redstone.displayLink.source.SingleLineDisplaySource;
 import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
@@ -42,3 +43,4 @@ public class GlobeDisplaySource extends SingleLineDisplaySource {
         return "world_position";
     }
 }
+*/

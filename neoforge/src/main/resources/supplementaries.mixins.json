@@ -16,7 +16,6 @@
     "FireBlockAccessor",
     "ItemStackAccessor",
     "LivingEntityMixin",
-    "TreasureMapForEmeraldsMixin",
     "ZetaPistonStructureResolverMixin",
     "self.SelfFlammableFluidBlockMixin",
     "self.SelfFrameMixin",

@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.entities.trades;
 
+/*
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -60,5 +61,4 @@ public record RandomAdventurerMapListing(Item emerald, int priceMin, int priceMa
     public MapCodec<? extends ModItemListing> getCodec() {
         return CODEC;
     }
-}
-
+}*/

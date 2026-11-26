@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.entities.trades;
 
+/*
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -88,4 +89,4 @@ public record StarItemListing(ItemCost emeralds, Optional<ItemCost> priceSeconda
         return CODEC;
     }
 
-}
+}*/

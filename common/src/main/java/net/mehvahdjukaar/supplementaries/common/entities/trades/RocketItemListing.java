@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.entities.trades;
 
+/*
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -71,4 +72,4 @@ public record RocketItemListing(ItemCost emeralds, Optional<ItemCost> priceSecon
     public int getLevel() {
         return level;
     }
-}
+}*/

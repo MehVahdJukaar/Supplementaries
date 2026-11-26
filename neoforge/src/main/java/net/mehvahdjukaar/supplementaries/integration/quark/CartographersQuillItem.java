@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.integration.quark;
 
+/*
 import net.mehvahdjukaar.supplementaries.common.entities.trades.AdventurerMapsHandler;
 import net.mehvahdjukaar.supplementaries.common.worldgen.LocatedStructure;
 import net.mehvahdjukaar.supplementaries.common.worldgen.StructureLocator;
@@ -275,3 +276,4 @@ public class CartographersQuillItem extends PathfindersQuillItem {
     private record Key(GlobalPos pos, Identifier structure, int radius, boolean skipKnown) {
     }
 }
+*/
