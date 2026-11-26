@@ -4,20 +4,22 @@ import net.mehvahdjukaar.moonlight.api.fluids.FluidOffer;
 import net.mehvahdjukaar.moonlight.api.fluids.SoftFluidStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
+//todo check. might have to use itemstack template here instead sinceit was itemstack not item
 record FullBucketCauldronInteraction(BlockState fullCauldron,
-                                     ItemStack filleBucket) implements FaucetTarget.BlState, FaucetSource.BlState {
+                                     Item filledBucket) implements FaucetTarget.BlState, FaucetSource.BlState {
 
 
     @Override
     public FluidOffer getProvidedFluid(Level level, BlockPos pos, Direction dir, BlockState source) {
         if (source.is(fullCauldron.getBlock())) {
-            var pair = SoftFluidStack.fromItem(filleBucket.copy(), level.registryAccess());
+            var pair = SoftFluidStack.fromItem(new ItemStack(filledBucket), level.registryAccess());
             if (pair != null) {
                 var stack = pair.getFirst();
                 int amount;
@@ -40,7 +42,7 @@ record FullBucketCauldronInteraction(BlockState fullCauldron,
     @Override
     public Integer fill(Level level, BlockPos pos, BlockState state, FluidOffer offer) {
         if (state.is(Blocks.CAULDRON) || (state.is(fullCauldron.getBlock()) && state.hasProperty(LayeredCauldronBlock.LEVEL))) {
-            var pair = SoftFluidStack.fromItem(filleBucket.copy(), level.registryAccess());
+            var pair = SoftFluidStack.fromItem(new ItemStack(filledBucket), level.registryAccess());
 
             if (pair != null) {
                 SoftFluidStack fluidStack = pair.getFirst();

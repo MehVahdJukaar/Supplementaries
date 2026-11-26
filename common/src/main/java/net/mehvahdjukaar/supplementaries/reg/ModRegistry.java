@@ -297,7 +297,7 @@ public class ModRegistry {
                     SafeBlockTile::new, SAFE.get()));
 
 
-    public static final Supplier<Item> SAFE_ITEM = regItem(SAFE_NAME, p -> new SafeItem(SAFE.get(), p), new Item.Properties()
+    public static final Supplier<Item> SAFE_ITEM = regBlockItem(SAFE_NAME, p -> new SafeItem(SAFE.get(), p), new Item.Properties()
                     .stacksTo(1)
                     .component(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
             .fireResistant());
@@ -313,7 +313,7 @@ public class ModRegistry {
             CAGE_NAME, () -> PlatHelper.newBlockEntityType(
                     CageBlockTile::new, CAGE.get()));
 
-    public static final Supplier<Item> CAGE_ITEM = regItem(CAGE_NAME, p -> new CageItem(CAGE.get(), p), new Item.Properties()
+    public static final Supplier<Item> CAGE_ITEM = regBlockItem(CAGE_NAME, p -> new CageItem(CAGE.get(), p), new Item.Properties()
             .stacksTo(16));
 
     //jar
@@ -327,7 +327,7 @@ public class ModRegistry {
             JAR_NAME, () -> PlatHelper.newBlockEntityType(
                     JarBlockTile::new, JAR.get()));
 
-    public static final Supplier<Item> JAR_ITEM = regItem(JAR_NAME, p -> new JarItem(JAR.get(), p), new Item.Properties()
+    public static final Supplier<Item> JAR_ITEM = regBlockItem(JAR_NAME, p -> new JarItem(JAR.get(), p), new Item.Properties()
             .stacksTo(16));
 
 
@@ -342,7 +342,7 @@ public class ModRegistry {
             SACK_NAME, () -> PlatHelper.newBlockEntityType(
                     SackBlockTile::new, SACK.get()));
 
-    public static final Supplier<Item> SACK_ITEM = regItem(SACK_NAME, p -> new SackItem(SACK.get(), p), new Item.Properties().stacksTo(1)
+    public static final Supplier<Item> SACK_ITEM = regBlockItem(SACK_NAME, p -> new SackItem(SACK.get(), p), new Item.Properties().stacksTo(1)
             .component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
 
     //blackboard
@@ -353,7 +353,7 @@ public class ModRegistry {
             BLACKBOARD_NAME, () -> PlatHelper.newBlockEntityType(
                     BlackboardBlockTile::new, BLACKBOARD.get()));
 
-    public static final Supplier<Item> BLACKBOARD_ITEM = regItem(BLACKBOARD_NAME, p -> new BlackboardItem(BLACKBOARD.get(), p), new Item.Properties());
+    public static final Supplier<Item> BLACKBOARD_ITEM = regBlockItem(BLACKBOARD_NAME, p -> new BlackboardItem(BLACKBOARD.get(), p), new Item.Properties());
 
 
     //globe
@@ -362,10 +362,10 @@ public class ModRegistry {
                     .mapColor(MapColor.TERRACOTTA_ORANGE)
                     .sound(SoundType.METAL)
             .strength(2, 4));
-    public static final Supplier<Item> GLOBE_ITEM = regItem(GLOBE_NAME, p -> new BlockItem(GLOBE.get(), p), new Item.Properties().rarity(Rarity.RARE));
+    public static final Supplier<Item> GLOBE_ITEM = regBlockItem(GLOBE_NAME, p -> new BlockItem(GLOBE.get(), p), new Item.Properties().rarity(Rarity.RARE));
 
     public static final Supplier<Block> GLOBE_SEPIA = regBlock(GLOBE_SEPIA_NAME, p -> new GlobeBlock(p), () -> BlockBehaviour.Properties.ofFullCopy(GLOBE.get()));
-    public static final Supplier<Item> GLOBE_SEPIA_ITEM = regItem(GLOBE_SEPIA_NAME, p -> new BlockItem(GLOBE_SEPIA.get(), p), new Item.Properties().rarity(Rarity.RARE));
+    public static final Supplier<Item> GLOBE_SEPIA_ITEM = regBlockItem(GLOBE_SEPIA_NAME, p -> new BlockItem(GLOBE_SEPIA.get(), p), new Item.Properties().rarity(Rarity.RARE));
 
 
     public static final Supplier<BlockEntityType<GlobeBlockTile>> GLOBE_TILE = regTile(
@@ -383,7 +383,7 @@ public class ModRegistry {
             .sound(SoundType.LANTERN));
     public static final Supplier<Block> SCONCE_WALL = regBlock("sconce_wall", p -> new SconceWallBlock(p, () -> ParticleTypes.FLAME), () -> BlockBehaviour.Properties.ofFullCopy(SCONCE.get())
             .overrideLootTable(SCONCE.get().getLootTable()));
-    public static final Supplier<Item> SCONCE_ITEM = regItem(SCONCE_NAME, p -> new StandingAndWallBlockItem(SCONCE.get(), SCONCE_WALL.get(), Direction.DOWN, p), new Item.Properties());
+    public static final Supplier<Item> SCONCE_ITEM = regBlockItem(SCONCE_NAME, p -> new StandingAndWallBlockItem(SCONCE.get(), SCONCE_WALL.get(), Direction.DOWN, p), new Item.Properties());
 
     //soul
     public static final Supplier<Block> SCONCE_SOUL = regBlock(SCONCE_NAME_SOUL, p -> new SconceBlock(p, 10,
@@ -391,7 +391,7 @@ public class ModRegistry {
     public static final Supplier<Block> SCONCE_WALL_SOUL = regBlock("sconce_wall_soul", p -> new SconceWallBlock(p,
             () -> ParticleTypes.SOUL_FIRE_FLAME), () -> BlockBehaviour.Properties.ofFullCopy(SCONCE_SOUL.get())
             .overrideLootTable(SCONCE_SOUL.get().getLootTable()));
-    public static final Supplier<Item> SCONCE_ITEM_SOUL = regItem(SCONCE_NAME_SOUL, p -> new StandingAndWallBlockItem(
+    public static final Supplier<Item> SCONCE_ITEM_SOUL = regBlockItem(SCONCE_NAME_SOUL, p -> new StandingAndWallBlockItem(
             SCONCE_SOUL.get(), SCONCE_WALL_SOUL.get(), Direction.DOWN, p), new Item.Properties());
 
 
@@ -399,7 +399,7 @@ public class ModRegistry {
     public static final Supplier<Block> SCONCE_GREEN = regBlock(SCONCE_NAME_GREEN, p -> new SconceBlock(p, 14, ModParticles.GREEN_FLAME), () -> BlockBehaviour.Properties.ofFullCopy(SCONCE.get()));
     public static final Supplier<Block> SCONCE_WALL_GREEN = regBlock("sconce_wall_green", p -> new SconceWallBlock(p, ModParticles.GREEN_FLAME), () -> BlockBehaviour.Properties.ofFullCopy(SCONCE.get())
             .overrideLootTable(SCONCE_GREEN.get().getLootTable()));
-    public static final Supplier<Item> SCONCE_ITEM_GREEN = regItem(SCONCE_NAME_GREEN, p -> new StandingAndWallBlockItem(
+    public static final Supplier<Item> SCONCE_ITEM_GREEN = regBlockItem(SCONCE_NAME_GREEN, p -> new StandingAndWallBlockItem(
             SCONCE_GREEN.get(), SCONCE_WALL_GREEN.get(), Direction.DOWN, p), new Item.Properties());
 
 
@@ -424,7 +424,7 @@ public class ModRegistry {
     public static final Supplier<Block> ROPE_KNOT = regBlock(ROPE_KNOT_NAME, p -> new RopeKnotBlock(p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE)
             .dynamicShape());
 
-    public static final Supplier<Item> ROPE_ITEM = regItem(ROPE_NAME, p -> new RopeItem(
+    public static final Supplier<Item> ROPE_ITEM = regBlockItem(ROPE_NAME, p -> new RopeItem(
             ROPE.get(), p), new Item.Properties());
 
     public static final Supplier<BlockEntityType<RopeKnotBlockTile>> ROPE_KNOT_TILE = regTile(
@@ -461,7 +461,7 @@ public class ModRegistry {
                     .strength(2)
             .noOcclusion());
 
-    public static final Supplier<Item> BAMBOO_SPIKES_ITEM = regItem(BAMBOO_SPIKES_NAME, p -> new BlockItem(
+    public static final Supplier<Item> BAMBOO_SPIKES_ITEM = regBlockItem(BAMBOO_SPIKES_NAME, p -> new BlockItem(
             BAMBOO_SPIKES.get(), p), new Item.Properties());
 
     public static final Supplier<BlockEntityType<BambooSpikesBlockTile>> BAMBOO_SPIKES_TILE = regTile(
@@ -669,7 +669,7 @@ public class ModRegistry {
     //netherite doors
     public static final Supplier<Block> NETHERITE_DOOR = regBlock(NETHERITE_DOOR_NAME, p -> new NetheriteDoorBlock(p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK)
             .noOcclusion());
-    public static final Supplier<Item> NETHERITE_DOOR_ITEM = regItem(NETHERITE_DOOR_NAME, p -> new BlockItemWithHint(
+    public static final Supplier<Item> NETHERITE_DOOR_ITEM = regBlockItem(NETHERITE_DOOR_NAME, p -> new BlockItemWithHint(
             NETHERITE_DOOR.get(), p, KeyLockableTile.KEY_LOCKABLE_TOOLTIP), new Item.Properties()
             .fireResistant());
 
@@ -677,7 +677,7 @@ public class ModRegistry {
     public static final Supplier<Block> NETHERITE_TRAPDOOR = regBlock(NETHERITE_TRAPDOOR_NAME, p -> new NetheriteTrapdoorBlock(p), () -> BlockBehaviour.Properties.ofFullCopy(NETHERITE_DOOR.get())
                     .noOcclusion()
             .isValidSpawn((a, b, c, d) -> false));
-    public static final Supplier<Item> NETHERITE_TRAPDOOR_ITEM = regItem(NETHERITE_TRAPDOOR_NAME, p -> new BlockItemWithHint(
+    public static final Supplier<Item> NETHERITE_TRAPDOOR_ITEM = regBlockItem(NETHERITE_TRAPDOOR_NAME, p -> new BlockItemWithHint(
             NETHERITE_TRAPDOOR.get(), p, KeyLockableTile.KEY_LOCKABLE_TOOLTIP), new Item.Properties()
             .fireResistant());
 
@@ -815,19 +815,19 @@ public class ModRegistry {
                     .strength(0.1f, 0f)
                     .noCollision().instabreak()
                     .sound(SoundType.SCAFFOLDING).dynamicShape());
-    public static final Supplier<Item> TIMBER_FRAME_ITEM = regItem(TIMBER_FRAME_NAME, p -> new TimberFrameItem(
+    public static final Supplier<Item> TIMBER_FRAME_ITEM = regBlockItem(TIMBER_FRAME_NAME, p -> new TimberFrameItem(
             TIMBER_FRAME.get(), p), new Item.Properties());
 
     //timber brace
     public static final Supplier<FrameBraceBlock> TIMBER_BRACE = regBlock(TIMBER_BRACE_NAME, FrameBraceBlock::new,
             () -> BlockBehaviour.Properties.ofFullCopy(TIMBER_FRAME.get()));
-    public static final Supplier<Item> TIMBER_BRACE_ITEM = regItem(TIMBER_BRACE_NAME, p -> new TimberFrameItem(
+    public static final Supplier<Item> TIMBER_BRACE_ITEM = regBlockItem(TIMBER_BRACE_NAME, p -> new TimberFrameItem(
             TIMBER_BRACE.get(), p), new Item.Properties());
 
     //timber cross brace
     public static final Supplier<FrameBlock> TIMBER_CROSS_BRACE = regBlock(TIMBER_CROSS_BRACE_NAME, FrameBlock::new,
             () -> BlockBehaviour.Properties.ofFullCopy(TIMBER_FRAME.get()));
-    public static final Supplier<Item> TIMBER_CROSS_BRACE_ITEM = regItem(TIMBER_CROSS_BRACE_NAME, p -> new TimberFrameItem(
+    public static final Supplier<Item> TIMBER_CROSS_BRACE_ITEM = regBlockItem(TIMBER_CROSS_BRACE_NAME, p -> new TimberFrameItem(
             TIMBER_CROSS_BRACE.get(), p), new Item.Properties());
 
     public static final Supplier<BlockEntityType<FrameBlockTile>> TIMBER_FRAME_TILE = regTile(
@@ -948,7 +948,7 @@ public class ModRegistry {
                     .mapColor(MapColor.SNOW)
                     .strength(0.5f)
             .sound(SoundType.SAND));
-    public static final Supplier<Item> SUGAR_CUBE_ITEM = regItem(SUGAR_CUBE_NAME, p -> new SugarCubeItem(
+    public static final Supplier<Item> SUGAR_CUBE_ITEM = regBlockItem(SUGAR_CUBE_NAME, p -> new SugarCubeItem(
             SUGAR_CUBE.get(), p), new Item.Properties());
 
     //gunpowder block
@@ -992,7 +992,7 @@ public class ModRegistry {
                     .isViewBlocking(NEVER)
             .noOcclusion());
 
-    public static final Supplier<Item> CANNONBALL_ITEM = regItem(CANNONBALL_NAME, p -> new CannonBallItem(CANNONBALL.get(), p), new Item.Properties());
+    public static final Supplier<Item> CANNONBALL_ITEM = regBlockItem(CANNONBALL_NAME, p -> new CannonBallItem(CANNONBALL.get(), p), new Item.Properties());
 
     //urn
     public static final Supplier<Block> URN = regWithItem(URN_NAME, p -> new UrnBlock(p), () -> BlockBehaviour.Properties.of()
@@ -1043,7 +1043,7 @@ public class ModRegistry {
                     .isViewBlocking((a, b, c) -> false)
                     .isRedstoneConductor((a, b, c) -> false)
             .instabreak());
-    public static final Supplier<Item> BUBBLE_BLOCK_ITEM = regItem(BUBBLE_BLOCK_NAME, p -> new BlockItem(
+    public static final Supplier<Item> BUBBLE_BLOCK_ITEM = regBlockItem(BUBBLE_BLOCK_NAME, p -> new BlockItem(
             BUBBLE_BLOCK.get(), p), new Item.Properties());
 
     public static final Supplier<BlockEntityType<BubbleBlockTile>> BUBBLE_BLOCK_TILE = regTile(
@@ -1056,7 +1056,7 @@ public class ModRegistry {
             .instrument(NoteBlockInstrument.CUSTOM_HEAD));
     public static final Supplier<EndermanSkullWallBlock> ENDERMAN_SKULL_BLOCK_WALL = regBlock("enderman_wall_head",p -> new EndermanSkullWallBlock(p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.WITHER_SKELETON_SKULL)
             .instrument(NoteBlockInstrument.CUSTOM_HEAD));
-    public static final Supplier<Item> ENDERMAN_SKULL_ITEM = regItem(ENDERMAN_HEAD_NAME, p -> new EndermanHeadItem(ENDERMAN_SKULL_BLOCK.get(), ENDERMAN_SKULL_BLOCK_WALL.get(), p), new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final Supplier<Item> ENDERMAN_SKULL_ITEM = regBlockItem(ENDERMAN_HEAD_NAME, p -> new EndermanHeadItem(ENDERMAN_SKULL_BLOCK.get(), ENDERMAN_SKULL_BLOCK_WALL.get(), p), new Item.Properties().rarity(Rarity.UNCOMMON));
 
     public static final Supplier<BlockEntityType<EndermanSkullBlockTile>> ENDERMAN_SKULL_TILE = regTile(
             ENDERMAN_HEAD_NAME, () -> PlatHelper.newBlockEntityType(
@@ -1068,7 +1068,7 @@ public class ModRegistry {
             .instrument(NoteBlockInstrument.CUSTOM_HEAD));
     public static final Supplier<SpiderSkullWallBlock> SPIDER_SKULL_BLOCK_WALL = regBlock("spider_wall_head", p -> new SpiderSkullWallBlock(p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.CREEPER_HEAD)
             .instrument(NoteBlockInstrument.CUSTOM_HEAD));
-    public static final Supplier<Item> SPIDER_SKULL_ITEM = regItem(SPIDER_HEAD_NAME, p -> new StandingAndWallBlockItem(SPIDER_SKULL_BLOCK.get(), SPIDER_SKULL_BLOCK_WALL.get(), Direction.DOWN, p), new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final Supplier<Item> SPIDER_SKULL_ITEM = regBlockItem(SPIDER_HEAD_NAME, p -> new StandingAndWallBlockItem(SPIDER_SKULL_BLOCK.get(), SPIDER_SKULL_BLOCK_WALL.get(), Direction.DOWN, p), new Item.Properties().rarity(Rarity.UNCOMMON));
 
     public static final Supplier<BlockEntityType<SpiderSkullBlockTile>> SPIDER_SKULL_TILE = regTile(
             SPIDER_HEAD_NAME, () -> PlatHelper.newBlockEntityType(

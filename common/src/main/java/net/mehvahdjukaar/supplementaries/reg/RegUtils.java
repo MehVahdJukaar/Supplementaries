@@ -102,6 +102,14 @@ public class RegUtils {
         return RegHelper.registerItem(Supplementaries.res(name), factory, properties);
     }
 
+    public static <T extends Item> RegSupplier<T> regBlockItem(String name, Function<Item.Properties, T> factory) {
+        return regBlockItem(name, factory, new Item.Properties());
+    }
+
+    public static <T extends Item> RegSupplier<T> regBlockItem(String name, Function<Item.Properties, T> factory, Item.Properties properties) {
+        return RegHelper.registerBlockItem(Supplementaries.res(name), factory, properties);
+    }
+
     //lazy
     public static <T extends Item> Supplier<T> regItem(String name, Function<Item.Properties, T> factory, Supplier<Item.Properties> properties) {
         Identifier id = Supplementaries.res(name);
@@ -133,13 +141,13 @@ public class RegUtils {
     public static <T extends Block> RegSupplier<T> regWithHintItem(String name, String hintKey, Function<BlockBehaviour.Properties, T> factory, Supplier<BlockBehaviour.Properties> properties) {
         RegSupplier<T> block = regBlock(name, factory, properties);
 
-        regItem(name, p -> new BlockItemWithHint(block.get(), p, hintKey));
+        regBlockItem(name, p -> new BlockItemWithHint(block.get(), p, hintKey));
         return block;
     }
 
     public static <T extends Block> RegSupplier<T> regWithHintItem(String name, Supplier<Component> hint, Function<BlockBehaviour.Properties, T> factory, Supplier<BlockBehaviour.Properties> properties) {
         RegSupplier<T> block = regBlock(name, factory, properties);
-        regItem(name, p -> new BlockItemWithHint(block.get(), p, hint));
+        regBlockItem(name, p -> new BlockItemWithHint(block.get(), p, hint));
         return block;
     }
 
@@ -165,7 +173,7 @@ public class RegUtils {
 
         Supplier<Block> block = RegHelper.registerBlock(baseName,
                 p -> new CandleHolderBlock(null, p, particleOffsets), prop);
-        RegHelper.registerItem(baseName, p -> new BlockItemWithHint(block.get(), p, CANDLE_HOLDER_HINT));
+        RegHelper.registerBlockItem(baseName, p -> new BlockItemWithHint(block.get(), p, CANDLE_HOLDER_HINT), new Item.Properties());
         map.put(null, block);
 
         for (DyeColor color : BlocksColorAPI.SORTED_COLORS) {
@@ -173,8 +181,8 @@ public class RegUtils {
             Supplier<Block> coloredBlock = RegHelper.registerBlock(baseName.withPath(name),
                     p -> new CandleHolderBlock(color, p, particleOffsets), prop
             );
-            RegHelper.registerItem(baseName.withPath(name),
-                    p -> new BlockItemWithHint(coloredBlock.get(), p, CANDLE_HOLDER_HINT));
+            RegHelper.registerBlockItem(baseName.withPath(name),
+                    p -> new BlockItemWithHint(coloredBlock.get(), p, CANDLE_HOLDER_HINT), new Item.Properties());
             map.put(color, coloredBlock);
         }
         ModRegistry.ALL_CANDLE_HOLDERS.addAll(map.values());
@@ -207,7 +215,7 @@ public class RegUtils {
             map.put(color, ceilingBlock);
             ModRegistry.BUNTING_WALL_BLOCKS.put(color, wallBlock);
 
-            Supplier<Item> item = regItem(baseName + "_" + color.getName(), p -> new BuntingItem(color, ceilingBlock.get(), wallBlock.get(), p,
+            Supplier<Item> item = regBlockItem(baseName + "_" + color.getName(), p -> new BuntingItem(color, ceilingBlock.get(), wallBlock.get(), p,
                     Direction.UP), new Item.Properties());
             ModRegistry.BUNTING_ITEMS.put(color, item);
         }
@@ -228,7 +236,7 @@ public class RegUtils {
                     .sound(SoundType.WOOD));
             map.put(color, block);
 
-            regItem(name, p -> new FlagItem(block.get(), p), new Item.Properties()
+            regBlockItem(name, p -> new FlagItem(block.get(), p), new Item.Properties()
                     .component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY)
                     .stacksTo(16));
         }
@@ -248,7 +256,7 @@ public class RegUtils {
                         .strength(0.5F)
                         .sound(ModSounds.PRESENT));
         map.put(null, block);
-        regItem(baseName, p -> itemFactory.apply(block.get(), p));
+        regBlockItem(baseName, p -> itemFactory.apply(block.get(), p));
 
 
         for (DyeColor color : BlocksColorAPI.SORTED_COLORS) {
@@ -263,7 +271,7 @@ public class RegUtils {
             map.put(color, bb);
             //item
 
-            regItem(name, p -> itemFactory.apply(bb.get(), p));
+            regBlockItem(name, p -> itemFactory.apply(bb.get(), p));
         }
         return map;
     }
@@ -305,7 +313,7 @@ public class RegUtils {
                         .noOcclusion()
                 .sound(SoundType.WOOL));
         map.put(null, defAwning);
-        regItem(baseName, p -> new BlockItem(defAwning.get(), p), new Item.Properties());
+        regBlockItem(baseName, p -> new BlockItem(defAwning.get(), p));
         for (DyeColor color : BlocksColorAPI.SORTED_COLORS) {
             String name = baseName + "_" + color.getName();
             Supplier<Block> block = regBlock(name, p -> new AwningBlock(color, p), () -> BlockBehaviour.Properties.of()
@@ -316,7 +324,7 @@ public class RegUtils {
                     .sound(SoundType.WOOL));
             map.put(color, block);
 
-            regItem(name, p -> new BlockItem(block.get(), p), new Item.Properties());
+            regBlockItem(name, p -> new BlockItem(block.get(), p));
         }
         return map;
     }

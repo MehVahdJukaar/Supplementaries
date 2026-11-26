@@ -146,7 +146,7 @@ public class FaucetBehaviorsManager extends SimpleJsonResourceReloadListener<Eit
 
         registerInteraction(new SoftFluidProviderInteraction());
         registerInteraction(new WaterCauldronInteraction());
-        registerInteraction(new FullBucketCauldronInteraction(Blocks.LAVA_CAULDRON.defaultBlockState(), Items.LAVA_BUCKET.getDefaultInstance()));
+        registerInteraction(new FullBucketCauldronInteraction(Blocks.LAVA_CAULDRON.defaultBlockState(), Items.LAVA_BUCKET));
         registerInteraction(new PowderSnowCauldronInteraction());
         registerInteraction(new BeehiveInteraction());
         registerInteraction(new SoftFluidTankInteraction());
@@ -184,7 +184,6 @@ public class FaucetBehaviorsManager extends SimpleJsonResourceReloadListener<Eit
             if (!Utils.getID(i).getNamespace().equals("minecraft")) {
                 testLevel.setup();
                 ItemStack fullBucket = i.getDefaultInstance();
-                ItemStack fullBucketCopy = fullBucket.copy();
                 player.setItemInHand(hand, fullBucket);
                 interaction.interact(emptyCauldron, testLevel, BlockPos.ZERO, player, hand, fullBucket);
                 BlockState fullCauldron = testLevel.blockState;
@@ -193,7 +192,7 @@ public class FaucetBehaviorsManager extends SimpleJsonResourceReloadListener<Eit
                     if (fullCauldron.hasProperty(LayeredCauldronBlock.LEVEL) && PlatHelper.getPlatform().isForge()) {
                         continue;
                     }
-                    registerInteraction(new FullBucketCauldronInteraction(fullCauldron, fullBucketCopy));
+                    registerInteraction(new FullBucketCauldronInteraction(fullCauldron, i));
                 }
             }
 

@@ -146,7 +146,8 @@ public class ModEntities {
             String name, EntityType.EntityFactory<T> factory, MobCategory category, float width, float height,
             int clientTrackingRange, boolean velocityUpdates, int updateInterval) {
         // velocity update flag is loader specific
-        return RegHelper.register(Supplementaries.res(name), () -> PlatHelper.newEntityType(name, factory, category,
+        var id = Supplementaries.res(name);
+        return RegHelper.register(id, () -> PlatHelper.newEntityType(id, factory, category,
                 width, height, clientTrackingRange, velocityUpdates, updateInterval), Registries.ENTITY_TYPE);
     }
 
