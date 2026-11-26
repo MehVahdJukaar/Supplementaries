@@ -5,14 +5,79 @@
     {"id":"supplementaries:sconce_wall","required":false},
     {"id":"supplementaries:sconce_soul","required":false},
     {"id":"supplementaries:sconce_wall_soul","required":false},
-    {"id":"supplementaries:sconce_green","required":false},
-    {"id":"supplementaries:sconce_wall_green","required":false},
     {"id":"supplementaries:sconce_ender","required":false},
     {"id":"supplementaries:sconce_wall_ender","required":false},
     {"id":"supplementaries:sconce_nether_brass","required":false},
     {"id":"supplementaries:sconce_wall_nether_brass","required":false},
     {"id":"supplementaries:sconce_wall_glow","required":false},
     {"id":"supplementaries:sconce_glow","required":false},
-    {"id":"supplementaries:sconce_lever","required":false}
+    {
+      "id": "supplementaries:sconce_lever",
+      "required": false
+    },
+    {
+      "id": "supplementaries:copper_sconce",
+      "required": false
+    },
+    {
+      "id": "supplementaries:copper_sconce_wall",
+      "required": false
+    },
+    {
+      "id": "supplementaries:exposed_copper_sconce",
+      "required": false
+    },
+    {
+      "id": "supplementaries:exposed_copper_sconce_wall",
+      "required": false
+    },
+    {
+      "id": "supplementaries:weathered_copper_sconce",
+      "required": false
+    },
+    {
+      "id": "supplementaries:weathered_copper_sconce_wall",
+      "required": false
+    },
+    {
+      "id": "supplementaries:oxidized_copper_sconce",
+      "required": false
+    },
+    {
+      "id": "supplementaries:oxidized_copper_sconce_wall",
+      "required": false
+    },
+    {
+      "id": "supplementaries:waxed_copper_sconce",
+      "required": false
+    },
+    {
+      "id": "supplementaries:waxed_copper_sconce_wall",
+      "required": false
+    },
+    {
+      "id": "supplementaries:waxed_exposed_copper_sconce",
+      "required": false
+    },
+    {
+      "id": "supplementaries:waxed_exposed_copper_sconce_wall",
+      "required": false
+    },
+    {
+      "id": "supplementaries:waxed_weathered_copper_sconce",
+      "required": false
+    },
+    {
+      "id": "supplementaries:waxed_weathered_copper_sconce_wall",
+      "required": false
+    },
+    {
+      "id": "supplementaries:waxed_oxidized_copper_sconce",
+      "required": false
+    },
+    {
+      "id": "supplementaries:waxed_oxidized_copper_sconce_wall",
+      "required": false
+    }
   ]
 }

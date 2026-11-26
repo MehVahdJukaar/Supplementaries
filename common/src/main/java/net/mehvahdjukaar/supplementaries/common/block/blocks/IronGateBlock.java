@@ -39,16 +39,22 @@ public class IronGateBlock extends FenceGateBlock implements SimpleWaterloggedBl
     private static final VoxelShape Z_SHAPE = Block.box(0, 0, 6, 16, 16, 10);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private final boolean gold;
+    private final BlockSetType setType;
 
     public IronGateBlock(Properties properties, boolean gold) {
+        this(properties, gold, BlockSetType.IRON);
+    }
+
+    public IronGateBlock(Properties properties, boolean gold, BlockSetType setType) {
         super(WoodType.OAK, properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(WATERLOGGED, Boolean.FALSE));
         this.gold = gold;
+        this.setType = setType;
     }
 
-    private static void soundAndEvent(BlockState state, Level level, BlockPos pos, @Nullable Player player) {
+    private void soundAndEvent(BlockState state, Level level, BlockPos pos, @Nullable Player player) {
         boolean open = state.getValue(OPEN);
-        level.playSound(player, pos, open ? BlockSetType.IRON.trapdoorOpen() : BlockSetType.IRON.trapdoorClose(), SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);
+        level.playSound(player, pos, open ? this.setType.trapdoorOpen() : setType.trapdoorClose(), SoundSource.BLOCKS, 1.0f, level.getRandom().nextFloat() * 0.1F + 0.9F);
         level.gameEvent(player, open ? GameEvent.BLOCK_OPEN : GameEvent.BLOCK_CLOSE, pos);
     }
 
@@ -68,7 +74,7 @@ public class IronGateBlock extends FenceGateBlock implements SimpleWaterloggedBl
 
     @Override
     public SoundType getSoundType(BlockState state) {
-        return SoundType.METAL;
+        return setType.soundType();
     }
 
     @Override

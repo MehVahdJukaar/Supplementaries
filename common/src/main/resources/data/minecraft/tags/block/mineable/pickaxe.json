@@ -66,6 +66,14 @@
     "supplementaries:lapis_bricks",
     "supplementaries:lapis_bricks_stairs",
     "supplementaries:lapis_bricks_wall",
-    "supplementaries:ashen_basalt"
+    "supplementaries:ashen_basalt",
+    "supplementaries:copper_gate",
+    "supplementaries:exposed_copper_gate",
+    "supplementaries:weathered_copper_gate",
+    "supplementaries:oxidized_copper_gate",
+    "supplementaries:waxed_copper_gate",
+    "supplementaries:waxed_exposed_copper_gate",
+    "supplementaries:waxed_weathered_copper_gate",
+    "supplementaries:waxed_oxidized_copper_gate"
   ]
 }

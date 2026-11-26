@@ -130,7 +130,6 @@ public class CompatHandler {
         if (QUARK) QuarkCompat.init();
         if (ENDERGETIC) EndergeticCompat.init();
         initPlat();
-        if (CAVERNS_AND_CHASMS) ModRegistry.SCONCES.add(ModRegistry.SCONCE_ITEM_GREEN);
         if (INFERNALEXP) InfernalExpCompat.init();
         if (ARCHITECTS_PALETTE) ArchitectsPalCompat.init();
         if (COMPUTERCRAFT) CCCompat.init();
@@ -139,8 +138,6 @@ public class CompatHandler {
         //if (inspirations) CauldronRecipes.registerStuff();
     }
 
-    // Create only ships on NeoForge for this Minecraft version, so the actual CreateCompat calls live in the
-    // platform CompatHandlerImpl: NeoForge routes to CreateCompat, Fabric is a no-op. Keeps common Create-agnostic.
     @PlatformImpl
     public static void setupPlat() {
         throw new AssertionError();

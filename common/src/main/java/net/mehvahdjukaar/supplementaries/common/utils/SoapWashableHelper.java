@@ -14,7 +14,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.item.HoneycombItem;
+import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
@@ -77,7 +77,7 @@ public class SoapWashableHelper {
         Block b = state.getBlock();
         BlockState toPlace = null;
         //vanilla
-        Block unWaxed = HoneycombItem.WAXABLES.get().inverse().get(b);
+        Block unWaxed = PlatHelper.getUnwaxed(b);
         if (unWaxed != null) {
             toPlace = unWaxed.withPropertiesOf(state);
         }

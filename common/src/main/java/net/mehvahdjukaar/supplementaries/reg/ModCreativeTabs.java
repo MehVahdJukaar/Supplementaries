@@ -46,6 +46,7 @@ public class ModCreativeTabs {
         var adder = new TabAdderHelper(event, CommonConfigs::isEnabled).intoSingleTab(MOD_TAB);
 
         List<Supplier<? extends ItemLike>> sconces = new ArrayList<>(ModRegistry.SCONCES);
+        ModRegistry.COPPER_SCONCE_ITEMS.get().forEach(i -> sconces.add(() -> i));
         sconces.add(ModRegistry.SCONCE_LEVER);
 
         adder.before(Items.LANTERN, CreativeModeTabs.FUNCTIONAL_BLOCKS,
@@ -600,6 +601,12 @@ public class ModCreativeTabs {
         adder.after(Items.IRON_BARS, CreativeModeTabs.BUILDING_BLOCKS,
                 ModConstants.IRON_GATE_NAME,
                 ModRegistry.IRON_GATE);
+
+        List<Supplier<Item>> copperGates = new ArrayList<>();
+        ModRegistry.COPPER_GATE.get().forEach(b -> copperGates.add(b::asItem));
+        adder.after(Items.COPPER_BARS.waxedOxidized(), CreativeModeTabs.BUILDING_BLOCKS,
+                ModConstants.IRON_GATE_NAME,
+                copperGates.toArray(Supplier[]::new));
 
         if (CompatHandler.QUARK && QuarkCompat.isGoldBarsOn()) {
             adder.after("quark:gold_bars", CreativeModeTabs.BUILDING_BLOCKS,

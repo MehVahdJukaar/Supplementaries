@@ -45,10 +45,13 @@ public class RemoveDisabledBlocksProcessor extends StructureProcessor {
         add(ModRegistry.GOLD_TRAPDOOR, Blocks.DARK_OAK_DOOR);
         add(ModRegistry.GOLD_BARS, Blocks.IRON_BARS);
         add(ModRegistry.SCONCE, ModConstants.SCONCE_NAME, Blocks.TORCH);
-        add(ModRegistry.SCONCE_GREEN, ModConstants.SCONCE_NAME, Blocks.WALL_TORCH);
+        add(ModRegistry.SCONCE_WALL, ModConstants.SCONCE_NAME, Blocks.WALL_TORCH);
         add(ModRegistry.SCONCE_SOUL, ModConstants.SCONCE_NAME, Blocks.SOUL_TORCH);
         add(ModRegistry.SCONCE_WALL_SOUL, ModConstants.SCONCE_NAME, Blocks.SOUL_WALL_TORCH);
         add(ModRegistry.SCONCE_LEVER, Blocks.WALL_TORCH);
+
+        ModRegistry.COPPER_SCONCE.get().forEach(b -> add(b, new Replacement(ModConstants.SCONCE_NAME, Blocks.COPPER_TORCH::withPropertiesOf)));
+        ModRegistry.COPPER_SCONCE_WALL.get().forEach(b -> add(b, new Replacement(ModConstants.SCONCE_NAME, Blocks.COPPER_WALL_TORCH::withPropertiesOf)));
     }
 
     private static void add(Block from, Replacement replacement) {

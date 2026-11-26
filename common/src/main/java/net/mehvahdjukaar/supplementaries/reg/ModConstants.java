@@ -61,7 +61,7 @@ public final class ModConstants {
     public static final String SCONCE_NAME_SOUL = "sconce_soul";
     public static final String SCONCE_NAME_ENDER = "sconce_ender";
     public static final String SCONCE_NAME_GLOW = "sconce_glow";
-    public static final String SCONCE_NAME_GREEN = "sconce_green";
+    public static final String COPPER_SCONCE_NAME = "copper_sconce";
     public static final String SCONCE_NAME_NETHER_BRASS = "sconce_nether_brass";
     public static final String ROPE_NAME = "rope";
     public static final String ROPE_KNOT_NAME = "rope_knot";
@@ -97,6 +97,7 @@ public final class ModConstants {
     public static final String GOLD_BARS_NAME = "gold_bars";
     public static final String IRON_GATE_NAME = "iron_gate";
     public static final String GOLD_GATE_NAME = "gold_gate";
+    public static final String COPPER_GATE_NAME = "copper_gate";
     public static final String CHECKER_BLOCK_NAME = "checker_block";
     public static final String CHECKER_SLAB_NAME = "checker_slab";
     public static final String PANCAKE_NAME = "pancake";

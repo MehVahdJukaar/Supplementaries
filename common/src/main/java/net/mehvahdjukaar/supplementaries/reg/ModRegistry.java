@@ -36,6 +36,7 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -395,13 +396,15 @@ public class ModRegistry {
             SCONCE_SOUL.get(), SCONCE_WALL_SOUL.get(), Direction.DOWN, p), new Item.Properties());
 
 
-    //green
-    public static final Supplier<Block> SCONCE_GREEN = regBlock(SCONCE_NAME_GREEN, p -> new SconceBlock(p, 14, ModParticles.GREEN_FLAME), () -> BlockBehaviour.Properties.ofFullCopy(SCONCE.get()));
-    public static final Supplier<Block> SCONCE_WALL_GREEN = regBlock("sconce_wall_green", p -> new SconceWallBlock(p, ModParticles.GREEN_FLAME), () -> BlockBehaviour.Properties.ofFullCopy(SCONCE.get())
-            .overrideLootTable(SCONCE_GREEN.get().getLootTable()));
-    public static final Supplier<Item> SCONCE_ITEM_GREEN = regBlockItem(SCONCE_NAME_GREEN, p -> new StandingAndWallBlockItem(
-            SCONCE_GREEN.get(), SCONCE_WALL_GREEN.get(), Direction.DOWN, p), new Item.Properties());
-
+    // copper
+    public static final Supplier<WeatheringCopperBlocks> COPPER_SCONCE = RegHelper.registerWeatheringCopperBlocks(res(COPPER_SCONCE_NAME),
+            p -> new SconceBlock(p, () -> ParticleTypes.COPPER_FIRE_FLAME), WeatheringSconceBlock::new,
+            s -> BlockBehaviour.Properties.ofFullCopy(SCONCE.get()));
+    public static final Supplier<WeatheringCopperBlocks> COPPER_SCONCE_WALL = RegHelper.registerWeatheringCopperBlocks(res("copper_sconce_wall"),
+            p -> new SconceWallBlock(p, () -> ParticleTypes.COPPER_FIRE_FLAME), WeatheringSconceWallBlock::new,
+            s -> BlockBehaviour.Properties.ofFullCopy(SCONCE.get()));
+    public static final Supplier<WeatheringCopperItems> COPPER_SCONCE_ITEMS = RegHelper.registerWeatheringCopperItems(res(COPPER_SCONCE_NAME), (variant, p) ->
+            new StandingAndWallBlockItem(variant.apply(COPPER_SCONCE.get()), variant.apply(COPPER_SCONCE_WALL.get()), Direction.DOWN, p));
 
     //sconce lever
     public static final Supplier<Block> SCONCE_LEVER = regWithItem(SCONCE_LEVER_NAME, p -> new SconceLeverBlock(p,
@@ -696,6 +699,12 @@ public class ModRegistry {
 
     //gold gate
     public static final Supplier<Block> GOLD_GATE = regWithItem(GOLD_GATE_NAME,  p -> new IronGateBlock(p, true), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BARS));
+
+
+    //copper gate
+    public static final Supplier<WeatheringCopperBlocks> COPPER_GATE = RegHelper.registerWeatheringCopperBlocksWithItems(res(COPPER_GATE_NAME),
+            p -> new IronGateBlock(p, true, BlockSetType.COPPER), WeatheringCopperGateBlock::new,
+            s -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BARS.unaffected()));
 
     //checker block
     public static final Supplier<Block> CHECKER_BLOCK = regWithItem(CHECKER_BLOCK_NAME, p -> new Block(p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
