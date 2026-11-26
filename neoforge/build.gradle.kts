@@ -37,19 +37,19 @@ dependencies {
 
     // modCompileOnly("net.mehvahdjukaar:suppsquared-neoforge:1.21-1.2.6")
 
-    modImplementation("curse.maven:farmers-delight-398521:8083481")
+    modCompileOnly("curse.maven:farmers-delight-refabricated-993166:9311935")
     modCompileOnly("com.misterpemodder:shulkerboxtooltip-neoforge:${shulker_box_tooltip_version}")
     modCompileOnly("curse.maven:entity-model-features-844662:9188544")
     modCompileOnly("dev.emi:emi-neoforge:${emi_version}")
-    modImplementation("curse.maven:jei-238222:9729608")
+    modCompileOnly("curse.maven:jei-238222:9729608")
     modCompileOnly("curse.maven:jade-324717:9156414")
     modCompileOnly("curse.maven:roughly-enough-items-310111:8271478")
     modCompileOnly("curse.maven:the-twilight-forest-227639:9556075")
     modCompileOnly("curse.maven:environmental-388992:7122147")
-    modImplementation("curse.maven:create-328085:7963363")
+    modCompileOnly("curse.maven:create-328085:7963363")
     //modCompileOnly("curse.maven:create-aeronautics-676721:8003941")
-    modImplementation("dev.engine-room.flywheel:flywheel-neoforge-${flywheel_forge_version}")
-    modImplementation("dev.engine-room.vanillin:vanillin-neoforge-${vanillin_version}")
+    modCompileOnly("dev.engine-room.flywheel:flywheel-neoforge-${flywheel_forge_version}")
+    modCompileOnly("dev.engine-room.vanillin:vanillin-neoforge-${vanillin_version}")
     //modRuntimeOnly("curse.maven:modernfix-790626:4599348")
     //modRuntimeOnly("curse.maven:spark-361579:4738952")
     //modRuntimeOnly("curse.maven:nbtedit-reborn-678133:5012063")
@@ -63,7 +63,7 @@ dependencies {
     modCompileOnly("curse.maven:realistic-horse-genetics-339184:4685235")
     //modImplementation("curse.maven:forgified-fabric-api-889079:6289153")
 
-    modImplementation("curse.maven:exposure-871755:8223555")
+    modCompileOnly("curse.maven:exposure-871755:8223555")
 
     modCompileOnly("curse.maven:cc-tweaked-282001:5714512")
     modCompileOnly("curse.maven:curios-309927:8463519")
@@ -102,9 +102,9 @@ dependencies {
     modImplementation("curse.maven:decorative-blocks-reborn-1327768:8959324")
     modCompileOnly("curse.maven:map-atlases-forge-519759:8993991")
     //- Only For TESTING - can be commented out or enabled
-    modRuntimeOnly("curse.maven:terrablender-neoforge-940057:8384529") // v4.0.0.2 | BOP, Regions-Unexplored
-    modRuntimeOnly("curse.maven:glitchcore-955399:8109776") // v2.1.0.0 | BOP
-    modRuntimeOnly("curse.maven:biomes-o-plenty-220318:8239932")
+    //modRuntimeOnly("curse.maven:terrablender-neoforge-940057:8384529") // v4.0.0.2 | BOP, Regions-Unexplored
+    //modRuntimeOnly("curse.maven:glitchcore-955399:8109776") // v2.1.0.0 | BOP
+    //modRuntimeOnly("curse.maven:biomes-o-plenty-220318:8239932")
 
     modCompileOnly("curse.maven:terrablender-563928:8384531")
     modCompileOnly("curse.maven:tetra-289712:4414851")

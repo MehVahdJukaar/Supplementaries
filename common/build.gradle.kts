@@ -29,12 +29,12 @@ dependencies {
     accessTransformers("net.mehvahdjukaar:moonlight-common:${moonlight_version}")
 
 
-    modCompileOnly("curse.maven:farmers-delight-398521:8083481")
+    modCompileOnly("curse.maven:farmers-delight-refabricated-993166:9311935")
     modCompileOnly("com.misterpemodder:shulkerboxtooltip-neoforge:${shulker_box_tooltip_version}")
     modCompileOnly("net.mehvahdjukaar:amendments-common:26.1.2-3.0.2")
     modCompileOnly("curse.maven:entity-model-features-844662:9188544")
     modCompileOnly("dev.emi:emi-xplat-mojmap:${emi_version}")
-    modImplementation("curse.maven:jei-238222:9729608")
+    modCompileOnly("curse.maven:jei-238222:9729608")
     modCompileOnly("curse.maven:jade-324717:9156414")
     modCompileOnly("curse.maven:roughly-enough-items-310111:8271478")
     modCompileOnly("curse.maven:the-twilight-forest-227639:9556075")
@@ -50,11 +50,10 @@ dependencies {
     modCompileOnly("curse.maven:farmers-respite-551453:4081312")
     modCompileOnly("org.ladysnake.cardinal-components-api:cardinal-components-base:${cca_version}")
     modCompileOnly("org.ladysnake.cardinal-components-api:cardinal-components-entity:${cca_version}")
-    modCompileOnly("curse.maven:curios-309927:8463519")
     modCompileOnly("curse.maven:quark-243121:8146177")
     modCompileOnly("curse.maven:zeta-968868:7980010")
 
-    modImplementation("curse.maven:exposure-871755:8223555")
+    modCompileOnly("curse.maven:exposure-871755:8223555")
 
     modCompileOnly("dev.engine-room.flywheel:flywheel-neoforge-${flywheel_forge_version}")
     modCompileOnly("dev.engine-room.vanillin:vanillin-neoforge-${vanillin_version}")
