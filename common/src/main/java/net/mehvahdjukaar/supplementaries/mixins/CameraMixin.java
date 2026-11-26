@@ -2,9 +2,12 @@ package net.mehvahdjukaar.supplementaries.mixins;
 
 import net.mehvahdjukaar.supplementaries.client.cannon.CannonController;
 import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -12,14 +15,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Camera.class)
 public abstract class CameraMixin {
 
-    @Inject(method = "setup", at = @At(value = "INVOKE",
-            shift = At.Shift.BEFORE,
-            target = "Lnet/minecraft/world/entity/Entity;getViewYRot(F)F"),
-            cancellable = true)
-    public void supp$setupCannonCamera(BlockGetter level, Entity entity, boolean detached,
-                                       boolean thirdPersonReverse, float partialTick, CallbackInfo ci) {
+    @Shadow
+    private Level level;
+    @Shadow
+    private Entity entity;
+    @Shadow
+    @Final
+    private Minecraft minecraft;
+
+    @Inject(method = "alignWithEntity", at = @At("HEAD"), cancellable = true)
+    public void supp$setupCannonCamera(float partialTick, CallbackInfo ci) {
+        var type = minecraft.options.getCameraType();
         if (CannonController.setupCamera((Camera) (Object) this,
-                level, entity, detached, thirdPersonReverse, partialTick)) {
+                level, entity, !type.isFirstPerson(), type.isMirrored(), partialTick)) {
             ci.cancel();
         }
     }

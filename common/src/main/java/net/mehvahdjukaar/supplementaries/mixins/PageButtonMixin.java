@@ -36,8 +36,8 @@ public abstract class PageButtonMixin extends Button implements IAntiquable {
         this.supplementaries$antiqueInk = hasInk;
     }
 
-    @ModifyArg(method = "renderWidget", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Lnet/minecraft/resources/Identifier;IIII)V"))
+    @ModifyArg(method = "extractContents", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     Identifier supp$setTatteredBookTexture(Identifier res) {
         if (supplementaries$antiqueInk) {
             if (this.isForward) {

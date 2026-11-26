@@ -23,8 +23,8 @@ public abstract class BookViewScreenMixin {
     @Shadow
     protected abstract void init();
 
-    @ModifyArg(method = "renderBackground", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Lnet/minecraft/resources/Identifier;IIIIII)V"))
+    @ModifyArg(method = "extractBackground", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"))
     public Identifier supp$setTatteredBookTexture(Identifier resourceLocation) {
         IAntiquable antiquable = ((IAntiquable) (Object) this.bookAccess);
         if (antiquable.supplementaries$isAntique()) {
