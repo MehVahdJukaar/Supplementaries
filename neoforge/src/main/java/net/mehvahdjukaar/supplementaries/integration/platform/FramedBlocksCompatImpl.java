@@ -9,8 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 public class FramedBlocksCompatImpl {
     public static BlockState getFramedFence() {
@@ -25,7 +23,6 @@ public class FramedBlocksCompatImpl {
         return false;
     }
 
-    @OnlyIn(Dist.CLIENT)
     public static ExtraModelData getModelData(BlockState mimic) {
         return null;
     }

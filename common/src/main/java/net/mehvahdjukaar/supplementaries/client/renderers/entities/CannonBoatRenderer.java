@@ -4,7 +4,6 @@ import com.google.common.collect.ImmutableMap;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodTypeRegistry;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
@@ -97,7 +96,7 @@ public class CannonBoatRenderer extends EntityRenderer<CannonBoatEntity, CannonB
         state.partialTick = partialTicks;
 
         Minecraft mc = Minecraft.getInstance();
-        if (PlatHelper.isDev() || mc.debugEntries.isCurrentlyEnabled(DebugScreenEntries.ENTITY_HITBOXES)) {
+        if (mc.debugEntries.isCurrentlyEnabled(DebugScreenEntries.ENTITY_HITBOXES)) {
             Vec3 worldPos = cannon.getGlobalPosition(1).add(0, 0.5, 0);
             Gizmos.line(worldPos, worldPos.add(0, 1, 0), 0xff00aa33);
 

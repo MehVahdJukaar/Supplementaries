@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.mehvahdjukaar.moonlight.api.client.util.VertexUtil;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.util.math.EntityAngles;
 import net.mehvahdjukaar.supplementaries.client.ModMaterials;
 import net.mehvahdjukaar.supplementaries.client.ModRenderTypes;
@@ -42,7 +41,7 @@ public class CannonTrajectoryRenderer {
         boolean rendersRed = !tile.readyToFire();
 
         Minecraft mc = Minecraft.getInstance();
-        boolean debug = PlatHelper.isDev() || !mc.showOnlyReducedInfo() && mc.debugEntries.isCurrentlyEnabled(DebugScreenEntries.ENTITY_HITBOXES);
+        boolean debug = !mc.showOnlyReducedInfo() && mc.debugEntries.isCurrentlyEnabled(DebugScreenEntries.ENTITY_HITBOXES);
 
         //trajectory and hit are both in the cannon's own space, so the block lookup has to stay there too
         Vec3 localPos = cannon.getGlobalPosition(partialTicks);
