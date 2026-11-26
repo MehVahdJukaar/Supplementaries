@@ -17,17 +17,17 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:deepslate"
+            "items": "minecraft:deepslate_bricks"
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_item_minecraft_shroomlight_2": {
+    "has_item_minecraft_copper_torch_2": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:shroomlight"
+            "items": "minecraft:copper_torch"
           }
         ]
       },
@@ -44,7 +44,7 @@
     [
       "has_the_recipe",
       "has_item_minecraft_deepslate_1",
-      "has_item_minecraft_shroomlight_2"
+      "has_item_minecraft_copper_torch_2"
     ]
   ],
   "rewards": {

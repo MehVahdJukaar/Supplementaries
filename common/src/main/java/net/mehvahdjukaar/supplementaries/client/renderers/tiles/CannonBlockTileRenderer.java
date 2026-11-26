@@ -2,7 +2,8 @@ package net.mehvahdjukaar.supplementaries.client.renderers.tiles;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.mehvahdjukaar.moonlight.api.util.math.EntityAngles;
 import net.mehvahdjukaar.moonlight.api.util.math.MthUtils;
 import net.mehvahdjukaar.supplementaries.client.ModMaterials;
@@ -193,7 +194,7 @@ public class CannonBlockTileRenderer implements BlockEntityRenderer<CannonBlockT
 
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
-        if (PlatHelper.isDev()) {
+        if (Minecraft.getInstance().debugEntries.isCurrentlyEnabled(DebugScreenEntries.ENTITY_HITBOXES)) {
             Vector3f forward = new Vector3f(0, 0, 2).rotate(state.anim.headRot());
             Vec3 center = state.blockPos.getCenter();
             Gizmos.arrow(center, center.add(forward.x, forward.y, forward.z), 0xff00ffff);

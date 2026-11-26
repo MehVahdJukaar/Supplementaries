@@ -13,16 +13,19 @@
   ],
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "000",
-    "010",
-    "000"
+    "CCC",
+    "BAB",
+    "CCC"
   ],
   "key": {
-    "0": {
-      "item": "minecraft:stone"
-    },
-    "1": {
+    "A": {
       "item": "minecraft:torch"
+    },
+    "B": {
+      "item": "minecraft:stone_bricks"
+    },
+    "C": {
+      "item": "minecraft:stone_brick_slab"
     }
   },
   "result": {

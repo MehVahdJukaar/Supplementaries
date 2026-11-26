@@ -13,16 +13,19 @@
   ],
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "000",
-    "010",
-    "000"
+    "CCC",
+    "BAB",
+    "CCC"
   ],
   "key": {
-    "0": {
-      "item": "minecraft:blackstone"
-    },
-    "1": {
+    "A": {
       "item": "minecraft:soul_torch"
+    },
+    "B": {
+      "item": "minecraft:polished_blackstone_bricks"
+    },
+    "C": {
+      "item": "minecraft:polished_blackstone_brick_slab"
     }
   },
   "result": {
