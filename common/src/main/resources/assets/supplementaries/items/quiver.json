@@ -1,0 +1,61 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "ground",
+          "fixed"
+        ],
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:has_component",
+          "component": "minecraft:dyed_color",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "supplementaries:special_models/item/quiver_gui_dyed",
+            "tints": [
+              {
+                "type": "minecraft:constant",
+                "value": -1
+              },
+              {
+                "type": "minecraft:dye",
+                "default": -6265536
+              }
+            ]
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "supplementaries:item/quiver_gui"
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:condition",
+      "property": "minecraft:has_component",
+      "component": "minecraft:dyed_color",
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "supplementaries:special_models/item/quiver_in_hand_dyed",
+        "tints": [
+          {
+            "type": "minecraft:constant",
+            "value": -1
+          },
+          {
+            "type": "minecraft:dye",
+            "default": -6265536
+          }
+        ]
+      },
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "supplementaries:item/quiver_in_hand"
+      }
+    }
+  }
+}

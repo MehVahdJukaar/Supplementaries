@@ -1,0 +1,19 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "entries": [
+      {
+        "threshold": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "supplementaries:item/bomb_projectile"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "supplementaries:item/bomb"
+    }
+  }
+}
