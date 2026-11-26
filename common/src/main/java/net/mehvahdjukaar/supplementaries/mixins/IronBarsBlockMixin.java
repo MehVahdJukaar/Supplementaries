@@ -6,7 +6,7 @@ import net.mehvahdjukaar.supplementaries.common.block.blocks.IronGateBlock;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.WickerFenceBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,7 +22,7 @@ public abstract class IronBarsBlockMixin {
     }
 
     @ModifyReturnValue(method = "updateShape", at = @At("RETURN"))
-    private BlockState supp$alterUpdateShape(BlockState original, @Local(argsOnly = true) LevelAccessor level, @Local(ordinal = 0, argsOnly = true) BlockPos pos) {
+    private BlockState supp$alterUpdateShape(BlockState original, @Local(argsOnly = true) LevelReader level, @Local(ordinal = 0, argsOnly = true) BlockPos pos) {
         return IronGateBlock.messWithIronBarsState(level, pos, original);
     }
 

@@ -68,7 +68,6 @@
     "compat.CompatFarmersDelightTomatoMixin"
   ],
   "client": [
-    "BoatRendererMixin",
     "BookViewScreenMixin",
     "CameraMixin",
     "CartographyTableScreenMixin",
@@ -79,7 +78,9 @@
     "FontRendererMixin",
     "GameRendererMixin",
     "IronGolemRendererMixin",
+    "IronGolemRenderStateMixin",
     "KeyboardHandlerMixin",
+    "LevelEventHandlerMixin",
     "LevelRendererMixin",
     "LiquidBlockRendererMixin",
     "LocalPlayerMixin",

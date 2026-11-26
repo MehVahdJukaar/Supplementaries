@@ -115,7 +115,7 @@ public abstract class PistonMovingBlockEntityMixin extends BlockEntity implement
             @At(value = "INVOKE", shift = At.Shift.AFTER,
                     target = "Lnet/minecraft/world/level/block/Block;updateOrDestroy(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;I)V"),
             @At(value = "INVOKE", shift = At.Shift.AFTER,
-                    target = "Lnet/minecraft/world/level/Level;neighborChanged(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/core/BlockPos;)V")
+                    target = "Lnet/minecraft/world/level/Level;neighborChanged(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/redstone/Orientation;)V")
     })
     private static void supp$restoreCarriedBeOnTick(Level level, BlockPos pos, BlockState state,
                                                     PistonMovingBlockEntity blockEntity, CallbackInfo ci) {

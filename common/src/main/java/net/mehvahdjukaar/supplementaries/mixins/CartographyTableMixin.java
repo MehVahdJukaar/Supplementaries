@@ -32,7 +32,7 @@ public abstract class CartographyTableMixin extends AbstractContainerMenu {
 
     @Inject(method = "quickMoveStack",
             at = @At(value = "INVOKE",
-                    target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z",
+                    target = "Lnet/minecraft/world/item/ItemStack;is(Ljava/lang/Object;)Z",
                     ordinal = 0), cancellable = true)
     public void supp$getItem(Player player, int index, CallbackInfoReturnable<ItemStack> cir,
                              @Local(ordinal = 0) ItemStack itemStack, @Local Slot slot, @Local(ordinal = 1) ItemStack itemStack2) {
@@ -60,7 +60,7 @@ public abstract class CartographyTableMixin extends AbstractContainerMenu {
     }
 
     @Inject(method = {"lambda$setupResultSlot$0", "method_17382"},
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;is(Ljava/lang/Object;)Z",
                     ordinal = 0), cancellable = true)
     public void supp$getItem(ItemStack mapStack, ItemStack firstSlotStack, ItemStack resultSlotStack, Level level,
                              BlockPos blockPos, CallbackInfo ci, @Local MapItemSavedData mapItemSavedData) {

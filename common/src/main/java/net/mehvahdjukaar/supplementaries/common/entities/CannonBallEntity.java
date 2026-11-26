@@ -348,7 +348,7 @@ public class CannonBallEntity extends ImprovedProjectileEntity {
 
     private void maybeDropDisc(LivingEntity le) {
         if (!le.isAlive() && CommonConfigs.Functional.PIRATE_DISC_ENABLED.get() && this.getOwner() instanceof Player) {
-            if (((LivingEntityAccessor) le).invokeShouldDropLoot() && this.level() instanceof ServerLevel serverLevel
+            if (this.level() instanceof ServerLevel serverLevel && ((LivingEntityAccessor) le).invokeShouldDropLoot(serverLevel)
                     && serverLevel.getGameRules().get(GameRules.MOB_DROPS)) {
                 le.spawnAtLocation(serverLevel, ModRegistry.PIRATE_DISC.get());
                 // we cant use global loot modifiers because we dont have access to damage value there

@@ -19,8 +19,6 @@ public abstract class AbstractArrowMixin extends Entity {
     public int shakeTime;
     @Shadow
     public AbstractArrow.Pickup pickup;
-    @Shadow
-    protected boolean inGround;
 
     protected AbstractArrowMixin(EntityType<?> entityType, Level level) {
         super(entityType, level);
@@ -32,10 +30,13 @@ public abstract class AbstractArrowMixin extends Entity {
     @Shadow
     public abstract boolean isNoPhysics();
 
+    @Shadow
+    protected abstract boolean isInGround();
+
     @Inject(method = "playerTouch", at = @At("HEAD"), cancellable = true)
     public void onPlayerTouch(Player player, CallbackInfo ci) {
         if (!this.level().isClientSide()) {
-            if ((this.inGround || this.isNoPhysics()) && this.pickup == AbstractArrow.Pickup.ALLOWED && this.shakeTime <= 0 &&
+            if ((this.isInGround() || this.isNoPhysics()) && this.pickup == AbstractArrow.Pickup.ALLOWED && this.shakeTime <= 0 &&
                     ServerEvents.onArrowPickup((AbstractArrow) (Object) this, player, this::getPickupItem)) {
                 ci.cancel();
             }
