@@ -45,7 +45,7 @@ public class VariableSizePreviewRenderer implements PreviewRenderer {
     @Override
     public int getWidth() {
         if (this.previewType != PreviewType.FULL) {
-            return DELEGATE.getHeight();
+            return DELEGATE.getWidth();
         }
         return 7 + this.dims[0] * 18 + 7;
     }
