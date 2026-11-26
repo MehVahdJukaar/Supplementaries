@@ -25,9 +25,7 @@ import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.capabilities.*;
-import net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.Nullable;
@@ -62,7 +60,7 @@ public class CapabilityHandler {
     });*/
     private static final Supplier<AttachmentType<AntiquableAttachment>> ANTIQUABLE_ATTACHMENT = ATTACHMENT_TYPES.register(
             "antique_ink", () -> AttachmentType.builder(() -> new AntiquableAttachment(false))
-                    .serialize(AntiquableAttachment.CODEC).build());
+                    .serialize(AntiquableAttachment.CODEC.fieldOf("antique_ink")).build());
     private static final Map<Class<?>, BaseCapability<?, ?>> TOKENS = Map.of(
             IAntiquable.class, ANTIQUE_TEXT_CAP,
             ICatchableMob.class, CATCHABLE_MOB,
@@ -92,6 +90,8 @@ public class CapabilityHandler {
             }, signBlocks);
         }
 
+        //TODO:  add back
+        /*
         event.registerEntity(Capabilities.ItemHandler.ENTITY, ModEntities.DISPENSER_MINECART.get(),
                 (entity, ctx) -> new InvWrapper(entity));
         event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.DISPENSER_MINECART.get(),
@@ -129,6 +129,7 @@ public class CapabilityHandler {
             }
             return null;
         }, ModRegistry.LUNCH_BASKET_ITEM.get(), ModRegistry.QUIVER_ITEM.get());
+        */
     }
 
     private static final class SelectableContainerItemHandler<C extends SelectableContainerContent<M>, M extends SelectableContainerContent.Mut<C>>
@@ -136,11 +137,12 @@ public class CapabilityHandler {
         private final ItemStack stack;
         private final DataComponentType<C> componentType;
 
-        SelectableContainerItemHandler(ItemStack stack, SelectableContainerItem<C, M> item) {
+        private SelectableContainerItemHandler(ItemStack stack, SelectableContainerItem<C, M> item) {
             this.stack = stack;
             this.componentType = item.getComponentType();
         }
 
+        //TODO: fix deprecated
         @Override
         public int getSlots() {
             C c = stack.get(componentType);
