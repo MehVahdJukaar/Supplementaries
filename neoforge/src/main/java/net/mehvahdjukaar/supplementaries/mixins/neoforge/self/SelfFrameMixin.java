@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.mixins.neoforge.self;
 
+/*
 import net.mehvahdjukaar.supplementaries.common.block.blocks.FrameBlock;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.FrameBlockTile;
 import net.minecraft.core.BlockPos;
@@ -24,3 +25,4 @@ public abstract class SelfFrameMixin extends Block {
     }
 
 }
+*/

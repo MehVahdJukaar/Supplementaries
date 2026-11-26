@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.mixins.neoforge.self;
 
+/*
 import net.mehvahdjukaar.supplementaries.common.block.blocks.GunpowderBlock;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.LightUpBlock;
 import net.minecraft.core.BlockPos;
@@ -16,9 +17,8 @@ public abstract class SelfGunpowderMixin extends LightUpBlock {
 
     // TODO fabric
 
-    /**
-     * Called upon the block being destroyed by an explosion
-     */
+    //*
+     //* Called upon the block being destroyed by an explosion
     @Override
     public void onBlockExploded(BlockState state, Level world, BlockPos pos, Explosion explosion) {
         if (!world.isClientSide() && this.canSurvive(state, world, pos)) {
@@ -28,3 +28,4 @@ public abstract class SelfGunpowderMixin extends LightUpBlock {
         }
     }
 }
+*/

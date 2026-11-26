@@ -12,7 +12,6 @@ import net.mehvahdjukaar.supplementaries.common.utils.VibeChecker;
 import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModTextures;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -29,18 +28,15 @@ public class SupplementariesForgeClient {
         //  event.enqueueWork(ClientRegistry::setup);
         VibeChecker.checkVibe();
         // Allocate 8 stencil bits on the main framebuffer. Required by DepthMaskUtils' STENCIL
-        event.enqueueWork(() -> Minecraft.getInstance().getMainRenderTarget().enableStencil());
+        //event.enqueueWork(() -> Minecraft.getInstance().getMainRenderTarget().enableStencil());
     }
 
     @SubscribeEvent
     public static void onRegisterSkullModels(EntityRenderersEvent.CreateSkullModels event) {
-        event.registerSkullModel(EndermanSkullBlock.TYPE,
-                new EndermanSkullModel(event.getEntityModelSet().bakeLayer(ClientRegistry.ENDERMAN_HEAD_MODEL)));
-        SkullBlockRenderer.SKIN_BY_TYPE.put(EndermanSkullBlock.TYPE,
+        event.registerSkullModel(EndermanSkullBlock.TYPE, ClientRegistry.ENDERMAN_HEAD_MODEL, EndermanSkullModel::new,
                 Supplementaries.res("textures/entity/enderman_head.png"));
-        event.registerSkullModel(SpiderSkullBlock.TYPE,
-                new SkullWithEyesModel(event.getEntityModelSet().bakeLayer(ClientRegistry.SPIDER_HEAD_MODEL), ModTextures.SPIDER_HEAD_EYES));
-        SkullBlockRenderer.SKIN_BY_TYPE.put(SpiderSkullBlock.TYPE,
+        event.registerSkullModel(SpiderSkullBlock.TYPE, ClientRegistry.SPIDER_HEAD_MODEL,
+                part -> new SkullWithEyesModel(part, ModTextures.SPIDER_HEAD_EYES),
                 Supplementaries.res("textures/entity/spider_head.png"));
     }
 
@@ -50,8 +46,10 @@ public class SupplementariesForgeClient {
         event.registerAbove(VanillaGuiLayers.HOTBAR, Supplementaries.res("selectable_container_item"),
                 SelectableContainerItemHudImpl.getInstance()::render);
 
+        /*
         event.registerAbove(VanillaGuiLayers.EXPERIENCE_BAR, Supplementaries.res("cannon_charge"),
                 CannonChargeHud.INSTANCE::render);
+        */
 
         event.registerBelow(VanillaGuiLayers.CAMERA_OVERLAYS, Supplementaries.res("slimed"),
                 SlimedOverlayHud.INSTANCE::render);

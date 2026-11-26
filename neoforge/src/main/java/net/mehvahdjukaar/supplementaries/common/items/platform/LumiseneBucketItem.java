@@ -77,6 +77,7 @@ public class LumiseneBucketItem extends BucketItem {
 
 
     // we have to override this because we need to place different layers or something
+    /*
     @Override
     public boolean emptyContents(@Nullable Player player, Level level, BlockPos pos, @Nullable BlockHitResult hitResult, @Nullable ItemStack container) {
         BlockState stateAt = level.getBlockState(pos);
@@ -112,5 +113,6 @@ public class LumiseneBucketItem extends BucketItem {
             }
         }
     }
+    */
 
 }

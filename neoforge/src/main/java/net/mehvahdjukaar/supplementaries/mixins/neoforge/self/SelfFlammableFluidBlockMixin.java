@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.mixins.neoforge.self;
 
+/*
 import net.mehvahdjukaar.supplementaries.common.fluids.FlammableLiquidBlock;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.core.BlockPos;
@@ -37,3 +38,4 @@ public abstract class SelfFlammableFluidBlockMixin extends Block {
         });
     }
 }
+*/

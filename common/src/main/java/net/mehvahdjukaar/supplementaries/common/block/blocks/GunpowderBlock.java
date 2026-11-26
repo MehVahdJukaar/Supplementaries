@@ -513,9 +513,11 @@ public class GunpowderBlock extends LightUpBlock {
     //----- light up block ------
 
 
+    /*
     @VirtualOverride("neoforge")
     public void onCaughtFire(BlockState state, Level world, BlockPos pos, @Nullable Direction face, @Nullable LivingEntity igniter) {
     }
+    */
 
     @Override
     public boolean isLitUp(BlockState state, BlockGetter level, BlockPos pos) {

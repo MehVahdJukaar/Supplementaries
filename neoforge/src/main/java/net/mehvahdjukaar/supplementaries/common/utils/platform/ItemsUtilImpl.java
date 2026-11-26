@@ -83,6 +83,7 @@ public class ItemsUtilImpl {
 
     @Nullable
     public static IItemHandler getItemHandler(ItemStack containerStack, Player player) {
+        /*
         IItemHandler itemHandler = containerStack.getCapability(Capabilities.ItemHandler.ITEM);
         if (itemHandler != null) {
             SafeOwner safeOwer = containerStack.get(ModComponents.SAFE_OWNER.get());
@@ -91,9 +92,12 @@ public class ItemsUtilImpl {
             return itemHandler;
         }
         return null;
+        */
+        return null;
     }
 
     public static float getEncumbermentFromInventory(ServerPlayer player) {
+        /*
         float amount = 0;
         IItemHandler itemHandler = player.getCapability(Capabilities.ItemHandler.ENTITY);
         if (itemHandler != null) {
@@ -108,6 +112,8 @@ public class ItemsUtilImpl {
             }
         }
         return amount;
+        */
+        return 0;
     }
 
     public static KeyLockableTile.KeyStatus getPlayerKeyStatus(Player player, String key) {
@@ -115,6 +121,7 @@ public class ItemsUtilImpl {
         KeyLockableTile.KeyStatus found = CompatHandler.getKeyFromModsSlots(player, key);
         if (found == KeyLockableTile.KeyStatus.CORRECT_KEY) return found;
 
+        /*
         IItemHandler itemHandler = player.getCapability(Capabilities.ItemHandler.ENTITY);
         if (itemHandler != null) {
             for (int idx = 0; idx < itemHandler.getSlots(); idx++) {
@@ -127,10 +134,12 @@ public class ItemsUtilImpl {
                 }
             }
         }
+        */
         return found;
     }
 
     public static ItemStack tryExtractingItem(Level level, Direction dir, BlockPos pos, BlockEntity tile) {
+        /*
         IItemHandler itemHandler = level.getCapability(Capabilities.ItemHandler.BLOCK,
                 pos, level.getBlockState(pos), tile, dir);
         if (itemHandler != null) {
@@ -147,22 +156,30 @@ public class ItemsUtilImpl {
             }
         }
         return ItemStack.EMPTY;
+        */
+        return ItemStack.EMPTY;
     }
 
     public static ItemStack tryAddingItem(ItemStack stack, Level level, Entity entity) {
+        /*
         IItemHandler itemHandler = entity.getCapability(Capabilities.ItemHandler.ENTITY);
         if (itemHandler != null) {
             return ItemHandlerHelper.insertItem(itemHandler, stack, false);
         }
         return stack;
+        */
+        return stack;
     }
 
     public static ItemStack tryAddingItem(ItemStack stack, Level level, Direction dir,
                                           BlockPos pos, BlockState state, @Nullable BlockEntity be) {
+        /*
         IItemHandler itemHandler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, state, be, dir);
         if (itemHandler != null) {
             return ItemHandlerHelper.insertItem(itemHandler, stack, false);
         }
+        return stack;
+        */
         return stack;
     }
 

@@ -94,14 +94,16 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.data.ModelData;
+//import net.neoforged.neoforge.client.model.data.ModelData;
 
 public class FramedSignPost {
     public static BlockState framedFence = Blocks.OAK_FENCE.defaultBlockState();
 
+    /*
     public static ModelData getModelData(BlockState mimic) {
         return ModelData.EMPTY;
     }
+    */
 
     public static Block tryGettingFramedBlock(Block targetBlock, Level world, BlockPos blockpos) {
         return null;

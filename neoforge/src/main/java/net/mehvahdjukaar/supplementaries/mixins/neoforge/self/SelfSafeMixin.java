@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.mixins.neoforge.self;
 
+/*
 import net.mehvahdjukaar.supplementaries.common.block.blocks.SafeBlock;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.SafeBlockTile;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
@@ -28,3 +29,4 @@ public abstract class SelfSafeMixin extends Block {
         return super.onDestroyedByPlayer(state, world, pos, player, willHarvest, fluid);
     }
 }
+*/

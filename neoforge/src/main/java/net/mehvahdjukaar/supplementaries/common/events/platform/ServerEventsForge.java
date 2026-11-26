@@ -20,7 +20,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.feline.Cat;
-import net.minecraft.world.entity.animal.feline.CatVariant;
+import net.minecraft.world.entity.animal.feline.CatVariants;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,7 +30,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.UsernameCache;
-import net.neoforged.neoforge.common.util.TriState;
+import net.minecraft.util.TriState;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
@@ -84,9 +84,9 @@ public class ServerEventsForge {
     public static void onUseItem(PlayerInteractEvent.RightClickItem event) {
         if (!event.isCanceled()) {
             var ret = ServerEvents.onUseItem(event.getEntity(), event.getLevel(), event.getHand());
-            if (ret.getResult() != InteractionResult.PASS) {
+            if (ret != InteractionResult.PASS) {
                 event.setCanceled(true);
-                event.setCancellationResult(ret.getResult());
+                event.setCancellationResult(ret);
             }
         }
     }
@@ -204,7 +204,7 @@ public class ServerEventsForge {
     public static void onLivingDeath(LivingDamageEvent.Post event) {
         if (event.getEntity() instanceof Cat cat) {
             if (CommonConfigs.Tweaks.BAD_LUCK_CAT.get() &&
-                    cat.getVariant().value() == BuiltInRegistries.CAT_VARIANT.get(CatVariant.ALL_BLACK) &&
+                    cat.getVariant().is(CatVariants.ALL_BLACK) &&
                     event.getSource().getEntity() instanceof LivingEntity p) {
                 p.addEffect(new MobEffectInstance(MobEffects.UNLUCK, 20 * 60 * 5));
             }

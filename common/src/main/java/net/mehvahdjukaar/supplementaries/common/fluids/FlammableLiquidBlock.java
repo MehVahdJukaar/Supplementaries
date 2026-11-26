@@ -158,9 +158,11 @@ public class FlammableLiquidBlock extends FiniteLiquidBlock implements ILightabl
         return FireStage.fromAge(state.getValue(AGE)).isBurning() ? RenderShape.MODEL : RenderShape.INVISIBLE;
     }
 
+    /*
     @VirtualOverride("neoforge")
     public void onCaughtFire(BlockState state, Level world, BlockPos pos, @Nullable Direction face, @Nullable LivingEntity igniter) {
     }
+    */
 
     @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean isMoving) {

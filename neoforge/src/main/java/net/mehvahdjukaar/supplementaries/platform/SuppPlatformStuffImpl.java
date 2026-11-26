@@ -105,7 +105,7 @@ public class SuppPlatformStuffImpl {
 
     public static boolean isEndermanMask(@NotNull EnderMan enderMan, Player player, ItemStack itemstack) {
         try {
-            if (itemstack.isEnderMask(player, enderMan)) return true;
+            //if (itemstack.isEnderMask(player, enderMan)) return true;
 
             Level level = player.level();
             if (CompatObjects.END_VEIL.isPresent(level.registryAccess())) {
@@ -146,6 +146,7 @@ public class SuppPlatformStuffImpl {
     }
 
     public static SlotReference getFirstInInventory(LivingEntity entity, Predicate<ItemStack> predicate) {
+        /*
         var cap = entity.getCapability(Capabilities.ItemHandler.ENTITY);
         if (cap != null) {
             for (int i = 0; i < cap.getSlots(); i++) {
@@ -155,11 +156,12 @@ public class SuppPlatformStuffImpl {
                 }
             }
         }
+        */
         return SlotReference.EMPTY;
     }
 
     public static FoodProperties getFoodProperties(ItemStack selected, LivingEntity entity) {
-        return selected.getFoodProperties(entity);
+        return selected.get(DataComponents.FOOD);
     }
 
     public static SoundType getSoundType(BlockState blockState, BlockPos pos, Level level, Entity entity) {
@@ -167,7 +169,9 @@ public class SuppPlatformStuffImpl {
     }
 
     public static void setParticlePos(BlockParticleOption blockParticleOption, BlockPos pos) {
+        /*
         blockParticleOption.setPos(pos);
+        */
     }
 
     public static boolean canCatchFire(Level level, BlockPos below, Direction direction) {
@@ -245,10 +249,13 @@ public class SuppPlatformStuffImpl {
 
         @Override
         public ItemStack get(LivingEntity player) {
+            /*
             var cap = player.getCapability(Capabilities.ItemHandler.ENTITY);
             if (cap != null) {
                 return cap.getStackInSlot(slot);
             }
+            return null;
+            */
             return null;
         }
 

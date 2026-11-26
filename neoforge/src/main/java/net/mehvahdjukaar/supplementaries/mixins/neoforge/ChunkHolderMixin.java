@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.mixins.neoforge;
 
+/*
 import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
 import net.mehvahdjukaar.supplementaries.common.block.IAntiquable;
 import net.mehvahdjukaar.supplementaries.common.network.ClientBoundSyncAntiqueInk;
@@ -41,3 +42,4 @@ public abstract class ChunkHolderMixin {
         }
     }
 }
+*/

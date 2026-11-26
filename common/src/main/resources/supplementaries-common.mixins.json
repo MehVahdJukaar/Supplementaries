@@ -23,7 +23,6 @@
     "EntityMixin",
     "EvokerMixin",
     "ExplorationMapFunctionMixin",
-    "ExplosionMixin",
     "FallingBlockEntityMixin",
     "FireBlockMixin",
     "GoalUtilsMixin",

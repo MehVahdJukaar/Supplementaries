@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.mixins.neoforge.self;
 
+/*
 import net.mehvahdjukaar.supplementaries.common.items.SoapItem;
 import net.mehvahdjukaar.supplementaries.platform.SupplementariesForge;
 import net.minecraft.world.item.Item;
@@ -19,3 +20,4 @@ public abstract class SelfSoapItemMixin extends Item {
         return itemAbility == SupplementariesForge.SOAP_CLEAN;
     }
 }
+*/

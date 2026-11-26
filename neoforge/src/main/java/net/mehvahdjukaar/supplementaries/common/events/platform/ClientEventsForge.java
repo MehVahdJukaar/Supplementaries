@@ -72,6 +72,8 @@ public class ClientEventsForge {
         ClientEvents.onClientTick(Minecraft.getInstance());
     }
 
+    //TODO: add back
+    /*
     @SubscribeEvent
     public static void onKeyPress(InputEvent.Key event) {
         Minecraft mc = Minecraft.getInstance();
@@ -86,6 +88,7 @@ public class ClientEventsForge {
             }
         }
     }
+    */
 
     @SubscribeEvent
     public static void onMouseScrolled(InputEvent.MouseScrollingEvent event) {
@@ -131,12 +134,14 @@ public class ClientEventsForge {
 
     @SubscribeEvent
     public static void onRenderGuiOverlayPre(RenderGuiLayerEvent.Pre event) {
+        /*
         if (CannonController.cancelsXPBar()) {
             Identifier overlay = event.getName();
             if (overlay == VanillaGuiLayers.EXPERIENCE_BAR || overlay == VanillaGuiLayers.EXPERIENCE_LEVEL) {
                 event.setCanceled(true);
             }
         }
+        */
         if (CannonController.cancelsHotBar()) {
             Identifier overlay = event.getName();
             if (overlay == (VanillaGuiLayers.HOTBAR)) {
@@ -153,6 +158,7 @@ public class ClientEventsForge {
         }
     }
 
+    /*
     @SubscribeEvent
     public static void onPlayerDeath(ScreenEvent.Opening event) {
         if (!mutex && event.getNewScreen() instanceof DeathScreen && event.getCurrentScreen() instanceof ChatScreen cs
@@ -164,6 +170,7 @@ public class ClientEventsForge {
             mutex = false;
         }
     }
+    */
 
     @SubscribeEvent
     public static void onSoundPlay(PlaySoundSourceEvent event) {
@@ -183,6 +190,7 @@ public class ClientEventsForge {
             }
         }
 
+        /*
         if (ClientConfigs.Tweaks.PAINTINGS_TOOLTIPS.get() && i instanceof HangingEntityItem) {
             CustomData customData = stack.getOrDefault(DataComponents.ENTITY_DATA, CustomData.EMPTY);
             if (!customData.isEmpty() && customData.contains("variant")) {
@@ -192,14 +200,17 @@ public class ClientEventsForge {
                 }
             }
         }
+        */
     }
 
+    /*
     @SubscribeEvent
     public static void onRenderOutline(RenderHighlightEvent.Block event) {
         if (CannonController.isActive()) {
             event.setCanceled(true);
         }
     }
+    */
 
     @SubscribeEvent
     public static void onAddTooltips(RenderTooltipEvent.GatherComponents event) {

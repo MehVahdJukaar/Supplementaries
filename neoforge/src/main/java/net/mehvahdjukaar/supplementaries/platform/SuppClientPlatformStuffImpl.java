@@ -4,7 +4,7 @@ import net.mehvahdjukaar.supplementaries.client.renderers.platform.ModSlider;
 import net.mehvahdjukaar.supplementaries.client.screens.widgets.ISlider;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.common.NeoForgeConfig;
+//import net.neoforged.neoforge.common.NeoForgeConfig;
 
 public class SuppClientPlatformStuffImpl {
 
@@ -15,7 +15,8 @@ public class SuppClientPlatformStuffImpl {
     }
 
     public static boolean hasFixedAO() {
-        return CompatHandler.SODIUM || CompatHandler.EMBEDDIUM || NeoForgeConfig.CLIENT.experimentalForgeLightPipelineEnabled.get();
+        //return CompatHandler.SODIUM || CompatHandler.EMBEDDIUM || NeoForgeConfig.CLIENT.experimentalForgeLightPipelineEnabled.get();
+        return CompatHandler.SODIUM || CompatHandler.EMBEDDIUM;
     }
 
 }

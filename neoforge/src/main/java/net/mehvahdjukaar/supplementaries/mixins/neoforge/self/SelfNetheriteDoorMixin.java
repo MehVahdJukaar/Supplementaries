@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.mixins.neoforge.self;
 
+/*
 import net.mehvahdjukaar.supplementaries.common.block.tiles.KeyLockableTile;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.minecraft.core.BlockPos;
@@ -28,3 +29,4 @@ public abstract class SelfNetheriteDoorMixin extends Block {
         return super.onDestroyedByPlayer(state, world, pos, player, willHarvest, fluid);
     }
 }
+*/

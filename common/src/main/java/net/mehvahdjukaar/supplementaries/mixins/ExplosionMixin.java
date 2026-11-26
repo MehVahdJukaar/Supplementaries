@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.mixins;
 
+/*
 import net.mehvahdjukaar.supplementaries.common.events.ClientEvents;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
@@ -22,3 +23,4 @@ public abstract class ExplosionMixin {
         if (level.isClientSide()) ClientEvents.onExplosion((Explosion) (Object) this);
     }
 }
+*/
