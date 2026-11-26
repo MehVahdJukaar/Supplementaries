@@ -56,9 +56,9 @@ public abstract class ServerLevelMixin extends Level implements ILevelEventRedir
 
     //for dispenser minecart
     @Inject(method = "levelEvent", at = @At("HEAD"), cancellable = true)
-    private void supp$redirectEvent(Player pPlayer, int pType, BlockPos pPos, int pData, CallbackInfo ci) {
+    private void supp$redirectEvent(Entity source, int pType, BlockPos pPos, int pData, CallbackInfo ci) {
         if (this.supplementaries$redirectLevelEvents && ILevelEventRedirect.supp$tryRedirect(
-                (ServerLevel) (Object) this, pPlayer, supplementaries$redirectedEntityPos, pType, pPos, pData)) {
+                (ServerLevel) (Object) this, source, supplementaries$redirectedEntityPos, pType, pPos, pData)) {
             ci.cancel();
         }
     }

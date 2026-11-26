@@ -1,5 +1,5 @@
 {
-  "required": true,
+  "required": false,
   "minVersion": "0.8",
   "package": "net.mehvahdjukaar.supplementaries.mixins",
   "compatibilityLevel": "JAVA_17",
@@ -68,7 +68,6 @@
     "compat.CompatFarmersDelightTomatoMixin"
   ],
   "client": [
-    "BlockBehaviourPlanterMixin",
     "BoatRendererMixin",
     "BookViewScreenMixin",
     "CameraMixin",
@@ -84,6 +83,7 @@
     "LevelRendererMixin",
     "LiquidBlockRendererMixin",
     "LocalPlayerMixin",
+    "ModelBlockRendererPlanterMixin",
     "MapTextureMixin",
     "MinecraftMixin",
     "MouseHandlerMixin",

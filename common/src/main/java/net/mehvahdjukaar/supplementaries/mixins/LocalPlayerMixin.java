@@ -38,7 +38,7 @@ public abstract class LocalPlayerMixin extends AbstractClientPlayer implements I
         super(clientLevel, gameProfile);
     }
 
-    @Inject(method = "hasEnoughImpulseToStartSprinting", at = @At("RETURN"), cancellable = true)
+    @Inject(method = "isSprintingPossible", at = @At("RETURN"), cancellable = true)
     private void suppl$PreventSprintingWithOverencumbered(CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValue() && this.hasEffect(ModRegistry.OVERENCUMBERED)) {
             cir.setReturnValue(false); //not MRV so we always stop sprinting no matter what

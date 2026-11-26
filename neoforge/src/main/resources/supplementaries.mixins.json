@@ -1,5 +1,5 @@
 {
-  "required": true,
+  "required": false,
   "package": "net.mehvahdjukaar.supplementaries.mixins.neoforge",
   "plugin": "net.mehvahdjukaar.supplementaries.mixins.MixinPlugin",
   "client": [

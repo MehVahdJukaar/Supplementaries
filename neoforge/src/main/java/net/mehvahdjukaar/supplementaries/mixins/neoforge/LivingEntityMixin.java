@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(LivingEntity.class)
 public class LivingEntityMixin {
 
-    @WrapOperation(method = "travel", at = @At(value = "INVOKE",
+    @WrapOperation(method = "shouldTravelInFluid", at = @At(value = "INVOKE",
             ordinal = 0,
             target = "Lnet/minecraft/world/entity/LivingEntity;isInFluidType(Lnet/minecraft/world/level/material/FluidState;)Z"))
     public boolean supp$onTravel(LivingEntity instance, FluidState state, Operation<Boolean> original) {
