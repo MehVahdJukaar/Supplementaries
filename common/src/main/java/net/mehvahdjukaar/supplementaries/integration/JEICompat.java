@@ -48,11 +48,6 @@ public class JEICompat implements IModPlugin {
         public Object getSubtypeData(ItemStack stack, UidContext uidContext) {
             return BambooSpikesTippedItem.getPotion(stack);
         }
-
-        @Override
-        public String getLegacyStringSubtypeInfo(ItemStack stack, UidContext uidContext) {
-            return BambooSpikesTippedItem.getPotion(stack).toString();
-        }
     }
 
 
@@ -62,11 +57,6 @@ public class JEICompat implements IModPlugin {
         @Override
         public Object getSubtypeData(ItemStack stack, UidContext uidContext) {
             return stack.getOrDefault(DataComponents.BASE_COLOR, DyeColor.WHITE);
-        }
-
-        @Override
-        public String getLegacyStringSubtypeInfo(ItemStack stack, UidContext uidContext) {
-            return stack.getOrDefault(DataComponents.BASE_COLOR, DyeColor.WHITE).toString();
         }
     }
 

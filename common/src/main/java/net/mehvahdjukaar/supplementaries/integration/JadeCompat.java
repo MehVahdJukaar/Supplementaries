@@ -5,6 +5,7 @@ import net.mehvahdjukaar.supplementaries.common.block.tiles.AbstractPresentBlock
 import net.mehvahdjukaar.supplementaries.common.block.tiles.SafeBlockTile;
 import net.mehvahdjukaar.supplementaries.common.entities.HatStandEntity;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
@@ -14,7 +15,7 @@ import snownee.jade.addon.universal.ItemStorageProvider;
 import snownee.jade.api.*;
 import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.ui.IDisplayHelper;
-import snownee.jade.api.ui.IElementHelper;
+import snownee.jade.api.ui.JadeUI;
 import snownee.jade.api.view.*;
 
 import java.util.List;
@@ -75,11 +76,10 @@ public class JadeCompat implements IWailaPlugin {
         public void appendTooltip(ITooltip tooltip, EntityAccessor accessor, IPluginConfig config) {
             HatStandEntity entity = (HatStandEntity) accessor.getEntity();
 
-            for (ItemStack stack : entity.getArmorSlots()) {
-                if (!stack.isEmpty()) {
-                    tooltip.add(IElementHelper.get().smallItem(stack));
-                    tooltip.append(IDisplayHelper.get().stripColor(stack.getHoverName()));
-                }
+            ItemStack stack = entity.getItemBySlot(EquipmentSlot.HEAD);
+            if (!stack.isEmpty()) {
+                tooltip.add(JadeUI.smallItem(stack));
+                tooltip.append(IDisplayHelper.get().stripColor(stack.getHoverName()));
             }
 
         }
