@@ -5,6 +5,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import net.mehvahdjukaar.moonlight.api.client.ExtraEntityRenderDataKey;
 import net.mehvahdjukaar.moonlight.api.client.gui.ConfigScreenExtensions;
 import net.mehvahdjukaar.moonlight.api.client.model.CustomUnbakedModel;
 import net.mehvahdjukaar.moonlight.api.client.model.NestedUnbakedModel;
@@ -94,9 +95,11 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.entity.state.CreeperRenderState;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.renderer.entity.state.IronGolemRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.*;
@@ -114,6 +117,8 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 public class ClientRegistry {
+
+    public static final ExtraEntityRenderDataKey<Boolean> THICK_GOLEM = ExtraEntityRenderDataKey.create(Supplementaries.res("thick_golem"));
 
     // post shaders
     public static final Identifier RAGE_SHADER = Supplementaries.res("shaders/post/rage.json");
@@ -314,6 +319,8 @@ public class ClientRegistry {
         event.register(LivingEntity.class, HumanoidRenderState.class, QuiverLayer.QUIVER, QuiverLayer::extractQuiver);
         event.register(Creeper.class, CreeperRenderState.class, PartyHatLayer.Creeper.HAT, PartyHatLayer.Creeper::extractHat);
         event.register(Avatar.class, AvatarRenderState.class, PicklePlayer.RENDER_DATA, PicklePlayer::extractRenderData);
+        event.register(IronGolem.class, IronGolemRenderState.class, THICK_GOLEM,
+                (golem, state, partialTicks) -> golem.getUUID().getLeastSignificantBits() % 420 == 0 ? true : null);
     }
 
     @EventCalled

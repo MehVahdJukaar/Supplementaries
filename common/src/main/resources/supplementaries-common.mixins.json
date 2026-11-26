@@ -78,7 +78,6 @@
     "FontRendererMixin",
     "GameRendererMixin",
     "IronGolemRendererMixin",
-    "IronGolemRenderStateMixin",
     "KeyboardHandlerMixin",
     "LevelEventHandlerMixin",
     "LevelRendererMixin",
