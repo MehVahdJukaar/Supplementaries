@@ -277,8 +277,8 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
             JsonObject antique = new JsonObject();
             antique.addProperty("property", "minecraft:has_component");
             antique.addProperty("component", "supplementaries:antique_ink");
-            wrapItemModel(manager, sink, "written_book", antique, "item/written_book_tattered");
-            wrapItemModel(manager, sink, "filled_map", antique, "item/antique_map");
+            sink.appendItemModelCondition(manager, Identifier.withDefaultNamespace("written_book"), antique, Identifier.withDefaultNamespace("item/written_book_tattered"));
+            sink.appendItemModelCondition(manager, Identifier.withDefaultNamespace("filled_map"), antique, Identifier.withDefaultNamespace("item/antique_map"));
         }
     }
 
@@ -287,32 +287,7 @@ public class ModClientDynamicResources extends DynamicClientResourceProvider {
             JsonObject loaded = new JsonObject();
 
             loaded.addProperty("property", "supplementaries:rope_arrow_loaded");
-            wrapItemModel(manager, sink, "crossbow", loaded, "item/crossbow_rope_arrow");
-        }
-    }
-
-    //this wraps whatever definition is there so we play nice with other packs. TODO: think about addong to moonlight lib
-    private static void wrapItemModel(ResourceManager manager, ResourceSink sink, String item, JsonObject condition,
-                                      String modelOnTrue) {
-        Identifier id = Identifier.withDefaultNamespace(item);
-        try (var stream = manager.getResourceOrThrow(ResType.ITEMS.getPath(id)).open()) {
-            JsonObject old = RPUtils.deserializeJson(stream).getAsJsonObject("model");
-
-            JsonObject onTrue = new JsonObject();
-            onTrue.addProperty("type", "minecraft:model");
-            onTrue.addProperty("model", Identifier.withDefaultNamespace(modelOnTrue).toString());
-            if (old.has("tints")) onTrue.add("tints", old.get("tints"));
-
-
-            JsonObject wrapped = condition.deepCopy();
-            wrapped.addProperty("type", "minecraft:condition");
-            wrapped.add("on_true", onTrue);
-            wrapped.add("on_false", old);
-            JsonObject root = new JsonObject();
-            root.add("model", wrapped);
-            sink.addItemModelDefinition(id, root);
-        } catch (Exception e) {
-            Supplementaries.LOGGER.error("Failed to add custom model to {} : ", id, e);
+            sink.appendItemModelCondition(manager, Identifier.withDefaultNamespace("crossbow"), loaded, Identifier.withDefaultNamespace("item/crossbow_rope_arrow"));
         }
     }
 
