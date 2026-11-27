@@ -33,12 +33,8 @@
     "N"
   ],
   "key": {
-    "C": {
-      "item": "buzzier_bees:cupric_candle"
-    },
-    "N": {
-      "tag": "c:ingots/iron"
-    }
+    "C": "buzzier_bees:cupric_candle",
+    "N": "#c:ingots/iron"
   },
   "result": {
     "id": "supplementaries:candle_holder_cupric",

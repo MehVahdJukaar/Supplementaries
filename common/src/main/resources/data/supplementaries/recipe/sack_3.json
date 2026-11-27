@@ -26,12 +26,8 @@
     "111"
   ],
   "key": {
-    "1": {
-      "item": "farmersdelight:canvas"
-    },
-    "2": {
-      "item": "minecraft:string"
-    }
+    "1": "farmersdelight:canvas",
+    "2": "minecraft:string"
   },
   "result": {
     "id": "supplementaries:sack",

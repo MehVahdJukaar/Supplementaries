@@ -18,21 +18,11 @@
     " 7 "
   ],
   "key": {
-    "1": {
-      "item": "minecraft:redstone"
-    },
-    "3": {
-      "item": "minecraft:redstone"
-    },
-    "4": {
-      "item": "minecraft:sea_lantern"
-    },
-    "5": {
-      "item": "minecraft:redstone"
-    },
-    "7": {
-      "item": "minecraft:redstone"
-    }
+    "1": "minecraft:redstone",
+    "3": "minecraft:redstone",
+    "4": "minecraft:sea_lantern",
+    "5": "minecraft:redstone",
+    "7": "minecraft:redstone"
   },
   "result": {
     "id": "supplementaries:redstone_illuminator",

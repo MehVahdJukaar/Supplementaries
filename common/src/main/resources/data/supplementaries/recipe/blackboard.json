@@ -18,15 +18,9 @@
     "12 "
   ],
   "key": {
-    "1": {
-      "tag": "minecraft:wooden_slabs"
-    },
-    "2": {
-      "item": "minecraft:blackstone"
-    },
-    "0": {
-      "tag": "supplementaries:blackboard_white"
-    }
+    "1": "#minecraft:wooden_slabs",
+    "2": "minecraft:blackstone",
+    "0": "#supplementaries:blackboard_white"
   },
   "result": {
     "id": "supplementaries:blackboard",

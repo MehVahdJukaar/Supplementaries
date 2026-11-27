@@ -18,12 +18,8 @@
     " 1 "
   ],
   "key": {
-    "0": {
-      "tag": "c:ingots/gold"
-    },
-    "1": {
-      "tag": "c:nuggets/gold"
-    }
+    "0": "#c:ingots/gold",
+    "1": "#c:nuggets/gold"
   },
   "result": {
     "id": "supplementaries:key",

@@ -18,9 +18,7 @@
     "000"
   ],
   "key": {
-    "0": {
-      "item": "minecraft:flint"
-    }
+    "0": "minecraft:flint"
   },
   "result": {
     "id": "supplementaries:flint_block",

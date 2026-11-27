@@ -18,12 +18,8 @@
     " 0 "
   ],
   "key": {
-    "1": {
-      "tag": "c:strings"
-    },
-    "0": {
-      "item": "minecraft:cyan_wool"
-    }
+    "1": "#c:strings",
+    "0": "minecraft:cyan_wool"
   },
   "result": {
     "id": "supplementaries:bunting_cyan",

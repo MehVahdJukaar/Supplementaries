@@ -12,8 +12,6 @@
     }
   ],
   "type": "supplementaries:item_lore",
-  "ingredient": {
-    "item": "minecraft:name_tag"
-  },
+  "ingredient": "minecraft:name_tag",
   "set_lore": true
 }

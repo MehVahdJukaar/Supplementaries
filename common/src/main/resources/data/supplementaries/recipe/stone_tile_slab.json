@@ -18,9 +18,7 @@
     "   "
   ],
   "key": {
-    "1": {
-      "item": "supplementaries:stone_tile"
-    }
+    "1": "supplementaries:stone_tile"
   },
   "result": {
     "id": "supplementaries:stone_tile_slab",

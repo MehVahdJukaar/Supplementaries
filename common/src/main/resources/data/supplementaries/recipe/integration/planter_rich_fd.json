@@ -34,15 +34,9 @@
     "111"
   ],
   "key": {
-    "1": {
-      "item": "minecraft:brick"
-    },
-    "0": {
-      "item": "minecraft:bone_meal"
-    },
-    "2": {
-      "item": "farmersdelight:rich_soil"
-    }
+    "1": "minecraft:brick",
+    "0": "minecraft:bone_meal",
+    "2": "farmersdelight:rich_soil"
   },
   "result": {
     "id": "supplementaries:planter",

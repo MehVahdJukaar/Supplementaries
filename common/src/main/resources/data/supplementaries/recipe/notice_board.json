@@ -18,12 +18,8 @@
     "000"
   ],
   "key": {
-    "0": {
-      "tag": "minecraft:planks"
-    },
-    "1": {
-      "item": "minecraft:paper"
-    }
+    "0": "#minecraft:planks",
+    "1": "minecraft:paper"
   },
   "result": {
     "id": "supplementaries:notice_board",

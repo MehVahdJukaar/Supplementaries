@@ -18,12 +18,8 @@
     " 2 "
   ],
   "key": {
-    "1": {
-      "item": "minecraft:clay"
-    },
-    "2": {
-      "item": "minecraft:smooth_stone_slab"
-    }
+    "1": "minecraft:clay",
+    "2": "minecraft:smooth_stone_slab"
   },
   "result": {
     "id": "supplementaries:statue",

@@ -21,9 +21,7 @@
   ],
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "supplementaries:ash_bricks"
-    }
+    "supplementaries:ash_bricks"
   ],
   "tool": {
     "type": "neoforge:compound",

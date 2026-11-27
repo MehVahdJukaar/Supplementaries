@@ -26,9 +26,7 @@
     "000"
   ],
   "key": {
-    "0": {
-      "item": "create:cardboard"
-    }
+    "0": "create:cardboard"
   },
   "result": {
     "id": "supplementaries:present",

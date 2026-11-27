@@ -17,9 +17,7 @@
     "11"
   ],
   "key": {
-    "1": {
-      "item": "minecraft:gravel"
-    }
+    "1": "minecraft:gravel"
   },
   "result": {
     "id": "supplementaries:gravel_bricks",

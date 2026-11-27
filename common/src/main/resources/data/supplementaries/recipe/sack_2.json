@@ -46,12 +46,8 @@
     "111"
   ],
   "key": {
-    "1": {
-      "item": "minecraft:wheat"
-    },
-    "2": {
-      "tag": "c:strings"
-    }
+    "1": "minecraft:wheat",
+    "2": "#c:strings"
   },
   "result": {
     "id": "supplementaries:sack",

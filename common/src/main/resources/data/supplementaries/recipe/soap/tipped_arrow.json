@@ -13,12 +13,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:tipped_arrow"
-    },
-    {
-      "item": "supplementaries:soap"
-    }
+    "minecraft:tipped_arrow",
+    "supplementaries:soap"
   ],
   "result": {
     "id": "minecraft:arrow",

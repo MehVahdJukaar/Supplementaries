@@ -56,15 +56,9 @@
     "000"
   ],
   "key": {
-    "0": {
-      "item": "minecraft:brick"
-    },
-    "1": {
-      "item": "minecraft:bone_meal"
-    },
-    "2": {
-      "item": "minecraft:dirt"
-    }
+    "0": "minecraft:brick",
+    "1": "minecraft:bone_meal",
+    "2": "minecraft:dirt"
   },
   "result": {
     "id": "supplementaries:planter",

@@ -18,9 +18,7 @@
     "   "
   ],
   "key": {
-    "0": {
-      "item": "minecraft:polished_blackstone_bricks"
-    }
+    "0": "minecraft:polished_blackstone_bricks"
   },
   "result": {
     "id": "supplementaries:blackstone_tile",

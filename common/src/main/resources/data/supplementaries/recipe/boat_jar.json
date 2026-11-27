@@ -13,12 +13,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "supplementaries:jar"
-    },
-    {
-      "tag": "minecraft:boats"
-    }
+    "supplementaries:jar",
+    "#minecraft:boats"
   ],
   "result": {
     "id": "supplementaries:jar_boat",

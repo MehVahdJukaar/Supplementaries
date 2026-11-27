@@ -18,12 +18,8 @@
     "0  "
   ],
   "key": {
-    "0": {
-      "tag": "c:ingots/iron"
-    },
-    "1": {
-      "tag": "c:nuggets/iron"
-    }
+    "0": "#c:ingots/iron",
+    "1": "#c:nuggets/iron"
   },
   "result": {
     "id": "supplementaries:bubble_blower",

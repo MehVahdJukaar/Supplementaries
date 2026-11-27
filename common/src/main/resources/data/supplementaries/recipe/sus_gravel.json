@@ -12,9 +12,7 @@
     }
   ],
   "type": "supplementaries:sus_crafting",
-  "ingredient": {
-    "item": "minecraft:gravel"
-  },
+  "ingredient": "minecraft:gravel",
   "result": {
     "id": "minecraft:suspicious_gravel"
   }

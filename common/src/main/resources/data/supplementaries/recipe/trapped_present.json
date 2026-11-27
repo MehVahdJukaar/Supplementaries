@@ -12,7 +12,5 @@
     }
   ],
   "type": "supplementaries:trapped_present",
-  "ingredient": {
-    "item": "minecraft:tripwire_hook"
-  }
+  "ingredient": "minecraft:tripwire_hook"
 }

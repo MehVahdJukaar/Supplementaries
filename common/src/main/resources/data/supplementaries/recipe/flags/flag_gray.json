@@ -19,12 +19,8 @@
     "2  "
   ],
   "key": {
-    "1": {
-      "item": "minecraft:gray_wool"
-    },
-    "2": {
-      "tag": "c:rods/wooden"
-    }
+    "1": "minecraft:gray_wool",
+    "2": "#c:rods/wooden"
   },
   "result": {
     "id": "supplementaries:flag_gray",

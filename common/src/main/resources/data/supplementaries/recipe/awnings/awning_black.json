@@ -21,12 +21,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "supplementaries:awning"
-    },
-    {
-      "tag": "c:dyes/black"
-    }
+    "supplementaries:awning",
+    "#c:dyes/black"
   ],
   "result": {
     "id": "supplementaries:awning_black",

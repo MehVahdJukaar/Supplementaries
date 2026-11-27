@@ -13,12 +13,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "supplementaries:cannon"
-    },
-    {
-      "item": "minecraft:bamboo_raft"
-    }
+    "supplementaries:cannon",
+    "minecraft:bamboo_raft"
   ],
   "result": {
     "id": "supplementaries:cannon_raft_bamboo",

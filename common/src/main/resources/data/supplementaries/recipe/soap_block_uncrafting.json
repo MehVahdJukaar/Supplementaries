@@ -16,9 +16,7 @@
     "0"
   ],
   "key": {
-    "0": {
-      "item": "supplementaries:soap_block"
-    }
+    "0": "supplementaries:soap_block"
   },
   "result": {
     "id": "supplementaries:soap",

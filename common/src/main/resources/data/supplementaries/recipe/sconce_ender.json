@@ -26,12 +26,8 @@
     " 2 "
   ],
   "key": {
-    "1": {
-      "item": "endergetic:ender_torch"
-    },
-    "2": {
-      "tag": "c:nuggets/iron"
-    }
+    "1": "endergetic:ender_torch",
+    "2": "#c:nuggets/iron"
   },
   "result": {
     "id": "supplementaries:sconce_ender",

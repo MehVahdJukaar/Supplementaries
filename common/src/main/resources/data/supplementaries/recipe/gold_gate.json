@@ -44,12 +44,8 @@
     "101"
   ],
   "key": {
-    "1": {
-      "tag": "c:nuggets/gold"
-    },
-    "0": {
-      "tag": "c:ingots/gold"
-    }
+    "1": "#c:nuggets/gold",
+    "0": "#c:ingots/gold"
   },
   "result": {
     "id": "supplementaries:gold_gate",

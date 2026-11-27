@@ -26,9 +26,7 @@
     "1  "
   ],
   "key": {
-    "1": {
-      "tag": "c:crops/flax"
-    }
+    "1": "#c:crops/flax"
   },
   "result": {
     "id": "supplementaries:rope",

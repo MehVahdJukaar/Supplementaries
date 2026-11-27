@@ -16,9 +16,7 @@
     "0"
   ],
   "key": {
-    "0": {
-      "item": "supplementaries:flax_block"
-    }
+    "0": "supplementaries:flax_block"
   },
   "result": {
     "id": "supplementaries:flax",

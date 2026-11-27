@@ -18,12 +18,8 @@
     " 0 "
   ],
   "key": {
-    "1": {
-      "tag": "c:strings"
-    },
-    "0": {
-      "item": "minecraft:red_wool"
-    }
+    "1": "#c:strings",
+    "0": "minecraft:red_wool"
   },
   "result": {
     "id": "supplementaries:bunting_red",

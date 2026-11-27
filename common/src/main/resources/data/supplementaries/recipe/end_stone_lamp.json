@@ -18,15 +18,9 @@
     "CCC"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:end_rod"
-    },
-    "B": {
-      "item": "minecraft:end_stone_bricks"
-    },
-    "C": {
-      "item": "minecraft:end_stone_brick_slab"
-    }
+    "A": "minecraft:end_rod",
+    "B": "minecraft:end_stone_bricks",
+    "C": "minecraft:end_stone_brick_slab"
   },
   "result": {
     "id": "supplementaries:end_stone_lamp",

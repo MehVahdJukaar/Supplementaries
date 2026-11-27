@@ -13,7 +13,5 @@
   ],
   "type": "supplementaries:antique_book",
   "set_antique": true,
-  "ingredient": {
-    "item": "supplementaries:antique_ink"
-  }
+  "ingredient": "supplementaries:antique_ink"
 }

@@ -18,15 +18,9 @@
     "111"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:redstone"
-    },
-    "1": {
-      "item": "minecraft:cobblestone"
-    },
-    "2": {
-      "tag": "c:ingots/iron"
-    }
+    "#": "minecraft:redstone",
+    "1": "minecraft:cobblestone",
+    "2": "#c:ingots/iron"
   },
   "result": {
     "id": "supplementaries:relayer"

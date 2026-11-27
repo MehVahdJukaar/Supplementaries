@@ -21,12 +21,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "quark:dirty_shard"
-    },
-    {
-      "item": "supplementaries:soap"
-    }
+    "quark:dirty_shard",
+    "supplementaries:soap"
   ],
   "result": {
     "id": "quark:clear_shard",

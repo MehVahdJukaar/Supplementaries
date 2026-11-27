@@ -21,18 +21,10 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:drinks/milk"
-    },
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "tag": "c:eggs"
-    }
+    "minecraft:sugar",
+    "#c:drinks/milk",
+    "#c:foods/dough",
+    "#c:eggs"
   ],
   "result": {
     "id": "supplementaries:pancake",

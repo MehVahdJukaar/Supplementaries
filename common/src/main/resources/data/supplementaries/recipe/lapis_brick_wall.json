@@ -17,9 +17,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "supplementaries:lapis_bricks"
-    }
+    "#": "supplementaries:lapis_bricks"
   },
   "result": {
     "id": "supplementaries:lapis_bricks_wall",

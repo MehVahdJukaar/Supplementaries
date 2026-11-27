@@ -19,9 +19,7 @@
     "11 "
   ],
   "key": {
-    "1": {
-      "tag": "c:ingots/gold"
-    }
+    "1": "#c:ingots/gold"
   },
   "result": {
     "id": "supplementaries:gold_door",

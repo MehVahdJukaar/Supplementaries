@@ -21,12 +21,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "alexscaves:cave_paintings"
-    },
-    {
-      "item": "supplementaries:soap"
-    }
+    "#alexscaves:cave_paintings",
+    "supplementaries:soap"
   ],
   "result": {
     "id": "alexscaves:smooth_limestone",

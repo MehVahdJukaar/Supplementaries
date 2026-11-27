@@ -18,12 +18,8 @@
     "000"
   ],
   "key": {
-    "1": {
-      "tag": "minecraft:wool_carpets"
-    },
-    "0": {
-      "item": "minecraft:bamboo"
-    }
+    "1": "#minecraft:wool_carpets",
+    "0": "minecraft:bamboo"
   },
   "result": {
     "id": "supplementaries:lunch_basket",

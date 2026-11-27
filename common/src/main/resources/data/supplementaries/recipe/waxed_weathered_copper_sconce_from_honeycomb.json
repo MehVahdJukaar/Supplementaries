@@ -14,12 +14,8 @@
   "type": "minecraft:crafting_shapeless",
   "group": "waxed_copper_sconce",
   "ingredients": [
-    {
-      "item": "supplementaries:weathered_copper_sconce"
-    },
-    {
-      "item": "minecraft:honeycomb"
-    }
+    "supplementaries:weathered_copper_sconce",
+    "minecraft:honeycomb"
   ],
   "result": {
     "id": "supplementaries:waxed_weathered_copper_sconce",

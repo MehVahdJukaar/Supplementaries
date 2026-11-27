@@ -12,9 +12,7 @@
     }
   ],
   "type": "minecraft:smelting",
-  "ingredient": {
-    "tag": "c:ash"
-  },
+  "ingredient": "#c:ash",
   "result": {
     "id": "supplementaries:ash_brick"
   },

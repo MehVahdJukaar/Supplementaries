@@ -18,12 +18,8 @@
     " 2 "
   ],
   "key": {
-    "1": {
-      "item": "minecraft:copper_torch"
-    },
-    "2": {
-      "item": "minecraft:copper_nugget"
-    }
+    "1": "minecraft:copper_torch",
+    "2": "minecraft:copper_nugget"
   },
   "result": {
     "id": "supplementaries:copper_sconce",

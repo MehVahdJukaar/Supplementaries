@@ -18,12 +18,8 @@
     "000"
   ],
   "key": {
-    "0": {
-      "item": "minecraft:paper"
-    },
-    "1": {
-      "item": "minecraft:tripwire_hook"
-    }
+    "0": "minecraft:paper",
+    "1": "minecraft:tripwire_hook"
   },
   "result": {
     "id": "supplementaries:trapped_present",

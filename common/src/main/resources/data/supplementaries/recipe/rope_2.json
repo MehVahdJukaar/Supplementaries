@@ -32,9 +32,7 @@
     "1  "
   ],
   "key": {
-    "1": {
-      "tag": "c:strings"
-    }
+    "1": "#c:strings"
   },
   "result": {
     "id": "supplementaries:rope",

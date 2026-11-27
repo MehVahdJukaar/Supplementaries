@@ -18,12 +18,8 @@
     "101"
   ],
   "key": {
-    "1": {
-      "tag": "c:nuggets/iron"
-    },
-    "0": {
-      "tag": "c:ingots/iron"
-    }
+    "1": "#c:nuggets/iron",
+    "0": "#c:ingots/iron"
   },
   "result": {
     "id": "supplementaries:iron_gate",

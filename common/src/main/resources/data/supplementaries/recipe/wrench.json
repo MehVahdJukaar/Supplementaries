@@ -18,9 +18,7 @@
     " 1 "
   ],
   "key": {
-    "1": {
-      "tag": "c:ingots/copper"
-    }
+    "1": "#c:ingots/copper"
   },
   "result": {
     "id": "supplementaries:wrench",

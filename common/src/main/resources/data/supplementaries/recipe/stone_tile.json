@@ -18,9 +18,7 @@
     "   "
   ],
   "key": {
-    "0": {
-      "item": "minecraft:stone_bricks"
-    }
+    "0": "minecraft:stone_bricks"
   },
   "result": {
     "id": "supplementaries:stone_tile",

@@ -18,18 +18,10 @@
     "373"
   ],
   "key": {
-    "0": {
-      "tag": "minecraft:planks"
-    },
-    "3": {
-      "item": "minecraft:cobblestone"
-    },
-    "4": {
-      "tag": "c:ingots/copper"
-    },
-    "7": {
-      "item": "minecraft:redstone"
-    }
+    "0": "#minecraft:planks",
+    "3": "minecraft:cobblestone",
+    "4": "#c:ingots/copper",
+    "7": "minecraft:redstone"
   },
   "result": {
     "id": "supplementaries:turn_table",

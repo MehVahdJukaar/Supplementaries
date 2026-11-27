@@ -18,12 +18,8 @@
     " 0 "
   ],
   "key": {
-    "1": {
-      "tag": "c:strings"
-    },
-    "0": {
-      "item": "minecraft:white_wool"
-    }
+    "1": "#c:strings",
+    "0": "minecraft:white_wool"
   },
   "result": {
     "id": "supplementaries:bunting_white",

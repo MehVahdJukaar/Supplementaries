@@ -13,12 +13,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:dyes/cyan"
-    },
-    {
-      "item": "supplementaries:candle_holder"
-    }
+    "#c:dyes/cyan",
+    "supplementaries:candle_holder"
   ],
   "result": {
     "id": "supplementaries:candle_holder_cyan",

@@ -297,7 +297,7 @@ public class SpecialRecipeDisplays {
             if (!(holder.value() instanceof SusRecipe sus)) {
                 continue;
             }
-            ItemStack output = sus.result.copy();
+            ItemStack output = sus.result.create();
             List<Ingredient> inputs = List.of(sus.ingredient, content);
             Identifier id = Supplementaries.res("/" + Utils.getID(output.getItem()).getPath());
             ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),

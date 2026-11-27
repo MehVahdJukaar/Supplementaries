@@ -14,12 +14,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:paper"
-    },
-    {
-      "item": "minecraft:dragon_head"
-    }
+    "minecraft:paper",
+    "minecraft:dragon_head"
   ],
   "result": {
     "count": 1,

@@ -18,15 +18,9 @@
     " 7 "
   ],
   "key": {
-    "1": {
-      "tag": "c:ingots/iron"
-    },
-    "4": {
-      "item": "minecraft:iron_bars"
-    },
-    "7": {
-      "item": "minecraft:redstone"
-    }
+    "1": "#c:ingots/iron",
+    "4": "minecraft:iron_bars",
+    "7": "minecraft:redstone"
   },
   "result": {
     "id": "supplementaries:wind_vane",

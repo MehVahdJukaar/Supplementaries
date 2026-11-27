@@ -21,12 +21,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "supplementaries:blackboard"
-    },
-    {
-      "item": "supplementaries:soap"
-    }
+    "supplementaries:blackboard",
+    "supplementaries:soap"
   ],
   "result": {
     "id": "supplementaries:blackboard",

@@ -17,6 +17,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.crafting.*;
@@ -31,21 +32,21 @@ public class SusRecipe extends CustomRecipe {
 
     public static final MapCodec<SusRecipe> CODEC = RecordCodecBuilder.mapCodec((i) -> i.group(
             Ingredient.CODEC.fieldOf("ingredient").forGetter((arg) -> arg.ingredient),
-            ItemStack.CODEC.fieldOf("result").forGetter((arg) -> arg.result)
+            ItemStackTemplate.CODEC.fieldOf("result").forGetter((arg) -> arg.result)
     ).apply(i, SusRecipe::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, SusRecipe> STREAM_CODEC = StreamCodec.composite(
             Ingredient.CONTENTS_STREAM_CODEC, i -> i.ingredient,
-            ItemStack.STREAM_CODEC, i -> i.result,
+            ItemStackTemplate.STREAM_CODEC, i -> i.result,
             SusRecipe::new
     );
     public final Ingredient ingredient;
-    public final ItemStack result;
+    public final ItemStackTemplate result;
 
 
-    public SusRecipe(Ingredient ingredient, ItemStack itemStack) {
+    public SusRecipe(Ingredient ingredient, ItemStackTemplate result) {
         this.ingredient = ingredient;
-        this.result = itemStack;
+        this.result = result;
     }
 
     @Override
@@ -84,8 +85,7 @@ public class SusRecipe extends CustomRecipe {
                 something = stack;
             }
         }
-        ItemStack result = this.result.copyWithCount(1);
-        result.applyComponents(gravel.getComponentsPatch());
+        ItemStack result = this.result.apply(1, gravel.getComponentsPatch());
 
         if (BlockEntityType.BRUSHABLE_BLOCK.isValid(((BlockItem) result.getItem()).getBlock().defaultBlockState())) {
             CompoundTag nbt = new CompoundTag();

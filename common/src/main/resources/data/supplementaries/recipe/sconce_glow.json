@@ -26,12 +26,8 @@
     " 2 "
   ],
   "key": {
-    "1": {
-      "item": "infernalexp:glowlight_torch"
-    },
-    "2": {
-      "tag": "c:nuggets/iron"
-    }
+    "1": "infernalexp:glowlight_torch",
+    "2": "#c:nuggets/iron"
   },
   "result": {
     "id": "supplementaries:sconce_glow",

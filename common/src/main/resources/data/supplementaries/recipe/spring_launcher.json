@@ -18,18 +18,10 @@
     "030"
   ],
   "key": {
-    "0": {
-      "tag": "c:ingots/iron"
-    },
-    "1": {
-      "item": "minecraft:slime_block"
-    },
-    "2": {
-      "item": "minecraft:sticky_piston"
-    },
-    "3": {
-      "item": "minecraft:gunpowder"
-    }
+    "0": "#c:ingots/iron",
+    "1": "minecraft:slime_block",
+    "2": "minecraft:sticky_piston",
+    "3": "minecraft:gunpowder"
   },
   "result": {
     "id": "supplementaries:spring_launcher",

@@ -18,15 +18,9 @@
     "CCC"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:soul_torch"
-    },
-    "B": {
-      "item": "minecraft:polished_blackstone_bricks"
-    },
-    "C": {
-      "item": "minecraft:polished_blackstone_brick_slab"
-    }
+    "A": "minecraft:soul_torch",
+    "B": "minecraft:polished_blackstone_bricks",
+    "C": "minecraft:polished_blackstone_brick_slab"
   },
   "result": {
     "id": "supplementaries:blackstone_lamp",

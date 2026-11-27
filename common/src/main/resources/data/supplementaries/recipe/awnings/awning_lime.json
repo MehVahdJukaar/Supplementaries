@@ -21,12 +21,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "supplementaries:awning"
-    },
-    {
-      "tag": "c:dyes/lime"
-    }
+    "supplementaries:awning",
+    "#c:dyes/lime"
   ],
   "result": {
     "id": "supplementaries:awning_lime",

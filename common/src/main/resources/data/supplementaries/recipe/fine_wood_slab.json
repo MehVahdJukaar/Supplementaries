@@ -16,9 +16,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "supplementaries:fine_wood"
-    }
+    "#": "supplementaries:fine_wood"
   },
   "result": {
     "id": "supplementaries:fine_wood_slab",

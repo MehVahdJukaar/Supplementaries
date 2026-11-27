@@ -18,12 +18,8 @@
     "010"
   ],
   "key": {
-    "0": {
-      "item": "minecraft:glass"
-    },
-    "1": {
-      "tag": "c:ingots/gold"
-    }
+    "0": "minecraft:glass",
+    "1": "#c:ingots/gold"
   },
   "result": {
     "id": "supplementaries:hourglass",

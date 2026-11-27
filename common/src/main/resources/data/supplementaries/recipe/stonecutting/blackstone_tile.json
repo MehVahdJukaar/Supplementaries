@@ -12,9 +12,7 @@
     }
   ],
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "minecraft:polished_blackstone_bricks"
-  },
+  "ingredient": "minecraft:polished_blackstone_bricks",
   "result": {
     "count": 1,
     "id": "supplementaries:blackstone_tile"

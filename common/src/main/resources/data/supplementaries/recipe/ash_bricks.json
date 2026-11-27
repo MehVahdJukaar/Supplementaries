@@ -17,9 +17,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "supplementaries:ash_brick"
-    }
+    "#": "supplementaries:ash_brick"
   },
   "result": {
     "id": "supplementaries:ash_bricks"

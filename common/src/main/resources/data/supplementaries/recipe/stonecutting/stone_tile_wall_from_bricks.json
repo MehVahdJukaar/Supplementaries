@@ -12,9 +12,7 @@
     }
   ],
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "supplementaries:stone_tile"
-  },
+  "ingredient": "supplementaries:stone_tile",
   "result": {
     "count": 1,
     "id": "supplementaries:stone_tile_wall"

@@ -19,12 +19,8 @@
     "222"
   ],
   "key": {
-    "1": {
-      "tag": "minecraft:wooden_slabs"
-    },
-    "2": {
-      "item": "minecraft:glass"
-    }
+    "1": "#minecraft:wooden_slabs",
+    "2": "minecraft:glass"
   },
   "result": {
     "id": "supplementaries:jar",

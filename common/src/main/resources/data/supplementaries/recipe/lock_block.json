@@ -18,15 +18,9 @@
     "101"
   ],
   "key": {
-    "1": {
-      "tag": "c:ingots/iron"
-    },
-    "0": {
-      "tag": "minecraft:planks"
-    },
-    "2": {
-      "item": "minecraft:redstone"
-    }
+    "1": "#c:ingots/iron",
+    "0": "#minecraft:planks",
+    "2": "minecraft:redstone"
   },
   "result": {
     "id": "supplementaries:lock_block",

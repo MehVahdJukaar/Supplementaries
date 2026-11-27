@@ -18,9 +18,7 @@
     "000"
   ],
   "key": {
-    "0": {
-      "item": "minecraft:sugar"
-    }
+    "0": "minecraft:sugar"
   },
   "result": {
     "id": "supplementaries:sugar_cube",

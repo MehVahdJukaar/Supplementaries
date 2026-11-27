@@ -12,12 +12,8 @@
     }
   ],
   "type": "supplementaries:add_charges",
-  "charge": {
-    "tag": "supplementaries:ropes"
-  },
-  "ingredient": {
-    "item": "supplementaries:rope_arrow"
-  },
+  "charge": "#supplementaries:ropes",
+  "ingredient": "supplementaries:rope_arrow",
   "charges_per_item": 1,
   "result": "supplementaries:rope_arrow"
 }

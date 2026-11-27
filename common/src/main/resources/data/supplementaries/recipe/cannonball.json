@@ -26,9 +26,7 @@
     " 1 "
   ],
   "key": {
-    "1": {
-      "item": "minecraft:iron_block"
-    }
+    "1": "minecraft:iron_block"
   },
   "result": {
     "id": "supplementaries:cannonball",

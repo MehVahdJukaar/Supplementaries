@@ -17,12 +17,8 @@
     "333"
   ],
   "key": {
-    "1": {
-      "tag": "c:rods/wooden"
-    },
-    "3": {
-      "item": "minecraft:stone"
-    }
+    "1": "#c:rods/wooden",
+    "3": "minecraft:stone"
   },
   "result": {
     "id": "supplementaries:crank",

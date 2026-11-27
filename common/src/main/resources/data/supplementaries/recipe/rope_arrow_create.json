@@ -12,12 +12,8 @@
     }
   ],
   "type": "supplementaries:add_charges",
-  "charge": {
-    "tag": "supplementaries:ropes"
-  },
-  "ingredient": {
-    "item": "minecraft:arrow"
-  },
+  "charge": "#supplementaries:ropes",
+  "ingredient": "minecraft:arrow",
   "charges_per_item": 1,
   "result": "supplementaries:rope_arrow"
 }

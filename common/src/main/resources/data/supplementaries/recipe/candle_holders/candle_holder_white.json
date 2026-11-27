@@ -19,12 +19,8 @@
     " N "
   ],
   "key": {
-    "C": {
-      "item": "minecraft:white_candle"
-    },
-    "N": {
-      "tag": "c:ingots/iron"
-    }
+    "C": "minecraft:white_candle",
+    "N": "#c:ingots/iron"
   },
   "result": {
     "id": "supplementaries:candle_holder_white",

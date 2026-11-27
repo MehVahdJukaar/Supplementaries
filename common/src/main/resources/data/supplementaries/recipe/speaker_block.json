@@ -18,12 +18,8 @@
     "000"
   ],
   "key": {
-    "0": {
-      "tag": "minecraft:planks"
-    },
-    "1": {
-      "item": "minecraft:emerald"
-    }
+    "0": "#minecraft:planks",
+    "1": "minecraft:emerald"
   },
   "result": {
     "id": "supplementaries:speaker_block",

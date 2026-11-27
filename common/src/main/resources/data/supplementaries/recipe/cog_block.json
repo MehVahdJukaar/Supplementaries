@@ -18,12 +18,8 @@
     "111"
   ],
   "key": {
-    "1": {
-      "tag": "c:ingots/copper"
-    },
-    "2": {
-      "item": "minecraft:redstone_block"
-    }
+    "1": "#c:ingots/copper",
+    "2": "minecraft:redstone_block"
   },
   "result": {
     "id": "supplementaries:cog_block",

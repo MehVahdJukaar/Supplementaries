@@ -12,8 +12,6 @@
     }
   ],
   "type": "supplementaries:weathered_map",
-  "ingredient": {
-    "item": "supplementaries:antique_ink"
-  },
+  "ingredient": "supplementaries:antique_ink",
   "set_antique": true
 }

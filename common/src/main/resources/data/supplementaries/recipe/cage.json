@@ -18,15 +18,9 @@
     "000"
   ],
   "key": {
-    "0": {
-      "tag": "minecraft:wooden_slabs"
-    },
-    "1": {
-      "tag": "c:ingots/iron"
-    },
-    "2": {
-      "item": "minecraft:iron_bars"
-    }
+    "0": "#minecraft:wooden_slabs",
+    "1": "#c:ingots/iron",
+    "2": "minecraft:iron_bars"
   },
   "result": {
     "id": "supplementaries:cage",

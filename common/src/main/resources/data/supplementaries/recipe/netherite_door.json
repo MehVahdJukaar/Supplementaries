@@ -13,12 +13,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "supplementaries:gold_door"
-    },
-    {
-      "item": "minecraft:netherite_scrap"
-    }
+    "supplementaries:gold_door",
+    "minecraft:netherite_scrap"
   ],
   "result": {
     "id": "supplementaries:netherite_door"

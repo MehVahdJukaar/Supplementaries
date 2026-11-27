@@ -12,9 +12,7 @@
     }
   ],
   "type": "supplementaries:sus_crafting",
-  "ingredient": {
-    "item": "minecraft:sand"
-  },
+  "ingredient": "minecraft:sand",
   "result": {
     "id": "minecraft:suspicious_sand"
   }

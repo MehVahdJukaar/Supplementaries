@@ -17,12 +17,8 @@
     "0"
   ],
   "key": {
-    "1": {
-      "tag": "minecraft:planks"
-    },
-    "0": {
-      "item": "minecraft:smooth_stone_slab"
-    }
+    "1": "#minecraft:planks",
+    "0": "minecraft:smooth_stone_slab"
   },
   "result": {
     "id": "supplementaries:hat_stand"

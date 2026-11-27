@@ -31,12 +31,8 @@
     "111"
   ],
   "key": {
-    "2": {
-      "tag": "minecraft:coals"
-    },
-    "1": {
-      "tag": "c:ingots/copper"
-    }
+    "2": "#minecraft:coals",
+    "1": "#c:ingots/copper"
   },
   "result": {
     "id": "supplementaries:fire_pit",

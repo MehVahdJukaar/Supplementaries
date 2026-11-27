@@ -18,15 +18,9 @@
     "111"
   ],
   "key": {
-    "1": {
-      "tag": "minecraft:planks"
-    },
-    "0": {
-      "tag": "c:ingots/iron"
-    },
-    "2": {
-      "item": "minecraft:dispenser"
-    }
+    "1": "#minecraft:planks",
+    "0": "#c:ingots/iron",
+    "2": "minecraft:dispenser"
   },
   "result": {
     "id": "supplementaries:cannon",

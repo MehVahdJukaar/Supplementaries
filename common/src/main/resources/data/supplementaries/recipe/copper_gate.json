@@ -18,12 +18,8 @@
     "101"
   ],
   "key": {
-    "1": {
-      "item": "minecraft:copper_nugget"
-    },
-    "0": {
-      "tag": "c:ingots/copper"
-    }
+    "1": "minecraft:copper_nugget",
+    "0": "#c:ingots/copper"
   },
   "result": {
     "id": "supplementaries:copper_gate",

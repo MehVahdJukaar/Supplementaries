@@ -18,12 +18,8 @@
     "111"
   ],
   "key": {
-    "1": {
-      "tag": "minecraft:wooden_slabs"
-    },
-    "0": {
-      "item": "minecraft:dirt"
-    }
+    "1": "#minecraft:wooden_slabs",
+    "0": "minecraft:dirt"
   },
   "result": {
     "id": "supplementaries:flower_box",

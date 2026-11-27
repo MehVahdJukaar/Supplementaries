@@ -1,13 +1,7 @@
 {
   "type": "minecraft:smithing_trim",
-  "addition": {
-    "tag": "minecraft:trim_materials"
-  },
-  "base": {
-    "tag": "minecraft:trimmable_armor"
-  },
+  "addition": "#minecraft:trim_materials",
+  "base": "#minecraft:trimmable_armor",
   "pattern": "supplementaries:blast",
-  "template": {
-    "item": "supplementaries:blast_armor_trim_smithing_template"
-  }
+  "template": "supplementaries:blast_armor_trim_smithing_template"
 }

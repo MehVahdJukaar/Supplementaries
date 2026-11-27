@@ -21,12 +21,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "immersive_weathering:soot"
-    },
-    {
-      "item": "immersive_weathering:soot"
-    }
+    "immersive_weathering:soot",
+    "immersive_weathering:soot"
   ],
   "result": {
     "id": "supplementaries:ash",

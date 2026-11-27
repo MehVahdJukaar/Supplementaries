@@ -13,24 +13,12 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:water_bucket"
-    },
-    {
-      "tag": "c:ash"
-    },
-    {
-      "tag": "c:ash"
-    },
-    {
-      "tag": "c:ash"
-    },
-    {
-      "tag": "c:ash"
-    },
-    {
-      "item": "minecraft:porkchop"
-    }
+    "minecraft:water_bucket",
+    "#c:ash",
+    "#c:ash",
+    "#c:ash",
+    "#c:ash",
+    "minecraft:porkchop"
   ],
   "result": {
     "id": "supplementaries:soap",

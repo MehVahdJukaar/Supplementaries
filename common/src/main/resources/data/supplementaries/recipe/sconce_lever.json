@@ -18,12 +18,8 @@
     " 2 "
   ],
   "key": {
-    "1": {
-      "item": "supplementaries:sconce"
-    },
-    "2": {
-      "item": "minecraft:redstone"
-    }
+    "1": "supplementaries:sconce",
+    "2": "minecraft:redstone"
   },
   "result": {
     "id": "supplementaries:sconce_lever",

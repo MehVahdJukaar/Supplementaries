@@ -17,9 +17,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "supplementaries:blackstone_tile"
-    }
+    "#": "supplementaries:blackstone_tile"
   },
   "result": {
     "id": "supplementaries:blackstone_tile_wall",

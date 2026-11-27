@@ -21,9 +21,7 @@
   ],
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "supplementaries:cannon_boat_oak"
-    }
+    "supplementaries:cannon_boat_oak"
   ],
   "tool": {
     "type": "neoforge:compound",

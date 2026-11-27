@@ -12,9 +12,7 @@
     }
   ],
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "supplementaries:lapis_bricks"
-  },
+  "ingredient": "supplementaries:lapis_bricks",
   "result": {
     "count": 2,
     "id": "supplementaries:lapis_bricks_slab"

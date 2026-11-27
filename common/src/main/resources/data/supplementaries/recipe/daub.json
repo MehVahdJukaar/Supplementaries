@@ -18,12 +18,8 @@
     "   "
   ],
   "key": {
-    "1": {
-      "item": "minecraft:clay_ball"
-    },
-    "2": {
-      "tag": "supplementaries:straw"
-    }
+    "1": "minecraft:clay_ball",
+    "2": "#supplementaries:straw"
   },
   "result": {
     "id": "supplementaries:daub",

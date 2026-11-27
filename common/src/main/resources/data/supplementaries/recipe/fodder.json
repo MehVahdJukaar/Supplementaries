@@ -13,12 +13,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:hay_block"
-    },
-    {
-      "item": "supplementaries:flax_block"
-    }
+    "minecraft:hay_block",
+    "supplementaries:flax_block"
   ],
   "result": {
     "id": "supplementaries:fodder",

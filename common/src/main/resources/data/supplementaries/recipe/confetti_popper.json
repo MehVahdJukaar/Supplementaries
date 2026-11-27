@@ -18,15 +18,9 @@
     " 0 "
   ],
   "key": {
-    "0": {
-      "item": "minecraft:paper"
-    },
-    "2": {
-      "item": "minecraft:gunpowder"
-    },
-    "1": {
-      "tag": "c:dyes"
-    }
+    "0": "minecraft:paper",
+    "2": "minecraft:gunpowder",
+    "1": "#c:dyes"
   },
   "result": {
     "id": "supplementaries:confetti_popper",

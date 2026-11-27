@@ -18,9 +18,7 @@
     "   "
   ],
   "key": {
-    "1": {
-      "item": "supplementaries:checker_block"
-    }
+    "1": "supplementaries:checker_block"
   },
   "result": {
     "id": "supplementaries:checker_slab",

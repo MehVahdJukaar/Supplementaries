@@ -26,12 +26,8 @@
     " 2 "
   ],
   "key": {
-    "1": {
-      "item": "architects_palette:nether_brass_torch"
-    },
-    "2": {
-      "item": "architects_palette:nether_brass_nugget"
-    }
+    "1": "architects_palette:nether_brass_torch",
+    "2": "architects_palette:nether_brass_nugget"
   },
   "result": {
     "id": "supplementaries:sconce_nether_brass",

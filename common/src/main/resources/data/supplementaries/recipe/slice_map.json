@@ -27,12 +27,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "supplementaries:altimeters"
-    },
-    {
-      "item": "minecraft:map"
-    }
+    "#supplementaries:altimeters",
+    "minecraft:map"
   ],
   "result": {
     "id": "supplementaries:slice_map",

@@ -12,8 +12,6 @@
     }
   ],
   "type": "supplementaries:weathered_map",
-  "ingredient": {
-    "item": "supplementaries:soap"
-  },
+  "ingredient": "supplementaries:soap",
   "set_antique": false
 }

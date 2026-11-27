@@ -14,12 +14,8 @@
   "type": "minecraft:crafting_shapeless",
   "group": "waxed_copper_gate",
   "ingredients": [
-    {
-      "item": "supplementaries:exposed_copper_gate"
-    },
-    {
-      "item": "minecraft:honeycomb"
-    }
+    "supplementaries:exposed_copper_gate",
+    "minecraft:honeycomb"
   ],
   "result": {
     "id": "supplementaries:waxed_exposed_copper_gate",

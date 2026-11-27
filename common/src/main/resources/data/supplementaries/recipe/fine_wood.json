@@ -18,12 +18,8 @@
     "111"
   ],
   "key": {
-    "1": {
-      "tag": "minecraft:logs"
-    },
-    "2": {
-      "item": "minecraft:resin_clump"
-    }
+    "1": "#minecraft:logs",
+    "2": "minecraft:resin_clump"
   },
   "result": {
     "id": "supplementaries:fine_wood",

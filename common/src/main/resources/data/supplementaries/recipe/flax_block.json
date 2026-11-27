@@ -18,9 +18,7 @@
     "000"
   ],
   "key": {
-    "0": {
-      "item": "supplementaries:flax"
-    }
+    "0": "supplementaries:flax"
   },
   "result": {
     "id": "supplementaries:flax_block",

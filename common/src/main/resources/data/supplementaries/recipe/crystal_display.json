@@ -18,12 +18,8 @@
     "12"
   ],
   "key": {
-    "1": {
-      "item": "minecraft:deepslate"
-    },
-    "2": {
-      "item": "minecraft:amethyst_shard"
-    }
+    "1": "minecraft:deepslate",
+    "2": "minecraft:amethyst_shard"
   },
   "result": {
     "id": "supplementaries:crystal_display",

@@ -21,12 +21,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "supplementaries:awning"
-    },
-    {
-      "tag": "c:dyes/purple"
-    }
+    "supplementaries:awning",
+    "#c:dyes/purple"
   ],
   "result": {
     "id": "supplementaries:awning_purple",

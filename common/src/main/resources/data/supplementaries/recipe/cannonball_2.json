@@ -32,9 +32,7 @@
     " 1 "
   ],
   "key": {
-    "1": {
-      "tag": "c:storage_blocks/lead"
-    }
+    "1": "#c:storage_blocks/lead"
   },
   "result": {
     "id": "supplementaries:cannonball",

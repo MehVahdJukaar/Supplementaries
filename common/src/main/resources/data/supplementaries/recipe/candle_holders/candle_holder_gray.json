@@ -19,12 +19,8 @@
     " N "
   ],
   "key": {
-    "C": {
-      "item": "minecraft:gray_candle"
-    },
-    "N": {
-      "tag": "c:ingots/iron"
-    }
+    "C": "minecraft:gray_candle",
+    "N": "#c:ingots/iron"
   },
   "result": {
     "id": "supplementaries:candle_holder_gray",

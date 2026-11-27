@@ -21,12 +21,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "quark:dirty_glass_pane"
-    },
-    {
-      "item": "supplementaries:soap"
-    }
+    "quark:dirty_glass_pane",
+    "supplementaries:soap"
   ],
   "result": {
     "id": "minecraft:glass_pane",

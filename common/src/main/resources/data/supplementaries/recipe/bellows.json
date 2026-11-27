@@ -18,12 +18,8 @@
     "000"
   ],
   "key": {
-    "0": {
-      "tag": "minecraft:wooden_slabs"
-    },
-    "1": {
-      "item": "minecraft:leather"
-    }
+    "0": "#minecraft:wooden_slabs",
+    "1": "minecraft:leather"
   },
   "result": {
     "id": "supplementaries:bellows",

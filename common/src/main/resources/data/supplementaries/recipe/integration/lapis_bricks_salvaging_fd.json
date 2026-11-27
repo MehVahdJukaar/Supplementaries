@@ -21,9 +21,7 @@
   ],
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "supplementaries:lapis_bricks"
-    }
+    "supplementaries:lapis_bricks"
   ],
   "tool": {
     "type": "neoforge:compound",

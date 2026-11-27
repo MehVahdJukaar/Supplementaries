@@ -13,12 +13,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "supplementaries:gold_trapdoor"
-    },
-    {
-      "item": "minecraft:netherite_scrap"
-    }
+    "supplementaries:gold_trapdoor",
+    "minecraft:netherite_scrap"
   ],
   "result": {
     "id": "supplementaries:netherite_trapdoor"

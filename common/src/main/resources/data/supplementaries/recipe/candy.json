@@ -13,15 +13,9 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:paper"
-    },
-    {
-      "item": "minecraft:honey_bottle"
-    }
+    "minecraft:sugar",
+    "minecraft:paper",
+    "minecraft:honey_bottle"
   ],
   "result": {
     "id": "supplementaries:candy",

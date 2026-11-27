@@ -25,12 +25,8 @@
     "111"
   ],
   "key": {
-    "0": {
-      "item": "supplementaries:feather_block"
-    },
-    "1": {
-      "tag": "minecraft:wooden_slabs"
-    }
+    "0": "supplementaries:feather_block",
+    "1": "#minecraft:wooden_slabs"
   },
   "result": {
     "id": "quark:white_stool",

@@ -18,12 +18,8 @@
     " 0 "
   ],
   "key": {
-    "0": {
-      "tag": "c:nuggets/iron"
-    },
-    "1": {
-      "tag": "c:ingots/iron"
-    }
+    "0": "#c:nuggets/iron",
+    "1": "#c:ingots/iron"
   },
   "result": {
     "id": "supplementaries:goblet",

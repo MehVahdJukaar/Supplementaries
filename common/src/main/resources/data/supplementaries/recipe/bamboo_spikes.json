@@ -18,12 +18,8 @@
     "000"
   ],
   "key": {
-    "0": {
-      "tag": "minecraft:wooden_slabs"
-    },
-    "1": {
-      "item": "minecraft:bamboo"
-    }
+    "0": "#minecraft:wooden_slabs",
+    "1": "minecraft:bamboo"
   },
   "result": {
     "id": "supplementaries:bamboo_spikes",

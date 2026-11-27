@@ -19,12 +19,8 @@
     " N "
   ],
   "key": {
-    "C": {
-      "item": "minecraft:orange_candle"
-    },
-    "N": {
-      "tag": "c:ingots/iron"
-    }
+    "C": "minecraft:orange_candle",
+    "N": "#c:ingots/iron"
   },
   "result": {
     "id": "supplementaries:candle_holder_orange",

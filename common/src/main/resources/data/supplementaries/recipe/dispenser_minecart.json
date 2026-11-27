@@ -13,12 +13,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:dispenser"
-    },
-    {
-      "item": "minecraft:minecart"
-    }
+    "minecraft:dispenser",
+    "minecraft:minecart"
   ],
   "result": {
     "id": "supplementaries:dispenser_minecart"

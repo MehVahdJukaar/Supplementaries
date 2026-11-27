@@ -13,12 +13,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:dyes/lime"
-    },
-    {
-      "item": "supplementaries:candle_holder"
-    }
+    "#c:dyes/lime",
+    "supplementaries:candle_holder"
   ],
   "result": {
     "id": "supplementaries:candle_holder_lime",

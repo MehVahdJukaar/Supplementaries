@@ -18,18 +18,10 @@
     "131"
   ],
   "key": {
-    "1": {
-      "tag": "minecraft:planks"
-    },
-    "0": {
-      "tag": "c:ingots/iron"
-    },
-    "2": {
-      "item": "supplementaries:slingshot"
-    },
-    "3": {
-      "item": "minecraft:redstone"
-    }
+    "1": "#minecraft:planks",
+    "0": "#c:ingots/iron",
+    "2": "supplementaries:slingshot",
+    "3": "minecraft:redstone"
   },
   "result": {
     "id": "supplementaries:cannon",

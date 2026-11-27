@@ -21,12 +21,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "supplementaries:bamboo_spikes_tipped"
-    },
-    {
-      "item": "supplementaries:soap"
-    }
+    "supplementaries:bamboo_spikes_tipped",
+    "supplementaries:soap"
   ],
   "result": {
     "id": "supplementaries:bamboo_spikes",

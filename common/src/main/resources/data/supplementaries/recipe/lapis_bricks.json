@@ -17,9 +17,7 @@
     "##"
   ],
   "key": {
-    "#": {
-      "item": "minecraft:lapis_lazuli"
-    }
+    "#": "minecraft:lapis_lazuli"
   },
   "result": {
     "id": "supplementaries:lapis_bricks"

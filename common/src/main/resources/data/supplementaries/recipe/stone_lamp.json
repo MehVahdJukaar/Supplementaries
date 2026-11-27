@@ -18,15 +18,9 @@
     "CCC"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:torch"
-    },
-    "B": {
-      "item": "minecraft:stone_bricks"
-    },
-    "C": {
-      "item": "minecraft:stone_brick_slab"
-    }
+    "A": "minecraft:torch",
+    "B": "minecraft:stone_bricks",
+    "C": "minecraft:stone_brick_slab"
   },
   "result": {
     "id": "supplementaries:stone_lamp",

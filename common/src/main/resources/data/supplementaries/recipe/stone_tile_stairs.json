@@ -18,9 +18,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "supplementaries:stone_tile"
-    }
+    "#": "supplementaries:stone_tile"
   },
   "result": {
     "id": "supplementaries:stone_tile_stairs",

@@ -13,9 +13,7 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:oak_sign"
-    }
+    "minecraft:oak_sign"
   ],
   "result": {
     "id": "supplementaries:way_sign_oak",

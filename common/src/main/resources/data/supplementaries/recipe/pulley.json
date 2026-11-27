@@ -18,15 +18,9 @@
     "121"
   ],
   "key": {
-    "1": {
-      "tag": "minecraft:planks"
-    },
-    "0": {
-      "tag": "c:ingots/iron"
-    },
-    "2": {
-      "tag": "minecraft:wooden_slabs"
-    }
+    "1": "#minecraft:planks",
+    "0": "#c:ingots/iron",
+    "2": "#minecraft:wooden_slabs"
   },
   "result": {
     "id": "supplementaries:pulley_block",

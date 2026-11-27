@@ -25,12 +25,8 @@
     "111"
   ],
   "key": {
-    "0": {
-      "item": "minecraft:dispenser"
-    },
-    "1": {
-      "tag": "c:ingots/iron"
-    }
+    "0": "minecraft:dispenser",
+    "1": "#c:ingots/iron"
   },
   "result": {
     "id": "supplementaries:dispenser_minecart"

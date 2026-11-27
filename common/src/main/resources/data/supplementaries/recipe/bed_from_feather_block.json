@@ -17,12 +17,8 @@
     "111"
   ],
   "key": {
-    "0": {
-      "item": "supplementaries:feather_block"
-    },
-    "1": {
-      "tag": "minecraft:planks"
-    }
+    "0": "supplementaries:feather_block",
+    "1": "#minecraft:planks"
   },
   "result": {
     "id": "minecraft:white_bed",

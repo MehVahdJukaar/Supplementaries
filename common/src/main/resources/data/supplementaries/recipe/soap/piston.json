@@ -13,12 +13,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:sticky_piston"
-    },
-    {
-      "item": "supplementaries:soap"
-    }
+    "minecraft:sticky_piston",
+    "supplementaries:soap"
   ],
   "result": {
     "id": "minecraft:piston",

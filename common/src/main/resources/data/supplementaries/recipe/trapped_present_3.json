@@ -26,12 +26,8 @@
     "000"
   ],
   "key": {
-    "0": {
-      "item": "create:cardboard"
-    },
-    "1": {
-      "item": "minecraft:tripwire_hook"
-    }
+    "0": "create:cardboard",
+    "1": "minecraft:tripwire_hook"
   },
   "result": {
     "id": "supplementaries:trapped_present",

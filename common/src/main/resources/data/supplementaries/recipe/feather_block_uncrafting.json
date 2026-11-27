@@ -16,9 +16,7 @@
     "0"
   ],
   "key": {
-    "0": {
-      "item": "supplementaries:feather_block"
-    }
+    "0": "supplementaries:feather_block"
   },
   "result": {
     "id": "minecraft:feather",

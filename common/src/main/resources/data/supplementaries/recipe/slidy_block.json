@@ -18,12 +18,8 @@
     "010"
   ],
   "key": {
-    "0": {
-      "tag": "c:nuggets/iron"
-    },
-    "1": {
-      "item": "minecraft:tuff"
-    }
+    "0": "#c:nuggets/iron",
+    "1": "minecraft:tuff"
   },
   "result": {
     "id": "supplementaries:slidy_block",

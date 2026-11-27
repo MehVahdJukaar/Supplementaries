@@ -21,12 +21,8 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "supplementaries:globe_sepia"
-    },
-    {
-      "item": "supplementaries:soap"
-    }
+    "supplementaries:globe_sepia",
+    "supplementaries:soap"
   ],
   "result": {
     "id": "supplementaries:globe",

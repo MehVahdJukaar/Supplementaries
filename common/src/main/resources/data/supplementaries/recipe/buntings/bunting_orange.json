@@ -14,12 +14,8 @@
   "group": "bunting",
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "supplementaries:bunting_white"
-    },
-    {
-      "tag": "c:dyes/orange"
-    }
+    "supplementaries:bunting_white",
+    "#c:dyes/orange"
   ],
   "result": {
     "id": "supplementaries:bunting_orange",

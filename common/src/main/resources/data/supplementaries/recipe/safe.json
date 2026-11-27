@@ -12,10 +12,6 @@
     }
   ],
   "type": "supplementaries:safe",
-  "shulker": {
-    "tag": "c:shulker_boxes"
-  },
-  "ingot": {
-    "item": "minecraft:netherite_ingot"
-  }
+  "shulker": "#c:shulker_boxes",
+  "ingot": "minecraft:netherite_ingot"
 }

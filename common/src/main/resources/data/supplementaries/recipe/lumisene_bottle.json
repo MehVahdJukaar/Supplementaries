@@ -13,15 +13,9 @@
   ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:glow_berries"
-    },
-    {
-      "item": "minecraft:glow_berries"
-    },
-    {
-      "item": "minecraft:glass_bottle"
-    }
+    "minecraft:glow_berries",
+    "minecraft:glow_berries",
+    "minecraft:glass_bottle"
   ],
   "result": {
     "id": "supplementaries:lumisene_bottle",

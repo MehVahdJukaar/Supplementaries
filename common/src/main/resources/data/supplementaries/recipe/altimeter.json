@@ -18,12 +18,8 @@
     " 1 "
   ],
   "key": {
-    "1": {
-      "tag": "c:ingots/copper"
-    },
-    "0": {
-      "item": "minecraft:redstone"
-    }
+    "1": "#c:ingots/copper",
+    "0": "minecraft:redstone"
   },
   "result": {
     "id": "supplementaries:altimeter",

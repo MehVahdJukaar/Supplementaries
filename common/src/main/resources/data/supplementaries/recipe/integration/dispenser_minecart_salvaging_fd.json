@@ -21,9 +21,7 @@
   ],
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "supplementaries:dispenser_minecart"
-    }
+    "supplementaries:dispenser_minecart"
   ],
   "tool": {
     "type": "neoforge:compound",

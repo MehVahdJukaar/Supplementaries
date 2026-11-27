@@ -18,9 +18,7 @@
     " 1 "
   ],
   "key": {
-    "1": {
-      "item": "minecraft:bamboo"
-    }
+    "1": "minecraft:bamboo"
   },
   "result": {
     "id": "supplementaries:flute",
