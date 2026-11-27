@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.platform;
 
+//TODO: 26.1 fluid render handler is a renderFluid callback now, needs FluidModel stuff
+/*
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler;
 import net.mehvahdjukaar.supplementaries.client.LumiseneFluidRenderProperties;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -41,3 +43,4 @@ public class LumiseneFluidRenderPropertiesImpl extends LumiseneFluidRenderProper
         }
     }
 }
+*/

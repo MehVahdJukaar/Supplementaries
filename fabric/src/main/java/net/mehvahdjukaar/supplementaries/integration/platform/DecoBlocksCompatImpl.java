@@ -1,5 +1,27 @@
 package net.mehvahdjukaar.supplementaries.integration.platform;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
+
+public class DecoBlocksCompatImpl {
+
+    public static boolean isPalisade(BlockState state) {
+        return false;
+    }
+
+    public static void tryConvertingRopeChandelier(BlockState facingState, LevelAccessor worldIn, BlockPos facingPos) {
+    }
+
+    public static void init() {
+    }
+
+    public static void setupClient() {
+    }
+}
+
+/*
+
 import com.google.common.base.Suppliers;
 import lilypuree.decorative_blocks.blocks.ChandelierBlock;
 import lilypuree.decorative_blocks.blocks.PalisadeBlock;
@@ -178,3 +200,4 @@ public class DecoBlocksCompatImpl {
 
     }
 }
+*/

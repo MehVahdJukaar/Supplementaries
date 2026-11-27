@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.mixins.fabric.compat;
 
+/*
 import com.bawnorton.mixinsquared.TargetHandler;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -48,3 +49,4 @@ public class CompatIFMapTextureMixin2 {
     }
 
 }
+*/

@@ -1,7 +1,5 @@
 package net.mehvahdjukaar.supplementaries.mixins.fabric;
 
-import com.google.common.collect.ImmutableMap;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.client.renderers.entities.models.EndermanSkullModel;
 import net.mehvahdjukaar.supplementaries.client.renderers.entities.models.SkullWithEyesModel;
@@ -21,22 +19,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.HashMap;
-import java.util.Map;
 
 @Mixin(SkullBlockRenderer.class)
 public abstract class SkullBlockRendererMixin {
 
-    @Inject(method = "createSkullRenderers",
-            at = @At(value = "INVOKE",
-                    target = "Lnet/minecraft/client/model/object/skull/SkullModel;<init>(Lnet/minecraft/client/model/geom/ModelPart;)V",
-                    ordinal = 4))
-    private static void supp$addExtraSkulls(EntityModelSet entityModelSet, CallbackInfoReturnable<Map<SkullBlock.Type, SkullModelBase>> cir,
-                                            @Local ImmutableMap.Builder<SkullBlock.Type, SkullModelBase> builder) {
-        builder.put(EndermanSkullBlock.TYPE, new EndermanSkullModel(entityModelSet.bakeLayer(ClientRegistry.ENDERMAN_HEAD_MODEL)));
-        builder.put(SpiderSkullBlock.TYPE, new SkullWithEyesModel(entityModelSet.bakeLayer(ClientRegistry.SPIDER_HEAD_MODEL), ModTextures.SPIDER_HEAD_EYES));
+    @Inject(method = "createModel", at = @At("HEAD"), cancellable = true)
+    private static void supp$addExtraSkulls(EntityModelSet modelSet, SkullBlock.Type type, CallbackInfoReturnable<SkullModelBase> cir) {
+        if (type == EndermanSkullBlock.TYPE) {
+            cir.setReturnValue(new EndermanSkullModel(modelSet.bakeLayer(ClientRegistry.ENDERMAN_HEAD_MODEL)));
+        } else if (type == SpiderSkullBlock.TYPE) {
+            cir.setReturnValue(new SkullWithEyesModel(modelSet.bakeLayer(ClientRegistry.SPIDER_HEAD_MODEL), ModTextures.SPIDER_HEAD_EYES));
+        }
     }
 
-    @Inject(method = "method_3580(Ljava/util/HashMap;)V", at = @At("TAIL"))
+    @Inject(method = "lambda$static$0(Ljava/util/HashMap;)V", at = @At("TAIL"))
     private static void supp$addExtraTextures(HashMap<SkullBlock.Type, Identifier> hashMap, CallbackInfo ci) {
         hashMap.put(EndermanSkullBlock.TYPE, Supplementaries.res("textures/entity/enderman_head.png"));
         hashMap.put(SpiderSkullBlock.TYPE, Supplementaries.res("textures/entity/spider_head.png"));

@@ -10,7 +10,17 @@ import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.client.color.block.BlockTintSource;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.CardinalLighting;
+import net.minecraft.world.level.ColorResolver;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.lighting.LevelLightEngine;
+import net.minecraft.world.level.material.FluidState;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -37,6 +47,7 @@ public class MapTintColorsClient {
         // with this, we also prevent repeated map cache achess
         if (!accurateConfig) Arrays.fill(IND2COLOR_BUFFER, 0);
         BlockColors blockColors = Minecraft.getInstance().getBlockColors();
+        ColorDataTintGetter tintGetter = new ColorDataTintGetter(data);
 
         for (int x = 0; x < 128; ++x) {
             for (int z = 0; z < 128; ++z) {
@@ -64,14 +75,14 @@ public class MapTintColorsClient {
 
                     if (accurateConfig) {
                         BlockPos pos = new BlockPos(x, 64, z); //this is bad. don't want to send extra data tho
-                        int tint = getTint(blockColors, block, data, pos);
+                        int tint = getTint(blockColors, block, tintGetter, pos);
                         if (tint != -1) {
                             newTint = postProcessTint(tallGrass, packedId, block, tint);
                         }
                     } else {
                         newTint = GLOBAL_COLOR_CACHE.computeIfAbsent(Pair.of(e, brightnessInd), n -> {
                             BlockPos pos = new BlockPos(0, 64, 0);
-                            int tint = getTint(blockColors, block, data, pos);
+                            int tint = getTint(blockColors, block, tintGetter, pos);
                             return postProcessTint(tallGrass, packedId, block, tint);
                         });
                         //cache for this cycle
@@ -86,10 +97,10 @@ public class MapTintColorsClient {
         }
     }
 
-    private static int getTint(BlockColors blockColors, Block block, MapTintColorsHandler.ColorData data, BlockPos pos) {
+    private static int getTint(BlockColors blockColors, Block block, BlockAndTintGetter level, BlockPos pos) {
         BlockState state = block.defaultBlockState();
         BlockTintSource tint = blockColors.getTintSource(state, 0);
-        return tint == null ? -1 : tint.colorInWorld(state, data, pos);
+        return tint == null ? -1 : tint.colorInWorld(state, level, pos);
     }
 
     private static int postProcessTint(boolean tg, byte packedId, Block block, int tint) {
@@ -118,5 +129,62 @@ public class MapTintColorsClient {
                 .asHSL().multiply(1, 1.3f, 1, 1).asRGB().toInt();
     }
 
+    private record ColorDataTintGetter(MapTintColorsHandler.ColorData data) implements BlockAndTintGetter {
 
+        @Nullable
+        @Override
+        public BlockEntity getBlockEntity(BlockPos pos) {
+            return null;
+        }
+
+        @Override
+        public BlockState getBlockState(BlockPos pos) {
+            MapTintColorsHandler.BlockAndBiome entry = data.getEntry(pos.getX(), pos.getZ());
+            return entry == null ? Blocks.AIR.defaultBlockState() : entry.block().defaultBlockState();
+        }
+
+        @Override
+        public FluidState getFluidState(BlockPos pos) {
+            return getBlockState(pos).getFluidState();
+        }
+
+        @Override
+        public int getHeight() {
+            return 0;
+        }
+
+        @Override
+        public int getMinY() {
+            return 0;
+        }
+
+
+        // only tint
+        @Override
+        public CardinalLighting cardinalLighting() {
+            return new CardinalLighting(0, 0, 0, 0, 0, 0);
+        }
+
+        @Override
+        public LevelLightEngine getLightEngine() {
+            return ClientRegistry.getLightEngine();
+        }
+
+        @Override
+        public int getBlockTint(BlockPos pos, ColorResolver colorResolver) {
+            if (data.lastEntryHack != null) {
+                if (pos == null || colorResolver == null) {
+                    throw new IllegalStateException("Block position of Color resolvers were null. How? " + pos + colorResolver);
+                }
+                int x = pos.getX();
+                int z = pos.getZ();
+                Biome b = data.lastEntryHack.biome().value();
+                boolean odd = x % 2 == 0 ^ z % 2 == 1;
+                //used for position blend. not color blend. used for stuff like swamp
+                pos = pos.offset((odd ? MapTintColorsHandler.DITHERING : -MapTintColorsHandler.DITHERING), 0, (odd ? MapTintColorsHandler.DITHERING : -MapTintColorsHandler.DITHERING));
+                return colorResolver.getColor(b, pos.getX() + 0.5, pos.getZ() + 0.5);
+            }
+            return 0;
+        }
+    }
 }

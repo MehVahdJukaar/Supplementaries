@@ -1,5 +1,26 @@
 package net.mehvahdjukaar.supplementaries.integration.platform;
 
+import net.mehvahdjukaar.supplementaries.common.block.IKeyLockable;
+import net.mehvahdjukaar.supplementaries.common.block.tiles.KeyLockableTile;
+import net.mehvahdjukaar.supplementaries.common.utils.SlotReference;
+import net.minecraft.world.entity.player.Player;
+
+public class TrinketsCompatImpl {
+
+    public static void init() {
+    }
+
+    public static KeyLockableTile.KeyStatus getKey(Player player, String password) {
+        return IKeyLockable.KeyStatus.NO_KEY;
+    }
+
+    public static SlotReference getQuiver(Player player) {
+        return SlotReference.EMPTY;
+    }
+}
+
+//TODO: 26.1 1
+/*
 import dev.emi.trinkets.api.SlotType;
 import dev.emi.trinkets.api.TrinketComponent;
 import dev.emi.trinkets.api.TrinketInventory;
@@ -92,4 +113,4 @@ public class TrinketsCompatImpl {
     }
 
 }
-
+*/

@@ -6,7 +6,6 @@ import net.mehvahdjukaar.moonlight.api.map.CustomMapData;
 import net.mehvahdjukaar.moonlight.api.map.MapDataRegistry;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
-import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModTags;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,19 +17,13 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
-import net.minecraft.world.level.CardinalLighting;
-import net.minecraft.world.level.ColorResolver;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.LeavesBlock;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.lighting.LevelLightEngine;
-import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import org.jetbrains.annotations.Nullable;
 
@@ -160,7 +153,7 @@ public class MapTintColorsHandler {
         }
     }
 
-    public static class ColorData implements CustomMapData<MapTintColorsHandler.Counter, Patch>, BlockAndTintGetter {
+    public static class ColorData implements CustomMapData<MapTintColorsHandler.Counter, Patch> {
 
         public static final int BIOME_SIZE = 4;
         public static final String MIN_X = "min_x";
@@ -453,62 +446,6 @@ public class MapTintColorsHandler {
                 }
                 //TODO: clear biomes and blocks when they arent used anymore
             }
-        }
-
-        @Nullable
-        @Override
-        public BlockEntity getBlockEntity(BlockPos pos) {
-            return null;
-        }
-
-        @Override
-        public BlockState getBlockState(BlockPos pos) {
-            BlockAndBiome entry = this.getEntry(pos.getX(), pos.getZ());
-            return entry == null ? Blocks.AIR.defaultBlockState() : entry.block.defaultBlockState();
-        }
-
-        @Override
-        public FluidState getFluidState(BlockPos pos) {
-            return getBlockState(pos).getFluidState();
-        }
-
-        @Override
-        public int getHeight() {
-            return 0;
-        }
-
-        @Override
-        public int getMinY() {
-            return 0;
-        }
-
-
-        // only tint
-        @Override
-        public CardinalLighting cardinalLighting() {
-            return new CardinalLighting(0, 0, 0, 0, 0, 0);
-        }
-
-        @Override
-        public LevelLightEngine getLightEngine() {
-            return ClientRegistry.getLightEngine();
-        }
-
-        @Override
-        public int getBlockTint(BlockPos pos, ColorResolver colorResolver) {
-            if (lastEntryHack != null) {
-                if (pos == null || colorResolver == null) {
-                    throw new IllegalStateException("Block position of Color resolvers were null. How? " + pos + colorResolver);
-                }
-                int x = pos.getX();
-                int z = pos.getZ();
-                Biome b = lastEntryHack.biome.value();
-                boolean odd = x % 2 == 0 ^ z % 2 == 1;
-                //used for position blend. not color blend. used for stuff like swamp
-                pos = pos.offset((odd ? DITHERING : -DITHERING), 0, (odd ? DITHERING : -DITHERING));
-                return colorResolver.getColor(b, pos.getX() + 0.5, pos.getZ() + 0.5);
-            }
-            return 0;
         }
 
         public void clear() {

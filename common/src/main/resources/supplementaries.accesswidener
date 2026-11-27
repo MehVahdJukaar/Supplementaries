@@ -162,3 +162,6 @@ accessible method net/minecraft/core/cauldron/CauldronInteractions dyedItemItera
 
 #cannon controller freezes the player
 accessible field net/minecraft/client/player/ClientInput moveVector Lnet/minecraft/world/phys/Vec2;
+
+#blackboard pixels, moonlight AW isnt transitive on fabric
+accessible field net/minecraft/client/renderer/texture/SpriteContents originalImage Lcom/mojang/blaze3d/platform/NativeImage;

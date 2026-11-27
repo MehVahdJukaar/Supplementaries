@@ -36,17 +36,20 @@ import java.util.function.Consumer;
 // only the moving strip, case is in the item json
 public class AltimeterItemRenderer implements SpecialModelRenderer<AltimeterItemRenderer.Strip> {
 
-    private final Map<ResourceKey<Level>, TextureAtlasSprite> stripSprites = new HashMap<>();
+    private final Map<ResourceKey<Level>, SpriteId> stripSprites = new HashMap<>();
+    private final SpriteGetter sprites;
 
 
     public AltimeterItemRenderer(SpriteGetter sprites) {
+        this.sprites = sprites;
         List<Identifier> resourceLocations = new ArrayList<>(ClientConfigs.Items.DEPTH_METER_DIMENSIONS.get());
         resourceLocations.add(Level.OVERWORLD.identifier());
 
         for (var d : resourceLocations) {
             ResourceKey<Level> res = ResourceKey.create(Registries.DIMENSION, d);
-            stripSprites.put(res, sprites.get(new SpriteId(TextureAtlas.LOCATION_ITEMS,
-                    Supplementaries.res("item/altimeter/" + d.toString().replace(":", "_")))));
+            //atlas isnt stitched yet at bake time
+            stripSprites.put(res, new SpriteId(TextureAtlas.LOCATION_ITEMS,
+                    Supplementaries.res("item/altimeter/" + d.toString().replace(":", "_"))));
         }
     }
 
@@ -67,7 +70,7 @@ public class AltimeterItemRenderer implements SpecialModelRenderer<AltimeterItem
     public Strip extractArgument(ItemStack stack) {
         ClientLevel level = Minecraft.getInstance().level;
         ResourceKey<Level> dimension = level == null ? Level.OVERWORLD : level.dimension();
-        TextureAtlasSprite sprite = stripSprites.getOrDefault(dimension, stripSprites.get(Level.OVERWORLD));
+        TextureAtlasSprite sprite = sprites.get(stripSprites.getOrDefault(dimension, stripSprites.get(Level.OVERWORLD)));
         int textureH = sprite.contents().height();
         double stripDepth = calculateDepthIndex(level, textureH);
         int mult = ClientConfigs.Items.DEPTH_METER_STEP_MULT.get();

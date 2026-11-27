@@ -1,5 +1,31 @@
 package net.mehvahdjukaar.supplementaries.integration.platform;
 
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+public class CCCompatImpl {
+
+    public static void setup() {
+    }
+
+    public static int getPages(ItemStack itemstack) {
+        return 0;
+    }
+
+    public static String[] getText(ItemStack itemstack) {
+        return new String[0];
+    }
+
+    public static boolean isPrintedBook(Item item) {
+        return false;
+    }
+
+    public static void init() {
+    }
+}
+
+//TODO: 26.1 cc tweaked jar is still 1.21.1
+/*
 import dan200.computercraft.api.lua.LuaFunction;
 import dan200.computercraft.api.peripheral.IPeripheral;
 import dan200.computercraft.api.peripheral.PeripheralLookup;
@@ -228,3 +254,4 @@ public class CCCompatImpl {
 
     }
 }
+*/

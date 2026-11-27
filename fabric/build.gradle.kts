@@ -25,7 +25,6 @@ dependencies {
     modImplementation("net.mehvahdjukaar:moonlight-fabric:${moonlight_version}") {
         exclude(group = "dev.ryanhcode.sable-companion")
     }
-    // JiJ'd into Moonlight, so not on the dev runtime classpath, so add it explicitly to avoid missing schema codec class.
     modRuntimeOnly("net.mehvahdjukaar:codecui-fabric:${codecui_version}")
 
     include("com.github.bawnorton.mixinsquared:mixinsquared-fabric:${mixin_squared_version}")
@@ -38,7 +37,8 @@ dependencies {
     modCompileOnly("dev.emi:emi-fabric:${emi_version}")
     modCompileOnly("curse.maven:jei-238222:9729606")
     modCompileOnly("curse.maven:roughly-enough-items-310111:8271476")
-    modCompileOnly("curse.maven:roughly-enough-items-310111:8271476")
+    modCompileOnly("curse.maven:roughly-enough-items-310111:8271478")
+    modCompileOnly("curse.maven:farmers-delight-refabricated-993166:9311935")
     modCompileOnly("curse.maven:jade-324717:8856979")
     modCompileOnly("dev.emi:trinkets:${trinkets_version}")
     modCompileOnly("curse.maven:curios-309927:4581099")
@@ -89,8 +89,6 @@ dependencies {
 
     modCompileOnly("curse.maven:immediatelyfast-686911:8348738")
     //modImplementation("curse.maven:spectrum-556967:5080474")
-    // Create integration disabled on Fabric: Create Fabric has no build for this Minecraft version
-    // (latest release is for 1.20.1). See CompatHandler.CREATE.
     //modCompileOnly("curse.maven:create-fabric-624165:7286603")
     //modCompileOnly("io.github.fabricators_of_create.Porting-Lib:entity:2.3.15+1.20.1")
 
@@ -98,7 +96,8 @@ dependencies {
 
 //    modImplementation("maven.modrinth:immediatelyfast:1.2.0+1.20.1") // Get latest version from releases
 
-    modApi("dev.ryanhcode.sable-companion:sable-companion-fabric-1.21.1:${sable_companion_version}")
-    include("dev.ryanhcode.sable-companion:sable-companion-fabric-1.21.1:${sable_companion_version}")
+    // the fabric jar is intermediary, same common one as neo
+    api("dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:[${sable_companion_version},)")
+    include("dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:[${sable_companion_version},)")
 
 }

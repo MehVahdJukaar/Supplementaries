@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(targets = {"net.minecraft.world.level.block.CropBlock", "net.minecraft.world.level.block.StemBlock", "net.minecraft.world.level.block.BushBlock"})
+@Mixin(targets = {"net.minecraft.world.level.block.CropBlock", "net.minecraft.world.level.block.StemBlock", "net.minecraft.world.level.block.VegetationBlock"})
 public abstract class CropBlockMixin {
 
     @ModifyReturnValue(method = "mayPlaceOn", at = @At("RETURN"))

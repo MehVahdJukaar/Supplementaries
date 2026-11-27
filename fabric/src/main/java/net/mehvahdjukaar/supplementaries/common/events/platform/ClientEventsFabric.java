@@ -4,10 +4,11 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback;
+import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.client.cannon.CannonChargeHud;
 import net.mehvahdjukaar.supplementaries.client.cannon.CannonController;
 import net.mehvahdjukaar.supplementaries.client.hud.SelectableContainerItemHud;
@@ -18,7 +19,7 @@ import net.mehvahdjukaar.supplementaries.common.utils.IQuiverPlayer;
 import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 
 import java.util.List;
@@ -30,7 +31,7 @@ public class ClientEventsFabric {
 
         ItemTooltipCallback.EVENT.register(ClientEvents::onItemTooltip);
         ScreenEvents.AFTER_INIT.register((m, s, x, y) -> {
-            List<AbstractWidget> buttons = Screens.getButtons(s);
+            List<AbstractWidget> buttons = Screens.getWidgets(s);
             ClientEvents.addConfigButton(s, s.children(), buttons::add, buttons::remove);
         });
 
@@ -46,11 +47,11 @@ public class ClientEventsFabric {
         ClientPlayConnectionEvents.DISCONNECT.register((l, m) -> PickleData.onPlayerLogOff());
 
 
-        HudRenderCallback.EVENT.register(ClientEventsFabric::onRenderHud);
+        HudElementRegistry.addLast(Supplementaries.res("hud"), ClientEventsFabric::onRenderHud);
 
     }
 
-    private static void onRenderHud(GuiGraphics graphics, DeltaTracker partialTicks) {
+    private static void onRenderHud(GuiGraphicsExtractor graphics, DeltaTracker partialTicks) {
         SelectableContainerItemHud.getInstance().render(graphics, partialTicks);
         SlimedOverlayHud.INSTANCE.render(graphics, partialTicks);
         CannonChargeHud.INSTANCE.render(graphics, partialTicks);

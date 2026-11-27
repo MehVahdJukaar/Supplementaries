@@ -189,7 +189,7 @@ public class SuppPlatformStuffImpl {
             Item item = stack.getItem();
             //instead o use on so no events are fired
             InteractionResult interactionResult = bi.place(new BlockPlaceContext(context));
-            if (player != null && interactionResult.indicateItemUse()) {
+            if (player != null && interactionResult instanceof InteractionResult.Success success && success.wasItemInteraction()) {
                 player.awardStat(Stats.ITEM_USED.get(item));
             }
 
