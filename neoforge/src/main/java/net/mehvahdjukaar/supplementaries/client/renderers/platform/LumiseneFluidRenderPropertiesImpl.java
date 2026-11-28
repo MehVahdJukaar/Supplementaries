@@ -1,15 +1,15 @@
 package net.mehvahdjukaar.supplementaries.client.renderers.platform;
 
-//import com.mojang.blaze3d.shaders.FogShape;
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.mehvahdjukaar.supplementaries.client.LumiseneFluidRenderProperties;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.fog.FogRenderer;
+import net.minecraft.client.renderer.fog.FogData;
+import net.minecraft.client.renderer.fog.environment.FogEnvironment;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import org.joml.Vector3f;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Vector4f;
 
 public class LumiseneFluidRenderPropertiesImpl extends LumiseneFluidRenderProperties implements IClientFluidTypeExtensions {
 
@@ -32,18 +32,16 @@ public class LumiseneFluidRenderPropertiesImpl extends LumiseneFluidRenderProper
         return UNDERWATER_TEXTURE;
     }
 
-    /*
     @Override
-    public Vector3f modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount, Vector3f fluidFogColor) {
-        return new Vector3f(1F, 246 / 255f, 208 / 255f);
+    public void modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount, Vector4f fluidFogColor) {
+        fluidFogColor.set(1F, 246 / 255f, 208 / 255f, fluidFogColor.w);
     }
-    */
 
-    /*
     @Override
-    public void modifyFogRender(Camera camera, FogRenderer.FogMode mode, float renderDistance, float partialTick, float nearDistance, float farDistance, FogShape shape) {
-        RenderSystem.setShaderFogStart(0.1f);
-        RenderSystem.setShaderFogEnd(8);
+    public void modifyFogRender(Camera camera, @Nullable FogEnvironment environment, float renderDistance, float partialTick, FogData fogData) {
+        fogData.environmentalStart = 0.1f;
+        fogData.environmentalEnd = 8;
+        fogData.skyEnd = fogData.environmentalEnd;
+        fogData.cloudEnd = fogData.environmentalEnd;
     }
-    */
 }

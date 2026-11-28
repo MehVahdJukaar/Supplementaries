@@ -19,6 +19,16 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.Level;
+import net.minecraft.core.BlockPos;
+import net.minecraft.client.particle.ParticleEngine;
+import net.mehvahdjukaar.supplementaries.reg.platform.ModFluidsImpl;
+import net.mehvahdjukaar.supplementaries.reg.ModFluids;
+import net.mehvahdjukaar.supplementaries.client.renderers.platform.LumiseneFluidRenderPropertiesImpl;
 
 @EventBusSubscriber(modid = Supplementaries.MOD_ID, value = Dist.CLIENT)
 public class SupplementariesForgeClient {
@@ -53,6 +63,23 @@ public class SupplementariesForgeClient {
 
         event.registerBelow(VanillaGuiLayers.CAMERA_OVERLAYS, Supplementaries.res("slimed"),
                 SlimedOverlayHud.INSTANCE::render);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
+        event.registerFluidType(new LumiseneFluidRenderPropertiesImpl(), ModFluidsImpl.LUMISENE_FLUID_TYPE.get());
+        event.registerBlock(new IClientBlockExtensions() {
+
+            @Override
+            public boolean addHitEffects(BlockState state, Level level, HitResult target, ParticleEngine manager) {
+                return true;
+            }
+
+            @Override
+            public boolean addDestroyEffects(BlockState state, Level Level, BlockPos pos, ParticleEngine manager) {
+                return true;
+            }
+        }, ModFluids.LUMISENE_BLOCK.get());
     }
 
 

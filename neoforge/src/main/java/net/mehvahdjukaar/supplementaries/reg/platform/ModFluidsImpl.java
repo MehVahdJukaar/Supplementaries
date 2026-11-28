@@ -2,7 +2,6 @@ package net.mehvahdjukaar.supplementaries.reg.platform;
 
 import net.mehvahdjukaar.moonlight.api.platform.RegHelper;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
-import net.mehvahdjukaar.supplementaries.client.renderers.platform.LumiseneFluidRenderPropertiesImpl;
 import net.mehvahdjukaar.supplementaries.common.items.platform.LumiseneBucketItem;
 import net.mehvahdjukaar.supplementaries.reg.ModFluids;
 import net.minecraft.core.BlockPos;
@@ -14,13 +13,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.pathfinder.PathType;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 import static net.mehvahdjukaar.supplementaries.reg.ModFluids.LUMISENE_FAKE_LIGHT_EMISSION;
@@ -43,10 +40,6 @@ public class ModFluidsImpl {
 
         public @Nullable PathType getBlockPathType(FluidState state, BlockGetter level, BlockPos pos, @Nullable Mob mob, boolean canFluidLog) {
             return canFluidLog ? super.getBlockPathType(state, level, pos, mob, true) : null;
-        }
-
-        public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
-            consumer.accept(new LumiseneFluidRenderPropertiesImpl());
         }
     });
 
