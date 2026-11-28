@@ -1,10 +1,9 @@
 package net.mehvahdjukaar.supplementaries.mixins.neoforge.self;
 
-/*
 import net.mehvahdjukaar.supplementaries.common.items.SoapItem;
 import net.mehvahdjukaar.supplementaries.platform.SupplementariesForge;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemInstance;
 import net.neoforged.neoforge.common.ItemAbility;
 import org.spongepowered.asm.mixin.Mixin;
 
@@ -16,8 +15,7 @@ public abstract class SelfSoapItemMixin extends Item {
     }
 
     @Override
-    public boolean canPerformAction(ItemStack stack, ItemAbility itemAbility) {
+    public boolean canPerformAction(ItemInstance stack, ItemAbility itemAbility) {
         return itemAbility == SupplementariesForge.SOAP_CLEAN;
     }
 }
-*/

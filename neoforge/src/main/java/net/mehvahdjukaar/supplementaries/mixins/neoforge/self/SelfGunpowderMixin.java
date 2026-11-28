@@ -1,11 +1,10 @@
 package net.mehvahdjukaar.supplementaries.mixins.neoforge.self;
 
-/*
 import net.mehvahdjukaar.supplementaries.common.block.blocks.GunpowderBlock;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.LightUpBlock;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Explosion;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 
@@ -20,12 +19,11 @@ public abstract class SelfGunpowderMixin extends LightUpBlock {
     //*
      //* Called upon the block being destroyed by an explosion
     @Override
-    public void onBlockExploded(BlockState state, Level world, BlockPos pos, Explosion explosion) {
-        if (!world.isClientSide() && this.canSurvive(state, world, pos)) {
+    public void onBlockExploded(BlockState state, ServerLevel world, BlockPos pos, Explosion explosion) {
+        if (this.canSurvive(state, world, pos)) {
             this.tryLightUp(null, state, pos, world, FireSoundType.FLAMING_ARROW);
         } else {
             super.onBlockExploded(state, world, pos, explosion);
         }
     }
 }
-*/

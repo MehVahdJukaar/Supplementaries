@@ -12,9 +12,14 @@
     "ItemStackAccessor",
     "LivingEntityMixin",
     "ZetaPistonStructureResolverMixin",
+    "self.SelfFrameMixin",
+    "self.SelfGunpowderMixin",
     "self.SelfLumiseneFluidMixin",
+    "self.SelfNetheriteDoorMixin",
     "self.SelfPlanterMixin",
+    "self.SelfSafeMixin",
     "self.SelfSlingshotMixin",
+    "self.SelfSoapItemMixin",
     "self.SelfWrenchMixin"
   ],
   "injectors": {
