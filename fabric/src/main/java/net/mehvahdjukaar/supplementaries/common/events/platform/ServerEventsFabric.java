@@ -56,7 +56,6 @@ public class ServerEventsFabric {
 
         ServerLifecycleEvents.SERVER_STARTED.register(ServerEvents::onServerStart);
 
-/* TODO: add back
         if (CommonConfigs.Functional.URN_PILE_ENABLED.get() && CommonConfigs.Functional.URN_ENABLED.get()) {
             BiomeModifications.addFeature(BiomeSelectors.tag(ModTags.HAS_CAVE_URNS),
                     GenerationStep.Decoration.UNDERGROUND_DECORATION,
@@ -67,13 +66,11 @@ public class ServerEventsFabric {
                     GenerationStep.Decoration.VEGETAL_DECORATION,
                     ResourceKey.create(Registries.PLACED_FEATURE, Supplementaries.res("wild_flax")));
         }
-*/
         if (CommonConfigs.Building.BASALT_ASH_ENABLED.get() && CommonConfigs.Building.ASH_ENABLED.get()) {
             BiomeModifications.addFeature(BiomeSelectors.tag(ModTags.HAS_BASALT_ASH),
                     GenerationStep.Decoration.UNDERGROUND_DECORATION,
                     ResourceKey.create(Registries.PLACED_FEATURE, Supplementaries.res("basalt_ash")));
         }
-/*
         if (CommonConfigs.Building.BARNACLES_ENABLED.get()) {
             BiomeModifications.addFeature(BiomeSelectors.tag(ModTags.HAS_BARNACLES),
                     GenerationStep.Decoration.VEGETAL_DECORATION,
@@ -82,7 +79,6 @@ public class ServerEventsFabric {
                     GenerationStep.Decoration.VEGETAL_DECORATION,
                     ResourceKey.create(Registries.PLACED_FEATURE, Supplementaries.res("ocean_barnacles")));
         }
-*/
     }
 
     private static InteractionResult onRightClickBlock(Player player, Level level, InteractionHand hand, BlockHitResult hitResult) {

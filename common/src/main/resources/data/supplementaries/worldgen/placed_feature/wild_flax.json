@@ -1,0 +1,121 @@
+{
+  "feature": "supplementaries:wild_flax",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 7
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": {
+          "above_bottom": 120
+        },
+        "min_inclusive": {
+          "above_bottom": 29
+        }
+      }
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "minecraft:count",
+      "count": 35
+    },
+    {
+      "type": "minecraft:random_offset",
+      "xz_spread": {
+        "type": "minecraft:trapezoid",
+        "max": 4,
+        "min": -4,
+        "plateau": 0
+      },
+      "y_spread": {
+        "type": "minecraft:trapezoid",
+        "max": 0,
+        "min": 0,
+        "plateau": 0
+      }
+    },
+    {
+      "predicate": {
+        "predicates": [
+          {
+            "blocks": "minecraft:air",
+            "type": "minecraft:matching_blocks"
+          },
+          {
+            "state": {
+              "Name": "supplementaries:wild_flax"
+            },
+            "type": "minecraft:would_survive"
+          },
+          {
+            "predicates": [
+              {
+                "offset": [
+                  1,
+                  -1,
+                  0
+                ],
+                "fluids": [
+                  "minecraft:water",
+                  "minecraft:flowing_water"
+                ],
+                "type": "minecraft:matching_fluids"
+              },
+              {
+                "offset": [
+                  -1,
+                  -1,
+                  0
+                ],
+                "fluids": [
+                  "minecraft:water",
+                  "minecraft:flowing_water"
+                ],
+                "type": "minecraft:matching_fluids"
+              },
+              {
+                "offset": [
+                  0,
+                  -1,
+                  1
+                ],
+                "fluids": [
+                  "minecraft:water",
+                  "minecraft:flowing_water"
+                ],
+                "type": "minecraft:matching_fluids"
+              },
+              {
+                "offset": [
+                  0,
+                  -1,
+                  -1
+                ],
+                "fluids": [
+                  "minecraft:water",
+                  "minecraft:flowing_water"
+                ],
+                "type": "minecraft:matching_fluids"
+              }
+            ],
+            "type": "minecraft:any_of"
+          }
+        ],
+        "type": "minecraft:all_of"
+      },
+      "type": "minecraft:block_predicate_filter"
+    }
+  ]
+}
