@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.mehvahdjukaar.moonlight.api.util.Utils;
+import net.mehvahdjukaar.moonlight.api.block.IPlayerPickBlock;
 import net.minecraft.world.Containers;
 import net.minecraft.server.level.ServerLevel;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
@@ -28,14 +30,13 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.util.RandomSource;
 
-public class ItemShelfBlock extends WaterBlock implements EntityBlock {
+public class ItemShelfBlock extends WaterBlock implements IPlayerPickBlock, EntityBlock {
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     protected static final VoxelShape SHAPE_NORTH = Block.box(0D, 1.0D, 13.0D, 16.0D, 4.0D, 16.0D);
@@ -92,15 +93,19 @@ public class ItemShelfBlock extends WaterBlock implements EntityBlock {
                 : super.updateShape(stateIn, worldIn, ticks, currentPos, facing, facingPos, facingState, random);
     }
 
-    @VirtualOverride("neoforge")
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader world, BlockPos pos, Player player) {
+    @Override
+    public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData, Player player) {
+        BlockHitResult target = Utils.pickHitResult(player, pos);
+        if (target == null) {
+            return this.getCloneItemStack(world, pos, state, includeData);
+        }
         if (target.getLocation().y() >= pos.getY() + 0.25) {
             if (world.getBlockEntity(pos) instanceof ItemShelfBlockTile tile) {
                 ItemStack i = tile.getItem(0);
                 if (!i.isEmpty()) return i;
             }
         }
-        return super.getCloneItemStack(world, pos, state, true);
+        return super.getCloneItemStack(world, pos, state, includeData);
     }
 
     @Override

@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.mehvahdjukaar.moonlight.api.util.Utils;
+import net.mehvahdjukaar.moonlight.api.block.IPlayerPickBlock;
 import net.minecraft.server.level.ServerLevel;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.block.ItemDisplayTile;
@@ -44,7 +46,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 
 import java.util.function.Consumer;
 
-public class FlowerBoxBlock extends WaterBlock implements EntityBlock {
+public class FlowerBoxBlock extends WaterBlock implements IPlayerPickBlock, EntityBlock {
 
     public static final IntegerProperty LIGHT_LEVEL = ModBlockProperties.LIGHT_LEVEL_0_15;
     public static final EnumProperty<AttachFace> ATTACHMENT = BlockStateProperties.ATTACH_FACE;
@@ -157,14 +159,18 @@ public class FlowerBoxBlock extends WaterBlock implements EntityBlock {
         };
     }
 
-    @VirtualOverride("neoforge")
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader world, BlockPos pos, Player player) {
-        if (target instanceof BlockHitResult hit && hit.getDirection() == Direction.UP) {
+    @Override
+    public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData, Player player){
+        BlockHitResult target = Utils.pickHitResult(player, pos);
+        if (target == null) {
+            return this.getCloneItemStack(world, pos, state, includeData);
+        }
+        if (target.getDirection() == Direction.UP) {
             if (world.getBlockEntity(pos) instanceof ItemDisplayTile tile) {
-                ItemStack i = tile.getItem(getIndex(state, pos, hit));
+                ItemStack i = tile.getItem(getIndex(state, pos, target));
                 if (!i.isEmpty()) return i;
             }
         }
-        return super.getCloneItemStack(world, pos, state, true);
+        return super.getCloneItemStack(world, pos, state, includeData);
     }
 }

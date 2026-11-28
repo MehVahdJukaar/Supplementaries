@@ -1,6 +1,8 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
 
+import net.mehvahdjukaar.moonlight.api.util.Utils;
+import net.mehvahdjukaar.moonlight.api.block.IPlayerPickBlock;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.block.IRotatable;
 import net.mehvahdjukaar.supplementaries.common.block.ModBlockProperties;
@@ -24,7 +26,6 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -32,7 +33,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class SignPostBlock extends FenceMimicBlock implements EntityBlock, IRotatable {
+public class SignPostBlock extends FenceMimicBlock implements IPlayerPickBlock, EntityBlock, IRotatable {
 
     private static final EnumProperty<Rotation> ROTATE_TILE = ModBlockProperties.ROTATE_TILE;
 
@@ -76,8 +77,12 @@ public class SignPostBlock extends FenceMimicBlock implements EntityBlock, IRota
         return super.getCloneItemStack(level, pos, state, includeData);
     }
 
-    @VirtualOverride("neoforge")
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+    @Override
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+        BlockHitResult target = Utils.pickHitResult(player, pos);
+        if (target == null) {
+            return this.getCloneItemStack(level, pos, state, includeData);
+        }
         if (level.getBlockEntity(pos) instanceof SignPostBlockTile tile) {
             var sign = tile.getClickedSign(target.getLocation());
             if (sign.active()) {

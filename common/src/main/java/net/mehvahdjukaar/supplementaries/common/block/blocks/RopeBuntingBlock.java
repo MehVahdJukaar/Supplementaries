@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.mehvahdjukaar.moonlight.api.util.Utils;
+import net.mehvahdjukaar.moonlight.api.block.IPlayerPickBlock;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.server.level.ServerLevel;
 import com.google.common.collect.Maps;
@@ -33,7 +35,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -51,7 +52,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.util.RandomSource;
 
 //TODO: maybe stick buntings?
-public class RopeBuntingBlock extends AbstractRopeBlock implements EntityBlock, IRotatable, IWashable {
+public class RopeBuntingBlock extends AbstractRopeBlock implements IPlayerPickBlock, EntityBlock, IRotatable, IWashable {
 
     public static final EnumProperty<ModBlockProperties.Bunting> NORTH = ModBlockProperties.NORTH_BUNTING;
     public static final EnumProperty<ModBlockProperties.Bunting> SOUTH = ModBlockProperties.SOUTH_BUNTING;
@@ -268,14 +269,16 @@ public class RopeBuntingBlock extends AbstractRopeBlock implements EntityBlock, 
         return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
-    @VirtualOverride("neoforge")
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader world, BlockPos pos, Player player) {
+    @Override
+    public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData, Player player) {
+        BlockHitResult target = Utils.pickHitResult(player, pos);
+        if (target == null) return this.getCloneItemStack(world, pos, state, includeData);
         Optional<Direction> closest = findClosestConnection(state, pos, target.getLocation());
         if (world.getBlockEntity(pos) instanceof BuntingBlockTile tile && closest.isPresent()) {
             ItemStack held = tile.getItem(closest.get().get2DDataValue());
             if (!held.isEmpty()) return held.copy();
         }
-        return this.getCloneItemStack(world, pos, state, true);
+        return this.getCloneItemStack(world, pos, state, includeData);
     }
 
     @Override

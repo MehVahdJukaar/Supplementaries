@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.mehvahdjukaar.moonlight.api.block.IPlayerPickBlock;
 import net.minecraft.server.level.ServerLevel;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.block.WaterBlock;
@@ -36,7 +37,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-public class BookPileBlock extends WaterBlock implements EntityBlock {
+public class BookPileBlock extends WaterBlock implements IPlayerPickBlock, EntityBlock {
 
     public static final IntegerProperty BOOKS = ModBlockProperties.BOOKS;
     private static final VoxelShape SHAPE_1 = Block.box(3D, 0D, 3D, 13D, 4D, 13D);
@@ -125,8 +126,12 @@ public class BookPileBlock extends WaterBlock implements EntityBlock {
         return Items.BOOK.getDefaultInstance();
     }
 
-    @VirtualOverride("neoforge")
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+    @Override
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+        BlockHitResult target = Utils.pickHitResult(player, pos);
+        if (target == null) {
+            return this.getCloneItemStack(level, pos, state, includeData);
+        }
         if (level.getBlockEntity(pos) instanceof BookPileBlockTile tile) {
             return tile.getItem(getBookIndex(state, pos, target.getLocation()));
         }

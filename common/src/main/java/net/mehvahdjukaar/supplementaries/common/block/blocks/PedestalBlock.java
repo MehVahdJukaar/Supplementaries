@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.mehvahdjukaar.moonlight.api.util.Utils;
+import net.mehvahdjukaar.moonlight.api.block.IPlayerPickBlock;
 import net.minecraft.world.Containers;
 import net.minecraft.server.level.ServerLevel;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
@@ -36,7 +38,6 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -44,7 +45,7 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.util.RandomSource;
 
-public class PedestalBlock extends WaterBlock implements EntityBlock, WorldlyContainerHolder, IOptionalEntityBlock {
+public class PedestalBlock extends WaterBlock implements IPlayerPickBlock, EntityBlock, WorldlyContainerHolder, IOptionalEntityBlock {
     public static final BooleanProperty UP = BlockStateProperties.UP;
     public static final BooleanProperty DOWN = BlockStateProperties.DOWN;
     public static final EnumProperty<DisplayStatus> ITEM_STATUS = ModBlockProperties.ITEM_STATUS;
@@ -125,15 +126,21 @@ public class PedestalBlock extends WaterBlock implements EntityBlock, WorldlyCon
         return stateIn;
     }
 
-    @VirtualOverride("neoforge")
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader world, BlockPos pos, Player player) {
+    @Override
+    public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData, Player player) {
+        BlockHitResult target = Utils.pickHitResult(player, pos);
+        //  var hit = player.pick(player.blockInteractionRange(), 1, false);
+        //  if (!(hit instanceof BlockHitResult)) return super.getCloneItemStack(world, pos, state, includeData);
+        if (target == null) {
+            return this.getCloneItemStack(world, pos, state, includeData);
+        }
         if (target.getLocation().y() > pos.getY() + 1 - 0.1875) {
             if (world.getBlockEntity(pos) instanceof ItemDisplayTile tile) {
                 ItemStack i = tile.getDisplayedItem();
                 if (!i.isEmpty()) return i;
             }
         }
-        return super.getCloneItemStack(world, pos, state, true);
+        return super.getCloneItemStack(world, pos, state, includeData);
     }
 
     @Override

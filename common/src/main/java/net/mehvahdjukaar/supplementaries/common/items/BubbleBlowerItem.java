@@ -156,11 +156,6 @@ public class BubbleBlowerItem extends Item implements IThirdPersonAnimationProvi
         return Mth.clamp(Math.round(charges * 13.0F / (float) getMaxCharges(stack)), 0, 13);
     }
 
-    @VirtualOverride("neoforge")
-    public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
-        return false;
-    }
-
     @VirtualOverride("fabric")
     public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
         int oldCharges = getCharges(oldStack);
