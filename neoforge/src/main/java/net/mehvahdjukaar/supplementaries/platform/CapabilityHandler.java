@@ -12,6 +12,9 @@ import net.mehvahdjukaar.supplementaries.reg.ModEntities;
 import net.mehvahdjukaar.supplementaries.reg.ModFluids;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.mehvahdjukaar.supplementaries.reg.platform.FluidHandlerItemCap;
+import net.minecraft.network.codec.ByteBufCodecs;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -60,7 +63,9 @@ public class CapabilityHandler {
     });*/
     private static final Supplier<AttachmentType<AntiquableAttachment>> ANTIQUABLE_ATTACHMENT = ATTACHMENT_TYPES.register(
             "antique_ink", () -> AttachmentType.builder(() -> new AntiquableAttachment(false))
-                    .serialize(AntiquableAttachment.CODEC.fieldOf("antique_ink")).build());
+                    .serialize(AntiquableAttachment.CODEC.fieldOf("antique_ink"))
+                    .sync(AntiquableAttachment.STREAM_CODEC)
+                    .build());
     private static final Map<Class<?>, BaseCapability<?, ?>> TOKENS = Map.of(
             IAntiquable.class, ANTIQUE_TEXT_CAP,
             ICatchableMob.class, CATCHABLE_MOB,
@@ -190,6 +195,8 @@ public class CapabilityHandler {
 
     public static final class AntiquableAttachment implements IAntiquable {
         public static final Codec<AntiquableAttachment> CODEC = Codec.BOOL.xmap(AntiquableAttachment::new, a -> a.on);
+        //public static final StreamCodec<ByteBuf, AntiquableAttachment> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, a -> a.on, AntiquableAttachment::new);
+        public static final StreamCodec<ByteBuf, AntiquableAttachment> STREAM_CODEC = ByteBufCodecs.BOOL.map(AntiquableAttachment::new, a -> a.on);
         private boolean on;
 
         public AntiquableAttachment(boolean on) {
