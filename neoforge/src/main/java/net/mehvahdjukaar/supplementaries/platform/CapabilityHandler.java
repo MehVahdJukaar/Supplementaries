@@ -19,6 +19,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.Container;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -28,7 +29,11 @@ import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.capabilities.*;
-import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.transfer.ItemAccessResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.fluid.BucketResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.Nullable;
@@ -95,12 +100,10 @@ public class CapabilityHandler {
             }, signBlocks);
         }
 
-        //TODO:  add back
-        /*
-        event.registerEntity(Capabilities.ItemHandler.ENTITY, ModEntities.DISPENSER_MINECART.get(),
-                (entity, ctx) -> new InvWrapper(entity));
-        event.registerEntity(Capabilities.ItemHandler.ENTITY_AUTOMATION, ModEntities.DISPENSER_MINECART.get(),
-                (entity, ctx) -> new InvWrapper(entity));
+        event.registerEntity(Capabilities.Item.ENTITY, ModEntities.DISPENSER_MINECART.get(),
+                (entity, ctx) -> VanillaContainerWrapper.of(entity));
+        event.registerEntity(Capabilities.Item.ENTITY_AUTOMATION, ModEntities.DISPENSER_MINECART.get(),
+                (entity, ctx) -> VanillaContainerWrapper.of(entity));
 
         var nonSided = List.of(
                 ModRegistry.PRESENT_TILE.get(),
@@ -111,85 +114,89 @@ public class CapabilityHandler {
                 ModRegistry.LUNCH_BASKET_TILE.get()
         );
         for (var type : nonSided) {
-            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type,
+            event.registerBlockEntity(Capabilities.Item.BLOCK, type,
                     (container, side) ->
                             ForgeHelperImpl.makeDefaultInvHandler((Container) container, side));
             //use this its more correct. otherwise can take item through face won't be called
         }
 
+        event.registerItem(Capabilities.Fluid.ITEM, (stack, access) ->
+                new BucketResourceHandler(access), ModFluids.LUMISENE_BUCKET.get());
 
-        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) ->
-                new FluidBucketWrapper(stack), ModFluids.LUMISENE_BUCKET.get());
-
-        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) ->
-                        new FluidHandlerItemCap(stack, 250, Items.GLASS_BOTTLE, ModFluids.LUMISENE_BOTTLE.get(),
+        event.registerItem(Capabilities.Fluid.ITEM, (stack, access) ->
+                        new FluidHandlerItemCap(access, 250, Items.GLASS_BOTTLE, ModFluids.LUMISENE_BOTTLE.get(),
                                 ModFluids.LUMISENE_FLUID.get()),
                 ModFluids.LUMISENE_BOTTLE.get());
 
         //if compat handler computer craft add cap to speaker block
 
-        event.registerItem(Capabilities.ItemHandler.ITEM, (stack, ctx) -> {
+        event.registerItem(Capabilities.Item.ITEM, (stack, access) -> {
             if (stack.getItem() instanceof SelectableContainerItem<?, ?> se) {
-                return new SelectableContainerItemHandler<>(stack, se);
+                return new SelectableContainerItemHandler<>(access, se);
             }
             return null;
         }, ModRegistry.LUNCH_BASKET_ITEM.get(), ModRegistry.QUIVER_ITEM.get());
-        */
     }
 
     private static final class SelectableContainerItemHandler<C extends SelectableContainerContent<M>, M extends SelectableContainerContent.Mut<C>>
-            implements IItemHandler {
-        private final ItemStack stack;
+            extends ItemAccessResourceHandler<ItemResource> {
+        private final Item validItem;
         private final DataComponentType<C> componentType;
 
-        private SelectableContainerItemHandler(ItemStack stack, SelectableContainerItem<C, M> item) {
-            this.stack = stack;
+        private SelectableContainerItemHandler(ItemAccess access, SelectableContainerItem<C, M> item) {
+            super(access, sizeOf(access, item.getComponentType()));
+
+            this.validItem = item;
             this.componentType = item.getComponentType();
         }
 
-        //TODO: fix deprecated
-        @Override
-        public int getSlots() {
-            C c = stack.get(componentType);
-            return c != null ? c.getSize() : 0;
+        private static int sizeOf(ItemAccess access, DataComponentType<?> type) {
+            return access.getResource().get(type) instanceof SelectableContainerContent<?> c ? c.getSize() : 0;
+        }
+
+        private ItemStack getStack(ItemResource accessResource, int index) {
+            if (!accessResource.is(validItem)) {
+                return ItemStack.EMPTY;
+            }
+            C c = accessResource.get(componentType);
+            if (c != null && index < c.getSize()) {
+                return c.getStackInSlot(index);
+            }
+            return ItemStack.EMPTY;
         }
 
         @Override
-        public ItemStack getStackInSlot(int slot) {
-            C c = stack.get(componentType);
-            return c != null ? c.getStackInSlot(slot) : ItemStack.EMPTY;
+        protected ItemResource getResourceFrom(ItemResource accessResource, int index) {
+            return ItemResource.of(getStack(accessResource, index));
         }
 
         @Override
-        public ItemStack insertItem(int slot, ItemStack item, boolean simulate) {
-            C c = stack.get(componentType);
-            if (c == null) return item;
+        protected int getAmountFrom(ItemResource accessResource, int index) {
+            //    return accessResource.get(componentType) instanceof SelectableContainerContent<?> c ? c.getStackInSlot(index).getCount() : 0;
+            return getStack(accessResource, index).getCount();
+        }
+
+        @Override
+        protected @Nullable ItemResource update(ItemResource accessResource, int index, ItemResource newResource, int newAmount) {
+            C c = accessResource.get(componentType);
+            if (c == null) return ItemResource.EMPTY;
             M mutable = c.toMutable();
-            ItemStack result = mutable.insertItem(slot, item, simulate);
-            if (!simulate) stack.set(componentType, mutable.toImmutable());
-            return result;
+            mutable.setStackInSlot(index, newAmount == 0 ? ItemStack.EMPTY : newResource.toStack(newAmount));
+            return accessResource.with(componentType, mutable.toImmutable());
         }
 
         @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            C c = stack.get(componentType);
-            if (c == null) return ItemStack.EMPTY;
-            M mutable = c.toMutable();
-            ItemStack result = mutable.extractItem(slot, amount, simulate);
-            if (!simulate) stack.set(componentType, mutable.toImmutable());
-            return result;
+        public boolean isValid(int index, ItemResource resource) {
+            C c = itemAccess.getResource().get(componentType);
+            return c != null && itemAccess.getResource().is(validItem) && c.toMutable().isItemValid(index, resource.toStack());
         }
 
         @Override
-        public int getSlotLimit(int slot) {
-            C c = stack.get(componentType);
-            return c != null ? c.toMutable().getSlotLimit(slot) : 0;
-        }
-
-        @Override
-        public boolean isItemValid(int slot, ItemStack item) {
-            C c = stack.get(componentType);
-            return c != null && c.toMutable().isItemValid(slot, item);
+        protected int getCapacity(int index, ItemResource resource) {
+            C c = itemAccess.getResource().get(componentType);
+            if (c == null) return 0;
+            int limit = c.toMutable().getSlotLimit(index);
+            return resource.isEmpty() ? limit : Math.min(limit, resource.getMaxStackSize());
         }
     }
 

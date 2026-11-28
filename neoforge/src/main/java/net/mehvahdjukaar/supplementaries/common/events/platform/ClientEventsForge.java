@@ -72,14 +72,12 @@ public class ClientEventsForge {
         ClientEvents.onClientTick(Minecraft.getInstance());
     }
 
-    //TODO: add back
-    /*
     @SubscribeEvent
     public static void onKeyPress(InputEvent.Key event) {
         Minecraft mc = Minecraft.getInstance();
         int action = event.getAction();
         if (mc.screen == null &&
-                ClientRegistry.QUIVER_KEYBIND.matches(event.getKey(), event.getScanCode())
+                ClientRegistry.QUIVER_KEYBIND.matches(event.getKeyEvent())
                 && mc.player instanceof IQuiverPlayer qe) {
             if (action == InputConstants.REPEAT || action == InputConstants.PRESS) {
                 SelectableContainerItemHud.getInstance().setUsingKeybind(qe.supplementaries$getQuiverSlot(), mc.player);
@@ -88,7 +86,6 @@ public class ClientEventsForge {
             }
         }
     }
-    */
 
     @SubscribeEvent
     public static void onMouseScrolled(InputEvent.MouseScrollingEvent event) {

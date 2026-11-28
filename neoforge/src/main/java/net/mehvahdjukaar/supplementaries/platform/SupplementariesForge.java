@@ -44,8 +44,6 @@ public class SupplementariesForge {
             ClientEventsForge.init(bus);
         });
 
-        SuppPlatformStuffImpl.init();
-
         LOOT_MODIFIERS.register(bus);
     }
 

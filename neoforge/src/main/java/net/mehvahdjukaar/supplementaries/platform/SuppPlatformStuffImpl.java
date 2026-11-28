@@ -1,9 +1,6 @@
 package net.mehvahdjukaar.supplementaries.platform;
 
-import io.netty.buffer.ByteBuf;
-import net.mehvahdjukaar.moonlight.api.platform.RegHelper;
 import net.mehvahdjukaar.moonlight.api.util.FakePlayerManager;
-import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.api.platform.RegisterFireBehaviorsEvent;
 import net.mehvahdjukaar.supplementaries.common.block.fire_behaviors.IFireItemBehaviorRegistry;
 import net.mehvahdjukaar.supplementaries.common.utils.SlotReference;
@@ -15,14 +12,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.BlockParticleOption;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.EnderMan;
@@ -38,7 +33,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.NeoForge;
@@ -146,17 +140,20 @@ public class SuppPlatformStuffImpl {
     }
 
     public static SlotReference getFirstInInventory(LivingEntity entity, Predicate<ItemStack> predicate) {
-        /*
-        var cap = entity.getCapability(Capabilities.ItemHandler.ENTITY);
-        if (cap != null) {
-            for (int i = 0; i < cap.getSlots(); i++) {
-                ItemStack itemInSlot = cap.getStackInSlot(i);
-                if (predicate.test(itemInSlot)) {
-                    return new CapSlotReference(i);
+        if (predicate.test(entity.getMainHandItem())) {
+            return SlotReference.slot(EquipmentSlot.MAINHAND);
+        }
+        if (predicate.test(entity.getOffhandItem())) {
+            return SlotReference.slot(EquipmentSlot.OFFHAND);
+        }
+        if (entity instanceof Player player) {
+            var inv = player.getInventory();
+            for (int i = 0; i < inv.getContainerSize(); i++) {
+                if (predicate.test(inv.getItem(i))) {
+                    return SlotReference.inv(i);
                 }
             }
         }
-        */
         return SlotReference.EMPTY;
     }
 
@@ -224,41 +221,12 @@ public class SuppPlatformStuffImpl {
                         c -> bi.place(context));
     }
 
-    @SuppressWarnings("all")
-    public static void init() {
-        RegHelper.register(Supplementaries.res("mod_cap"), () -> (StreamCodec) CapSlotReference.CODEC, SlotReference.TYPE_REGISTRY_KEY);
-    }
-
     public static void registerFireBehaviors(RegistryAccess registry, IFireItemBehaviorRegistry event) {
         NeoForge.EVENT_BUS.post(new RegisterFireBehaviorsEvent(registry, event));
     }
 
     public static void onDestroyedByPushReaction(BlockState state, Level level, BlockPos pos, Direction pushDir) {
         state.onDestroyedByPushReaction(level, pos, pushDir, level.getFluidState(pos));
-    }
-
-    public record CapSlotReference(int slot) implements SlotReference {
-
-        public static final StreamCodec<ByteBuf, CapSlotReference> CODEC = ByteBufCodecs.VAR_INT
-                .map(CapSlotReference::new, CapSlotReference::slot);
-
-
-        @Override
-        public ItemStack get(LivingEntity player) {
-            /*
-            var cap = player.getCapability(Capabilities.ItemHandler.ENTITY);
-            if (cap != null) {
-                return cap.getStackInSlot(slot);
-            }
-            return null;
-            */
-            return null;
-        }
-
-        @Override
-        public StreamCodec<? super RegistryFriendlyByteBuf, ? extends SlotReference> getCodec() {
-            return CODEC;
-        }
     }
 
     private static abstract class CropAccessor extends CropBlock {

@@ -9,7 +9,6 @@ import net.mehvahdjukaar.supplementaries.integration.QuarkCompat;
 import net.mehvahdjukaar.supplementaries.reg.ModComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
@@ -21,8 +20,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.ItemUtil;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 
 public class ItemsUtilImpl {
@@ -30,18 +32,22 @@ public class ItemsUtilImpl {
     public static boolean extractFromContainerItemIntoSlot(Player player, ItemStack containerStack, Slot slot) {
         if (slot.mayPickup(player) && containerStack.getCount() == 1) {
 
-            IItemHandler handler = getItemHandler(containerStack, player);
+            var handler = getItemHandler(containerStack, player);
             if (handler != null) {
-                for (int s = 0; s < handler.getSlots(); s++) {
-                    ItemStack selected = handler.getStackInSlot(s);
+                for (int s = 0; s < handler.size(); s++) {
+                    ItemResource selected = handler.getResource(s);
                     if (!selected.isEmpty()) {
-                        ItemStack dropped = handler.extractItem(s, 1, false);
+                        ItemStack dropped = selected.toStack();
+                        if (!slot.mayPlace(dropped)) return false;
 
-                        if (slot.mayPlace(dropped)) {
-                            slot.set(dropped);
-                            return true;
+                        try (var tx = Transaction.openRoot()) {
+                            if (handler.extract(s, selected, 1, tx) != 1) {
+                                return false;
+                            }
+                            tx.commit();
                         }
-                        return false;
+                        slot.set(dropped);
+                        return true;
                     }
                 }
             }
@@ -52,16 +58,15 @@ public class ItemsUtilImpl {
     public static boolean addToContainerItem(Player player, ItemStack containerStack, ItemStack stack, Slot slot, boolean simulate, boolean inSlot) {
         if (slot.mayPickup(player) && containerStack.getCount() == 1) {
 
-            IItemHandler handler = getItemHandler(containerStack, player);
+            var handler = getItemHandler(containerStack, player);
             if (handler != null) {
-                ItemStack result = ItemHandlerHelper.insertItem(handler, stack.copy(), simulate);
+                ItemStack result = ItemUtil.insertItemReturnRemaining(handler, stack.copy(), simulate, null);
                 boolean success = result.isEmpty() || result.getCount() != stack.getCount();
                 if (success) {
                     if (simulate) {
                         return true;
                     } else {
                         //this is a mess and probably not even correct
-                        CompoundTag newTag = new CompoundTag();
                         if (inSlot) {
                             stack.setCount(result.getCount());
                             ItemStack newStack = containerStack.copy();
@@ -82,9 +87,11 @@ public class ItemsUtilImpl {
     }
 
     @Nullable
-    public static IItemHandler getItemHandler(ItemStack containerStack, Player player) {
-        /*
-        IItemHandler itemHandler = containerStack.getCapability(Capabilities.ItemHandler.ITEM);
+    public static ResourceHandler<ItemResource> getItemHandler(ItemStack containerStack, Player player) {
+        if (containerStack.isEmpty()) {
+            return null;
+        }
+        var itemHandler = ItemAccess.forStack(containerStack).getCapability(Capabilities.Item.ITEM);
         if (itemHandler != null) {
             SafeOwner safeOwer = containerStack.get(ModComponents.SAFE_OWNER.get());
             //TODO: safe lock cap. also on fabric
@@ -92,18 +99,16 @@ public class ItemsUtilImpl {
             return itemHandler;
         }
         return null;
-        */
-        return null;
     }
 
     public static float getEncumbermentFromInventory(ServerPlayer player) {
-        /*
         float amount = 0;
-        IItemHandler itemHandler = player.getCapability(Capabilities.ItemHandler.ENTITY);
+        // IItemHandler itemHandler = player.getCapability(Capabilities.ItemHandler.ENTITY);
+
+        var itemHandler = player.getCapability(Capabilities.Item.ENTITY);
         if (itemHandler != null) {
-            for (int idx = 0; idx < itemHandler.getSlots(); idx++) {
-                ItemStack slotItem = itemHandler.getStackInSlot(idx);
-                amount += SackItem.getEncumber(slotItem);
+            for (int idx = 0; idx < itemHandler.size(); idx++) {
+                amount += SackItem.getEncumber(ItemUtil.getStack(itemHandler, idx));
             }
 
             if (CompatHandler.QUARK) {
@@ -112,8 +117,6 @@ public class ItemsUtilImpl {
             }
         }
         return amount;
-        */
-        return 0;
     }
 
     public static KeyLockableTile.KeyStatus getPlayerKeyStatus(Player player, String key) {
@@ -121,11 +124,10 @@ public class ItemsUtilImpl {
         KeyLockableTile.KeyStatus found = CompatHandler.getKeyFromModsSlots(player, key);
         if (found == KeyLockableTile.KeyStatus.CORRECT_KEY) return found;
 
-        /*
-        IItemHandler itemHandler = player.getCapability(Capabilities.ItemHandler.ENTITY);
+        var itemHandler = player.getCapability(Capabilities.Item.ENTITY);
         if (itemHandler != null) {
-            for (int idx = 0; idx < itemHandler.getSlots(); idx++) {
-                ItemStack stack = itemHandler.getStackInSlot(idx);
+            for (int idx = 0; idx < itemHandler.size(); idx++) {
+                ItemStack stack = ItemUtil.getStack(itemHandler, idx);
                 KeyLockableTile.KeyStatus status = IKeyLockable.getKeyStatus(stack, key);
                 if (status == KeyLockableTile.KeyStatus.CORRECT_KEY) {
                     return status;
@@ -134,52 +136,45 @@ public class ItemsUtilImpl {
                 }
             }
         }
-        */
         return found;
     }
 
     public static ItemStack tryExtractingItem(Level level, Direction dir, BlockPos pos, BlockEntity tile) {
-        /*
-        IItemHandler itemHandler = level.getCapability(Capabilities.ItemHandler.BLOCK,
+        var itemHandler = level.getCapability(Capabilities.Item.BLOCK,
                 pos, level.getBlockState(pos), tile, dir);
         if (itemHandler != null) {
-            for (int slot = 0; slot < itemHandler.getSlots(); slot++) {
-                ItemStack itemstack = itemHandler.getStackInSlot(slot);
-                if (!itemstack.isEmpty()) {
-                    ItemStack extracted = itemHandler.extractItem(slot, 1, false);
-                    //empty stack means it can't extract from inventory
-                    if (!extracted.isEmpty()) {
-                        if (tile instanceof Container c) c.setChanged();
-                        return extracted.copy();
+            for (int slot = 0; slot < itemHandler.size(); slot++) {
+                ItemResource res = itemHandler.getResource(slot);
+                if (!res.isEmpty()) {
+                    try (var tx = Transaction.openRoot()) {
+                        //0 means it can't extract from inventory
+                        if (itemHandler.extract(slot, res, 1, tx) == 1) {
+                            //    tile.setChanged();
+                            tx.commit();
+                            if (tile instanceof Container c) c.setChanged();
+                            return res.toStack();
+                        }
                     }
                 }
             }
         }
         return ItemStack.EMPTY;
-        */
-        return ItemStack.EMPTY;
     }
 
     public static ItemStack tryAddingItem(ItemStack stack, Level level, Entity entity) {
-        /*
-        IItemHandler itemHandler = entity.getCapability(Capabilities.ItemHandler.ENTITY);
+        var itemHandler = entity.getCapability(Capabilities.Item.ENTITY);
         if (itemHandler != null) {
-            return ItemHandlerHelper.insertItem(itemHandler, stack, false);
+            return ItemUtil.insertItemReturnRemaining(itemHandler, stack, false, null);
         }
-        return stack;
-        */
         return stack;
     }
 
     public static ItemStack tryAddingItem(ItemStack stack, Level level, Direction dir,
                                           BlockPos pos, BlockState state, @Nullable BlockEntity be) {
-        /*
-        IItemHandler itemHandler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, state, be, dir);
+        var itemHandler = level.getCapability(Capabilities.Item.BLOCK, pos, state, be, dir);
         if (itemHandler != null) {
-            return ItemHandlerHelper.insertItem(itemHandler, stack, false);
+            return ItemUtil.insertItemReturnRemaining(itemHandler, stack, false, null);
         }
-        return stack;
-        */
         return stack;
     }
 
