@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.mehvahdjukaar.supplementaries.common.block.IBreakProtected;
 import net.minecraft.world.entity.LivingEntity;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.supplementaries.common.block.ILavaAndWaterLoggable;
 import net.mehvahdjukaar.supplementaries.common.block.ModBlockProperties;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.KeyLockableTile;
@@ -49,7 +49,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 
 import java.util.function.Consumer;
 
-public class NetheriteTrapdoorBlock extends TrapDoorBlock implements ILavaAndWaterLoggable, EntityBlock {
+public class NetheriteTrapdoorBlock extends TrapDoorBlock implements ILavaAndWaterLoggable, EntityBlock, IBreakProtected {
     public static final BooleanProperty LAVALOGGED = ModBlockProperties.LAVALOGGED;
 
     public NetheriteTrapdoorBlock(Properties properties) {
@@ -64,18 +64,10 @@ public class NetheriteTrapdoorBlock extends TrapDoorBlock implements ILavaAndWat
         return SoundType.NETHERITE_BLOCK;
     }
 
-    //overrides creative drop
     @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (level.getBlockEntity(pos) instanceof KeyLockableTile tile) {
-            //forge has a better override for this (no particles)
-            if (PlatHelper.getPlatform().isFabric()) {
-                if (CommonConfigs.Building.NETHERITE_DOOR_UNBREAKABLE.get()) {
-                    if (!tile.getKeyInInventoryStatus(player).isCorrect()) return state;
-                }
-            }
-        }
-        return super.playerWillDestroy(level, pos, state, player);
+    public boolean canPlayerBreak(Level level, BlockPos pos, BlockState state, Player player) {
+        if (!CommonConfigs.Building.NETHERITE_DOOR_UNBREAKABLE.get()) return true;
+        return !(level.getBlockEntity(pos) instanceof KeyLockableTile tile) || tile.getKeyInInventoryStatus(player).isCorrect();
     }
 
     @Override

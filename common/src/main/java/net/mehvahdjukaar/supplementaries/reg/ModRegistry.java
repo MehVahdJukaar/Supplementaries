@@ -1065,7 +1065,8 @@ public class ModRegistry {
             .instrument(NoteBlockInstrument.CUSTOM_HEAD));
     public static final Supplier<EndermanSkullWallBlock> ENDERMAN_SKULL_BLOCK_WALL = regBlock("enderman_wall_head",p -> new EndermanSkullWallBlock(p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.WITHER_SKELETON_SKULL)
             .instrument(NoteBlockInstrument.CUSTOM_HEAD));
-    public static final Supplier<Item> ENDERMAN_SKULL_ITEM = regBlockItem(ENDERMAN_HEAD_NAME, p -> new EndermanHeadItem(ENDERMAN_SKULL_BLOCK.get(), ENDERMAN_SKULL_BLOCK_WALL.get(), p), new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final Supplier<Item> ENDERMAN_SKULL_ITEM = regBlockItem(ENDERMAN_HEAD_NAME, p -> new StandingAndWallBlockItem(ENDERMAN_SKULL_BLOCK.get(), ENDERMAN_SKULL_BLOCK_WALL.get(), Direction.DOWN, p), new Item.Properties().rarity(Rarity.UNCOMMON));
+
 
     public static final Supplier<BlockEntityType<EndermanSkullBlockTile>> ENDERMAN_SKULL_TILE = regTile(
             ENDERMAN_HEAD_NAME, () -> PlatHelper.newBlockEntityType(

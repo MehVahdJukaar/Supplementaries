@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
+import net.mehvahdjukaar.supplementaries.common.block.IBreakProtected;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.KeyLockableTile;
 import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
@@ -33,7 +33,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 
 import java.util.function.Consumer;
 
-public class NetheriteDoorBlock extends DoorBlock implements EntityBlock {
+public class NetheriteDoorBlock extends DoorBlock implements EntityBlock, IBreakProtected {
 
     public NetheriteDoorBlock(Properties builder) {
         super(BlockSetType.IRON, builder);
@@ -44,18 +44,11 @@ public class NetheriteDoorBlock extends DoorBlock implements EntityBlock {
         return SoundType.NETHERITE_BLOCK;
     }
 
-    //overrides creative drop
     @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (level.getBlockEntity(pos) instanceof KeyLockableTile tile) {
-            //forge has a better override for this (no particles)
-            if (PlatHelper.getPlatform().isFabric()) {
-                if (CommonConfigs.Building.NETHERITE_DOOR_UNBREAKABLE.get()) {
-                    if (!tile.getKeyInInventoryStatus(player).isCorrect()) return state;
-                }
-            }
-        }
-        return super.playerWillDestroy(level, pos, state, player);
+    public boolean canPlayerBreak(Level level, BlockPos pos, BlockState state, Player player) {
+        if (!CommonConfigs.Building.NETHERITE_DOOR_UNBREAKABLE.get()) return true;
+        BlockPos p = this.hasTileEntity(state) ? pos : pos.below();
+        return !(level.getBlockEntity(p) instanceof KeyLockableTile tile) || tile.getKeyInInventoryStatus(player).isCorrect();
     }
 
     @Override

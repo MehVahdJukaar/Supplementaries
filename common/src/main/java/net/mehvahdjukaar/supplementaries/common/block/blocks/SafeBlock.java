@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import net.mehvahdjukaar.supplementaries.common.block.IBreakProtected;
 import net.minecraft.world.Containers;
-import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.mehvahdjukaar.supplementaries.common.block.ILavaAndWaterLoggable;
 import net.mehvahdjukaar.supplementaries.common.block.ModBlockProperties;
@@ -59,7 +59,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 
 import java.util.function.Consumer;
 
-public class SafeBlock extends Block implements ILavaAndWaterLoggable, EntityBlock {
+public class SafeBlock extends Block implements ILavaAndWaterLoggable, EntityBlock, IBreakProtected {
     public static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 16, 15);
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -155,15 +155,15 @@ public class SafeBlock extends Block implements ILavaAndWaterLoggable, EntityBlo
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (level.getBlockEntity(pos) instanceof SafeBlockTile tile) {
             Utils.spawnItemWithTileData(player, tile);
-            //forge has a better override for this (no particls)
-            if (PlatHelper.getPlatform().isFabric()) {
-                if (CommonConfigs.Functional.SAFE_UNBREAKABLE.get()) {
-                    if (!tile.canPlayerOpen(player, true)) return state;
-                }
-            }
         }
 
         return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    @Override
+    public boolean canPlayerBreak(Level level, BlockPos pos, BlockState state, Player player) {
+        if (!CommonConfigs.Functional.SAFE_UNBREAKABLE.get()) return true;
+        return !(level.getBlockEntity(pos) instanceof SafeBlockTile tile) || tile.canPlayerOpen(player, true);
     }
 
     @Override

@@ -1,5 +1,8 @@
 package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
+import java.util.function.BiConsumer;
+
+import net.minecraft.world.level.Explosion;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
@@ -462,6 +465,15 @@ public class GunpowderBlock extends LightUpBlock {
             world.scheduleTick(pos, this, getDelay());
         }
         return ret;
+    }
+
+    @Override
+    protected void onExplosionHit(BlockState state, ServerLevel level, BlockPos pos, Explosion explosion, BiConsumer<ItemStack, BlockPos> onHit) {
+        if (explosion.getBlockInteraction() != Explosion.BlockInteraction.TRIGGER_BLOCK && this.canSurvive(state, level, pos)) {
+            this.tryLightUp(null, state, pos, level, FireSoundType.FLAMING_ARROW);
+        } else {
+            super.onExplosionHit(state, level, pos, explosion, onHit);
+        }
     }
 
     //for gunpowder -> gunpowder

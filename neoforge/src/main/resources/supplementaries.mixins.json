@@ -12,11 +12,10 @@
     "ItemStackAccessor",
     "LivingEntityMixin",
     "ZetaPistonStructureResolverMixin",
+    "self.SelfBreakProtectedMixin",
     "self.SelfFrameMixin",
     "self.SelfLumiseneFluidMixin",
-    "self.SelfNetheriteDoorMixin",
     "self.SelfPlanterMixin",
-    "self.SelfSafeMixin",
     "self.SelfSlingshotMixin",
     "self.SelfSoapItemMixin",
     "self.SelfWrenchMixin"

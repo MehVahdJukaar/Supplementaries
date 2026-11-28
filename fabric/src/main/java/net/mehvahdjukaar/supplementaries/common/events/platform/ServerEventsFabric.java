@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.events.platform;
 
+import net.mehvahdjukaar.supplementaries.common.block.IBreakProtected;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -36,6 +38,8 @@ public class ServerEventsFabric {
 
     public static void init() {
         UseBlockCallback.EVENT.register(ServerEventsFabric::onRightClickBlock);
+        PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, be) ->
+                !(state.getBlock() instanceof IBreakProtected b) || b.canPlayerBreak(level, pos, state, player));
         UseItemCallback.EVENT.register(ServerEvents::onUseItem);
         ServerPlayConnectionEvents.JOIN.register((l, s, m) -> ServerEvents.onPlayerLoggedIn(l.player));
         UseEntityCallback.EVENT.register(ServerEvents::onRightClickEntity);
