@@ -9,7 +9,6 @@ import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
@@ -50,11 +49,6 @@ public class SupplementariesForge {
     @SubscribeEvent
     public void registerCapabilities(RegisterCapabilitiesEvent event) {
         CapabilityHandler.register(event);
-    }
-
-    @SubscribeEvent
-    public void setup(FMLCommonSetupEvent event) {
-        VillagerScareStuff.setup();
     }
 
 

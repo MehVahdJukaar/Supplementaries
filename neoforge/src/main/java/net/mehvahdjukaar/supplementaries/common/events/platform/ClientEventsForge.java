@@ -20,6 +20,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.DeathScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
@@ -27,7 +29,6 @@ import net.minecraft.world.item.HangingEntityItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.entity.DecoratedPotPatterns;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -131,14 +132,13 @@ public class ClientEventsForge {
 
     @SubscribeEvent
     public static void onRenderGuiOverlayPre(RenderGuiLayerEvent.Pre event) {
-        /*
         if (CannonController.cancelsXPBar()) {
             Identifier overlay = event.getName();
-            if (overlay == VanillaGuiLayers.EXPERIENCE_BAR || overlay == VanillaGuiLayers.EXPERIENCE_LEVEL) {
+            if (overlay == VanillaGuiLayers.CONTEXTUAL_INFO_BAR_BACKGROUND || overlay == VanillaGuiLayers.CONTEXTUAL_INFO_BAR
+                    || overlay == VanillaGuiLayers.EXPERIENCE_LEVEL) {
                 event.setCanceled(true);
             }
         }
-        */
         if (CannonController.cancelsHotBar()) {
             Identifier overlay = event.getName();
             if (overlay == (VanillaGuiLayers.HOTBAR)) {
@@ -155,19 +155,17 @@ public class ClientEventsForge {
         }
     }
 
-    /*
     @SubscribeEvent
     public static void onPlayerDeath(ScreenEvent.Opening event) {
         if (!mutex && event.getNewScreen() instanceof DeathScreen && event.getCurrentScreen() instanceof ChatScreen cs
                 && ClientConfigs.Tweaks.DEATH_CHAT.get()) {
             //in case some mod were to somehow open a death screen from methods below
             mutex = true;
-            cs.charTyped((char) GLFW.GLFW_KEY_MINUS, 0);
-            cs.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
+            cs.charTyped(new CharacterEvent('-'));
+            cs.keyPressed(new KeyEvent(GLFW.GLFW_KEY_ENTER, 0, 0));
             mutex = false;
         }
     }
-    */
 
     @SubscribeEvent
     public static void onSoundPlay(PlaySoundSourceEvent event) {
@@ -187,27 +185,20 @@ public class ClientEventsForge {
             }
         }
 
-        /*
         if (ClientConfigs.Tweaks.PAINTINGS_TOOLTIPS.get() && i instanceof HangingEntityItem) {
-            CustomData customData = stack.getOrDefault(DataComponents.ENTITY_DATA, CustomData.EMPTY);
-            if (!customData.isEmpty() && customData.contains("variant")) {
-                PaintingTooltip paintingTooltip = PaintingTooltip.create(customData);
-                if (paintingTooltip != null) {
-                    event.getTooltipElements().add(Either.right(paintingTooltip));
-                }
+            var variant = stack.get(DataComponents.PAINTING_VARIANT);
+            if (variant != null) {
+                event.getTooltipElements().add(Either.right(new PaintingTooltip(variant.value())));
             }
         }
-        */
     }
 
-    /*
     @SubscribeEvent
-    public static void onRenderOutline(RenderHighlightEvent.Block event) {
+    public static void onRenderOutline(ExtractBlockOutlineRenderStateEvent event) {
         if (CannonController.isActive()) {
             event.setCanceled(true);
         }
     }
-    */
 
     @SubscribeEvent
     public static void onAddTooltips(RenderTooltipEvent.GatherComponents event) {

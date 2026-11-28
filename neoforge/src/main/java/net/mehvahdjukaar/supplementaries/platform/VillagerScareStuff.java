@@ -36,11 +36,8 @@ public class VillagerScareStuff {
         VillagerAIHooks.addBrainModification(VillagerScareStuff::modifyBrain);
     }
 
-    public static void setup() {
-        //VillagerAIHooks.registerMemory(NEAREST_NOTEBLOCK.get());
-    }
-
     private static void modifyBrain(IVillagerBrainEvent event) {
+        event.registerMemory(NEAREST_NOTEBLOCK.get());
         event.addOrReplaceActivity(NOTEBLOCK_SCARE.get(), getNoteblockPanicPackage(0.5F));
     }
 
@@ -59,7 +56,7 @@ public class VillagerScareStuff {
                     pos.distToCenterSqr(livingEntity.position()) <= DESIRED_DISTANCE * DESIRED_DISTANCE).isPresent();
             if (!isFarAway) {
                 nearestNoteblock.erase();
-                //livingEntity.getBrain().updateActivityFromSchedule(level.getDefaultClockTime(), level.getGameTime());
+                livingEntity.getBrain().updateActivityFromSchedule(level.environmentAttributes(), level.getGameTime(), livingEntity.position());
             }
             return true;
         })));
