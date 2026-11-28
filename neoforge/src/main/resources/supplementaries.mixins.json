@@ -13,7 +13,6 @@
     "LivingEntityMixin",
     "ZetaPistonStructureResolverMixin",
     "self.SelfFrameMixin",
-    "self.SelfGunpowderMixin",
     "self.SelfLumiseneFluidMixin",
     "self.SelfNetheriteDoorMixin",
     "self.SelfPlanterMixin",

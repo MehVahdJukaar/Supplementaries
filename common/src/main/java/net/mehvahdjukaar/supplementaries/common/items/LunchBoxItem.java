@@ -149,16 +149,6 @@ public class LunchBoxItem extends SelectableContainerItem<LunchBaskedContent, Lu
         return true;
     }
 
-    @Nullable
-    @VirtualOverride("neoforge")
-    public FoodProperties getFoodProperties(ItemStack stack, @Nullable LivingEntity entity) {
-        var data = stack.get(getComponentType());
-        if (data != null && data.canEatFrom()) {
-            return SuppPlatformStuff.getFoodProperties(data.getSelected(), entity);
-        }
-        return null;
-    }
-
     @VirtualOverride("neoforge")
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return false;

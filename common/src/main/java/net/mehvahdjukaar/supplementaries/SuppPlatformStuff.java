@@ -122,11 +122,6 @@ public class SuppPlatformStuff {
     }
 
     @PlatformImpl
-    public static FoodProperties getFoodProperties(ItemStack selected, LivingEntity entity) {
-        throw new AssertionError();
-    }
-
-    @PlatformImpl
     public static SoundType getSoundType(BlockState blockState, BlockPos pos, Level level, Entity entity) {
         throw new AssertionError();
     }

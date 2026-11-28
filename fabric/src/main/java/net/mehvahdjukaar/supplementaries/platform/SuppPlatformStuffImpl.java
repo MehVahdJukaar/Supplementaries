@@ -126,10 +126,6 @@ public class SuppPlatformStuffImpl {
         return SlotReference.EMPTY;
     }
 
-    public static FoodProperties getFoodProperties(ItemStack selected, LivingEntity entity) {
-        return selected.get(DataComponents.FOOD);
-    }
-
     public static SoundType getSoundType(BlockState blockState, BlockPos pos, Level level, Entity entity) {
         return blockState.getSoundType();
     }
