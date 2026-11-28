@@ -13,20 +13,6 @@ import org.joml.Vector4f;
 
 public class LumiseneFluidRenderPropertiesImpl extends LumiseneFluidRenderProperties implements IClientFluidTypeExtensions {
 
-    /*
-    @Override
-    public Identifier getFlowingTexture() {
-        return SINGLE_FLOWING_TEXTURE;
-    }
-    */
-
-    /*
-    @Override
-    public Identifier getStillTexture() {
-        return SINGLE_STILL_TEXTURE;
-    }
-    */
-
     @Override
     public Identifier getRenderOverlayTexture(Minecraft mc) {
         return UNDERWATER_TEXTURE;

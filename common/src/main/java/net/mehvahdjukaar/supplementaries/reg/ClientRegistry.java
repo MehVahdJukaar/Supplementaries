@@ -18,6 +18,7 @@ import net.mehvahdjukaar.moonlight.api.set.wood.WoodTypeRegistry;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.client.FlowerBoxModelsManager;
 import net.mehvahdjukaar.supplementaries.client.GlobeManager;
+import net.mehvahdjukaar.supplementaries.client.LumiseneFluidRenderProperties;
 import net.mehvahdjukaar.supplementaries.client.MobHeadShadersManager;
 import net.mehvahdjukaar.supplementaries.client.ModRenderTypes;
 import net.mehvahdjukaar.supplementaries.client.block_models.*;
@@ -69,7 +70,9 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -217,8 +220,6 @@ public class ClientRegistry {
         //map markers
         ModMapMarkersClient.init();
 
-        //TODO: lumisene fluid model needs force_translucent on still/flowing sprites
-
     }
 
     private static void registerMenuScreens(ClientHelper.MenuScreenEvent event) {
@@ -247,6 +248,14 @@ public class ClientRegistry {
     @EventCalled
     private static void registerKeyBinds(ClientHelper.KeyBindEvent event) {
         event.register(QUIVER_KEYBIND);
+    }
+
+    //registered per loader, lumisene has no flowing fluid and neo throws on a double register
+    public static FluidModel.Unbaked makeLumiseneFluidModel() {
+        return new FluidModel.Unbaked(
+                new Material(LumiseneFluidRenderProperties.SINGLE_STILL_TEXTURE, true),
+                new Material(LumiseneFluidRenderProperties.SINGLE_FLOWING_TEXTURE, true),
+                null, null);
     }
 
     @EventCalled

@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
@@ -21,10 +22,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Optional;
 import java.util.function.Supplier;
 
 public class LumiseneBucketItem extends BucketItem {
@@ -77,20 +77,19 @@ public class LumiseneBucketItem extends BucketItem {
 
 
     // we have to override this because we need to place different layers or something
-    /*
     @Override
-    public boolean emptyContents(@Nullable Player player, Level level, BlockPos pos, @Nullable BlockHitResult hitResult, @Nullable ItemStack container) {
+    public boolean emptyContents(@Nullable LivingEntity player, Level level, BlockPos pos, @Nullable BlockHitResult hitResult, @Nullable ItemStack container) {
         BlockState stateAt = level.getBlockState(pos);
         Block blockAt = stateAt.getBlock();
         boolean canReplaceBlock = stateAt.canBeReplaced(content);
         boolean canFillBlock = stateAt.isAir() || canReplaceBlock || blockAt instanceof LiquidBlockContainer lc &&
                 lc.canPlaceLiquid(player, level, pos, stateAt, content);
-        Optional<FluidStack> containedFluidStack = Optional.ofNullable(container).flatMap(FluidUtil::getFluidContained);
+        FluidStack containedFluidStack = container != null ? FluidUtil.getFirstStackContained(container) : FluidStack.EMPTY;
         if (!canFillBlock) {
             //try above
             return hitResult != null && this.emptyContents(player, level, hitResult.getBlockPos().relative(hitResult.getDirection()), null, container);
-        } else if (containedFluidStack.isPresent() && content.getFluidType().isVaporizedOnPlacement(level, pos, containedFluidStack.get())) {
-            content.getFluidType().onVaporize(player, level, pos, containedFluidStack.get());
+        } else if (!containedFluidStack.isEmpty() && content.getFluidType().isVaporizedOnPlacement(level, pos, containedFluidStack)) {
+            content.getFluidType().onVaporize(player, level, pos, containedFluidStack);
             return true;
         }
         if (blockAt instanceof LiquidBlockContainer lc && lc.canPlaceLiquid(player, level, pos, stateAt, content)) {
@@ -113,6 +112,5 @@ public class LumiseneBucketItem extends BucketItem {
             }
         }
     }
-    */
 
 }

@@ -10,8 +10,8 @@ import net.minecraft.world.level.material.FluidState;
 public class LumiseneFluidRenderProperties {
 
     protected static final Identifier UNDERWATER_TEXTURE = Supplementaries.res("textures/block/lumisene/lumisene_underwater.png");
-    protected static final Identifier SINGLE_STILL_TEXTURE = Supplementaries.res("block/lumisene/lumisene");
-    protected static final Identifier SINGLE_FLOWING_TEXTURE = Supplementaries.res("block/lumisene/lumisene_flowing");
+    public static final Identifier SINGLE_STILL_TEXTURE = Supplementaries.res("block/lumisene/lumisene");
+    public static final Identifier SINGLE_FLOWING_TEXTURE = Supplementaries.res("block/lumisene/lumisene_flowing");
     protected static final Identifier[][] STILL_TEXTURES =
             Util.make(new Identifier[4][4], (textures) -> {
                 for (int x = 0; x < 4; x++) {
