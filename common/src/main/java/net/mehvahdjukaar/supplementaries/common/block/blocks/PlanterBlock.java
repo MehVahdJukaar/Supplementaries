@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -80,7 +81,7 @@ public class PlanterBlock extends WaterBlock {
 
 
     @VirtualOverride("neoforge")
-    public boolean onTreeGrow(BlockState state, LevelReader level, BiConsumer<BlockPos, BlockState> placeFunction,
+    public boolean onTreeGrow(BlockState state, WorldGenLevel level, BiConsumer<BlockPos, BlockState> placeFunction,
                               RandomSource randomSource, BlockPos pos, TreeConfiguration config) {
         if (CommonConfigs.Building.PLANTER_BREAKS.get()) {
             placeFunction.accept(pos, Blocks.ROOTED_DIRT.defaultBlockState());

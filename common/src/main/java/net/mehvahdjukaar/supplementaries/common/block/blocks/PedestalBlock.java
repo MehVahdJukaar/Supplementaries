@@ -87,7 +87,7 @@ public class PedestalBlock extends WaterBlock implements IPlayerPickBlock, Entit
     }
 
     @VirtualOverride("neoforge")
-    public float getEnchantPowerBonus(BlockState state, LevelReader world, BlockPos pos) {
+    public float getEnchantPowerBonus(BlockState state, BlockGetter world, BlockPos pos) {
         double power = CommonConfigs.Building.CRYSTAL_ENCHANTING.get();
         if (power != 0 && world.getBlockEntity(pos) instanceof PedestalBlockTile te) {
             if (te.getDisplayType() == PedestalBlockTile.DisplayType.CRYSTAL) return (float) power;

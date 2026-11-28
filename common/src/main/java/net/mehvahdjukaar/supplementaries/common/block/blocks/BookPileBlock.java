@@ -154,7 +154,7 @@ public class BookPileBlock extends WaterBlock implements IPlayerPickBlock, Entit
     }
 
     @VirtualOverride("neoforge")
-    public float getEnchantPowerBonus(BlockState state, LevelReader world, BlockPos pos) {
+    public float getEnchantPowerBonus(BlockState state, BlockGetter world, BlockPos pos) {
         if (world.getBlockEntity(pos) instanceof BookPileBlockTile tile) {
             return tile.getEnchantPower();
         }
