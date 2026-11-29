@@ -3,7 +3,7 @@
 	"parent": "supplementaries:block/candle_holders/ceiling_1f",
 	"textures": {
 		"4": "supplementaries:block/candle_holder_ceiling",
-		"particle": "supplementaries:block/candle_holder_ceiling", "chain": "block/chain",
+		"particle": "supplementaries:block/candle_holder_ceiling", "chain": "block/iron_chain",
 		"all": "block/lime_candle_lit"
 	}
 }

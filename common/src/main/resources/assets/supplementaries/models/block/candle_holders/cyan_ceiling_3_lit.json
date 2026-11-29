@@ -3,7 +3,7 @@
 	"credit": "Made with Blockbench",
 	"textures": {
 		"2": "supplementaries:block/candle_holder",
-		"3": "block/chain",
+		"3": "block/iron_chain",
 		"particle": "supplementaries:block/candle_holder",
 		"all": "block/cyan_candle_lit"
 	}

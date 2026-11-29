@@ -4,7 +4,7 @@
 	"textures": {
 		"4": "supplementaries:block/candle_holder_ceiling",
 		"particle": "supplementaries:block/candle_holder_ceiling",
-		"chain": "block/chain",
+		"chain": "block/iron_chain",
 		"all": "cave_enhancements:block/spectacle_candle"
 	}
 }
