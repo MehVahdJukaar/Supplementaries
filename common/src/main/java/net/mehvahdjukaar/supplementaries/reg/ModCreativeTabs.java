@@ -602,11 +602,9 @@ public class ModCreativeTabs {
                 ModConstants.IRON_GATE_NAME,
                 ModRegistry.IRON_GATE);
 
-        List<Supplier<Item>> copperGates = new ArrayList<>();
-        ModRegistry.COPPER_GATE.get().forEach(b -> copperGates.add(b::asItem));
-        adder.after(Items.COPPER_BARS.waxedOxidized(), CreativeModeTabs.BUILDING_BLOCKS,
+        adder.afterCopper(Items.COPPER_BARS, CreativeModeTabs.BUILDING_BLOCKS,
                 ModConstants.IRON_GATE_NAME,
-                copperGates.toArray(Supplier[]::new));
+                ModRegistry.COPPER_GATE.get());
 
         if (CompatHandler.QUARK && QuarkCompat.isGoldBarsOn()) {
             adder.after("quark:gold_bars", CreativeModeTabs.BUILDING_BLOCKS,
