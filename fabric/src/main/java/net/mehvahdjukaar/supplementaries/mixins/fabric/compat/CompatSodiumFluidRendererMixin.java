@@ -1,10 +1,10 @@
 package net.mehvahdjukaar.supplementaries.mixins.fabric.compat;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.caffeinemc.mods.sodium.client.model.color.ColorProvider;
-import net.caffeinemc.mods.sodium.client.model.light.LightMode;
 import net.caffeinemc.mods.sodium.client.model.light.LightPipeline;
 import net.caffeinemc.mods.sodium.client.model.light.data.QuadLightData;
 import net.caffeinemc.mods.sodium.client.model.quad.ModelQuadViewMutable;
@@ -12,7 +12,6 @@ import net.caffeinemc.mods.sodium.client.model.quad.properties.ModelQuadFacing;
 import net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.DefaultFluidRenderer;
 import net.caffeinemc.mods.sodium.client.world.LevelSlice;
 import net.mehvahdjukaar.supplementaries.reg.ModFluids;
-import net.minecraft.client.Minecraft;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,7 +23,6 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Pseudo
@@ -35,7 +33,7 @@ public abstract class CompatSodiumFluidRendererMixin {
     @Final
     private QuadLightData quadLightData;
 
-    @WrapOperation(method = "fluidHeight", remap = false,
+    @WrapOperation(method = "sampleFluidHeight(Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/world/level/material/Fluid;Lnet/minecraft/core/BlockPos;)F", remap = false,
             at = @At(value = "INVOKE",
                     remap = true,
                     target = "Lnet/minecraft/world/level/material/Fluid;isSame(Lnet/minecraft/world/level/material/Fluid;)Z"))
@@ -88,16 +86,13 @@ public abstract class CompatSodiumFluidRendererMixin {
        return ModFluidsImpl.messWithFluidLight(original, fluid);
     }*/
 
-    @ModifyArg(method = "render",
+    // only water gets smooth lighting otherwise
+    @ModifyExpressionValue(method = "render",
             remap = false,
             at = @At(value = "INVOKE",
-                    remap = false,
-                    target = "Lnet/caffeinemc/mods/sodium/client/model/light/LightPipelineProvider;getLighter(Lnet/caffeinemc/mods/sodium/client/model/light/LightMode;)Lnet/caffeinemc/mods/sodium/client/model/light/LightPipeline;"))
-    public LightMode supplementaries$modifyLumiseneLight(LightMode lightMode, @Local Fluid fluid) {
-        if (fluid == ModFluids.LUMISENE_FLUID.get()) {
-            return Minecraft.getInstance().options.ambientOcclusion().get() ? LightMode.SMOOTH : LightMode.FLAT;
-        }
-        return lightMode;
+                    target = "Lnet/minecraft/world/level/material/FluidState;is(Lnet/minecraft/tags/TagKey;)Z"))
+    public boolean supplementaries$modifyLumiseneLight(boolean isWater, @Local(argsOnly = true) FluidState fluidState) {
+        return isWater || fluidState.is(ModFluids.LUMISENE_FLUID.get());
     }
 
 }
