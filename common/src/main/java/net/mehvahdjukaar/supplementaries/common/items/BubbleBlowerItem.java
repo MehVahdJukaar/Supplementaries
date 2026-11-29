@@ -1,19 +1,12 @@
 package net.mehvahdjukaar.supplementaries.common.items;
 
-import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
-import net.mehvahdjukaar.moonlight.api.item.IFirstPersonAnimationProvider;
-import net.mehvahdjukaar.moonlight.api.item.IThirdPersonAnimationProvider;
 import net.mehvahdjukaar.moonlight.api.util.math.MthUtils;
 import net.mehvahdjukaar.supplementaries.common.utils.VibeChecker;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.mehvahdjukaar.supplementaries.integration.FlanCompat;
 import net.mehvahdjukaar.supplementaries.reg.*;
-import net.minecraft.client.model.AnimationUtils;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
@@ -21,7 +14,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -45,7 +37,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 
 import java.util.function.Consumer;
 
-public class BubbleBlowerItem extends Item implements IThirdPersonAnimationProvider, IFirstPersonAnimationProvider {
+public class BubbleBlowerItem extends Item {
 
     public BubbleBlowerItem(Properties properties) {
         super(properties);
@@ -215,59 +207,4 @@ public class BubbleBlowerItem extends Item implements IThirdPersonAnimationProvi
     public ItemUseAnimation getUseAnimation(ItemStack stack) {
         return ItemUseAnimation.NONE;
     }
-
-    @Override
-    public Result poseArm(ItemStack stack, HumanoidModel<?> model, HumanoidRenderState state, HumanoidArm arm) {
-        if (!state.isUsingItem || stack.getItem() != this) return Result.PASS;
-        this.animateHands(model, state, arm == HumanoidArm.LEFT);
-
-        return Result.HANDLED;
-    }
-
-
-    private void animateHands(HumanoidModel<?> model, HumanoidRenderState state, boolean leftHand){
-
-        ModelPart mainHand = leftHand ? model.leftArm : model.rightArm;
-        int dir = (leftHand ? -1 : 1);
-
-        //float cr = (entity.isCrouching() ? 0.3F : 0.0F);
-        float cr = (state.isCrouching ? 0.3F : 0.0F);
-
-        float headXRot = MthUtils.wrapRad(model.head.xRot);
-        float headYRot = MthUtils.wrapRad(model.head.yRot);
-
-        float pitch = Mth.clamp(headXRot, -1.6f, 0.8f) + 0.55f;
-        mainHand.xRot = (float) (pitch - cr - Math.PI / 2f) - dir * 0.3f * headYRot;
-
-        float yaw = 0.7f * dir;
-        mainHand.yRot = Mth.clamp(-yaw * Mth.cos(pitch) + headYRot, -1.1f, 1.1f);//yaw;
-        mainHand.zRot = -yaw * Mth.sin(pitch);
-
-        AnimationUtils.bobModelPart(mainHand, state.ageInTicks, -dir);
-    }
-
-    @Override
-    public void animateItemFirstPerson(Player player, ItemStack stack, InteractionHand hand, HumanoidArm humanoidArm,
-                                       PoseStack poseStack, float partialTicks, float v1, float v2, float v3) {
-        //is using item
-        if (player.isUsingItem() && player.getUseItemRemainingTicks() > 0 && player.getUsedItemHand() == hand) {
-            //bow anim
-
-            float timeLeft = stack.getUseDuration(player) - (player.getUseItemRemainingTicks() - partialTicks + 1.0F);
-            float f12 = 1;//getPowerForTime(stack, timeLeft);
-
-            if (f12 > 0.1F) {
-                float f15 = Mth.sin((timeLeft - 0.1F) * 1.3F);
-                float f18 = f12 - 0.1F;
-                float f20 = f15 * f18;
-                poseStack.translate(0, f20 * 0.004F, 0);
-            }
-
-            poseStack.translate(0, 0, f12 * 0.04F);
-            poseStack.scale(1.0F, 1.0F, 1.0F + f12 * 0.2F);
-            //matrixStack.mulPose(Axis.YN.rotationDegrees((float)k * 45.0F));
-        }
-    }
-
-
 }

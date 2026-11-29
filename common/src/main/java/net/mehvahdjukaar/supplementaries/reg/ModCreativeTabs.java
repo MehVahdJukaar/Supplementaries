@@ -373,7 +373,7 @@ public class ModCreativeTabs {
                 ModConstants.RELAYER_NAME,
                 ModRegistry.RELAYER);
 
-        adder.after(Items.LIGHTNING_ROD, CreativeModeTabs.REDSTONE_BLOCKS,
+        adder.after(Items.WAXED_LIGHTNING_ROD, CreativeModeTabs.REDSTONE_BLOCKS,
                 ModConstants.WIND_VANE_NAME,
                 ModRegistry.WIND_VANE);
 

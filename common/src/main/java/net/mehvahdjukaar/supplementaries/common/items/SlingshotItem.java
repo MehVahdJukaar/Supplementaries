@@ -3,14 +3,8 @@ package net.mehvahdjukaar.supplementaries.common.items;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.util.ProblemReporter;
-import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
-import net.minecraft.client.model.geom.ModelPart;
-import com.mojang.blaze3d.vertex.PoseStack;
-import net.mehvahdjukaar.moonlight.api.item.IFirstPersonAnimationProvider;
-import net.mehvahdjukaar.moonlight.api.item.IThirdPersonAnimationProvider;
 import net.mehvahdjukaar.moonlight.api.item.additional_placements.AdditionalItemPlacementsAPI;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
-import net.mehvahdjukaar.moonlight.api.util.math.MthUtils;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.common.entities.SlingshotProjectileEntity;
 import net.mehvahdjukaar.supplementaries.common.events.overrides.InteractEventsHandler;
@@ -20,7 +14,6 @@ import net.mehvahdjukaar.supplementaries.mixins.ServerPlayerAccessor;
 import net.mehvahdjukaar.supplementaries.reg.ModEnchantments;
 import net.mehvahdjukaar.supplementaries.reg.ModSounds;
 import net.mehvahdjukaar.supplementaries.reg.ModTags;
-import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -47,7 +40,7 @@ import org.joml.Vector3f;
 import java.util.List;
 import java.util.function.Predicate;
 
-public class SlingshotItem extends ProjectileWeaponItem implements IFirstPersonAnimationProvider, IThirdPersonAnimationProvider {
+public class SlingshotItem extends ProjectileWeaponItem {
 
     public SlingshotItem(Properties properties) {
         super(properties);
@@ -240,51 +233,6 @@ public class SlingshotItem extends ProjectileWeaponItem implements IFirstPersonA
         //need to use NONE for custom one
         return ItemUseAnimation.NONE;
     }
-
-    //TODO: finish this
-    @Override
-    public Result poseArm(ItemStack stack, HumanoidModel<?> model, HumanoidRenderState state, HumanoidArm arm){
-        if (state.isUsingItem && stack.getItem() == this) {
-            if (arm == HumanoidArm.LEFT){
-                model.leftArm.yRot = MthUtils.wrapRad(0.1F + model.head.yRot);
-                model.leftArm.xRot = MthUtils.wrapRad((-(float) Math.PI / 2F) + model.head.xRot);
-            } else {
-                model.rightArm.yRot = MthUtils.wrapRad(-0.1F + model.head.yRot);
-                //model.leftArm.yRot = 0.1F + model.head.yRot + 0.4F;
-                model.rightArm.xRot = MthUtils.wrapRad((-(float) Math.PI / 2F) + model.head.xRot);
-                //model.leftArm.xRot = (-(float) Math.PI / 2F) + model.head.xRot;
-
-                //animateCrossbowCharge(model.leftArm, model.leftArm, entity, mainHand == HandSide.RIGHT);
-            }
-            return Result.HANDLED;
-        }
-        return Result.PASS;
-    }
-
-    @Override
-    public void animateItemFirstPerson(Player entity, ItemStack stack, InteractionHand hand, HumanoidArm humanoidArm,
-                                       PoseStack matrixStack, float partialTicks, float pitch, float attackAnim, float handHeight) {
-        //is using item
-        if (entity.isUsingItem() && entity.getUseItemRemainingTicks() > 0 && entity.getUsedItemHand() == hand) {
-            //bow anim
-
-            float useDuration = stack.getUseDuration(entity) - (entity.getUseItemRemainingTicks() - partialTicks + 1.0F);
-
-            float power = getPowerForTime(useDuration, stack, entity);
-
-            if (power > 0.1F) {
-                float f15 = Mth.sin((useDuration - 0.1F) * 1.3F);
-                float f18 = power - 0.1F;
-                float f20 = f15 * f18;
-                matrixStack.translate(0, f20 * 0.004F, 0);
-            }
-
-            matrixStack.translate(0, 0, power * 0.04F);
-            matrixStack.scale(1.0F, 1.0F, 1.0F + power * 0.2F);
-            //matrixStack.mulPose(Axis.YN.rotationDegrees((float)k * 45.0F));
-        }
-    }
-
 
     //parrot dumb
     private boolean tryShootingParrot(ServerPlayer player, ItemStack stack, float power) {

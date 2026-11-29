@@ -316,9 +316,11 @@ public class BombEntity extends ImprovedProjectileEntity implements IExtraClient
                 cluster *= 2;
             } else {
                 //second explosion when supercharged
-                //TODO: check explosion mode
-                this.level().explode(this, this.getX(), this.getY(), this.getZ(), 6f,
-                        breaks, this.getOwner() instanceof Player ? Level.ExplosionInteraction.TNT : Level.ExplosionInteraction.MOB);
+                Level.ExplosionInteraction interaction = Level.ExplosionInteraction.NONE;
+                if (breaks) {
+                    interaction = this.getOwner() instanceof Player ? Level.ExplosionInteraction.TNT : Level.ExplosionInteraction.MOB;
+                }
+                this.level().explode(this, this.getX(), this.getY(), this.getZ(), 6f, interaction);
             }
         }
         if (level() instanceof ServerLevel sl) {

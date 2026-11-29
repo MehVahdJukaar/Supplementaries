@@ -5,6 +5,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import net.mehvahdjukaar.moonlight.api.item.ClientAnimationExtension;
 import net.mehvahdjukaar.moonlight.api.client.ExtraEntityRenderDataKey;
 import net.mehvahdjukaar.moonlight.api.client.gui.ConfigScreenExtensions;
 import net.mehvahdjukaar.moonlight.api.client.model.CustomUnbakedModel;
@@ -220,6 +221,10 @@ public class ClientRegistry {
 
         //map markers
         ModMapMarkersClient.init();
+
+        ClientAnimationExtension.attach(ModRegistry.FLUTE_ITEM.get(), FluteAnimation::new);
+        ClientAnimationExtension.attach(ModRegistry.SLINGSHOT_ITEM.get(), SlingshotAnimation::new);
+        ClientAnimationExtension.attach(ModRegistry.BUBBLE_BLOWER.get(), BubbleBlowerAnimation::new);
 
     }
 
