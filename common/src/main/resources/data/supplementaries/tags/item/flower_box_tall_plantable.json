@@ -1,7 +1,26 @@
 {
   "replace": false,
   "values": [
-    {"id":"#minecraft:tall_flowers","required":false},
+    {
+      "id": "minecraft:sunflower",
+      "required": false
+    },
+    {
+      "id": "minecraft:lilac",
+      "required": false
+    },
+    {
+      "id": "minecraft:peony",
+      "required": false
+    },
+    {
+      "id": "minecraft:rose_bush",
+      "required": false
+    },
+    {
+      "id": "minecraft:pitcher_plant",
+      "required": false
+    },
     {"id":"minecraft:tall_grass","required":false},
     {"id":"minecraft:sweet_berries","required":false},
     {"id":"berry_good:sweet_berry_pips","required":false},

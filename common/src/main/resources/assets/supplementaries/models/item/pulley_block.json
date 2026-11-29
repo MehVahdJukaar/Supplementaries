@@ -2,7 +2,8 @@
 	"credit": "Made with Blockbench",
 	"textures": {
 		"end": "supplementaries:block/pulley_top",
-		"side": "supplementaries:block/pulley_side_rope"
+		"side": "supplementaries:block/pulley_side_rope",
+		"particle": "supplementaries:block/pulley_side_rope"
 	},
 	"elements": [
 		{

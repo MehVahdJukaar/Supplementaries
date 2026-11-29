@@ -9,13 +9,13 @@
         ],
         "model": {
           "type": "minecraft:model",
-          "model": "supplementaries:special_models/item/confetti_popper_head"
+          "model": "supplementaries:item/confetti_popper_head"
         }
       }
     ],
     "fallback": {
       "type": "minecraft:model",
-      "model": "supplementaries:special_models/item/confetti_popper_in_hand"
+      "model": "supplementaries:item/confetti_popper_in_hand"
     }
   }
 }

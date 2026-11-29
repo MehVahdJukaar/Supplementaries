@@ -1,6 +1,6 @@
 {
 	"credit": "Made with Blockbench",
-	"parent": "minecraft:block/cube_all",
+	"parent": "minecraft:block/block",
 	"textures": {
 		"0": "supplementaries:block/spring_launcher_bottom",
 		"1": "supplementaries:block/spring_launcher_side",

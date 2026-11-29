@@ -17,7 +17,7 @@
               "component": "minecraft:dyed_color",
               "on_true": {
                 "type": "minecraft:model",
-                "model": "supplementaries:special_models/item/lunch_basket_gui_open_dyed",
+                "model": "supplementaries:item/lunch_basket_gui_open_dyed",
                 "tints": [
                   {
                     "type": "minecraft:constant",
@@ -31,7 +31,7 @@
               },
               "on_false": {
                 "type": "minecraft:model",
-                "model": "supplementaries:special_models/item/lunch_basket_gui_open"
+                "model": "supplementaries:item/lunch_basket_gui_open"
               }
             },
             "on_false": {
@@ -40,7 +40,7 @@
               "component": "minecraft:dyed_color",
               "on_true": {
                 "type": "minecraft:model",
-                "model": "supplementaries:special_models/item/lunch_basket_gui_dyed",
+                "model": "supplementaries:item/lunch_basket_gui_dyed",
                 "tints": [
                   {
                     "type": "minecraft:constant",
@@ -54,7 +54,7 @@
               },
               "on_false": {
                 "type": "minecraft:model",
-                "model": "supplementaries:special_models/item/lunch_basket_gui"
+                "model": "supplementaries:item/lunch_basket_gui"
               }
             }
           }
@@ -73,7 +73,7 @@
         "component": "minecraft:dyed_color",
         "on_true": {
           "type": "minecraft:model",
-          "model": "supplementaries:special_models/item/lunch_basket_gui_open_dyed",
+          "model": "supplementaries:item/lunch_basket_gui_open_dyed",
           "tints": [
             {
               "type": "minecraft:constant",
@@ -87,7 +87,7 @@
         },
         "on_false": {
           "type": "minecraft:model",
-          "model": "supplementaries:special_models/item/lunch_basket_gui_open"
+          "model": "supplementaries:item/lunch_basket_gui_open"
         }
       },
       "on_false": {
@@ -96,7 +96,7 @@
         "component": "minecraft:dyed_color",
         "on_true": {
           "type": "minecraft:model",
-          "model": "supplementaries:special_models/item/lunch_basket_gui_dyed",
+          "model": "supplementaries:item/lunch_basket_gui_dyed",
           "tints": [
             {
               "type": "minecraft:constant",
@@ -110,7 +110,7 @@
         },
         "on_false": {
           "type": "minecraft:model",
-          "model": "supplementaries:special_models/item/lunch_basket_gui"
+          "model": "supplementaries:item/lunch_basket_gui"
         }
       }
     }

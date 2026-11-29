@@ -1,6 +1,6 @@
 {
 	"credit": "Agrona",
-	"parent": "minecraft:block/cube_all",
+	"parent": "minecraft:block/block",
 	"textures": {
 		"0": "supplementaries:block/jar_side",
 		"1": "supplementaries:block/jar_top",

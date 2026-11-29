@@ -11,13 +11,13 @@
         ],
         "model": {
           "type": "minecraft:model",
-          "model": "supplementaries:special_models/item/flute_gui"
+          "model": "supplementaries:item/flute_gui"
         }
       }
     ],
     "fallback": {
       "type": "minecraft:model",
-      "model": "supplementaries:special_models/item/flute_in_hand"
+      "model": "supplementaries:item/flute_in_hand"
     }
   }
 }

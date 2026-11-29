@@ -15,7 +15,7 @@
           "component": "minecraft:dyed_color",
           "on_true": {
             "type": "minecraft:model",
-            "model": "supplementaries:special_models/item/quiver_gui_dyed",
+            "model": "supplementaries:item/quiver_gui_dyed",
             "tints": [
               {
                 "type": "minecraft:constant",
@@ -40,7 +40,7 @@
       "component": "minecraft:dyed_color",
       "on_true": {
         "type": "minecraft:model",
-        "model": "supplementaries:special_models/item/quiver_in_hand_dyed",
+        "model": "supplementaries:item/quiver_in_hand_dyed",
         "tints": [
           {
             "type": "minecraft:constant",

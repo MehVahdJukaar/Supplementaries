@@ -1,6 +1,6 @@
 {
 	"credit": "Made with Blockbench",
-	"parent": "minecraft:block/cube_all",
+	"parent": "minecraft:block/block",
 	"textures": {
 		"1": "supplementaries:block/urn_side",
 		"2": "supplementaries:block/urn_top",
