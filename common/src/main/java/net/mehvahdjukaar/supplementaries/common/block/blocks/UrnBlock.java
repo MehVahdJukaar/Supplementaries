@@ -84,15 +84,20 @@ public class UrnBlock extends FallingBlock implements EntityBlock, SimpleWaterlo
     }
 
     public static void spawnExtraBrokenParticles(BlockState state, BlockPos pos, Level level) {
-        if (level.isClientSide() && state.getValue(TREASURE)) {
-            level.addDestroyBlockEffect(pos, state);
-            if (level.getRandom().nextInt(20) == 0) { //TODO: server sync
-                double x = pos.getX() + 0.5;
-                double y = pos.getY() + 0.3125;
-                double z = pos.getZ() + 0.5;
+        if (!state.getValue(TREASURE)) return;
+        if (level.isClientSide()) level.addDestroyBlockEffect(pos, state);
+        if (level.getRandom().nextInt(20) == 0) {
+            double x = pos.getX() + 0.5;
+            double y = pos.getY() + 0.3125;
+            double z = pos.getZ() + 0.5;
+            float f = level.getRandom().nextFloat() * 0.4F + level.getRandom().nextFloat() > 0.9F ? 0.6F : 0.0F;
+            float pitch = 0.6F + level.getRandom().nextFloat() * 0.4F;
+            if (level instanceof ServerLevel sl) {
+                sl.sendParticles(ParticleTypes.SOUL, x, y, z, 0, 0, 1, 0, 0.05);
+                sl.playSound(null, x, y, z, SoundEvents.SOUL_ESCAPE, SoundSource.BLOCKS, f, pitch);
+            } else {
                 level.addParticle(ParticleTypes.SOUL, x, y, z, 0, 0.05, 0);
-                float f = level.getRandom().nextFloat() * 0.4F + level.getRandom().nextFloat() > 0.9F ? 0.6F : 0.0F;
-                level.playSound(null, x, y, z, SoundEvents.SOUL_ESCAPE, SoundSource.BLOCKS, f, 0.6F + level.getRandom().nextFloat() * 0.4F);
+                level.playLocalSound(x, y, z, SoundEvents.SOUL_ESCAPE.value(), SoundSource.BLOCKS, f, pitch, false);
             }
         }
     }

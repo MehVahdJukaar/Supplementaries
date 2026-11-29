@@ -18,8 +18,6 @@ import net.mehvahdjukaar.supplementaries.common.worldgen.RemoveDisabledBlocksPro
 import net.mehvahdjukaar.supplementaries.common.worldgen.RoadSignStructure;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.world.item.component.FireworkExplosion;
-import net.minecraft.world.item.crafting.FireworkStarRecipe;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,8 +31,6 @@ public class ModSetup {
             FlowerPotUtils::setup,
             ModSetup::registerFlammables,
             CauldronBehaviorsManager::registerBehaviors
-            //TODO: star shapes come from recipe json. needs datapack recipe
-            //, () -> FireworkStarRecipe.SHAPE_BY_ITEM.put(ModRegistry.ENDERMAN_SKULL_ITEM.get(), FireworkExplosion.Shape.CREEPER)
     );
     //damn I hate this. If setup fails forge doesn't do anything, and it keeps on going quietly
     private static boolean hasFinishedSetup = false;

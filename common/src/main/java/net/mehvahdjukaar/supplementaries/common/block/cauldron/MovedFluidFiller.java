@@ -16,12 +16,6 @@ import net.minecraft.world.level.material.Fluids;
 
 public class MovedFluidFiller {
 
-    //TODO: remove
-    public static boolean reactsToFluid(BlockState state) {
-        Block b = state.getBlock();
-        return b instanceof IFluidFillableOnMove || b instanceof AbstractCauldronBlock;
-    }
-
     public static BlockState fillIfMovedIntoFluid(BlockState movedState, Level level, BlockPos destPos, FluidState destFluid) {
         if (!CommonConfigs.Tweaks.MOVED_CAULDRON_FILLING.get()) return movedState;
 

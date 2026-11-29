@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-//todo check. might have to use itemstack template here instead sinceit was itemstack not item
 record FullBucketCauldronInteraction(BlockState fullCauldron,
                                      Item filledBucket) implements FaucetTarget.BlState, FaucetSource.BlState {
 
