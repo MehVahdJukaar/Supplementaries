@@ -1,0 +1,28 @@
+{
+  "fabric:load_conditions": [
+    {
+      "modid": "suppsquared",
+      "condition": "fabric:mod_loaded"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "suppsquared"
+    }
+  ],
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "gives": {
+    "id": "suppsquared:copper_lantern"
+  },
+  "given_item_modifiers": [
+    {
+      "function": "supplementaries:wrap_in_present"
+    }
+  ],
+  "max_uses": 12,
+  "reputation_discount": 0.05,
+  "xp": 1
+}

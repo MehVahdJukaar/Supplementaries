@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "supplementaries:mason/ash_bricks",
+      "required": false
+    }
+  ]
+}

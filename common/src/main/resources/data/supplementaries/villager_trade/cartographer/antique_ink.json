@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "flag": "antique_ink",
+      "condition": "supplementaries:flag"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "antique_ink"
+    }
+  ],
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 8
+  },
+  "gives": {
+    "id": "supplementaries:antique_ink"
+  },
+  "max_uses": 12,
+  "reputation_discount": 0.2,
+  "xp": 20
+}

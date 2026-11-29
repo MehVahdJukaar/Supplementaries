@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "flag": "bomb",
+      "condition": "supplementaries:flag"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "bomb"
+    }
+  ],
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 2
+  },
+  "gives": {
+    "id": "supplementaries:bomb"
+  },
+  "given_item_modifiers": [
+    {
+      "function": "supplementaries:wrap_in_present"
+    }
+  ],
+  "max_uses": 12,
+  "reputation_discount": 0.05,
+  "xp": 1
+}

@@ -1,0 +1,17 @@
+{
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "gives": {
+    "id": "minecraft:gunpowder",
+    "count": 2
+  },
+  "given_item_modifiers": [
+    {
+      "function": "supplementaries:wrap_in_present"
+    }
+  ],
+  "max_uses": 8,
+  "reputation_discount": 0.05,
+  "xp": 1
+}

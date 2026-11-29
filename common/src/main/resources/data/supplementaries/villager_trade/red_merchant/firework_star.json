@@ -1,0 +1,19 @@
+{
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "gives": {
+    "id": "minecraft:firework_star"
+  },
+  "given_item_modifiers": [
+    {
+      "function": "supplementaries:random_firework"
+    },
+    {
+      "function": "supplementaries:wrap_in_present"
+    }
+  ],
+  "max_uses": 12,
+  "reputation_discount": 0.05,
+  "xp": 1
+}

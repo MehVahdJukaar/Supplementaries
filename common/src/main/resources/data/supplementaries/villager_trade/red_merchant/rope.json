@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "flag": "rope",
+      "condition": "supplementaries:flag"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "rope"
+    }
+  ],
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "gives": {
+    "id": "supplementaries:rope",
+    "count": 4
+  },
+  "given_item_modifiers": [
+    {
+      "function": "supplementaries:wrap_in_present"
+    }
+  ],
+  "max_uses": 12,
+  "reputation_discount": 0.05,
+  "xp": 1
+}

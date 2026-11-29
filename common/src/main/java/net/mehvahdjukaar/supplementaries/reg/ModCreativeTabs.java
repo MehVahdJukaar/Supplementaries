@@ -590,7 +590,7 @@ public class ModCreativeTabs {
                 ModConstants.WICKER_FENCE_NAME,
                 ModRegistry.WICKER_FENCE);
 
-        adder.after(Items.IRON_BARS, CreativeModeTabs.BUILDING_BLOCKS,
+        adder.after(Items.GOLD_BLOCK, CreativeModeTabs.BUILDING_BLOCKS,
                 ModConstants.GOLD_BARS_NAME,
                 ModRegistry.GOLD_BARS);
 

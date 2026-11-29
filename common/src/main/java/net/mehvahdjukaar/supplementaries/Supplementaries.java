@@ -9,7 +9,6 @@ import net.mehvahdjukaar.supplementaries.common.block.dispenser.DispenserBehavio
 import net.mehvahdjukaar.supplementaries.common.block.faucet.FaucetBehaviorsManager;
 import net.mehvahdjukaar.supplementaries.common.block.hourglass.HourglassTimesManager;
 import net.mehvahdjukaar.supplementaries.common.block.placeable_book.PlaceableBookManager;
-import net.mehvahdjukaar.supplementaries.common.entities.trades.ModVillagerTrades;
 import net.mehvahdjukaar.supplementaries.common.events.ServerEvents;
 import net.mehvahdjukaar.supplementaries.common.events.overrides.InteractEventsHandler;
 import net.mehvahdjukaar.supplementaries.common.misc.map_data.DepthDataHandler;
@@ -71,7 +70,6 @@ public class Supplementaries {
         ModParticles.init();
         ModEnchantments.init();
         ModCommands.init();
-        ModVillagerTrades.init();
         ModWorldgen.init();
         ModMapMarkers.init();
         ModCreativeTabs.init();

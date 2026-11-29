@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "flag": "cannonball",
+      "condition": "supplementaries:flag"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "cannonball"
+    }
+  ],
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 3
+  },
+  "gives": {
+    "id": "supplementaries:cannonball"
+  },
+  "given_item_modifiers": [
+    {
+      "function": "supplementaries:wrap_in_present"
+    }
+  ],
+  "max_uses": 12,
+  "reputation_discount": 0.05,
+  "xp": 1
+}

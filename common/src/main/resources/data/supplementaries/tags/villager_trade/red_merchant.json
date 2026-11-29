@@ -1,0 +1,53 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "supplementaries:red_merchant/blue_bomb",
+      "required": false
+    },
+    {
+      "id": "supplementaries:red_merchant/bomb",
+      "required": false
+    },
+    {
+      "id": "supplementaries:red_merchant/cannon",
+      "required": false
+    },
+    {
+      "id": "supplementaries:red_merchant/cannonball",
+      "required": false
+    },
+    {
+      "id": "supplementaries:red_merchant/copper_lantern",
+      "required": false
+    },
+    {
+      "id": "supplementaries:red_merchant/firework_star",
+      "required": false
+    },
+    {
+      "id": "supplementaries:red_merchant/gunpowder",
+      "required": false
+    },
+    {
+      "id": "supplementaries:red_merchant/lantern",
+      "required": false
+    },
+    {
+      "id": "supplementaries:red_merchant/rocket",
+      "required": false
+    },
+    {
+      "id": "supplementaries:red_merchant/rope",
+      "required": false
+    },
+    {
+      "id": "supplementaries:red_merchant/rope_arrow",
+      "required": false
+    },
+    {
+      "id": "supplementaries:red_merchant/tnt",
+      "required": false
+    }
+  ]
+}

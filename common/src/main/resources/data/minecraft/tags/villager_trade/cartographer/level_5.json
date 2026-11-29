@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "supplementaries:cartographer/antique_ink",
+      "required": false
+    }
+  ]
+}

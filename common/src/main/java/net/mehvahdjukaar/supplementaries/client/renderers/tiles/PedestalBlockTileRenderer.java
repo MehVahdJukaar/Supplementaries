@@ -68,7 +68,7 @@ public class PedestalBlockTileRenderer implements BlockEntityRenderer<PedestalBl
 
         poseStack.translate(0, h, 0);
         poseStack.mulPose(camera.orientation);
-        poseStack.scale(0.025F, -0.025F, -0.025F);
+        poseStack.scale(0.025F, -0.025F, 0.025F);
         float f1 = mc.options.getBackgroundOpacity(0.25F);
         int j = (int) (f1 * 255.0F) << 24;
 

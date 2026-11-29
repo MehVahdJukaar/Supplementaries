@@ -1,0 +1,24 @@
+{
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 2
+  },
+  "additional_wants": {
+    "id": "minecraft:paper"
+  },
+  "gives": {
+    "id": "minecraft:firework_rocket",
+    "count": 3
+  },
+  "given_item_modifiers": [
+    {
+      "function": "supplementaries:random_firework"
+    },
+    {
+      "function": "supplementaries:wrap_in_present"
+    }
+  ],
+  "max_uses": 12,
+  "reputation_discount": 0.05,
+  "xp": 2
+}

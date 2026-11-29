@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "flag": "globe",
+      "condition": "supplementaries:flag"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "globe"
+    }
+  ],
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 10
+  },
+  "gives": {
+    "id": "supplementaries:globe"
+  },
+  "max_uses": 3,
+  "reputation_discount": 0.05,
+  "xp": 1
+}

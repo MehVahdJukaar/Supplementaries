@@ -4,12 +4,14 @@ import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
 import net.mehvahdjukaar.supplementaries.common.entities.goals.EquipAndRangeAttackGoal;
 import net.mehvahdjukaar.supplementaries.common.entities.goals.ShowWaresGoal;
-import net.mehvahdjukaar.supplementaries.common.entities.trades.ModVillagerTrades;
 import net.mehvahdjukaar.supplementaries.common.inventories.RedMerchantMenu;
 import net.mehvahdjukaar.supplementaries.common.network.ClientBoundSyncTradesPacket;
+import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.reg.ModEntities;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
@@ -36,6 +38,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.item.trading.TradeSet;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -46,6 +49,8 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 public class RedMerchantEntity extends AbstractVillager implements RangedAttackMob {
+
+    private static final ResourceKey<TradeSet> TRADES = ResourceKey.create(Registries.TRADE_SET, Supplementaries.res("red_merchant"));
     @Nullable
     private BlockPos wanderTarget;
     private int despawnDelay;
@@ -128,9 +133,9 @@ public class RedMerchantEntity extends AbstractVillager implements RangedAttackM
 
     @Override
     protected void updateTrades(ServerLevel level) {
-        //TODO: trades. datapack TradeSets??
-        //MerchantOffers merchantoffers = this.getOffers();
-        //this.addOffersFromItemListings(merchantoffers, ModVillagerTrades.getRedMerchantTrades(this.registryAccess()), 7);
+        // this.addOffersFromTradeSet(level, this.getOffers(), TradeSets.WANDERING_TRADER_COMMON);
+
+        this.addOffersFromTradeSet(level, this.getOffers(), TRADES);
     }
 
     @Override

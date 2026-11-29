@@ -1,0 +1,32 @@
+{
+  "fabric:load_conditions": [
+    {
+      "flag": "globe",
+      "condition": "supplementaries:flag"
+    },
+    {
+      "flag": "antique_ink",
+      "condition": "supplementaries:flag"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "globe"
+    },
+    {
+      "type": "supplementaries:flag",
+      "flag": "antique_ink"
+    }
+  ],
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 12
+  },
+  "gives": {
+    "id": "supplementaries:globe_sepia"
+  },
+  "max_uses": 3,
+  "reputation_discount": 0.05,
+  "xp": 1
+}

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "supplementaries:wandering_trader/flax",
+      "required": false
+    },
+    {
+      "id": "supplementaries:wandering_trader/globe",
+      "required": false
+    },
+    {
+      "id": "supplementaries:wandering_trader/globe_sepia",
+      "required": false
+    }
+  ]
+}

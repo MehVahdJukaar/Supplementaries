@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "flag": "flax",
+      "condition": "supplementaries:flag"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "flax"
+    }
+  ],
+  "wants": {
+    "id": "supplementaries:flax_seeds",
+    "count": 22
+  },
+  "gives": {
+    "id": "minecraft:emerald"
+  },
+  "max_uses": 16,
+  "reputation_discount": 0.05,
+  "xp": 20
+}

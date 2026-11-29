@@ -13,9 +13,12 @@ import net.mehvahdjukaar.supplementaries.common.entities.BombEntity;
 import net.mehvahdjukaar.supplementaries.common.items.*;
 import net.mehvahdjukaar.supplementaries.common.items.components.LunchBaskedContent;
 import net.mehvahdjukaar.supplementaries.common.items.components.QuiverContent;
+import net.mehvahdjukaar.supplementaries.common.items.loot.RandomAdventurerMapFunction;
 import net.mehvahdjukaar.supplementaries.common.items.loot.RandomArrowFunction;
 import net.mehvahdjukaar.supplementaries.common.items.loot.RandomEnchantFunction;
+import net.mehvahdjukaar.supplementaries.common.items.loot.RandomFireworkFunction;
 import net.mehvahdjukaar.supplementaries.common.items.loot.SetChargesFunction;
+import net.mehvahdjukaar.supplementaries.common.items.loot.WrapInPresentFunction;
 import net.mehvahdjukaar.supplementaries.common.misc.effects.FlammableEffect;
 import net.mehvahdjukaar.supplementaries.common.misc.effects.OverencumberedEffect;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
@@ -81,6 +84,12 @@ public class ModRegistry {
             res("random_arrows"), RandomArrowFunction.CODEC);
     public static final Supplier<MapCodec<SetChargesFunction>> SET_CHARGES_FUNCTION = RegHelper.registerLootFunction(
             res("set_charges"), SetChargesFunction.CODEC);
+    public static final Supplier<MapCodec<WrapInPresentFunction>> WRAP_IN_PRESENT_FUNCTION =  RegHelper.registerLootFunction(
+            res("wrap_in_present"), WrapInPresentFunction.CODEC);
+    public static final Supplier<MapCodec<RandomFireworkFunction>> RANDOM_FIREWORK_FUNCTION = RegHelper.registerLootFunction(
+            res("random_firework"), RandomFireworkFunction.CODEC);
+    public static final Supplier<MapCodec<RandomAdventurerMapFunction>> RANDOM_ADVENTURER_MAP_FUNCTION = RegHelper.registerLootFunction(
+            res("random_adventurer_map"), RandomAdventurerMapFunction.CODEC);
 
 
     //effects
