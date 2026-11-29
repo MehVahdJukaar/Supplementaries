@@ -10,6 +10,10 @@ public class SpiderSkullBlock extends SkullBlock {
 
     public static final SkullBlock.Type TYPE = () -> "supplementaries_spider_skull";
 
+    static {
+        SkullBlock.Type.TYPES.put(TYPE.getSerializedName(), TYPE);
+    }
+
     public SpiderSkullBlock(Properties properties) {
         super(TYPE, properties);
     }
