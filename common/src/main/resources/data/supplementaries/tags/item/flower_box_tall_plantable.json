@@ -12,6 +12,10 @@
     {"id":"minecraft:twisting_vines","required":false},
     {"id":"minecraft:vine","required":false},
     {"id":"minecraft:weeping_vines","required":false},
+    {
+      "id": "minecraft:pale_hanging_moss",
+      "required": false
+    },
     {"id":"create_bic_bit:sunflower_seeds","required":false}
   ]
 }

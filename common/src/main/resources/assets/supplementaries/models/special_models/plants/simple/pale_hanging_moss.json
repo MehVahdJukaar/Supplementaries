@@ -1,0 +1,8 @@
+{
+  "parent": "supplementaries:special_models/plants/simple/bush_with_vines",
+  "ambientocclusion": false,
+  "textures": {
+    "flower": "supplementaries:block/plants/simple/potted_pale_hanging_moss",
+    "vines": "supplementaries:block/plants/simple/potted_pale_hanging_moss_vine"
+  }
+}
