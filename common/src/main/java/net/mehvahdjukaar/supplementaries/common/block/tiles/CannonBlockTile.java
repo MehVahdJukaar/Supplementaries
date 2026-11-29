@@ -30,6 +30,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -341,6 +342,11 @@ public class CannonBlockTile extends OpenableContainerBlockTile implements IOneU
         return (float) (Math.pow(powerLevel, CommonConfigs.Functional.CANNON_FIRE_POWER.get()));
     }
 
+
+    @Override
+    protected Component getDefaultName() {
+        return Component.translatable("gui.supplementaries.cannon");
+    }
 
     @Override
     protected void updateBlockState(BlockState state, boolean b) {

@@ -73,6 +73,11 @@ public class NoticeBoardBlockTile extends ItemDisplayTile implements Nameable, I
         this.textHolder = new TextHolder(1, 90);
     }
 
+    @Override
+    public Component getDefaultName() {
+        return Component.translatable("gui.supplementaries.notice_board");
+    }
+
     @SuppressWarnings("ConstantConditions")
     private static boolean canPlaceInNoticeBoard(Item item) {
         return item.builtInRegistryHolder().is(ItemTags.LECTERN_BOOKS) ||

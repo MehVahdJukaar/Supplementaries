@@ -17,6 +17,7 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
@@ -44,6 +45,11 @@ public class LunchBoxBlockTile extends OpenableContainerBlockTile {
     @Override
     public int getContainerSize() {
         return getUnlockedSlots();
+    }
+
+    @Override
+    public Component getDefaultName() {
+        return Component.translatable("gui.supplementaries.lunch_basket");
     }
 
     @Override

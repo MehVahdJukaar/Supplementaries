@@ -144,6 +144,11 @@ public class PresentBlockTile extends AbstractPresentBlockTile {
     }
 
     @Override
+    public Component getDefaultName() {
+        return Component.translatable("gui.supplementaries.present");
+    }
+
+    @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         this.recipient = input.getStringOr("Recipient", "");

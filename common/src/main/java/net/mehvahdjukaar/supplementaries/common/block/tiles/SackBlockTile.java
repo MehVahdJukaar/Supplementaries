@@ -10,6 +10,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -30,6 +31,11 @@ public class SackBlockTile extends OpenableContainerBlockTile {
     @Override
     public int getContainerSize() {
         return getUnlockedSlots();
+    }
+
+    @Override
+    public Component getDefaultName() {
+        return Component.translatable("gui.supplementaries.sack");
     }
 
     @Override

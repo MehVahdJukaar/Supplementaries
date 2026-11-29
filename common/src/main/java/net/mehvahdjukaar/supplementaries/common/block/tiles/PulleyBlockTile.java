@@ -14,6 +14,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -61,6 +62,11 @@ public class PulleyBlockTile extends ItemDisplayTile {
         if (state.getValue(PulleyBlock.TYPE) != type) {
             level.setBlockAndUpdate(this.worldPosition, state.setValue(PulleyBlock.TYPE, type));
         }
+    }
+
+    @Override
+    public Component getDefaultName() {
+        return Component.translatable("gui.supplementaries.pulley_block");
     }
 
     @Override

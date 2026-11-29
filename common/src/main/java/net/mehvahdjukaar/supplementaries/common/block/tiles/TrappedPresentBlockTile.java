@@ -13,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -124,6 +125,11 @@ public class TrappedPresentBlockTile extends AbstractPresentBlockTile {
             sl.blockEvent(pos, this.getBlockState().getBlock(), 0, 0);
         }
 
+    }
+
+    @Override
+    public Component getDefaultName() {
+        return Component.translatable("gui.supplementaries.trapped_present");
     }
 
     @Override
