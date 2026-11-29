@@ -269,7 +269,7 @@ public abstract class AbstractRopeBlock extends WaterBlock implements IRopeConne
     @Override
     public void entityInside(BlockState state, Level worldIn, BlockPos pos, Entity entityIn) {
         super.entityInside(state, worldIn, pos, entityIn);
-        if (entityIn instanceof Arrow && !worldIn.isClientSide) {
+        if (entityIn instanceof Arrow && !worldIn.isClientSide && CommonConfigs.Functional.ROPE_ARROW_BREAK.get()) {
             worldIn.destroyBlock(pos, true, entityIn);
             //TODO: add proper sound event
             worldIn.playSound(null, pos, SoundEvents.LEASH_KNOT_BREAK, SoundSource.BLOCKS, 1, 1);
