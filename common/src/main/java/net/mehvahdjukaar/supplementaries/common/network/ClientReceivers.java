@@ -46,6 +46,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -56,10 +58,14 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.function.Consumer;
 
 import net.mehvahdjukaar.supplementaries.common.utils.BlockUtil;
@@ -463,12 +469,30 @@ public class ClientReceivers {
         });
     }
 
+    //client only knows the parrot variant, no tag to put this on
+    private static final Set<Player> PARTYING_SHOULDER_PARROTS = Collections.newSetFromMap(new WeakHashMap<>());
+
+    @Nullable
+    public static Boolean extractPartyingShoulderParrots(Avatar avatar, AvatarRenderState state, float partialTicks) {
+        if (!PARTYING_SHOULDER_PARROTS.contains(avatar)) return null;
+        if (state.parrotOnLeftShoulder == null && state.parrotOnRightShoulder == null) {
+            PARTYING_SHOULDER_PARROTS.remove(avatar);
+            return null;
+        }
+        return true;
+    }
+
     public static void setDisplayParrotsPartying(Level level, Either<Player, BlockPos> source, boolean isPartying) {
         BlockPos pos;
         if (source.right().isPresent()) pos = source.right().get();
         else pos = source.left().get().blockPosition();
 
-        //TODO: dancing shoulder parrots
+        List<Player> list = level.getEntitiesOfClass(Player.class, (new AABB(pos)).inflate(3.0));
+
+        for (Player player : list) {
+            if (isPartying) PARTYING_SHOULDER_PARROTS.add(player);
+            else PARTYING_SHOULDER_PARROTS.remove(player);
+        }
         Player p = source.left().orElse(null);
 
         int r = 3;
