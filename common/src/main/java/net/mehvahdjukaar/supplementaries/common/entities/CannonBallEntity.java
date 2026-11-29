@@ -11,7 +11,7 @@ import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.common.block.fire_behaviors.ProjectileStats;
 import net.mehvahdjukaar.supplementaries.common.items.components.CannonballWhitelist;
 import net.mehvahdjukaar.supplementaries.common.misc.explosion.CannonBallExplosion;
-import net.mehvahdjukaar.supplementaries.integration.SableCompat;
+import net.mehvahdjukaar.moonlight.api.integration.SableCompat;
 import net.mehvahdjukaar.supplementaries.common.network.ClientBoundCannonballExplosionPacket;
 import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;

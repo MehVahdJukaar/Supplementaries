@@ -2,6 +2,7 @@ package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
 
 import dev.ryanhcode.sable.companion.SableCompanion;
+import net.mehvahdjukaar.moonlight.api.integration.SableCompat;
 import net.mehvahdjukaar.moonlight.api.block.IWashable;
 import net.mehvahdjukaar.moonlight.api.block.WaterBlock;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
@@ -68,7 +69,7 @@ public class GlobeBlock extends WaterBlock implements EntityBlock, IWashable {
     }
 
     public static void displayCurrentCoordinates(Level level, Player player, BlockPos pos) {
-        Position pp = SableCompanion.INSTANCE.projectOutOfSubLevel(level, (Position) Vec3.atLowerCornerOf(pos));
+        Position pp = SableCompat.projectOutOfSubLevel(level, Vec3.atLowerCornerOf(pos));
 
         String x = String.valueOf(pp.x());
         String z = String.valueOf(pp.z());

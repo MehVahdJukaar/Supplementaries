@@ -98,6 +98,5 @@ dependencies {
 
     // the fabric jar is intermediary, same common one as neo
     api("dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:[${sable_companion_version},)")
-    include("dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:[${sable_companion_version},)")
 
 }

@@ -2,6 +2,7 @@ package net.mehvahdjukaar.supplementaries.common.items;
 
 import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
 import dev.ryanhcode.sable.companion.SableCompanion;
+import net.mehvahdjukaar.moonlight.api.integration.SableCompat;
 import net.mehvahdjukaar.supplementaries.common.utils.VibeChecker;
 import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.minecraft.core.Position;
@@ -25,7 +26,7 @@ public class AltimeterItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand usedHand) {
         VibeChecker.assertSameLevel(level, player);
         if (level.isClientSide() && ClientConfigs.Items.DEPTH_METER_CLICK.get()) {
-            Position pp = SableCompanion.INSTANCE.projectOutOfSubLevel(level, (Position) Vec3.atLowerCornerOf(player.blockPosition()));
+            Position pp = SableCompat.projectOutOfSubLevel(level, Vec3.atLowerCornerOf(player.blockPosition()));
 
             MiscUtils.displayClientMessage(player, Component.translatable("message.supplementaries.altimeter", pp.y()), true);
             player.swing(usedHand);

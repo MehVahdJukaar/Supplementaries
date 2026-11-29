@@ -145,6 +145,5 @@ dependencies {
     // modImplementation ("curse.maven:texture-dump-319039:3573998")
 
     api("dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:[${sable_companion_version},)")
-    jarJar("dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:[${sable_companion_version},)")
 }
 
