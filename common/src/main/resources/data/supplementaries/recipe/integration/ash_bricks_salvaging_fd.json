@@ -32,9 +32,7 @@
         "fabric:type": "farmersdelight:item_ability",
         "action": "pickaxe_dig"
       },
-      {
-        "tag": "minecraft:pickaxes"
-      }
+      "#minecraft:pickaxes"
     ]
   },
   "result": [

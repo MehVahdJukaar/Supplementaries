@@ -36,7 +36,8 @@ public class SoapWashableHelper {
 
     public static boolean canCleanColor(Item item) {
         if (item.builtInRegistryHolder().is(ModTags.SOAP_BLACKLIST_ITEM)) return false;
-        return !CommonConfigs.Functional.SOAP_DYE_CLEAN_BLACKLIST.get().contains(BlocksColorAPI.getKey(item));
+        String key = BlocksColorAPI.getKey(item);
+        return key == null || !CommonConfigs.Functional.SOAP_DYE_CLEAN_BLACKLIST.get().contains(key);
     }
 
     //support: waxed, forge waxed, copper, IW stuff

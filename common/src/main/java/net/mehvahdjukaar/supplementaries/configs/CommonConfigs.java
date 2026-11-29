@@ -827,7 +827,7 @@ public class CommonConfigs {
                     .define("block_cleaning_enabled", true);
             SOAP_DYE_CLEAN_BLACKLIST = builder.comment("Dyed Bock/Item types that cannot be cleaned with soap")
                     .define("clean_blacklist", List.of("minecraft:glazed_terracotta", "botania:mystical_flower",
-                            "mna:chimerite_crystal", "botania:floating_flower", ",minecraft:mushroom", "botania:mushroom",
+                            "mna:chimerite_crystal", "botania:floating_flower", "minecraft:mushroom", "botania:mushroom",
                             "botania:tall_mystical_flower", "botania:petal_block", "morered:network_cable",
                             "xycraft_world:glowing_shiny_aurey_block", "xycraft_world:shiny_aurey_block", "xycraft_world:rgb_lamp",
                             "xycraft_world:glowing_rgb_viewer", "xycraft_world:glowing_matte_rgb_block", "xycraft_world:rgb_lamp_pole"));

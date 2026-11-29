@@ -74,8 +74,8 @@ public class RopeKnotBlock extends AbstractRopeKnotBlock implements IRopeConnect
                     if (otherTile != null) {
                         otherTile.setHeldBlock(newFacing);
                         otherTile.setChanged();
-                    } else {
-                        //world.setBlock(facingPos, newFacing, 2);
+                    } else if (world instanceof Level level) {
+                        level.setBlock(facingPos, newFacing, 2);
                     }
                 }
             }

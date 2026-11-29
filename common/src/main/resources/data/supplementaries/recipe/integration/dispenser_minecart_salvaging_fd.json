@@ -32,9 +32,7 @@
         "fabric:type": "farmersdelight:item_ability",
         "action": "hoe_dig"
       },
-      {
-        "tag": "minecraft:hoes"
-      }
+      "#minecraft:hoes"
     ]
   },
   "result": [
