@@ -3,6 +3,8 @@ package net.mehvahdjukaar.supplementaries.client.renderers.tiles;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
+import net.mehvahdjukaar.supplementaries.client.GlobeManager;
+import net.mehvahdjukaar.supplementaries.client.GlobeRenderData;
 import net.mehvahdjukaar.supplementaries.client.renderers.entities.models.StatueEntityModel;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.StatueBlockTile;
 import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
@@ -22,6 +24,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.ClientAsset;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
@@ -65,6 +68,8 @@ public class StatueBlockTileRenderer implements BlockEntityRenderer<StatueBlockT
         public Component name;
         @Nullable
         public BlockState candle;
+        @Nullable
+        public GlobeRenderData globe;
     }
 
     //same as entity logic
@@ -148,7 +153,10 @@ public class StatueBlockTileRenderer implements BlockEntityRenderer<StatueBlockT
 
         state.candle = pose == StatueBlockTile.StatuePose.CANDLE ? tile.hasCandle() : null;
         state.item.clear();
-        if (pose != StatueBlockTile.StatuePose.STANDING && pose != StatueBlockTile.StatuePose.CANDLE && !pose.isGlobe()) {
+        state.globe = null;
+        if (pose.isGlobe()) {
+            state.globe = GlobeManager.computeRenderData(false, stack.get(DataComponents.CUSTOM_NAME));
+        } else if (pose != StatueBlockTile.StatuePose.STANDING && pose != StatueBlockTile.StatuePose.CANDLE) {
             itemModelResolver.updateForTopItem(state.item, stack, ItemDisplayContext.FIXED, tile.getLevel(), null, seed);
         }
     }
@@ -223,7 +231,11 @@ public class StatueBlockTileRenderer implements BlockEntityRenderer<StatueBlockT
 
                 poseStack.translate(0, -0.5, -0.5);
                 if (pose.isGlobe()) {
-                    //TODO: globe
+                    if (GlobeBlockTileRenderer.INSTANCE != null && state.globe != null) {
+                        boolean sepia = pose == StatueBlockTile.StatuePose.SEPIA_GLOBE;
+                        GlobeBlockTileRenderer.INSTANCE.submitGlobe(state.globe, poseStack, collector,
+                                light, OverlayTexture.NO_OVERLAY, sepia, camera);
+                    }
                 } else {
                     state.item.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, 0);
                 }
