@@ -56,7 +56,8 @@ public class FluteAnimation implements IThirdPersonAnimationProvider,
 
     @Override
     public Result poseArm(ItemStack stack, HumanoidModel<?> model, HumanoidRenderState state, HumanoidArm arm) {
-        if (!state.isUsingItem) return Result.PASS;
+        boolean isPlaying = state.isUsingItem && (state.useItemHand == InteractionHand.MAIN_HAND) == (arm == state.mainArm);
+        if (!isPlaying) return Result.PASS;
         this.animateHands(model, state, arm == HumanoidArm.LEFT);
         return Result.HANDLED_BOTH_ARMS;
     }
@@ -128,7 +129,8 @@ public class FluteAnimation implements IThirdPersonAnimationProvider,
 
             boolean leftHand = humanoidArm == HumanoidArm.LEFT;
             ItemStackRenderState itemState;
-            if (state.getUseItemStackForArm(humanoidArm) == stack) {
+            boolean isPlaying = state.isUsingItem && (state.useItemHand == InteractionHand.MAIN_HAND) == (humanoidArm == state.mainArm);
+            if (isPlaying) {
                 parentModel.root().translateAndRotate(poseStack);
                 ModelPart head = parentModel.getHead();
 
