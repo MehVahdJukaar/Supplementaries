@@ -14,9 +14,6 @@
     "minecraft:pillager_outpost",
     "minecraft:igloo",
     "minecraft:end_city",
-    {
-      "id": "supplementaries:galleon",
-      "required": false
-    }
+    "supplementaries:galleon"
   ]
 }

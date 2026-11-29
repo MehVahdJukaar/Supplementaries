@@ -6,7 +6,6 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        //location of the nbt files
         "location": "supplementaries:road_sign",
         "processors": "minecraft:empty",
         "projection": "rigid"

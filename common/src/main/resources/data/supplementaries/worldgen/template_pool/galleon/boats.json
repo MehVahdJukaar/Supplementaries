@@ -11,7 +11,7 @@
           ],
           "feature": {
             "config": {
-              "entity": "minecraft:boat",
+              "entity": "minecraft:dark_oak_boat",
               "data": {
                 "boat_type": "dark_oak",
                 "loot_table": "supplementaries:loot/galleon/cannon"
@@ -39,7 +39,7 @@
           ],
           "feature": {
             "config": {
-              "entity": "minecraft:boat",
+              "entity": "minecraft:dark_oak_boat",
               "data": {
                 "boat_type": "dark_oak",
                 "loot_table": "supplementaries:loot/galleon/cannon"
@@ -93,7 +93,7 @@
           ],
           "feature": {
             "config": {
-              "entity": "minecraft:boat",
+              "entity": "minecraft:dark_oak_boat",
               "data": {
                 "boat_type": "dark_oak",
                 "loot_table": "supplementaries:loot/galleon/cannon"

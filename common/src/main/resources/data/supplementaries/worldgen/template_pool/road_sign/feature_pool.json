@@ -1,0 +1,14 @@
+{
+  "name": "supplementaries:road_sign/feature_pool",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "feature": "supplementaries:road_sign",
+        "projection": "rigid",
+        "element_type": "minecraft:feature_pool_element"
+      }
+    }
+  ]
+}
