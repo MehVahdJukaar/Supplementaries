@@ -36,6 +36,11 @@ subprojects {
         options.compilerArgs.addAll(listOf("-Xmaxerrs", "100000"))
     }
 
+    tasks.withType<Javadoc> {
+        (options as StandardJavadocDocletOptions).addStringOption("Xdoclint:none", "-quiet")
+        isFailOnError = false
+    }
+
     upload {
 
         curseforge {
@@ -54,9 +59,9 @@ subprojects {
             versionName = "${mod.id.get()}-${mod.version.get()}-${project.name}"
         }
 
-        maven {
-            nexus()
-        }
+        // maven {
+        //     nexus()
+        // }
     }
 
     tasks.withType<net.darkhax.curseforgegradle.TaskPublishCurseForge>().configureEach {

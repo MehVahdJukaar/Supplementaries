@@ -38,7 +38,7 @@ dependencies {
     modCompileOnly("curse.maven:jei-238222:9729606")
     modCompileOnly("curse.maven:roughly-enough-items-310111:8271476")
     modCompileOnly("curse.maven:roughly-enough-items-310111:8271478")
-    modCompileOnly("curse.maven:farmers-delight-refabricated-993166:9311935")
+    modImplementation("curse.maven:farmers-delight-refabricated-993166:9311935")
     modCompileOnly("curse.maven:jade-324717:8856979")
     modCompileOnly("dev.emi:trinkets:${trinkets_version}")
     modCompileOnly("curse.maven:curios-309927:4581099")

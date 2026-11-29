@@ -3,12 +3,141 @@
 	"parent": "block/cube",
 	"textures": {
 		"1": "supplementaries:block/fire_pit_side",
+      "hanger": "supplementaries:block/fire_pit_hanger",
 		"2": "supplementaries:block/fire_pit_bottom",
 		"3": "supplementaries:block/fire_pit_top_off",
 		"particle": "supplementaries:block/fire_pit_top_off"
 	},
 	"elements": [
 		{
+          "from": [
+            1,
+            5,
+            1
+          ],
+          "to": [
+            1,
+            9,
+            15
+          ],
+          "faces": {
+            "east": {
+              "uv": [
+                1,
+                7,
+                15,
+                11
+              ],
+              "texture": "#1"
+            },
+            "west": {
+              "uv": [
+                1,
+                7,
+                15,
+                11
+              ],
+              "texture": "#1"
+            }
+          }
+        },
+      {
+        "from": [
+          15,
+          5,
+          1
+        ],
+        "to": [
+          15,
+          9,
+          15
+        ],
+        "faces": {
+          "east": {
+            "uv": [
+              1,
+              7,
+              15,
+              11
+            ],
+            "texture": "#1"
+          },
+          "west": {
+            "uv": [
+              1,
+              7,
+              15,
+              11
+            ],
+            "texture": "#1"
+          }
+        }
+      },
+      {
+        "from": [
+          1,
+          5,
+          1
+        ],
+        "to": [
+          15,
+          9,
+          1
+        ],
+        "faces": {
+          "north": {
+            "uv": [
+              1,
+              7,
+              15,
+              11
+            ],
+            "texture": "#1"
+          },
+          "south": {
+            "uv": [
+              1,
+              7,
+              15,
+              11
+            ],
+            "texture": "#1"
+          }
+        }
+      },
+      {
+        "from": [
+          1,
+          5,
+          15
+        ],
+        "to": [
+          15,
+          9,
+          15
+        ],
+        "faces": {
+          "north": {
+            "uv": [
+              1,
+              7,
+              15,
+              11
+            ],
+            "texture": "#1"
+          },
+          "south": {
+            "uv": [
+              1,
+              7,
+              15,
+              11
+            ],
+            "texture": "#1"
+          }
+        }
+      },
+      {
 			"from": [0, 2, 0],
 			"to": [16, 5, 16],
 			"rotation": {"angle": 0, "axis": "y", "origin": [0, 3, 0]},
@@ -50,16 +179,48 @@
 			"from": [1, 5, 8],
 			"to": [15, 15, 8],
 			"faces": {
-				"north": {"uv": [1, 1, 15, 11], "texture": "#1"},
-				"south": {"uv": [1, 1, 15, 11], "texture": "#1"}
+              "north": {
+                "uv": [
+                  1,
+                  1,
+                  15,
+                  11
+                ],
+                "texture": "#hanger"
+              },
+              "south": {
+                "uv": [
+                  1,
+                  1,
+                  15,
+                  11
+                ],
+                "texture": "#hanger"
+              }
 			}
 		},
 		{
 			"from": [8, 5, 1],
 			"to": [8, 15, 15],
 			"faces": {
-				"east": {"uv": [1, 1, 15, 11], "texture": "#1"},
-				"west": {"uv": [1, 1, 15, 11], "texture": "#1"}
+              "east": {
+                "uv": [
+                  1,
+                  1,
+                  15,
+                  11
+                ],
+                "texture": "#hanger"
+              },
+              "west": {
+                "uv": [
+                  1,
+                  1,
+                  15,
+                  11
+                ],
+                "texture": "#hanger"
+              }
 			}
 		}
 	]

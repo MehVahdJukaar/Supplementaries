@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.LootParams;
 import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.common.Configuration;
@@ -40,10 +41,12 @@ public class FarmersDelightCompat {
         ROPE_TOMATO = RegHelper.registerBlock(Supplementaries.res("rope_tomatoes"),
                 TomatoRopeBlock::new,
                 () -> BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)
+                        .mapColor(MapColor.PLANT)
                         .forceSolidOff());
         STICK_TOMATOES = RegHelper.registerBlock(Supplementaries.res("stick_tomatoes"),
                 TomatoStickBlock::new,
                 () -> BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)
+                        .mapColor(MapColor.PLANT)
                         .forceSolidOff()
                         .sound(STICK_TOMATO_SOUND));
     }

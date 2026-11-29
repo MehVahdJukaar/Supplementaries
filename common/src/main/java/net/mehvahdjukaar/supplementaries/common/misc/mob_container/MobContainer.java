@@ -38,6 +38,8 @@ import net.minecraft.world.entity.animal.fish.AbstractFish;
 import net.minecraft.world.entity.animal.Bucketable;
 import net.minecraft.world.entity.animal.fox.Fox;
 import net.minecraft.world.entity.animal.allay.Allay;
+import net.minecraft.world.entity.animal.frog.Frog;
+import net.minecraft.world.entity.animal.happyghast.HappyGhast;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -209,6 +211,7 @@ public class MobContainer {
 
         if (mob instanceof LivingEntity livingEntity && livingEntity.isBaby()) {
             if ((mob instanceof Villager)) babyScale = 1.125f;
+            else if (mob instanceof HappyGhast) babyScale = 1; // bbox is already baby sized
             else if (mob instanceof AgeableMob) babyScale = 2f;
             else babyScale = 1.125f;
         }
@@ -241,11 +244,18 @@ public class MobContainer {
         if (name.equals("iceandfire:fire_dragon") || name.equals("iceandfire:ice_dragon") || name.equals("iceandfire:lightning_dragon")) {
             scale *= 0.45f;
         }
+        if (mob instanceof Frog) {
+            scale *= 0.9f;
+        }
 
         float yOffset = isAir ? (blockH / 2f) - aH * scale / 2f : yMargin;
 
         if (mob instanceof Bat) {
             yOffset *= 1.5f;
+        }
+        //room for tentacles goes under
+        if (mob instanceof HappyGhast) {
+            yOffset += (aH - h) * scale;
         }
 
         return new ImmutablePair<>(scale, yOffset);

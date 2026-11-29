@@ -21,7 +21,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
@@ -58,7 +58,7 @@ public class MapTintColorsHandler {
         if (blockReference.is(ModTags.NOT_TINTED_ON_MAPS)) return null;
         //packs similar colored blocks so we stay in the 16 blocks limit
         if (blockReference.is(ModTags.TINTED_ON_MAPS_GC)) {
-            if (block instanceof BushBlock) return Blocks.SHORT_GRASS;
+            if (block instanceof VegetationBlock) return Blocks.SHORT_GRASS;
             return Blocks.GRASS_BLOCK;
         }
         if (blockReference.is(ModTags.TINTED_ON_MAPS_FC) || block instanceof LeavesBlock) {

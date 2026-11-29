@@ -3,20 +3,12 @@
     {
       "condition": "supplementaries:flag",
       "flag": "fire_pit"
-    },
-    {
-      "condition": "supplementaries:flag",
-      "flag": "lumisene"
     }
   ],
   "neoforge:conditions": [
     {
       "type": "supplementaries:flag",
       "flag": "fire_pit"
-    },
-    {
-      "type": "supplementaries:flag",
-      "flag": "lumisene"
     }
   ],
   "type": "minecraft:crafting_shaped",
@@ -25,8 +17,8 @@
     "111"
   ],
   "key": {
-    "2": "supplementaries:lumisene_bottle",
-    "1": "#c:ingots/copper"
+    "1": "#c:ingots/iron",
+    "2": "minecraft:netherrack"
   },
   "result": {
     "id": "supplementaries:fire_pit",

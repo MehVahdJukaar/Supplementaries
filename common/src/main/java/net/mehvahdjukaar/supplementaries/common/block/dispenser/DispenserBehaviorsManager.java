@@ -39,7 +39,9 @@ public class DispenserBehaviorsManager {
         if (!CommonConfigs.General.DISPENSERS.get()) return;
 
         if (CommonConfigs.Tweaks.BUNDLE_DISPENSER.get()) {
-            event.register(new EmptyBundleItemBehavior(Items.BUNDLE));
+            for (Item i : BuiltInRegistries.ITEM) {
+                if (i instanceof BundleItem) event.register(new EmptyBundleItemBehavior(i));
+            }
             event.register(new EmptyContainerItemBehavior(ModRegistry.LUNCH_BASKET_ITEM.get()));
             event.register(new EmptyContainerItemBehavior(ModRegistry.QUIVER_ITEM.get()));
         }

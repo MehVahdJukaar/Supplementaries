@@ -22,7 +22,7 @@ import net.minecraft.world.level.lighting.LevelLightEngine;
 import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 
@@ -116,7 +116,7 @@ public class MapTintColorsClient {
                  packedId = MapColor.GRASS.getPackedId(MapColor.Brightness.byId(packedId & 3));
             }
         }*/
-        else if (mapColor == MapColor.PLANT && block instanceof BushBlock && tg) {
+        else if (mapColor == MapColor.PLANT && block instanceof VegetationBlock && tg) {
             packedId = MapColor.GRASS.getPackedId(MapColor.Brightness.byId(packedId & 3));
         }
         int color = ColorUtils.swapFormat(MapColor.getColorFromPackedId(packedId));

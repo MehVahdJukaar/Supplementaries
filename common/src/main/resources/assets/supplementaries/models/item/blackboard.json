@@ -1,6 +1,99 @@
 {
 	"credit": "Made with Blockbench",
-  "parent": "supplementaries:special_models/block/blackboard_frame",
+  "parent": "block/block",
+  "textures": {
+    "0": "supplementaries:block/blackboard_side",
+    "1": "supplementaries:block/blackboard_back",
+    "2": "supplementaries:block/blackboard",
+    "particle": "supplementaries:block/blackboard_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        5.5
+      ],
+      "to": [
+        16,
+        16,
+        10.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            5,
+            16
+          ],
+          "rotation": 180,
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            5,
+            16
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        5.75
+      ],
+      "to": [
+        16,
+        16,
+        5.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#2"
+        }
+      }
+    }
+  ],
 	"display": {
 		"thirdperson_righthand": {
 			"rotation": [75, 45, 0],
