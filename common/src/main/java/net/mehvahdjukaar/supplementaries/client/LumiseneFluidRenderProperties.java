@@ -20,25 +20,10 @@ public class LumiseneFluidRenderProperties {
                     }
                 }
             });
-    protected static final Identifier[][] FLOWING_TEXTURES =
-            Util.make(new Identifier[2][2], (textures) -> {
-                for (int x = 0; x < 2; x++) {
-                    for (int y = 0; y < 2; y++) {
-                        textures[x][y] = Supplementaries.res("block/lumisene/lumisene_flowing_" + (2 * x + y));
-                    }
-                }
-            });
 
     public Identifier getStillTexture(FluidState state, BlockAndTintGetter getter, BlockPos pos) {
         int x = Math.floorMod(pos.getZ(), 4);
         int y = Math.floorMod(pos.getX(), 4);
         return STILL_TEXTURES[x][y];
-    }
-
-    public Identifier getFlowingTexture(FluidState state, BlockAndTintGetter getter, BlockPos pos) {
-        if (true) return SINGLE_FLOWING_TEXTURE;
-        int x = Math.floorMod(pos.getZ(), 2);
-        int y = Math.floorMod(pos.getX(), 2);
-        return FLOWING_TEXTURES[x][y];
     }
 }

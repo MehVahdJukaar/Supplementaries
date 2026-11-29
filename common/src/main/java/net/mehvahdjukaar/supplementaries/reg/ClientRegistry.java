@@ -207,6 +207,7 @@ public class ClientRegistry {
         ClientHelper.addBlockModelRegistration(ClientRegistry::registerBlockModels);
         ClientHelper.addItemDecoratorsRegistration(ClientRegistry::registerItemDecorators);
         ClientHelper.addKeyBindRegistration(ClientRegistry::registerKeyBinds);
+        ClientHelper.addFluidModelRegistration(ClientRegistry::registerFluidModels);
         ClientHelper.addRenderPipelineRegistration(ModRenderTypes::registerPipelines);
         ClientHelper.addSpecialModelRegistration(ClientRegistry::registerSpecialModels);
         ClientHelper.addMenuScreensRegistration(ClientRegistry::registerMenuScreens);
@@ -250,12 +251,12 @@ public class ClientRegistry {
         event.register(QUIVER_KEYBIND);
     }
 
-    //registered per loader, lumisene has no flowing fluid and neo throws on a double register
-    public static FluidModel.Unbaked makeLumiseneFluidModel() {
-        return new FluidModel.Unbaked(
+    @EventCalled
+    private static void registerFluidModels(ClientHelper.FluidModelEvent event) {
+        event.register(new FluidModel.Unbaked(
                 new Material(LumiseneFluidRenderProperties.SINGLE_STILL_TEXTURE, true),
                 new Material(LumiseneFluidRenderProperties.SINGLE_FLOWING_TEXTURE, true),
-                null, null);
+                null, null), ModFluids.LUMISENE_FLUID.get());
     }
 
     @EventCalled
