@@ -11,12 +11,18 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.entity.animal.chicken.Chicken;
+import net.minecraft.world.entity.animal.feline.Cat;
+import net.minecraft.world.entity.animal.frog.Frog;
+import net.minecraft.world.entity.animal.golem.CopperGolem;
+import net.minecraft.world.entity.animal.happyghast.HappyGhast;
 import net.minecraft.world.entity.animal.parrot.Parrot;
 import net.minecraft.world.entity.animal.rabbit.Rabbit;
 import net.minecraft.world.entity.monster.Endermite;
+import net.minecraft.world.entity.monster.Ghast;
 import net.minecraft.world.entity.monster.Slime;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
@@ -36,13 +42,18 @@ public abstract class BuiltinAnimation<T extends Entity> {
             else if (entity instanceof Rabbit rabbit) return new RabbitAnim(rabbit);
             else if (entity instanceof Parrot parrot) return new ParrotAnim(parrot);
             else if (entity instanceof Endermite endermite) return new EndermiteAnim(endermite);
+            else if (entity instanceof Frog frog) return new FrogAnim(frog);
+            else if (entity instanceof Bat bat) return new BatAnim(bat);
+            else if (entity instanceof Ghast || entity instanceof HappyGhast) return new GhastAnim<>(entity);
+            else if (entity instanceof CopperGolem golem) return new CopperGolemAnim(golem);
+            else if (entity instanceof Cat cat) return new CatAnim(cat);
         } else if (type == Type.FLOATING) {
             return new FloatingAnim<>(entity);
         }
         return null;
     }
 
-    void tick(T mob, Level world, BlockPos pos) {
+    protected void tick(T mob, Level world, BlockPos pos) {
         if (world.isClientSide()) {
             mob.yOld = mob.getY();
             float dy = jumpY - prevJumpY;
@@ -83,20 +94,21 @@ public abstract class BuiltinAnimation<T extends Entity> {
 
     private static class FloatingAnim<M extends Entity> extends BuiltinAnimation<M> {
 
-        FloatingAnim(M entity) {
+        private FloatingAnim(M entity) {
         }
 
         @Override
         public void tick(M mob, Level world, BlockPos pos) {
             if (world.isClientSide()) {
                 this.jumpY = 0.04f * Mth.sin(mob.tickCount / 10f) - 0.03f;
+                super.tick(mob, world, pos);
             }
         }
     }
 
     private static class SlimeAnim<M extends Slime> extends BuiltinAnimation<M> {
 
-        SlimeAnim(M slime) {
+        private SlimeAnim(M slime) {
         }
 
         @Override
@@ -142,7 +154,7 @@ public abstract class BuiltinAnimation<T extends Entity> {
             RandomSource rand = world.getRandom();
             if (world instanceof ServerLevel serverLevel) {
                 if (--mob.eggTime <= 0) {
-                    mob.spawnAtLocation(serverLevel, Items.EGG);
+                    mob.dropFromGiftLootTable(serverLevel, BuiltInLootTables.CHICKEN_LAY, mob::spawnAtLocation);
                     mob.eggTime = rand.nextInt(6000) + 6000;
                 }
             } else {
@@ -225,6 +237,101 @@ public abstract class BuiltinAnimation<T extends Entity> {
                             pos.getZ() + 0.5f, (world.getRandom().nextDouble() - 0.5D) * 2.0D,
                             -world.getRandom().nextDouble(), (world.getRandom().nextDouble() - 0.5D) * 2.0D);
                 }
+            }
+        }
+    }
+
+    private static class FrogAnim<M extends Frog> extends BuiltinAnimation<M> {
+
+        private int croakTicks = 0;
+
+        public FrogAnim(Frog frog) {
+        }
+
+        @Override
+        public void tick(M mob, Level world, BlockPos pos) {
+            if (world.isClientSide()) {
+                if (croakTicks > 0) {
+                    if (--croakTicks == 0) mob.croakAnimationState.stop(); //croak anim is 3 secodns
+                } else if (world.getRandom().nextFloat() > 0.995f) {
+                    croakTicks = 60;
+                    mob.croakAnimationState.start(mob.tickCount);
+                }
+            }
+        }
+    }
+
+    private static class BatAnim<M extends Bat> extends BuiltinAnimation<M> {
+
+        private int flyTicks = 0;
+
+        public BatAnim(Bat bat) {
+        }
+
+        @Override
+        public void tick(M mob, Level world, BlockPos pos) {
+            if (world.isClientSide()) {
+                RandomSource rand = world.getRandom();
+                if (flyTicks > 0) {
+                    flyTicks--;
+                    this.jumpY = 0.04f * Mth.sin(mob.tickCount / 3f);
+                } else {
+                    jumpY = 0;
+                    if (rand.nextFloat() > 0.996f) flyTicks = 20 + rand.nextInt(40);
+                }
+
+                boolean resting = flyTicks == 0;
+                mob.setResting(resting);
+                if (resting) {
+                    mob.flyAnimationState.stop();
+                    mob.restAnimationState.startIfStopped(mob.tickCount);
+                } else {
+                    mob.restAnimationState.stop();
+
+                    mob.flyAnimationState.startIfStopped(mob.tickCount);
+                }
+                super.tick(mob, world, pos);
+            }
+        }
+    }
+
+    private static class GhastAnim<M extends Entity> extends BuiltinAnimation<M> {
+        private GhastAnim(M ghast) {
+        }
+
+        @Override
+        public void tick(M mob, Level world, BlockPos pos) {
+            if (world.isClientSide()) {
+                this.jumpY = 0.04f * Mth.sin(mob.tickCount / 14f);
+                super.tick(mob, world, pos);
+            }
+        }
+    }
+
+    private static class CopperGolemAnim<M extends CopperGolem> extends BuiltinAnimation<M> {
+        private int spinCooldown = 100;
+
+        public CopperGolemAnim(CopperGolem golem) {
+        }
+
+        @Override
+        public void tick(M mob, Level world, BlockPos pos) {
+            if (world.isClientSide() && --spinCooldown <= 0) {
+                spinCooldown = 200 + world.getRandom().nextInt(40);
+                mob.getIdleAnimationState().start(mob.tickCount);
+            }
+        }
+    }
+
+
+    private static class CatAnim<M extends Cat> extends BuiltinAnimation<M> {
+        public CatAnim(Cat cat) {
+        }
+
+        @Override
+        public void tick(M mob, Level world, BlockPos pos) {
+            if (world.isClientSide()) {
+                mob.setInSittingPose(true);
             }
         }
     }

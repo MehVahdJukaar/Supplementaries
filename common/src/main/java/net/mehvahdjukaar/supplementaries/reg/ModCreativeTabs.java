@@ -353,7 +353,7 @@ public class ModCreativeTabs {
                 ModConstants.FAUCET_NAME,
                 ModRegistry.FAUCET);
 
-        adder.before(Items.TARGET, CreativeModeTabs.REDSTONE_BLOCKS,
+        adder.before(Items.WAXED_COPPER_BULB, CreativeModeTabs.REDSTONE_BLOCKS,
                 ModConstants.COG_BLOCK_NAME,
                 ModRegistry.COG_BLOCK);
 

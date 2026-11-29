@@ -9,6 +9,7 @@ import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.common.entities.data.SlimedData;
 import net.mehvahdjukaar.supplementaries.common.network.ClientBoundParticlePacket;
+import net.mehvahdjukaar.supplementaries.common.utils.SoapWashableHelper;
 import net.mehvahdjukaar.supplementaries.common.utils.VibeChecker;
 import net.mehvahdjukaar.supplementaries.integration.CavernsAndChasmsCompat;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
@@ -28,7 +29,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.feline.Cat;
 import net.minecraft.world.entity.animal.pig.Pig;
@@ -38,9 +41,12 @@ import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.monster.skeleton.WitherSkeleton;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
 public class SoapItem extends Item {
@@ -100,6 +106,8 @@ public class SoapItem extends Item {
         } else if (CompatHandler.CAVERNS_AND_CHASMS &&
                 CavernsAndChasmsCompat.maybeCleanDirtyRat(target)) {
             success = true;
+        } else if (target instanceof Mob m && washBodyArmor(m, player)) {
+            success = true;
         } else if (target instanceof TamableAnimal ta && ta.isOwnedBy(player)) {
             if (target instanceof Wolf wolf) {
                 wolf.setCollarColor(DyeColor.RED);
@@ -122,6 +130,21 @@ public class SoapItem extends Item {
             return true;
         }
         return false;
+    }
+
+    private static boolean washBodyArmor(Mob mob, Player player) {
+        if (mob instanceof TamableAnimal ta && !ta.isOwnedBy(player)) return false;
+        ItemStack armor = mob.getItemBySlot(EquipmentSlot.BODY);
+        if (!SoapWashableHelper.canCleanColor(armor.getItem())) return false;
+
+        if (armor.has(DataComponents.DYED_COLOR)) {
+            armor = armor.copy();
+            armor.remove(DataComponents.DYED_COLOR);
+        } else if (armor.is(ItemTags.HARNESSES) && !armor.is(Items.WHITE_HARNESS)) {
+            armor = armor.transmuteCopy(Items.WHITE_HARNESS);
+        } else return false;
+        mob.setItemSlot(EquipmentSlot.BODY, armor);
+        return true;
     }
 
     private static void playEffectsAndConsume(ItemStack stack, Player player, Entity entity) {
