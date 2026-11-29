@@ -109,11 +109,11 @@ public class ConfigButton extends Button {
             this.extractDefaultLabel(graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
         } else {
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModTextures.CONFIG_GEAR, this.getX() + (this.width - GEAR_SIZE) / 2,
-                    this.getY() + (this.height - GEAR_SIZE) / 2, GEAR_SIZE, GEAR_SIZE);
+                    this.getY() + (this.height - GEAR_SIZE) / 2, GEAR_SIZE, GEAR_SIZE, this.alpha);
         }
         if (this.isHovered && ClientConfigs.General.CONFIG_BUTTON_RAINBOW.get()) {
             graphics.outline(this.getX(), this.getY(), this.width, this.height,
-                    ARGB.opaque(ColorHelper.getRainbowColorPost(3)));
+                    ARGB.color(this.alpha, ColorHelper.getRainbowColorPost(3)));
         }
     }
 
