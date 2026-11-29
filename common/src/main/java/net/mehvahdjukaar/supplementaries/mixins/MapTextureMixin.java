@@ -25,14 +25,14 @@ public abstract class MapTextureMixin {
     @Final
     private DynamicTexture texture;
 
-    @WrapOperation(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/texture/DynamicTexture;upload()V",
-            shift = At.Shift.BEFORE), method = "updateTextureIfNeeded")
-    public DynamicTexture supp$updateColoredTexture(MapTextureManager.MapInstance instance, Operation<DynamicTexture> original) {
+    @WrapOperation(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/texture/DynamicTexture;upload()V"),
+            method = "updateTextureIfNeeded")
+    public void supp$updateColoredTexture(DynamicTexture instance, Operation<Void> original) {
         MapTintColorsHandler.ColorData colorData = MapTintColorsHandler.getColorData(this.data);
         MapTintColorsClient.processTexture(colorData, this.texture.getPixels(), 0, 0, this.data.colors);
         MapLightHandler.LightData lightData = MapLightHandler.getLightData(this.data);
         MapLightClient.processTexture(lightData, this.texture.getPixels(), 0, 0, this.data.dimension);
-        return original.call(instance);
+        original.call(instance);
     }
 
 
