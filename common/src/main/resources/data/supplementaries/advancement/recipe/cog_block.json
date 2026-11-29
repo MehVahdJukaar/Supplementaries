@@ -13,11 +13,11 @@
   ],
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_tag_c_ingots_copper_1": {
+    "has_tag_c_ingots_gold_1": {
       "conditions": {
         "items": [
           {
-            "items": "#c:ingots/copper"
+            "items": "#c:ingots/gold"
           }
         ]
       },
@@ -43,7 +43,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_tag_c_ingots_copper_1",
+      "has_tag_c_ingots_gold_1",
       "has_item_minecraft_redstone_block_2"
     ]
   ],
