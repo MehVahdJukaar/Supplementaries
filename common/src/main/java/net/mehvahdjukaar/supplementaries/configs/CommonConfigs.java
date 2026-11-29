@@ -373,8 +373,6 @@ public class CommonConfigs {
         public static final Supplier<Boolean> BASALT_ASH_ENABLED;
         public static final Supplier<Boolean> SUGAR_CUBE_ENABLED;
         public static final Supplier<Integer> SUGAR_BLOCK_HORSE_SPEED_DURATION;
-        public static final Supplier<Boolean> ITEM_SHELF_ENABLED;
-        public static final Supplier<Boolean> ITEM_SHELF_LADDER;
         public static final Supplier<Boolean> NOTICE_BOARD_ENABLED;
         public static final Supplier<Boolean> NOTICE_BOARDS_UNRESTRICTED;
         public static final Supplier<Boolean> NOTICE_BOARD_GUI;
@@ -498,12 +496,6 @@ public class CommonConfigs {
 
             builder.push("gold_bars");
             GOLD_BARS_ENABLED = builder.mainFeature();
-            builder.pop();
-
-            builder.push("item_shelf");
-            ITEM_SHELF_ENABLED = builder.mainFeature();
-            ITEM_SHELF_LADDER = builder.comment("Makes item shelves climbable")
-                    .define("climbable_shelves", false);
             builder.pop();
 
             builder.push("sugar_cube");

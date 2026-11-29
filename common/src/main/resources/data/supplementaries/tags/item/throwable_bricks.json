@@ -1,6 +1,7 @@
 {
   "replace": false,
     "values": [
+    {"id":"minecraft:resin_brick","required":false},
     {"id":"#c:ingots/nether_brick","required":false},
     {"id":"#c:ingots/brick","required":false},
     {"id":"#c:bricks","required":false},

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    {"id":"minecraft:pale_oak_leaves","required":false},
     {"id":"minecraft:azalea_leaves","required":false},
     {"id":"minecraft:cherry_leaves","required":false},
     {"id":"minecraft:dead_bush","required":false}

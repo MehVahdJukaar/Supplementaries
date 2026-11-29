@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    {"id":"minecraft:bush","required":false},
     {"id":"minecraft:grass_block","required":false},
     {"id":"minecraft:short_grass","required":false},
     {"id":"minecraft:grass","required":false},

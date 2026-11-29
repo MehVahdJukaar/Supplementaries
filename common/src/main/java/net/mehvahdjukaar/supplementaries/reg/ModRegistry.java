@@ -496,17 +496,6 @@ public class ModRegistry {
             HOURGLASS_NAME, () -> PlatHelper.newBlockEntityType(
                     HourGlassBlockTile::new, HOURGLASS.get()));
 
-    //item shelf
-    public static final Supplier<Block> ITEM_SHELF = regWithItem(ITEM_SHELF_NAME, p -> new ItemShelfBlock(p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
-                    .sound(SoundType.WOOD)
-                    .strength(0.75f, 0.1f)
-                    .noOcclusion()
-            .noCollision());
-
-    public static final Supplier<BlockEntityType<ItemShelfBlockTile>> ITEM_SHELF_TILE = regTile(
-            ITEM_SHELF_NAME, () -> PlatHelper.newBlockEntityType(
-                    ItemShelfBlockTile::new, ITEM_SHELF.get()));
-
     //doormat
     public static final Supplier<Block> DOORMAT = regWithItem(DOORMAT_NAME, p -> new DoormatBlock(p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_CARPET)
                     .mapColor(MapColor.WOOD)

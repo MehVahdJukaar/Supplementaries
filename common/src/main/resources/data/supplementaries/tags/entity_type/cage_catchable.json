@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    {"id":"minecraft:copper_golem","required":false},
     {"id":"minecraft:slime","required":false},
     {"id":"minecraft:vex","required":false},
     {"id":"minecraft:bee","required":false},

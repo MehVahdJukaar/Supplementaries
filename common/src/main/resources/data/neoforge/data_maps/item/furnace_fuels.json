@@ -1,9 +1,6 @@
 {
   "moonlight_parse_on_fabric": true,
   "values": {
-    "#supplementaries:item_shelves": {
-      "burn_time": 100
-    },
     "#supplementaries:bamboo_spikes": {
       "burn_time": 100
     },

@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    {"id":"minecraft:creaking","required":false},
+    {"id":"minecraft:warden","required":false},
     {"id":"alexsmobs:centipede","required":false},
     {"id":"alexsmobs:bone_serpent","required":false},
     {"id":"alexsmobs:void_worm","required":false},

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    {"id":"minecraft:short_dry_grass","required":false},
     {"id":"snowyspirit:ginger_flower","required":false},
     {"id":"minecraft:small_dripleaf","required":false},
     {"id":"minecraft:pitcher_pod","required":false},

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    {"id":"#minecraft:spears","required":false},
 {"id":"minecraft:wooden_sword","required":false}
   ]
 }

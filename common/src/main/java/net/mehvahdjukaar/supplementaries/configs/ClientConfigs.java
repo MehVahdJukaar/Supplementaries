@@ -299,7 +299,6 @@ public class ClientConfigs {
         public static final Supplier<Boolean> PEDESTAL_SPIN;
         public static final Supplier<Boolean> PEDESTAL_SPECIAL;
         public static final Supplier<Double> PEDESTAL_SPEED;
-        public static final Supplier<Boolean> SHELF_TRANSLATE;
         public static final Supplier<Double> WIND_VANE_POWER_SCALING;
         public static final Supplier<Double> WIND_VANE_ANGLE_1;
         public static final Supplier<Double> WIND_VANE_ANGLE_2;
@@ -365,12 +364,6 @@ public class ClientConfigs {
                     .defineSlider("wobble", 0.2, 0, 1);
             BUBBLE_BLOCK_GROW_SPEED = builder.comment("How fast it grows when created. 1 to be instant")
                     .defineSlider("grow_speed", 0.4, 0, 1);
-            builder.pop();
-
-            builder.icon("item_shelf").push("item_shelf");
-            SHELF_TRANSLATE = builder.comment("Translate down displayed 3d blocks so that they are touching the shelf.\n" +
-                            "Note that they will not be centered vertically this way")
-                    .define("supported_blocks", true);
             builder.pop();
 
             builder.icon("wind_vane").push("wind_vane");

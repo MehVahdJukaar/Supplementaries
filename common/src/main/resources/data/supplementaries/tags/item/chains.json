@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "#minecraft:chains",
     {"id":"c:chains","required":false},
     {"id":"decorative_blocks:chain","required":false},
     {"id":"muchmoremodcompat:ice_chain","required":false},

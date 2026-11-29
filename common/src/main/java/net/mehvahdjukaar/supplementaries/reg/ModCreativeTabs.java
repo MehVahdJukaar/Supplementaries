@@ -200,10 +200,6 @@ public class ModCreativeTabs {
                 ModConstants.DOORMAT_NAME,
                 ModRegistry.DOORMAT);
 
-        adder.before(Items.CHEST, CreativeModeTabs.FUNCTIONAL_BLOCKS,
-                ModConstants.ITEM_SHELF_NAME,
-                ModRegistry.ITEM_SHELF);
-
         Set<ItemLike> allCandles = new HashSet<>();
         List<Supplier<ItemLike>> candleSuppliers = new ArrayList<>();
         for (var b : ModRegistry.ALL_CANDLE_HOLDERS) {

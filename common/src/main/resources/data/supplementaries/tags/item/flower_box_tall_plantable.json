@@ -16,6 +16,9 @@
       "id": "minecraft:pale_hanging_moss",
       "required": false
     },
+    {"id":"minecraft:bush","required":false},
+    {"id":"minecraft:firefly_bush","required":false},
+    {"id":"minecraft:tall_dry_grass","required":false},
     {"id":"create_bic_bit:sunflower_seeds","required":false}
   ]
 }
