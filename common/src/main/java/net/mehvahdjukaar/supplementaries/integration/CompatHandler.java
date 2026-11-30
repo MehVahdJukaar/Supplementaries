@@ -49,6 +49,7 @@ public class CompatHandler {
     public static final boolean DECO_BLOCKS_ABNORMALS = isLoaded("decorative_blocks_abnormals");
     public static final boolean MUCH_MORE_MOD_COMPAT = isLoaded("muchmoremodcompat");
     public static final boolean AUTUMNITY = isLoaded("autumnity");
+    public static final boolean ETCETERA = isLoaded("etcetera");
     public static final boolean BUZZIER_BEES = isLoaded("buzzier_bees");
     public static final boolean FLYWHEEL = isLoaded("flywheel");
     public static final boolean REPURPOSED_STRUCTURES = isLoaded("repurposed_structures");

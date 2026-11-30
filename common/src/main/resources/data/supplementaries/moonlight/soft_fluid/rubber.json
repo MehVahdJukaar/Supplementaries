@@ -1,0 +1,19 @@
+{
+  "color": "#5e4632",
+  "flowing_texture": "moonlight:block/soft_fluids/potion_flow",
+  "still_texture": "etcetera:block/rubber_cauldron",
+  "tint_method": "flowing",
+  "translation_key": "fluid.supplementaries.rubber",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:mod_loaded",
+      "modid": "etcetera"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "etcetera"
+    }
+  ]
+}

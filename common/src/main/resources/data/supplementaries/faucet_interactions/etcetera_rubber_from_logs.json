@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    ,
+    {
+      "condition": "fabric:mod_loaded",
+      "modid": "etcetera"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "etcetera"
+    }
+  ],
+  "target": {
+    "predicate_type": "minecraft:tag_match",
+    "tag": "minecraft:logs_that_burn"
+  },
+  "fluid": {
+    "id": "supplementaries:rubber"
+  }
+}
