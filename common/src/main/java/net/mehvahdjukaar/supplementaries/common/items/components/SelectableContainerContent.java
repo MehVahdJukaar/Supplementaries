@@ -4,6 +4,8 @@ import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -191,14 +193,16 @@ public abstract class SelectableContainerContent<M extends SelectableContainerCo
 
         @Nullable
         public ItemStack tryRemovingOne() {
-            int i = 0;
-            for (var s : this.stacks) {
+            int size = this.stacks.size();
+
+            for (int j = 0; j < size; j++) {
+                int i = (this.selectedSlot + j) % size;
+                ItemStack s = stacks.get(i);
                 if (!s.isEmpty()) {
                     var extracted = this.extractItem(i, s.getCount(), false);
                     this.updateSelectedIfNeeded();
                     return extracted;
                 }
-                i++;
             }
             return null;
         }
@@ -239,6 +243,25 @@ public abstract class SelectableContainerContent<M extends SelectableContainerCo
 
         public ItemStack tryAdding(ItemStack pInsertedStack) {
             return tryAdding(pInsertedStack, false);
+        }
+
+        public int tryTransfer(Slot slot, Player player) {
+            ItemStack other = slot.getItem();
+
+            int maxAmount = this.getMaxAmountToAdd(other);
+            //result slots only give whole stack. Don't take what doesn't fit
+            ItemStack taken = slot.safeTake(other.getCount(), maxAmount, player);
+            int count = taken.getCount();
+            return count - this.tryAdding(taken).getCount();
+        }
+
+        public int getMaxAmountToAdd(ItemStack stack) {
+            int amount = 0;
+            for (int i = 0; i < this.getSlots(); i++) {
+                ItemStack remaining = this.insertItem(i, stack, true);
+                amount += stack.getCount() - remaining.getCount();
+            }
+            return Math.min(amount, stack.getCount());
         }
 
 

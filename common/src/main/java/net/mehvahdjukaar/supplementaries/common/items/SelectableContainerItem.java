@@ -15,6 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
@@ -56,73 +57,101 @@ public abstract class SelectableContainerItem<C extends SelectableContainerConte
 
     @Override
     public boolean overrideStackedOnOther(ItemStack myStack, Slot pSlot, ClickAction pAction, Player pPlayer) {
-        if (pAction != ClickAction.SECONDARY) {
+        C initialContents = myStack.get(this.getComponentType());
+        if (initialContents == null) {
             return false;
         } else {
-            ItemStack itemstack = pSlot.getItem();
-            //place into invSlot
-            boolean didStuff = false;
-            C c = myStack.get(this.getComponentType());
-            if (c == null) return false;
-            M mutable = c.toMutable();
-
-            if (itemstack.isEmpty()) {
-                ItemStack removed = mutable.tryRemovingOne();
-                if (removed != null) {
-                    this.playRemoveOneSound(pPlayer);
-                    ItemStack remainder = pSlot.safeInsert(removed);
-                    mutable.tryAdding(remainder);
-                    didStuff = true;
-                }
-            }
+            ItemStack other = pSlot.getItem();
+            M contents = initialContents.toMutable();
             //add
-            else if (itemstack.getItem().canFitInsideContainerItems()) {
-                ItemStack taken = pSlot.safeTake(itemstack.getCount(), itemstack.getMaxStackSize(), pPlayer);
-                ItemStack remaining = mutable.tryAdding(taken);
-                if (!remaining.equals(taken)) {
+            if (pAction == ClickAction.PRIMARY && !other.isEmpty()) {
+                //invalid items fall through to a normal swap
+                if (!canBeInserted(contents, other)) return false;
+                if (contents.tryTransfer(pSlot, pPlayer) > 0) {
                     this.playInsertSound(pPlayer);
-                    didStuff = true;
+                } else {
+                    this.playInsertFailSound(pPlayer);
                 }
-                pSlot.safeInsert(remaining);
-            }
-            if (didStuff) {
-                myStack.set(this.getComponentType(), mutable.toImmutable());
-            }
 
-            return didStuff;
+                myStack.set(this.getComponentType(), contents.toImmutable());
+                this.broadcastChangesOnContainerMenu(pPlayer);
+                return true;
+            } else if (pAction == ClickAction.SECONDARY && other.isEmpty()) {
+                //place into invSlot
+                ItemStack itemStack = contents.tryRemovingOne();
+                if (itemStack != null) {
+                    ItemStack remainder = pSlot.safeInsert(itemStack);
+                    if (remainder.getCount() > 0) {
+                        contents.tryAdding(remainder);
+                    } else {
+                        this.playRemoveOneSound(pPlayer);
+                    }
+                }
+
+                myStack.set(this.getComponentType(), contents.toImmutable());
+                this.broadcastChangesOnContainerMenu(pPlayer);
+                return true;
+            } else {
+                return false;
+            }
         }
     }
 
     @Override
     public boolean overrideOtherStackedOnMe(ItemStack myStack, ItemStack pOther, Slot pSlot, ClickAction pAction, Player pPlayer, SlotAccess pAccess) {
-        if (pAction == ClickAction.SECONDARY && pSlot.allowModification(pPlayer)) {
-            var c = myStack.get(this.getComponentType());
-            if (c == null) return false;
-            var data = c.toMutable();
-            boolean didStuff = false;
-            if (pOther.isEmpty()) {
-                ItemStack removed = data.tryRemovingOne();
-                if (removed != null) {
-                    this.playRemoveOneSound(pPlayer);
-                    pAccess.set(removed);
-                    didStuff = true;
+        C initialContents = myStack.get(this.getComponentType());
+        if (initialContents == null) {
+            return false;
+        } else {
+            M contents = initialContents.toMutable();
+            if (pAction == ClickAction.PRIMARY && !pOther.isEmpty()) {
+                if (!canBeInserted(contents, pOther)) {
+                    return false;
                 }
-            } else {
-                ItemStack i = data.tryAdding(pOther);
-                if (!i.equals(pOther)) {
+
+                int inserted = 0;
+                if (pSlot.allowModification(pPlayer)) {
+                    ItemStack remaining = contents.tryAdding(pOther);
+                    inserted = pOther.getCount() - remaining.getCount();
+                    pAccess.set(remaining);
+                }
+                if (inserted > 0) {
                     this.playInsertSound(pPlayer);
-                    pAccess.set(i);
-                    didStuff = true;
+                } else {
+                    this.playInsertFailSound(pPlayer);
                 }
+
+                myStack.set(this.getComponentType(), contents.toImmutable());
+                this.broadcastChangesOnContainerMenu(pPlayer);
+                return true;
+            } else if (pAction == ClickAction.SECONDARY && pOther.isEmpty()) {
+                if (pSlot.allowModification(pPlayer)) {
+                    ItemStack removed = contents.tryRemovingOne();
+                    if (removed != null) {
+                        this.playRemoveOneSound(pPlayer);
+                        pAccess.set(removed);
+                    }
+                }
+
+                myStack.set(this.getComponentType(), contents.toImmutable());
+                this.broadcastChangesOnContainerMenu(pPlayer);
+                return true;
+            } else {
+                return false;
             }
-            if (didStuff) {
-                myStack.set(this.getComponentType(), data.toImmutable());
-            }
-            return didStuff;
         }
-        return false;
     }
 
+    private boolean canBeInserted(M contents, ItemStack stack) {
+        return stack.getItem().canFitInsideContainerItems() && contents.isItemValid(stack);
+    }
+
+    private void broadcastChangesOnContainerMenu(Player player) {
+        AbstractContainerMenu containerMenu = player.containerMenu;
+        if (containerMenu != null) {
+            containerMenu.slotsChanged(player.getInventory());
+        }
+    }
 
     @Override
     public InteractionResult use(Level pLevel, Player player, InteractionHand hand) {
@@ -208,7 +237,7 @@ public abstract class SelectableContainerItem<C extends SelectableContainerConte
     @Override
     public Optional<TooltipComponent> getTooltipImage(ItemStack pStack) {
         var data = pStack.get(this.getComponentType());
-        if (data != null && !data.isEmpty()) {
+        if (data != null) {
             return Optional.of(data);
         }
         return Optional.empty();
@@ -237,6 +266,10 @@ public abstract class SelectableContainerItem<C extends SelectableContainerConte
 
     protected void playInsertSound(Entity pEntity) {
         pEntity.playSound(SoundEvents.BUNDLE_INSERT, 0.8F, 0.8F + pEntity.level().getRandom().nextFloat() * 0.4F);
+    }
+
+    protected void playInsertFailSound(Entity pEntity) {
+        pEntity.playSound(SoundEvents.BUNDLE_INSERT_FAIL, 1, 1);
     }
 
     protected void playDropContentsSound(Entity pEntity) {

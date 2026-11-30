@@ -34,6 +34,7 @@ public interface SlotReference {
         RegHelper.register(Supplementaries.res("empty"), () -> (StreamCodec) Empty.CODEC, TYPE_REGISTRY_KEY);
         RegHelper.register(Supplementaries.res("eq_slot"), () -> (StreamCodec) EqSlot.CODEC, TYPE_REGISTRY_KEY);
         RegHelper.register(Supplementaries.res("quiver"), () -> (StreamCodec) Quiver.CODEC, TYPE_REGISTRY_KEY);
+        RegHelper.register(Supplementaries.res("menu"), () -> (StreamCodec) Menu.CODEC, TYPE_REGISTRY_KEY);
         return reg;
     });
     @SuppressWarnings("all")
@@ -50,6 +51,10 @@ public interface SlotReference {
 
     static SlotReference inv(int invSlot) {
         return new Inv(invSlot);
+    }
+
+    static SlotReference menu(int menuSlot) {
+        return new Menu(menuSlot);
     }
 
     static @NotNull SlotReference quiver(IQuiverEntity e) {
@@ -124,6 +129,25 @@ public interface SlotReference {
 
         @Override
         public StreamCodec<ByteBuf, Empty> getCodec() {
+            return CODEC;
+        }
+    }
+
+    record Menu(int menuSlot) implements SlotReference {
+        public static final StreamCodec<ByteBuf, Menu> CODEC = ByteBufCodecs.VAR_INT.map(Menu::new, Menu::menuSlot);
+
+        @Override
+        public ItemStack get(LivingEntity player) {
+            if (player instanceof Player p && (menuSlot >= 0 && menuSlot < p.containerMenu.slots.size())) {
+                return p.containerMenu.getSlot(menuSlot).getItem();
+            }
+
+            return ItemStack.EMPTY;
+        }
+
+
+        @Override
+        public StreamCodec<ByteBuf, Menu> getCodec() {
             return CODEC;
         }
     }

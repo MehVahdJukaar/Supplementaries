@@ -70,6 +70,7 @@
     "compat.CompatFarmersDelightTomatoMixin"
   ],
   "client": [
+    "AbstractContainerScreenMixin",
     "BookViewScreenMixin",
     "CameraMixin",
     "CartographyTableScreenMixin",

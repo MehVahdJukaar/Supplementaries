@@ -86,8 +86,6 @@ public class ModTextures {
     public static final Identifier TATTERED_PAGE_BACKWARD_SPRITE = Supplementaries.res("book/page_backward");
 
     //slots
-    public static final Identifier QUIVER_TOOLTIP_BACKGROUND_SPRITE = Identifier.withDefaultNamespace("container/bundle/background");
-    public static final Identifier QUIVER_TOOLTIP_SLOT_SPRITE = Identifier.withDefaultNamespace("container/bundle/slot");
     public static final Identifier BLACKBOARD_DYE_SPRITE = Supplementaries.res("blackboard/dye_button");
     public static final Identifier BLACKBOARD_DYE_OUTLINE_SPRITE = Supplementaries.res("blackboard/dye_outline");
     public static final Identifier BLACKBOARD_OUTLINE_SPRITE = Supplementaries.res("blackboard/outline");
