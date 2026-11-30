@@ -34,6 +34,7 @@ class RubberCauldronInteraction implements FaucetTarget.BlState {
             }
             return 0;
         }
-        return null;
+        //meta fluid, only goes in their cauldron
+        return 0;
     }
 }

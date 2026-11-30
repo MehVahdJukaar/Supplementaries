@@ -1,6 +1,5 @@
 {
   "fabric:load_conditions": [
-    ,
     {
       "condition": "fabric:mod_loaded",
       "modid": "etcetera"
@@ -14,7 +13,7 @@
   ],
   "target": {
     "predicate_type": "minecraft:tag_match",
-    "tag": "minecraft:logs_that_burn"
+    "tag": "etcetera:tap_rubber"
   },
   "fluid": {
     "id": "supplementaries:rubber"
