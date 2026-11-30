@@ -58,6 +58,12 @@ versionRange = "${minecraft_version}"
     ordering = "NONE"
     side = "BOTH"
 
+[[dependencies.${ mod_id }]]
+modId = "quark"
+type = "optional"
+ordering = "AFTER"
+side = "BOTH"
+
 # Not required, but if Farmer's Delight is present it must be recent enough or the compat breaks.
 [[dependencies.${mod_id}]]
     modId = "farmersdelight"

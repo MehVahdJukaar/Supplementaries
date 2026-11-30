@@ -6,10 +6,14 @@ import net.mehvahdjukaar.supplementaries.common.block.blocks.BambooSpikesBlock;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.BambooSpikesBlockTile;
 import net.mehvahdjukaar.supplementaries.common.items.JarItem;
 import net.mehvahdjukaar.supplementaries.common.items.SackItem;
+import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.mehvahdjukaar.supplementaries.integration.quark.CartographersQuillItem;
 import net.mehvahdjukaar.supplementaries.integration.quark.TaterInAJarBlock;
 import net.mehvahdjukaar.supplementaries.reg.ModComponents;
+import net.mehvahdjukaar.supplementaries.reg.ModEntities;
+import net.mehvahdjukaar.supplementaries.reg.ModFluids;
+import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.mehvahdjukaar.supplementaries.reg.RegUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -60,9 +64,14 @@ import org.violetmoon.quark.content.tweaks.module.DoubleDoorOpeningModule;
 import org.violetmoon.quark.content.tweaks.module.EnhancedLaddersModule;
 import org.violetmoon.quark.content.tweaks.module.MoreBannerLayersModule;
 import org.violetmoon.zeta.piston.ZetaPistonStructureResolver;
+import org.violetmoon.zeta.advancement.modifier.ASeedyPlaceModifier;
+import org.violetmoon.zeta.advancement.modifier.BalancedDietModifier;
+import org.violetmoon.zeta.advancement.modifier.FuriousCocktailModifier;
+import org.violetmoon.zeta.advancement.modifier.MonsterHunterModifier;
 import org.violetmoon.zeta.piston.ZetaPistonStructureResolver;
 
 import java.util.List;
+import java.util.Set;
 import java.util.function.Supplier;
 
 public class QuarkCompatImpl {
@@ -83,27 +92,38 @@ public class QuarkCompatImpl {
 
         CARTOGRAPHERS_QUILL = RegUtils.regItem("cartographers_quill", CartographersQuillItem::new);
     }
-    //Dumb zeta lost features here... commenting out.
-    /*
-    @LoadEvent
-    public static void gatherAdvModifiersEvent(ZGatherAdvancementModifiers event) {
+
+    public static void init() {
+    }
+
+    public static void setup() {
+        //not using the event due to zeta not firing it... defeats the purpose tbh
+        var reg = Quark.ZETA.advancementModifierRegistry;
         if (CommonConfigs.Tools.CANDY_ENABLED.get()) {
-            event.register(event.createBalancedDietMod(Set.of(ModRegistry.CANDY_ITEM.get())));
+            reg.addModifier(new BalancedDietModifier(null, Set.of(ModRegistry.CANDY_ITEM.get())));
+        }
+        if (CommonConfigs.Functional.SOAP_ENABLED.get()) {
+            reg.addModifier(new BalancedDietModifier(null, Set.of(ModRegistry.SOAP.get())));
         }
 
         if (CommonConfigs.Functional.SACK_PENALTY.get() && CommonConfigs.Functional.SACK_ENABLED.get()) {
-            event.register(event.createFuriousCocktailMod(() -> false,
+            reg.addModifier(new FuriousCocktailModifier(null, () -> false,
                     Set.of(ModRegistry.OVERENCUMBERED)));
         }
 
-        if (CommonConfigs.Functional.FLAX_ENABLED.get()) {
-            event.register(event.createASeedyPlaceMod(Set.of(ModRegistry.FLAX.get())));
+        if (CommonConfigs.Functional.LUMISENE_ENABLED.get()) {
+            reg.addModifier(new FuriousCocktailModifier(null, () -> false, Set.of(ModRegistry.FLAMMABLE)));
+            if (CommonConfigs.Functional.LUMISENE_BOTTLE.get()) {
+                reg.addModifier(new BalancedDietModifier(null, Set.of(ModFluids.LUMISENE_BOTTLE.get())));
+            }
         }
-    }*/
 
-    public static void init() {
-        //hackerinos
-        Quark.ZETA.loadBus.subscribe(QuarkCompatImpl.class);
+        if (CommonConfigs.Functional.FLAX_ENABLED.get()) {
+            reg.addModifier(new ASeedyPlaceModifier(null, Set.of(ModRegistry.FLAX.get())));
+        }
+        if (CommonConfigs.Functional.PLUNDERER_ENABLED.get()) {
+            reg.addModifier(new MonsterHunterModifier(null, Set.of(ModEntities.PLUNDERER.get())));
+        }
     }
 
     public static boolean isFastSlideModuleEnabled() {

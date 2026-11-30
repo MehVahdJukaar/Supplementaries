@@ -7,6 +7,7 @@ public class CompatHandlerImpl {
 
     public static void setupPlat() {
         if (CompatHandler.CREATE) CreateCompat.setup();
+        if (CompatHandler.QUARK) QuarkCompatImpl.setup();
     }
 
     public static void initPlat() {
