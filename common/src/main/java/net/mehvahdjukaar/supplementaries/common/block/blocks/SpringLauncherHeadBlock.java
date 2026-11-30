@@ -185,6 +185,8 @@ public class SpringLauncherHeadBlock extends DirectionalBlock {
 
     @Override
     protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        //retracting, head just turned into the arm
+        if (level.getBlockState(pos).getBlock() instanceof SpringLauncherArmBlock) return;
         BlockPos basePos = pos.relative(state.getValue(FACING).getOpposite());
 
         BlockState base = level.getBlockState(basePos);

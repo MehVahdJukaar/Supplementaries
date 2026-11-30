@@ -51,6 +51,11 @@ public class SafeBlockTile extends OpenableContainerBlockTile implements IOwnerP
         super(ModRegistry.SAFE_TILE.get(), pos, state, 27);
     }
 
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        //prevent container spill
+    }
+
 
     public boolean handleAction(Player player, ItemStack stack) {
         Item item = stack.getItem();

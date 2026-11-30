@@ -24,6 +24,11 @@ public class SackBlockTile extends OpenableContainerBlockTile {
         super(ModRegistry.SACK_TILE.get(), pos, state, 27);
     }
 
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        //prevent container spill
+    }
+
     public static int getUnlockedSlots() {
         return CommonConfigs.Functional.SACK_SLOTS.get();
     }

@@ -38,6 +38,10 @@ public class LunchBoxBlockTile extends OpenableContainerBlockTile {
         super(ModRegistry.LUNCH_BASKET_TILE.get(), pos, state, 27);
     }
 
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+    }
+
     public static int getUnlockedSlots() {
         return CommonConfigs.Tools.LUNCH_BOX_SLOTS.get();
     }

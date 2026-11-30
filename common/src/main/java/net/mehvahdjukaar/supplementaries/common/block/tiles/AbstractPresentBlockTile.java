@@ -23,6 +23,10 @@ public abstract class AbstractPresentBlockTile extends OpenableContainerBlockTil
     public abstract InteractionResult interact(Level level, BlockPos pos, BlockState state, Player player);
 
     @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+    }
+
+    @Override
     protected void updateBlockState(BlockState state, boolean b) {
     }
 

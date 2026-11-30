@@ -101,7 +101,6 @@ dependencies {
     modCompileOnly("curse.maven:bookshelf-228525:8551659")
     modImplementation("curse.maven:decorative-blocks-reborn-1327768:8959324")
     modCompileOnly("curse.maven:map-atlases-forge-519759:8993991")
-    //- Only For TESTING - can be commented out or enabled
     //modRuntimeOnly("curse.maven:terrablender-neoforge-940057:8384529") // v4.0.0.2 | BOP, Regions-Unexplored
     //modRuntimeOnly("curse.maven:glitchcore-955399:8109776") // v2.1.0.0 | BOP
     //modRuntimeOnly("curse.maven:biomes-o-plenty-220318:8239932")
@@ -129,9 +128,6 @@ dependencies {
 
     modCompileOnly("curse.maven:cyanide-541676:4824162")
     //modImplementation("curse.maven:alltheleaks-1091339:7398946")
-    // Sodium's NeoForge CF/Modrinth download is a bootstrap wrapper that bundles the real mod as a
-    // nested JarJar, so the classes never reach the compile classpath. We extract that inner jar
-    // (already mojmap-mapped) and drop it in neoforge/mods, resolved via the flatDir repo below.
     compileOnly(":sodium-neoforge:0.9.4-beta.1")
     modCompileOnly("curse.maven:resourceful-lib-570073:9358032") //v2.1.29 | Chipped, Handcrafted, Cozy
     modCompileOnly("curse.maven:athena-841890:7970442") //v2.1.29 | Chipped, Handcrafted, Cozy

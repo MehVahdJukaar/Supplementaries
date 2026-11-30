@@ -63,6 +63,10 @@ public class JarBlockTile extends ItemDisplayTile implements IMobContainerProvid
     }
 
     @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+    }
+
+    @Override
     public void addExtraModelData(ExtraModelData.Builder builder) {
         if (!fluidHolder.isEmpty()) {
             builder.with(FLUID, fluidHolder.getFluid().getHolder().unwrapKey().orElseThrow())
