@@ -1464,5 +1464,8 @@
   "supplementaries.configuration.slimed_effect.environmental_mud_ball_compat": "Environmental Mud Ball Compat",
   "supplementaries.configuration.slimed_effect.environmental_mud_ball_compat.description": "Makes Environmental mud balls apply a muddy version of the slimed effect (Environmental only)",
   "supplementaries.configuration.slimed_effect.mud_ball_duration": "Mud Ball Duration",
-  "supplementaries.configuration.slimed_effect.mud_ball_duration.description": "Duration of the muddy effect in ticks. Longer than slimed since mud balls fly shorter"
+  "supplementaries.configuration.slimed_effect.mud_ball_duration.description": "Duration of the muddy effect in ticks. Longer than slimed since mud balls fly shorter",
+  "supplementaries.configuration.rope.broken_by_arrows": "Broken By Arrows",
+  "supplementaries.configuration.configs_button_position": "Configs Button Position",
+  "supplementaries.configuration.general.configs_button_position": "Configs Button Position"
 }

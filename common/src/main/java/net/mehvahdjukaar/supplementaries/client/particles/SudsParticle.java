@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.client.particles;
 
+import net.mehvahdjukaar.moonlight.api.util.WindHelper;
 import net.mehvahdjukaar.supplementaries.reg.ModSounds;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
@@ -44,6 +45,11 @@ public class SudsParticle extends BubbleBlockParticle {
         if (this.age > 6) {
             this.hasPhysics = true;
         }
+        Vec3 wind = WindHelper.getParticleWind(level, x, y, z, 0.012);
+
+        this.xd += wind.x;
+        this.yd += wind.y;
+        this.zd += wind.z;
         super.tick();
         this.setColorForAge();
     }

@@ -3,6 +3,7 @@ package net.mehvahdjukaar.supplementaries.common.block.blocks;
 
 import net.mehvahdjukaar.moonlight.api.block.WaterBlock;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
+import net.mehvahdjukaar.moonlight.api.util.WindHelper;
 import net.mehvahdjukaar.supplementaries.common.block.ModBlockProperties;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.WindVaneBlockTile;
 import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
@@ -52,6 +53,12 @@ public class WindVaneBlock extends WaterBlock implements EntityBlock {
             weather = 2;
         } else if (world.isRaining()) {
             weather = 1;
+        }
+        if (WindHelper.hasWind()) {
+            // frozenlib wind barely changes with weather. gusts only add on top
+            double strength = WindHelper.getWind(world, pos.getCenter()).horizontalDistance();
+            if (strength > 0.45) weather = 2;
+            else if (strength > 0.25) weather = Math.max(weather, 1);
         }
         if (isWindCharged) {
             weather = 3;

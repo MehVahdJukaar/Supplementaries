@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.tiles;
 
 import net.mehvahdjukaar.moonlight.api.block.IColored;
+import net.mehvahdjukaar.moonlight.api.util.WindHelper;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.FlagBlock;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
@@ -16,9 +17,11 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Nameable;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 public class FlagBlockTile extends BlockEntity implements Nameable, IColored {
@@ -29,6 +32,12 @@ public class FlagBlockTile extends BlockEntity implements Nameable, IColored {
     @Nullable
     private Component name;
     private BannerPatternLayers patterns;
+
+    private float windYaw = Float.NaN;
+    private float prevWindYaw = Float.NaN;
+    private float windStrength;
+    private double waveTime;
+    private double prevWaveTime;
 
     public FlagBlockTile(BlockPos pos, BlockState state) {
         this(pos, state, ((IColored) state.getBlock()).getColor());
@@ -100,6 +109,37 @@ public class FlagBlockTile extends BlockEntity implements Nameable, IColored {
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         return this.saveWithoutMetadata(registries);
+    }
+
+    public static void clientTick(Level level, BlockPos pos, BlockState state, FlagBlockTile tile) {
+        Vec3 wind = WindHelper.getWind(level, pos.getCenter());
+        tile.windStrength = (float) wind.horizontalDistance();
+        tile.prevWindYaw = tile.windYaw;
+        tile.prevWaveTime = tile.waveTime;
+        tile.waveTime += 0.7 + tile.windStrength * 3;
+        float target = (float) (Mth.atan2(wind.x, wind.z) * Mth.RAD_TO_DEG);
+        if (Float.isNaN(tile.windYaw)) {
+            //keeps placed facing until theres some wind. indoors there never is
+            if (tile.windStrength > 0.01f) {
+                tile.windYaw = target;
+                tile.prevWindYaw = target;
+            }
+        } else {
+            // weak wind turns slow so it doesnt jitter around when direction is noisy
+            tile.windYaw = Mth.rotLerp(Mth.clamp(tile.windStrength * 0.3f, 0, 0.1f), tile.windYaw, target);
+        }
+    }
+
+    public float getWindYaw(float partialTicks) {
+        return Mth.rotLerp(partialTicks, this.prevWindYaw, this.windYaw);
+    }
+
+    public double getWaveTime(float partialTicks) {
+        return Mth.lerp(partialTicks, this.prevWaveTime, this.waveTime);
+    }
+
+    public float getWindStrength() {
+        return windStrength;
     }
 
     public Direction getDirection() {

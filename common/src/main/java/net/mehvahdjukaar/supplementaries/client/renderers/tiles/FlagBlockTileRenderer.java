@@ -7,6 +7,7 @@ import com.mojang.math.Axis;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
 import net.mehvahdjukaar.moonlight.api.client.util.VertexUtil;
+import net.mehvahdjukaar.moonlight.api.util.WindHelper;
 import net.mehvahdjukaar.supplementaries.client.ModMaterials;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.FlagBlockTile;
 import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
@@ -237,8 +238,16 @@ public class FlagBlockTileRenderer implements BlockEntityRenderer<FlagBlockTile>
         }
     }
 
+    //in pixels. how far out cloth end can start and still sit fully inside the 2px square pole when turned
+    private static float poleOffset(float yaw, float thickness) {
+        float m = Math.abs(Mth.wrapDegrees(yaw)) % 90;
+        float b = Math.min(m, 90 - m) * Mth.DEG_TO_RAD;
+        return Math.min(1, (1 - thickness / 2 * Mth.sin(b)) / Mth.cos(b));
+    }
+
     @VirtualOverride("neoforge")
     public AABB getRenderBoundingBox(FlagBlockTile tile) {
+        if (WindHelper.hasWind()) return new AABB(tile.getBlockPos()).inflate(1.35, 0, 1.35);
         Direction dir = tile.getDirection();
         return new AABB(0.25, 0, 0.25, 0.75, 1, 0.75).expandTowards(
                 dir.getStepX() * 1.35f, 0, dir.getStepZ() * 1.35f).move(tile.getBlockPos());
@@ -263,9 +272,19 @@ public class FlagBlockTileRenderer implements BlockEntityRenderer<FlagBlockTile>
         int h = 16;
 
         poseStack.pushPose();
-        poseStack.translate(0.5, 0, 0.5);
-        poseStack.mulPose(RotHlpr.rot(tile.getDirection().getOpposite()));
-        poseStack.translate(0, 0, (1 / 16f));
+        //inset a bit so stacked flags pointing the same way dont z fight
+        poseStack.translate(0.5, 0.001, 0.5);
+        poseStack.scale(1, 0.998f, 1);
+        float windYaw = tile.getWindYaw(partialTicks);
+        if (Float.isNaN(windYaw)) {
+            poseStack.mulPose(RotHlpr.rot(tile.getDirection().getOpposite()));
+            poseStack.translate(0, 0, (1 / 16f));
+        } else {
+            poseStack.mulPose(Axis.YP.rotationDegrees(windYaw));
+            float start = poleOffset(windYaw, (ClientConfigs.Blocks.FLAG_2D.get() ? 0 : 1));
+            poseStack.translate(0, 0, start / 16f);
+            poseStack.scale(1, 1, (25 - start) / 24f);
+        }
 
         long time = tile.getLevel().getGameTime();
 
@@ -275,9 +294,19 @@ public class FlagBlockTileRenderer implements BlockEntityRenderer<FlagBlockTile>
         double invdamping = ClientConfigs.Blocks.FLAG_AMPLITUDE_INCREMENT.get();
 
         BlockPos bp = tile.getBlockPos();
+        if (WindHelper.hasWind()) {
+            double windScale = Mth.clamp(0.5 + tile.getWindStrength() * 2.5, 0.5, 2);
+            wavyness *= windScale;
+            invdamping *= windScale;
+        }
         //always from 0 to 1
 
-        float t = ((float) Math.floorMod(bp.getX() * 7L + bp.getZ() * 13L + time, period) + partialTicks) / ((float) period);
+        float t;
+        if (WindHelper.hasWind()) {
+            t = (float) Mth.frac((bp.getX() * 7L + bp.getZ() * 13L + tile.getWaveTime(partialTicks)) / period);
+        } else {
+            t = ((float) Math.floorMod(bp.getX() * 7L + bp.getZ() * 13L + time, period) + partialTicks) / ((float) period);
+        }
 
         DyeColor color = tile.getColor();
         if (ClientConfigs.Blocks.FLAG_BANNER.get()) {

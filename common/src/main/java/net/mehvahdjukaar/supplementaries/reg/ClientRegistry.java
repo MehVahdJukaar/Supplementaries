@@ -13,6 +13,7 @@ import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
 import net.mehvahdjukaar.moonlight.api.util.CartographyTableHelper;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodTypeRegistry;
+import net.mehvahdjukaar.moonlight.api.util.WindHelper;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.client.FlowerBoxModelsManager;
 import net.mehvahdjukaar.supplementaries.client.GlobeManager;
@@ -92,6 +93,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ChargedProjectiles;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.lighting.LevelLightEngine;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
@@ -651,19 +653,29 @@ public class ClientRegistry {
         }
     }
 
-    private static class AshParticleFactory extends SnowflakeParticle.Provider {
+
+    private static class AshParticleFactory implements ParticleProvider<SimpleParticleType> {
+
+        private final SpriteSet sprites;
+
         public AshParticleFactory(SpriteSet pSprites) {
-            super(pSprites);
+            this.sprites = pSprites;
         }
 
         @Override
         public Particle createParticle(SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed) {
-            Particle p = super.createParticle(pType, pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed);
-            if (p != null) {
-                float yellow = pLevel.random.nextFloat() * 0.05f;
-                p.setColor(108 / 255f
-                        + yellow, 103 / 255f + yellow, 103 / 255f);
-            }
+            Particle p = new SnowflakeParticle(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, sprites) {
+                @Override
+                public void tick() {
+                    Vec3 wind = WindHelper.getParticleWind(level, x, y, z, 0.004);
+                    this.xd += wind.x;
+                    this.zd += wind.z;
+                    super.tick();
+                }
+            };
+            float yellow = pLevel.random.nextFloat() * 0.05f;
+            p.setColor(108 / 255f
+                    + yellow, 103 / 255F + yellow, 103 / 255f);
             return p;
         }
     }

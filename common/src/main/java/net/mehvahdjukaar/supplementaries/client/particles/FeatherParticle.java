@@ -2,6 +2,7 @@ package net.mehvahdjukaar.supplementaries.client.particles;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import net.mehvahdjukaar.moonlight.api.util.WindHelper;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
@@ -57,6 +58,12 @@ public class FeatherParticle extends TextureSheetParticle {
             this.remove();
         } else {
             this.yd -= 0.04D * (double) this.gravity;
+            if (!onGround) {
+                Vec3 wind = WindHelper.getParticleWind(level, x, y, z, 0.003);
+                this.xd += wind.x;
+                this.yd += wind.y;
+                this.zd += wind.z;
+            }
             this.move(this.xd, this.yd, this.zd);
 
             this.xd *= this.friction;
