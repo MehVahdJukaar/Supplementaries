@@ -1,11 +1,11 @@
 {
   labelsSynonyms: {
-    "1.21.1": ["1.21.1-NEOFORGE"],
-    "1.21.1": ["1.21.1-FABRIC"],
-    "1.20.1": ["1.20.1-FORGE"],
-    "1.20.1": ["1.20.1-FABRIC"],
-    "1.19.2": ["1.19.2-FORGE"],
-    "1.19.2": ["1.19.2-FABRIC"],
+    "26.1.2": ["26.1.2-NEOFORGE", "26.1.2-FABRIC"],
+    "1.21.11": ["1.21.11-NEOFORGE", "1.21.11-FABRIC"],
+    "1.21.5": ["1.21.5-NEOFORGE", "1.21.5-FABRIC"],
+    "1.21.1": ["1.21.1-NEOFORGE", "1.21.1-FABRIC"],
+    "1.20.1": ["1.20.1-FORGE", "1.20.1-FABRIC"],
+    "1.19.2": ["1.19.2-FORGE", "1.19.2-FABRIC"],
     "outdated": ["out of date", "out dated"],
     "not related": ["not my issue", "report there", "100% their issue"],
     "duplicate": ["duplicate"],
