@@ -110,7 +110,6 @@ dependencies {
     modCompileOnly("curse.maven:terrablender-563928:8384531")
     modCompileOnly("curse.maven:tetra-289712:4414851")
     modCompileOnly("curse.maven:mutil-351914:3941314")
-    modCompileOnly("curse.maven:breezy-690628:5439507")
     modCompileOnly("curse.maven:geckolib-388172:8327201")
     modCompileOnly("curse.maven:farmers-respite-551453:5543547")
     modCompileOnly("curse.maven:jade-324717:9156414")

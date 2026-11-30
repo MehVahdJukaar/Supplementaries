@@ -1,10 +1,9 @@
 package net.mehvahdjukaar.supplementaries.common.block.tiles;
 
+import net.mehvahdjukaar.moonlight.api.util.WindHelper;
+import net.mehvahdjukaar.moonlight.api.util.math.MthUtils;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.WindVaneBlock;
 import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
-import net.mehvahdjukaar.supplementaries.integration.BreezyCompat;
-import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
-import net.mehvahdjukaar.supplementaries.integration.WilderWildCompat;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModSounds;
 import net.minecraft.core.BlockPos;
@@ -59,10 +58,8 @@ public class WindVaneBlockTile extends BlockEntity {
             float trapezoidal = trapezoidal(1 - windCharged, rise);
             tile.yaw = (1 - trapezoidal) * newYaw;
 
-            if (CompatHandler.WILDER_WILD) {
-                tile.yaw += WilderWildCompat.getWindAngle(pPos, pLevel);
-            } else if (CompatHandler.BREEZY) {
-                tile.yaw += BreezyCompat.getWindAngle(pPos, pLevel);
+            if (WindHelper.hasWind()) {
+                tile.yaw += (float) MthUtils.getYaw(WindHelper.getWind(pLevel, pPos.getCenter()));
             }
 
             //tile.yaw = Mth.clamp(tile.yaw, currentYaw - 8, currentYaw + 8);

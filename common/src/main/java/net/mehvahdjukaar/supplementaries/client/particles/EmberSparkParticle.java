@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.client.particles;
 
+import net.mehvahdjukaar.moonlight.api.util.WindHelper;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.util.LightCoordsUtil;
@@ -7,14 +8,17 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 
 public class EmberSparkParticle extends SingleQuadParticle {
 
-    private static final int HOT_COLOR = 0xFFFAC8;
+    private static final int WHITE_COLOR = 0xFFFFFF;
+    private static final int HOT_COLOR = 0xFFE23A;
     private static final int COLD_COLOR = 0x8E1C04;
 
     private static final float BASE_SIZE = 0.04f;
     private static final float FADE_TICKS = 4;
+    private static final float WHITE_PHASE = 0.2f;
 
     protected EmberSparkParticle(ClientLevel level, double x, double y, double z, double xd, double yd, double zd,
                                  SpriteSet sprites) {
@@ -48,6 +52,9 @@ public class EmberSparkParticle extends SingleQuadParticle {
 
     @Override
     public void tick() {
+        Vec3 w = WindHelper.getParticleWind(level, x, y, z, 0.008);
+        this.xd += w.x;
+        this.zd += w.z;
         super.tick();
         this.updateColor();
         this.alpha = this.getFade(0);
@@ -59,9 +66,15 @@ public class EmberSparkParticle extends SingleQuadParticle {
     }
 
     private void updateColor() {
-        //sqrt so it loses the white hot look almost immediately
-        float t = Mth.sqrt(this.age / (float) this.lifetime);
-        int c = ARGB.srgbLerp(t, HOT_COLOR, COLD_COLOR);
+        float t = this.age / (float) this.lifetime;
+        int c;
+        if (t < WHITE_PHASE) {
+            c = ARGB.srgbLerp(t / WHITE_PHASE, WHITE_COLOR, HOT_COLOR);
+        } else {
+            //sqrt so the yellow goes away fast
+            float s = Mth.sqrt((t - WHITE_PHASE) / (1 - WHITE_PHASE));
+            c = ARGB.srgbLerp(s, HOT_COLOR, COLD_COLOR);
+        }
         this.setColor(ARGB.red(c) / 255f, ARGB.green(c) / 255f, ARGB.blue(c) / 255f);
     }
 

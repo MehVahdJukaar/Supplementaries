@@ -1,5 +1,6 @@
 package net.mehvahdjukaar.supplementaries.client.particles;
 
+import net.mehvahdjukaar.moonlight.api.util.WindHelper;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
@@ -11,6 +12,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.synth.PerlinSimplexNoise;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
@@ -51,6 +53,11 @@ public class StreamerParticle extends DirectionOrientedBillboardParticle {
 
         if (hasLanded) {
             this.age = Math.max(this.age, this.lifetime - 5);
+        } else {
+            Vec3 wind = WindHelper.getParticleWind(level, x, y, z, 0.005);
+            this.xd += wind.x;
+            this.yd += wind.y;
+            this.zd += wind.z;
         }
 
         super.tick();

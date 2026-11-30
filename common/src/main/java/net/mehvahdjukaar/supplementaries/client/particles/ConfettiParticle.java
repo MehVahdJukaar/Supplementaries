@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.supplementaries.client.particles;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.mehvahdjukaar.moonlight.api.util.WindHelper;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
@@ -20,7 +21,6 @@ import java.util.List;
 
 public class ConfettiParticle extends SingleQuadParticle {
 
-    //TODO: wilder wild compat here
     // yes we sample 36 perlin noises per tick per particle
     protected static final PerlinSimplexNoise X_NOISE = noise(58637214);
     protected static final PerlinSimplexNoise Z_NOISE = noise(823917);
@@ -118,6 +118,11 @@ public class ConfettiParticle extends SingleQuadParticle {
             this.yaw += this.dYaw;
             this.pitch += this.dPitch;
             this.roll += this.dRoll;
+
+            Vec3 wind = WindHelper.getParticleWind(level, x, y, z, 0.008);
+            this.xd += wind.x;
+            this.yd += wind.y;
+            this.zd += wind.z;
         } else {
             this.age = Math.max(this.age, this.lifetime - 20);
         }

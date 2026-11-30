@@ -1,10 +1,12 @@
 package net.mehvahdjukaar.supplementaries.client.particles;
 
+import net.mehvahdjukaar.moonlight.api.util.WindHelper;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.phys.Vec3;
 
 
 public class BombSmokeParticle extends SingleQuadParticle {
@@ -30,6 +32,10 @@ public class BombSmokeParticle extends SingleQuadParticle {
             this.xd += this.random.nextFloat() / 3500.0F * (this.random.nextBoolean() ? 1 : -1);
             this.zd += this.random.nextFloat() / 3500.0F * (this.random.nextBoolean() ? 1 : -1);
             this.yd -= this.gravity;
+            Vec3 wind = WindHelper.getParticleWind(level, x, y, z, 0.008);
+
+            this.xd += wind.x;
+            this.zd += wind.z;
             this.move(this.xd, this.yd, this.zd);
 
             this.alpha = (1 - this.age / (float) this.lifetime);

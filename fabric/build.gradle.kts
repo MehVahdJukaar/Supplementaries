@@ -86,8 +86,8 @@ dependencies {
 
 
     //modImplementation("curse.maven:cyanide-541676:4824161")
-    modCompileOnly("maven.modrinth:wilder-wild:4.2.9-mc26.1")
-    modCompileOnly("maven.modrinth:frozenlib:2.4.4-mc26.1")
+    modRuntimeOnly("maven.modrinth:wilder-wild:4.2.9-mc26.1")
+    modRuntimeOnly("maven.modrinth:frozenlib:2.4.4-mc26.1")
 
     modCompileOnly("curse.maven:immediatelyfast-686911:8348738")
     //modImplementation("curse.maven:spectrum-556967:5080474")
