@@ -21,6 +21,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -48,22 +49,22 @@ public class RopeBuntingsBakedModel implements CustomBakedModel {
                 if (north != null) {
                     BuntingBlockTileRenderer.renderBunting(north, Direction.NORTH,
                             0, poseStack, builder, null,
-                            0, OverlayTexture.NO_OVERLAY, BlockPos.ZERO, 0);
+                            0, OverlayTexture.NO_OVERLAY, BlockPos.ZERO, 0, Vec3.ZERO);
                 }
                 if (south != null) {
                     BuntingBlockTileRenderer.renderBunting(south, Direction.SOUTH,
                             0, poseStack, builder, null,
-                            0, OverlayTexture.NO_OVERLAY, BlockPos.ZERO, 0);
+                            0, OverlayTexture.NO_OVERLAY, BlockPos.ZERO, 0, Vec3.ZERO);
                 }
                 if (east != null) {
                     BuntingBlockTileRenderer.renderBunting(east, Direction.EAST,
                             0, poseStack, builder, null,
-                            0, OverlayTexture.NO_OVERLAY, BlockPos.ZERO, 0);
+                            0, OverlayTexture.NO_OVERLAY, BlockPos.ZERO, 0, Vec3.ZERO);
                 }
                 if (west != null) {
                     BuntingBlockTileRenderer.renderBunting(west, Direction.WEST,
                             0, poseStack, builder, null,
-                            0, OverlayTexture.NO_OVERLAY, BlockPos.ZERO, 0);
+                            0, OverlayTexture.NO_OVERLAY, BlockPos.ZERO, 0, Vec3.ZERO);
                 }
             } catch (Exception ignored) {
                 Supplementaries.error();

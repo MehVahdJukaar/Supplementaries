@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
+import net.mehvahdjukaar.moonlight.api.util.WindHelper;
 import net.mehvahdjukaar.supplementaries.client.ModMaterials;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.BuntingBlockTile;
 import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
@@ -23,6 +24,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
 
 
 public class BuntingBlockTileRenderer implements BlockEntityRenderer<BuntingBlockTile> {
@@ -40,7 +42,7 @@ public class BuntingBlockTileRenderer implements BlockEntityRenderer<BuntingBloc
     public static void renderBunting(DyeColor color, Direction dir, float partialTicks, PoseStack poseStack,
                                      @Nullable VertexConsumer vertexConsumer, @Nullable MultiBufferSource buffer,
                                      int combinedLightIn,
-                                     int combinedOverlayIn, BlockPos pos, long l) {
+                                     int combinedOverlayIn, BlockPos pos, long l, Vec3 wind) {
         if (color != null) {
             poseStack.pushPose();
 
@@ -60,11 +62,14 @@ public class BuntingBlockTileRenderer implements BlockEntityRenderer<BuntingBloc
 
                 int i = dir.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 : -1;
                 FLAG.zRot = i * 0.01F * Mth.cos(6.2831855F * h) * 3.1415927F;
+                Vector3f swayDir = RotHlpr.rot(dir).transform(new Vector3f(-1, 0, 0));
+                double push = wind.x * swayDir.x + wind.z * swayDir.z;
+                FLAG.zRot = FLAG.zRot * (1 + 8 * (float) wind.horizontalDistance()) + (float) Math.atan(push * 1.5);
 
                 wrapped = mat.buffer(buffer, RenderType::entityCutout);
 
             } else {
-                FLAG.xRot = 0;
+                FLAG.zRot = 0;
                 wrapped = mat.sprite().wrap(vertexConsumer);
             }
             BOX.xScale = 1F;
@@ -92,6 +97,9 @@ public class BuntingBlockTileRenderer implements BlockEntityRenderer<BuntingBloc
 
     @VirtualOverride("neoforge")
     public AABB getRenderBoundingBox(BuntingBlockTile tile) {
+        if (WindHelper.hasWind()) {
+            return new AABB(tile.getBlockPos()).inflate(0.5, 0, 0.5);
+        }
         return new AABB(tile.getBlockPos());
     }
 
@@ -107,12 +115,13 @@ public class BuntingBlockTileRenderer implements BlockEntityRenderer<BuntingBloc
         poseStack.translate(0.5, 0.5, 0.5);
         BlockPos pos = tile.getBlockPos();
         long l = tile.getLevel().getGameTime();
+        Vec3 wind = WindHelper.getWind(tile.getLevel(), pos.getCenter());
         for (Direction d : Direction.Plane.HORIZONTAL) {
             DyeColor color = tile.getBunting(d);
             if (color == null) continue;
             renderBunting(color, d, partialTicks, poseStack,
                     null, bufferIn, combinedLightIn,
-                    combinedOverlayIn, pos, l);
+                    combinedOverlayIn, pos, l, wind);
         }
 
         poseStack.popPose();
