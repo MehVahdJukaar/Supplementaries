@@ -36,6 +36,8 @@ dependencies {
     modRuntimeOnly("net.mehvahdjukaar:heraldics-neoforge:1.21.1-1.2.2")
     modRuntimeOnly("maven.modrinth:just-zoom:3.1.0-1.21.1-neoforge")
     modRuntimeOnly("maven.modrinth:konkrete:1.9.9-1.21-neoforge")
+    modRuntimeOnly("maven.modrinth:etcetera:2.3.0-1.21.1-neoforge")
+    modRuntimeOnly("maven.modrinth:yacl:3.8.2+1.21.1-neoforge")
 
     // modCompileOnly("net.mehvahdjukaar:suppsquared-neoforge:1.21-1.2.6")
 

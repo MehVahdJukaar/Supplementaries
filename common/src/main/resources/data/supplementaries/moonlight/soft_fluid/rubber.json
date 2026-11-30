@@ -1,5 +1,5 @@
 {
-  "color": "#5e4632",
+  "color": "#ffffff",
   "flowing_texture": "moonlight:block/soft_fluids/potion_flow",
   "still_texture": "etcetera:block/rubber_cauldron",
   "tint_method": "flowing",

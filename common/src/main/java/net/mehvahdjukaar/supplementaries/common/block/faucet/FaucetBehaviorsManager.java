@@ -153,6 +153,7 @@ public class FaucetBehaviorsManager extends SimpleJsonResourceReloadListener {
         dataFluidInteractions.forEach(this::registerInteraction);
 
 
+        if (CompatHandler.ETCETERA) registerInteraction(new RubberCauldronInteraction());
         registerInteraction(new SoftFluidProviderInteraction());
         registerInteraction(new WaterCauldronInteraction());
         registerInteraction(new FullBucketCauldronInteraction(Blocks.LAVA_CAULDRON.defaultBlockState(), Items.LAVA_BUCKET.getDefaultInstance()));
@@ -169,7 +170,6 @@ public class FaucetBehaviorsManager extends SimpleJsonResourceReloadListener {
         registerInteraction(new MudInteraction());
         registerInteraction(new ContainerItemInteraction());
         if (CompatHandler.AUTUMNITY) registerInteraction(new SappyLogInteraction());
-        if (CompatHandler.ETCETERA) registerInteraction(new RubberCauldronInteraction());
         //if (CompatHandler.FARMERS_RESPRITE) FaucetBlockTile.registerInteraction(new KettleInteraction());
 
 
