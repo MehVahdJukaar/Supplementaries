@@ -8,6 +8,7 @@ import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.mehvahdjukaar.supplementaries.integration.FlanCompat;
 import net.mehvahdjukaar.supplementaries.reg.*;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -146,6 +147,11 @@ public class BubbleBlowerItem extends Item {
     public int getBarWidth(ItemStack stack) {
         int charges = getCharges(stack);
         return Mth.clamp(Math.round(charges * 13.0F / (float) getMaxCharges(stack)), 0, 13);
+    }
+
+    @VirtualOverride("neoforge")
+    public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+        return false;
     }
 
     @VirtualOverride("fabric")
