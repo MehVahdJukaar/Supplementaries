@@ -33,6 +33,8 @@ public class CompatObjects {
 
     public static final OptRegSupplier<Block> SAPPY_MAPLE_WOOD = builtin("autumnity:sappy_maple_wood", Registries.BLOCK);
 
+    public static final OptRegSupplier<Block> RUBBER_CAULDRON = builtin("etcetera:rubber_cauldron", Registries.BLOCK);
+
     public static final OptRegSupplier<Block> TATER = builtin("quark:tiny_potato", Registries.BLOCK);
 
     public static final OptRegSupplier<Block> TOMATO_CROP = builtin("farmersdelight:tomatoes", Registries.BLOCK);
