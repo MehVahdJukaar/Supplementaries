@@ -56,7 +56,7 @@ dependencies {
     modCompileOnly("curse.maven:the-bumblezone-fabric-363949:9718091")
     modCompileOnly("curse.maven:goated-805646:9519826")
     //modImplementation("curse.maven:inmis-369254:6952335")
-    modCompileOnly("maven.modrinth:sodium:mc26.1.2-0.9.2-fabric")
+    modCompileOnly("maven.modrinth:sodium:mc26.1.2-0.9.4-beta.1-fabric")
     //modImplementation("curse.maven:resourceful-lib-570073:5793501") //v2.1.29 | Chipped, Handcrafted, Cozy
     //modImplementation("curse.maven:midnightlib-488090:5687799")
 

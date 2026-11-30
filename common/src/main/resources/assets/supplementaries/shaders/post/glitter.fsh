@@ -1,11 +1,16 @@
-#version 150
+#version 330
 
-uniform sampler2D DiffuseSampler;
+uniform sampler2D InSampler;
 
 in vec2 texCoord;
-in vec2 oneTexel;
 
-uniform vec2 InSize;
+layout(std140) uniform SamplerInfo {
+    vec2 OutSize;
+    vec2 InSize;
+};
+
+#define oneTexel (1.0 / InSize)
+
 
 out vec4 fragColor;
 
@@ -77,10 +82,10 @@ vec4 blend(in vec2 Coord, in sampler2D Tex, in float MipBias){
 
 void main() {
     vec2 uv = texCoord;
-    vec4 Color = texture(DiffuseSampler, uv);
+    vec4 Color = texture(InSampler, uv);
 
     // Get the bloom effect from the blend function
-    vec4 blended = blend(uv, DiffuseSampler, 65.0);
+    vec4 blended = blend(uv, InSampler, 65.0);
 
     // Clamp the result and apply bloom intensity
     vec4 highlight = clamp(blended * intensity, 0.0, 1.0);

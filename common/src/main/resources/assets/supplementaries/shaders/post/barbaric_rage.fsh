@@ -1,11 +1,9 @@
-#version 150
+#version 330
 
-uniform sampler2D DiffuseSampler;
+uniform sampler2D InSampler;
 
 in vec2 texCoord;
-in vec2 oneTexel;
 
-uniform vec2 InSize;
 
 out vec4 fragColor;
 
@@ -16,7 +14,7 @@ const vec3 c_b = vec3(0, 0, 0.2);
 void main() {
 
     vec2 uv = texCoord;
-    fragColor = texture( DiffuseSampler, uv );
+    fragColor = texture( InSampler, uv );
 
     vec2 center = vec2(0.5);
     float dist = distance(uv, center);

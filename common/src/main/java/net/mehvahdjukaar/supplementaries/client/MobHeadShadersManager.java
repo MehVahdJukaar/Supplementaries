@@ -55,7 +55,7 @@ public class MobHeadShadersManager extends SimpleJsonResourceReloadListener<MobH
         effects.clear();
         entityEffects.clear();
         for (var effect : object.values()) {
-            Identifier shaderPath = effect.getShaderPath();
+            Identifier shaderPath = effect.shader;
             for (Item item : effect.items) {
                 if (item == Items.AIR)
                     throw new IllegalArgumentException("Mob head effect cannot have AIR item: " + effect.shader);
@@ -150,10 +150,5 @@ public class MobHeadShadersManager extends SimpleJsonResourceReloadListener<MobH
                         Identifier.CODEC.fieldOf("shader").forGetter(MobHeadEffect::shader)
                 ).apply(instance, MobHeadEffect::new)
         );
-
-        public Identifier getShaderPath() {
-            return shader.withPath(p -> "shaders/post/" + p + ".json");
-        }
-
     }
 }

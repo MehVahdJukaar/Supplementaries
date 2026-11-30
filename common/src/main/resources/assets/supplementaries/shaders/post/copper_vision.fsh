@@ -1,11 +1,16 @@
-#version 150
+#version 330
 
-uniform sampler2D DiffuseSampler;
+uniform sampler2D InSampler;
 
 in vec2 texCoord;
-in vec2 oneTexel;
 
-uniform vec2 InSize;
+layout(std140) uniform SamplerInfo {
+    vec2 OutSize;
+    vec2 InSize;
+};
+
+#define oneTexel (1.0 / InSize)
+
 
 out vec4 fragColor;
 
@@ -29,14 +34,14 @@ float edgeDetect(vec2 uv) {
     vec2 dx = vec2(oneTexel.x, 0.0);
     vec2 dy = vec2(0.0, oneTexel.y);
 
-    float tl = luminance(texture(DiffuseSampler, uv - dx - dy).rgb);
-    float  t = luminance(texture(DiffuseSampler, uv - dy).rgb);
-    float tr = luminance(texture(DiffuseSampler, uv + dx - dy).rgb);
-    float  l = luminance(texture(DiffuseSampler, uv - dx).rgb);
-    float  r = luminance(texture(DiffuseSampler, uv + dx).rgb);
-    float bl = luminance(texture(DiffuseSampler, uv - dx + dy).rgb);
-    float  b = luminance(texture(DiffuseSampler, uv + dy).rgb);
-    float br = luminance(texture(DiffuseSampler, uv + dx + dy).rgb);
+    float tl = luminance(texture(InSampler, uv - dx - dy).rgb);
+    float  t = luminance(texture(InSampler, uv - dy).rgb);
+    float tr = luminance(texture(InSampler, uv + dx - dy).rgb);
+    float  l = luminance(texture(InSampler, uv - dx).rgb);
+    float  r = luminance(texture(InSampler, uv + dx).rgb);
+    float bl = luminance(texture(InSampler, uv - dx + dy).rgb);
+    float  b = luminance(texture(InSampler, uv + dy).rgb);
+    float br = luminance(texture(InSampler, uv + dx + dy).rgb);
 
     float gx = -tl - 2.0 * l - bl + tr + 2.0 * r + br;
     float gy = -tl - 2.0 * t - tr + bl + 2.0 * b + br;
@@ -65,7 +70,7 @@ vec3 applyContrast(vec3 color, float amount) {
 
 void main() {
     vec2 uv = texCoord;
-    vec3 origColor = texture(DiffuseSampler, uv).rgb;
+    vec3 origColor = texture(InSampler, uv).rgb;
 
     vec3 copperColor = softBlendToPalette(origColor);
 

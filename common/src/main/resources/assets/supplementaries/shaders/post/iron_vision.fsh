@@ -1,8 +1,7 @@
-#version 150
+#version 330
 
-uniform sampler2D DiffuseSampler;
+uniform sampler2D InSampler;
 in vec2 texCoord;
-in vec2 oneTexel;
 out vec4 fragColor;
 
 // Iron tones with rustier shadows
@@ -33,7 +32,7 @@ vec3 blendToIron(float lum) {
 }
 
 void main() {
-    vec3 color = texture(DiffuseSampler, texCoord).rgb;
+    vec3 color = texture(InSampler, texCoord).rgb;
     float lum = luminance(color);
 
     // Base iron color mapping

@@ -92,6 +92,7 @@
     "MouseHandlerMixin",
     "PageButtonMixin",
     "ParrotMixin",
+    "ParrotOnShoulderLayerMixin",
     "PistonHeadRendererMixin",
     "PistonHeadRenderStateMixin",
     "PlayerModelMixin",

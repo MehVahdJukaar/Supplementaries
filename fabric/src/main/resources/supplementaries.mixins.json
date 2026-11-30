@@ -12,7 +12,8 @@
     "MC263524FixMixin",
     "MinecraftInputMixin",
     "MouseScrollMixin",
-    "SkullBlockRendererMixin"
+    "SkullBlockRendererMixin",
+    "compat.CompatIFMapTextureMixin2"
   ],
   "mixins": [
     "BiomeAccessor",

@@ -1,3 +1,2 @@
-fire pit made out of iron
-misc fixes
-fixed an issue with FD compat
+- fixed a bug with sodium
+- more port related fixes

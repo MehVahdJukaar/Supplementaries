@@ -1,15 +1,13 @@
-#version 150
+#version 330
 
-uniform sampler2D DiffuseSampler;
+uniform sampler2D InSampler;
 
 in vec2 texCoord;
-in vec2 oneTexel;
 
-uniform vec2 InSize;
 
 out vec4 fragColor;
 
-#define T (texture(DiffuseSampler,.5+(p.xy*=.992)).rgb)
+#define T (texture(InSampler,.5+(p.xy*=.992)).rgb)
 
 #define radialLength 0.8     //0.5 - 1.0
 #define imageBrightness 10.0   //0 - 10

@@ -1430,5 +1430,6 @@
   "supplementaries.configuration.bad_luck_tweaks.cat_unluck": "Cat Unluck",
   "supplementaries.configuration.bad_luck_tweaks.cat_unluck.description": "Hit a void cat, get the unluck",
   "supplementaries.configuration.tweaks.send_chat_on_death": "Send Chat On Death",
-  "supplementaries.configuration.tweaks.send_chat_on_death.description": "Sends your current chat when you die while typing"
+  "supplementaries.configuration.tweaks.send_chat_on_death.description": "Sends your current chat when you die while typing",
+  "supplementaries.configuration.rope.broken_by_arrows": "Broken By Arrows"
 }

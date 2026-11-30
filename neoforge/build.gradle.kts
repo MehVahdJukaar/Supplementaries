@@ -129,11 +129,10 @@ dependencies {
 
     modCompileOnly("curse.maven:cyanide-541676:4824162")
     //modImplementation("curse.maven:alltheleaks-1091339:7398946")
-    modCompileOnly("curse.maven:embeddium-908741:5681729")
     // Sodium's NeoForge CF/Modrinth download is a bootstrap wrapper that bundles the real mod as a
     // nested JarJar, so the classes never reach the compile classpath. We extract that inner jar
     // (already mojmap-mapped) and drop it in neoforge/mods, resolved via the flatDir repo below.
-    compileOnly(":sodium-neoforge:0.8.12-beta.1")
+    compileOnly(":sodium-neoforge:0.9.4-beta.1")
     modCompileOnly("curse.maven:resourceful-lib-570073:9358032") //v2.1.29 | Chipped, Handcrafted, Cozy
     modCompileOnly("curse.maven:athena-841890:7970442") //v2.1.29 | Chipped, Handcrafted, Cozy
 

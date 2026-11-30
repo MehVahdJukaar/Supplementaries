@@ -1,11 +1,9 @@
-#version 150
+#version 330
 
-uniform sampler2D DiffuseSampler;
+uniform sampler2D InSampler;
 
 in vec2 texCoord;
-in vec2 oneTexel;
 
-uniform vec2 InSize;
 
 out vec4 fragColor;
 
@@ -26,7 +24,7 @@ mat2 rotate2d(float angle) {
 void main() {
 
     vec2 uv = texCoord;
-    vec4 col = texture( DiffuseSampler, uv );
+    vec4 col = texture( InSampler, uv );
 
     vec2 center = vec2(0.5);
     float dist = distance(uv, center);
@@ -39,7 +37,7 @@ void main() {
         uv += center;
 
         // gamma correction
-        fragColor += pow(texture(DiffuseSampler, uv), vec4(2.2));
+        fragColor += pow(texture(InSampler, uv), vec4(2.2));
     }
 
     fragColor /= float(samples);

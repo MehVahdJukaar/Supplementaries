@@ -5,7 +5,7 @@
   "client": [
     "AbstractSignRendererMixin",
     "LevelRendererMixin",
-    "compat.CompatEmbFluidRendererMixin",
+    "compat.CompatIFMapTextureMixin2",
     "compat.CompatSodiumFluidRendererMixin"
   ],
   "mixins": [

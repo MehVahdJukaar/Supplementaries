@@ -96,8 +96,10 @@ public class FodderBlock extends WaterBlock {
                         newOtherState = facingState.setValue(LAYERS, newOtherLayers);
                     }
                     BlockState newState = state.setValue(LAYERS, layers + otherLayers - Math.max(0, newOtherLayers));
-                    //world.setBlock(currentPos, newState, 0);
-                    //world.setBlock(otherPos, newOtherState, 0);
+                    if (world instanceof Level level) {
+                        level.setBlock(currentPos, newState, 0);
+                        level.setBlock(otherPos, newOtherState, 0);
+                    }
                     return newState;
                 }
             } else if (direction == Direction.DOWN) {
@@ -112,7 +114,9 @@ public class FodderBlock extends WaterBlock {
                     } else {
                         myNewState = state.setValue(LAYERS, myNewLayers);
                     }
-                    //world.setBlock(otherPos, state.setValue(LAYERS, layers + myLayers - Math.max(0, myNewLayers)), 0);
+                    if (world instanceof Level level) {
+                        level.setBlock(otherPos, state.setValue(LAYERS, layers + myLayers - Math.max(0, myNewLayers)), 0);
+                    }
                     return myNewState;
                 }
             }

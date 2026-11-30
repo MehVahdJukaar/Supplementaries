@@ -54,6 +54,7 @@ import net.mehvahdjukaar.supplementaries.common.items.tooltip_components.Paintin
 import net.mehvahdjukaar.supplementaries.common.items.tooltip_components.SherdTooltip;
 import net.mehvahdjukaar.supplementaries.common.misc.map_markers.client.ModMapMarkersClient;
 import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
+import net.mehvahdjukaar.supplementaries.common.network.ClientReceivers;
 import net.mehvahdjukaar.supplementaries.configs.ClientConfigs;
 import net.mehvahdjukaar.supplementaries.integration.AmendmentsCompat;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
@@ -124,14 +125,15 @@ import java.util.stream.Collectors;
 public class ClientRegistry {
 
     public static final ExtraEntityRenderDataKey<Boolean> THICK_GOLEM = ExtraEntityRenderDataKey.create(Supplementaries.res("thick_golem"));
+    public static final ExtraEntityRenderDataKey<Boolean> PARTYING_SHOULDER_PARROTS = ExtraEntityRenderDataKey.create(Supplementaries.res("partying_shoulder_parrots"));
 
     // post shaders
-    public static final Identifier RAGE_SHADER = Supplementaries.res("shaders/post/rage.json");
-    public static final Identifier BARBARIC_RAGE_SHADER = Supplementaries.res("shaders/post/barbaric_rage.json");
-    public static final Identifier FLARE_SHADER = Supplementaries.res("shaders/post/flare.json");
-    public static final Identifier GLITTER_SHADER = Supplementaries.res("shaders/post/glitter.json");
-    public static final Identifier BLACK_AND_WHITE_SHADER = Supplementaries.res("shaders/post/black_and_white.json");
-    public static final Identifier DESATURATE_SHADER = Supplementaries.res("shaders/post/desaturate.json");
+    public static final Identifier RAGE_SHADER = Supplementaries.res("rage");
+    public static final Identifier BARBARIC_RAGE_SHADER = Supplementaries.res("barbaric_rage");
+    public static final Identifier FLARE_SHADER = Supplementaries.res("flare");
+    public static final Identifier GLITTER_SHADER = Supplementaries.res("glitter");
+    public static final Identifier BLACK_AND_WHITE_SHADER = Supplementaries.res("black_and_white");
+    public static final Identifier DESATURATE_SHADER = Supplementaries.res("desaturate");
     // core shaders
     //entity models
     public static final ModelLayerLocation BELLOWS_MODEL = loc("bellows");
@@ -156,15 +158,6 @@ public class ClientRegistry {
     public static final ModelLayerLocation SMALL_ROPE_LEASH_KNOT_MODEL = loc("rope_leash_knot_small");
 
     //special models locations
-    public static final Identifier FLUTE_3D_MODEL = modelRes("item/flute_in_hand");
-    public static final Identifier FLUTE_2D_MODEL = modelRes("item/flute_gui");
-    public static final Identifier POPPER_HEAD_MODEL = modelRes("item/confetti_popper_head");
-    public static final Identifier POPPER_GUI_MODEL = modelRes("item/confetti_popper_in_hand");
-    public static final Identifier QUIVER_3D_MODEL = modelRes("item/quiver_in_hand_dyed");
-    public static final Identifier QUIVER_2D_MODEL = modelRes("item/quiver_gui_dyed");
-    public static final Identifier ALTIMETER_TEMPLATE = modelRes("item/altimeter_template");
-    public static final Identifier ALTIMETER_OVERLAY = modelRes("item/altimeter_overlay");
-
     public static final Identifier BOAT_MODEL = modelRes("block/jar_boat_ship");
     public static final Identifier BLACKBOARD_FRAME = modelRes("block/blackboard_frame");
     public static final Supplier<Map<WoodType, Identifier>> WAY_SIGN_MODELS = Suppliers.memoize(() ->
@@ -336,6 +329,7 @@ public class ClientRegistry {
         event.register(LivingEntity.class, HumanoidRenderState.class, QuiverLayer.QUIVER, QuiverLayer::extractQuiver);
         event.register(Creeper.class, CreeperRenderState.class, PartyHatLayer.Creeper.HAT, PartyHatLayer.Creeper::extractHat);
         event.register(Avatar.class, AvatarRenderState.class, PicklePlayer.RENDER_DATA, PicklePlayer::extractRenderData);
+        event.register(Avatar.class, AvatarRenderState.class, PARTYING_SHOULDER_PARROTS, ClientReceivers::extractPartyingShoulderParrots);
         event.register(IronGolem.class, IronGolemRenderState.class, THICK_GOLEM,
                 (golem, state, partialTicks) -> golem.getUUID().getLeastSignificantBits() % 420 == 0 ? true : null);
     }

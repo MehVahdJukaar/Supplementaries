@@ -1,11 +1,9 @@
-#version 150
+#version 330
 
-uniform sampler2D DiffuseSampler;
+uniform sampler2D InSampler;
 
 in vec2 texCoord;
-in vec2 oneTexel;
 
-uniform vec2 InSize;
 
 out vec4 fragColor;
 
@@ -18,7 +16,7 @@ const vec3 c_b = vec3(0.3, 0.6, 0.1);
 void main() {
 
     vec2 uv = texCoord;
-    vec4 col = texture( DiffuseSampler, uv );
+    vec4 col = texture( InSampler, uv );
 
 
     vec3 rgb = vec3( dot(col.rgb,c_r), dot(col.rgb,c_g), dot(col.rgb,c_b) );
