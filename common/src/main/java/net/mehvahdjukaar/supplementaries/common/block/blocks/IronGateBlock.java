@@ -173,7 +173,7 @@ public class IronGateBlock extends FenceGateBlock implements SimpleWaterloggedBl
                     openGate(stateDown, level, down, yaw);
             }
 
-            openGate(state, level, pos, yaw);
+            state = openGate(state, level, pos, yaw);
             soundAndEvent(state, level, pos, player);
             if (CompatHandler.QUARK) {
                 QuarkCompat.enableFenceGateStuff();
@@ -184,7 +184,7 @@ public class IronGateBlock extends FenceGateBlock implements SimpleWaterloggedBl
         return InteractionResult.PASS;
     }
 
-    private void openGate(BlockState state, Level world, BlockPos pos, float yaw) {
+    private BlockState openGate(BlockState state, Level world, BlockPos pos, float yaw) {
         if (state.getValue(OPEN)) {
             state = state.setValue(OPEN, Boolean.FALSE);
         } else {
@@ -195,6 +195,7 @@ public class IronGateBlock extends FenceGateBlock implements SimpleWaterloggedBl
             state = state.setValue(OPEN, Boolean.TRUE);
         }
         world.setBlock(pos, state, 10);
+        return state;
     }
 
     private Direction getClosest(float yaw, Direction... valid) {
