@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
+import net.mehvahdjukaar.moonlight.api.util.WindHelper;
 import net.mehvahdjukaar.supplementaries.client.ModMaterials;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.BuntingBlockTile;
 import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
@@ -30,6 +31,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
 
 
 public class BuntingBlockTileRenderer implements BlockEntityRenderer<BuntingBlockTile, BuntingBlockTileRenderer.State> {
@@ -86,6 +88,9 @@ public class BuntingBlockTileRenderer implements BlockEntityRenderer<BuntingBloc
 
     @VirtualOverride("neoforge")
     public AABB getRenderBoundingBox(BuntingBlockTile tile) {
+        if (WindHelper.hasWind()) {
+            return new AABB(tile.getBlockPos()).inflate(0.5, 0, 0.5);
+        }
         return new AABB(tile.getBlockPos());
     }
 
@@ -105,6 +110,7 @@ public class BuntingBlockTileRenderer implements BlockEntityRenderer<BuntingBloc
         BlockEntityRenderer.super.extractRenderState(tile, state, partialTicks, cameraPos, breakProgress);
         BlockPos pos = tile.getBlockPos();
         long l = tile.getLevel().getGameTime();
+        Vec3 wind = WindHelper.getWind(tile.getLevel(), pos.getCenter());
         for (Direction d : Direction.Plane.HORIZONTAL) {
             int i = d.get2DDataValue();
             DyeColor color = tile.getBunting(d);
@@ -120,6 +126,9 @@ public class BuntingBlockTileRenderer implements BlockEntityRenderer<BuntingBloc
 
             int s = d.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 : -1;
             state.sway[i] = s * 0.01F * Mth.cos(6.2831855F * h) * 3.1415927F;
+            Vector3f swayDir = RotHlpr.rot(d).transform(new Vector3f(-1, 0, 0));
+            double push = wind.x * swayDir.x + wind.z * swayDir.z;
+            state.sway[i] = state.sway[i] * (1 + 8 * (float) wind.horizontalDistance()) + (float) Math.atan(push * 1.5);
         }
     }
 
