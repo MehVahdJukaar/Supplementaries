@@ -41,8 +41,7 @@ public class NoticeBoardScreen extends AbstractContainerScreen<NoticeBoardContai
         var stack = tile.getDisplayedItem();
         if (!stack.isEmpty()) {
 
-            graphics.blit(RenderPipelines.GUI_TEXTURED, ModTextures.NOTICE_BOARD_GUI_TEXTURE, this.leftPos + 88, this.topPos + 13,
-                    this.imageWidth, 0, 48, 56, 256, 256);
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ModTextures.NOTICE_BOARD_PAPER_SPRITE, this.leftPos + 88, this.topPos + 13, 48, 56);
 
             MapRenderer mr = this.minecraft.getMapRenderer();
             NoticeBoardBlockTileRenderer.extractNoticeBoardContent(content, mr, font, minecraft.getItemModelResolver(),

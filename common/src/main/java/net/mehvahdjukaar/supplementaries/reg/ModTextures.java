@@ -69,6 +69,7 @@ public class ModTextures {
     public static final Identifier CONFIG_BACKGROUND = Supplementaries.res("textures/gui/config_background.png");
     public static final Identifier CONFIG_GEAR = Supplementaries.res("config");
     public static final Identifier NOTICE_BOARD_GUI_TEXTURE = Supplementaries.res("textures/gui/notice_board_gui.png");
+    public static final Identifier NOTICE_BOARD_PAPER_SPRITE = Supplementaries.res("notice_board/paper");
     public static final Identifier LUNCH_BASKET_GUI_TEXTURE = Supplementaries.res("textures/gui/lunch_basket_gui.png");
     public static final Identifier SACK_GUI_TEXTURE = Supplementaries.res("textures/gui/sack_gui.png");
     public static final Identifier PULLEY_BLOCK_GUI_TEXTURE = Supplementaries.res("textures/gui/pulley_block_gui.png");
