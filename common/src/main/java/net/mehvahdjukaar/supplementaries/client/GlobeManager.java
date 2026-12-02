@@ -224,7 +224,7 @@ public class GlobeManager {
 
         private TextureInstance(Level world, boolean sepia) {
             this(world.dimension().location(), ModData.GLOBE_DATA.getData(world), sepia,
-                    "globe/" + world.dimension().location().toString().replace(":", "_") + (sepia ? "_sepia" : ""));
+                    "globe/" + world.dimension().location().toString().replace(":", "_"));
         }
 
         private TextureInstance(ResourceLocation palette, @Nullable GlobeData data, boolean sepia, String name) {
