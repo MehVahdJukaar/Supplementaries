@@ -46,8 +46,7 @@ public class NoticeBoardScreen extends AbstractContainerScreen<NoticeBoardContai
         var stack = tile.getDisplayedItem();
         if (!stack.isEmpty()) {
 
-            graphics.blit(ModTextures.NOTICE_BOARD_GUI_TEXTURE, this.leftPos + 88, this.topPos + 13,
-                    this.imageWidth, 0, 48, 56);
+            graphics.blitSprite(ModTextures.NOTICE_BOARD_PAPER_SPRITE, this.leftPos + 88, this.topPos + 13, 48, 56);
 
             PoseStack poseStack = graphics.pose();
             poseStack.pushPose();
