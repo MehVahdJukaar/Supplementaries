@@ -91,7 +91,7 @@ public class ModCreativeTabs {
                 ModConstants.STONE_LAMP_NAME,
                 ModRegistry.STONE_LAMP);
 
-        adder.after(Items.SOUL_LANTERN, CreativeModeTabs.FUNCTIONAL_BLOCKS,
+        adder.after(Items.COPPER_LANTERN.waxedOxidized(), CreativeModeTabs.FUNCTIONAL_BLOCKS,
                 ModConstants.REDSTONE_LANTERN_NAME,
                 ModRegistry.REDSTONE_LANTERN);
 
