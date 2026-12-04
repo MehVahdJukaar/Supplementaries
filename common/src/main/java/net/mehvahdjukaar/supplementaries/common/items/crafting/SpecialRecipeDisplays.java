@@ -53,7 +53,7 @@ public class SpecialRecipeDisplays {
         Ingredient map = Ingredient.of(new ItemStack(Items.FILLED_MAP));
 
         NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, map, ink);
-        ResourceLocation id = Supplementaries.res("antique_map_create_display");
+        ResourceLocation id = Supplementaries.res("antique_map");
         ShapelessRecipe recipe = new ShapelessRecipe(group, CraftingBookCategory.MISC, stack, inputs);
         recipes.add(new RecipeHolder<>(id, recipe));
 
@@ -71,7 +71,7 @@ public class SpecialRecipeDisplays {
         Ingredient map = Ingredient.of(new ItemStack(Items.WRITTEN_BOOK));
 
         NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, map, ink);
-        ResourceLocation id = Supplementaries.res("/antique_book_create_display");
+        ResourceLocation id = Supplementaries.res("antique_book");
         ShapelessRecipe recipe = new ShapelessRecipe(group, CraftingBookCategory.MISC, stack, inputs);
         recipes.add(new RecipeHolder<>(id, recipe));
 
@@ -88,7 +88,7 @@ public class SpecialRecipeDisplays {
         Ingredient arrow = Ingredient.of(new ItemStack(Items.ARROW));
         Ingredient rope = Ingredient.of(ModTags.ROPES);
         NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, arrow, rope, rope, rope, rope);
-        ResourceLocation id = Supplementaries.res("/rope_arrow_create_display");
+        ResourceLocation id = Supplementaries.res("rope_arrow_create");
         ShapelessRecipe recipe = new ShapelessRecipe(group, CraftingBookCategory.EQUIPMENT, ropeArrow, inputs);
         recipes.add(new RecipeHolder<>(id, recipe));
 
@@ -106,7 +106,7 @@ public class SpecialRecipeDisplays {
         Ingredient arrow = Ingredient.of(ropeArrow2);
         Ingredient rope = Ingredient.of(ModTags.ROPES);
         NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, rope, rope, rope, rope, arrow, rope, rope, rope, rope);
-        ResourceLocation id = Supplementaries.res("/rope_arrow_add_display");
+        ResourceLocation id = Supplementaries.res("rope_arrow_add");
         ShapelessRecipe recipe = new ShapelessRecipe(group, CraftingBookCategory.EQUIPMENT, ropeArrow, inputs);
         recipes.add(new RecipeHolder<>(id, recipe));
 
@@ -157,7 +157,7 @@ public class SpecialRecipeDisplays {
 
         NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, ingredients, Ingredient.of(Items.TRIPWIRE_HOOK));
 
-        ResourceLocation id = Supplementaries.res("trapped_present_display");
+        ResourceLocation id = Supplementaries.res("trapped_present");
         ShapelessRecipe shapelessRecipe = new ShapelessRecipe(group, CraftingBookCategory.BUILDING, output, inputs);
         recipes.add(new RecipeHolder<>(id, shapelessRecipe));
         return recipes;
@@ -231,7 +231,7 @@ public class SpecialRecipeDisplays {
         output.set(DataComponents.LORE, new ItemLore(List.of(c)));
 
         NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, Ingredient.of(Items.SLIME_BALL), Ingredient.of(tag));
-        ResourceLocation id = Supplementaries.res("/item_lore_display");
+        ResourceLocation id = Supplementaries.res("item_lore");
         ShapelessRecipe recipe = new ShapelessRecipe(group, CraftingBookCategory.MISC, output, inputs);
         recipes.add(new RecipeHolder<>(id, recipe));
 
@@ -249,7 +249,7 @@ public class SpecialRecipeDisplays {
         input.set(DataComponents.LORE, new ItemLore(List.of(c)));
 
         NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, Ingredient.of(input), Ingredient.of(soap));
-        ResourceLocation id = Supplementaries.res("/remove_lore_display");
+        ResourceLocation id = Supplementaries.res("item_lore_clear");
         ShapelessRecipe recipe = new ShapelessRecipe(group, CraftingBookCategory.MISC, output, inputs);
         recipes.add(new RecipeHolder<>(id, recipe));
 
@@ -277,27 +277,22 @@ public class SpecialRecipeDisplays {
     private static List<RecipeHolder<? extends CraftingRecipe>> createSusRecipe() {
         List<RecipeHolder<? extends CraftingRecipe>> recipes = new ArrayList<>();
 
-        String group = "sus_crafting";
-        Map<Block, Block> blocks = new HashMap<>();
         if (CommonConfigs.Tweaks.SUS_RECIPES.get()) {
-            blocks.put(Blocks.SAND, Blocks.SUSPICIOUS_SAND);
-            blocks.put(Blocks.GRAVEL, Blocks.SUSPICIOUS_GRAVEL);
+            recipes.add(makeSusRecipe("sus_sand", Blocks.SAND, Blocks.SUSPICIOUS_SAND));
+            recipes.add(makeSusRecipe("sus_gravel", Blocks.GRAVEL, Blocks.SUSPICIOUS_GRAVEL));
             if (CommonConfigs.Building.GRAVEL_BRICKS_ENABLED.get()) {
-                blocks.put(ModRegistry.GRAVEL_BRICKS.get(), ModRegistry.SUS_GRAVEL_BRICKS.get());
+                recipes.add(makeSusRecipe("sus_bricks", ModRegistry.GRAVEL_BRICKS.get(), ModRegistry.SUS_GRAVEL_BRICKS.get()));
             }
         }
+        return recipes;
+    }
 
+    private static RecipeHolder<ShapelessRecipe> makeSusRecipe(String name, Block from, Block to) {
         ItemStack content = Items.GOLD_INGOT.getDefaultInstance();
         content.set(DataComponents.ITEM_NAME, Component.literal("Precious Item"));
-        for (var e : blocks.entrySet()) {
-            ItemStack output = new ItemStack(e.getValue());
-            ItemStack input = new ItemStack(e.getKey());
-            NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, Ingredient.of(input), Ingredient.of(content));
-            ResourceLocation id = Supplementaries.res("/" + Utils.getID(output.getItem()).getPath());
-            ShapelessRecipe recipe = new ShapelessRecipe(group, CraftingBookCategory.MISC, output, inputs);
-            recipes.add(new RecipeHolder<>(id, recipe));
-        }
-        return recipes;
+        NonNullList<Ingredient> i = NonNullList.of(Ingredient.EMPTY, Ingredient.of(from), Ingredient.of(content));
+        ShapelessRecipe recipe = new ShapelessRecipe("sus_crafting", CraftingBookCategory.MISC, new ItemStack(to), i);
+        return new RecipeHolder<>(Supplementaries.res(name), recipe);
     }
 
     private static List<RecipeHolder<? extends CraftingRecipe>> createBubbleBlowerChargeRecipe() {
@@ -311,7 +306,7 @@ public class SpecialRecipeDisplays {
         Ingredient base = Ingredient.of(empty);
         Ingredient soap = Ingredient.of(ModRegistry.SOAP.get());
         NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, base, soap);
-        ResourceLocation id = Supplementaries.res("/bubble_blower_charge_display");
+        ResourceLocation id = Supplementaries.res("bubble_blower_charge");
         ShapelessRecipe recipe = new ShapelessRecipe(group, CraftingBookCategory.MISC, ropeArrow, inputs);
         recipes.add(new RecipeHolder<>(id, recipe));
 
@@ -329,7 +324,7 @@ public class SpecialRecipeDisplays {
         NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, base, ingot);
 
         ShapelessRecipe recipe = new ShapelessRecipe(group, CraftingBookCategory.MISC, safe, inputs);
-        recipes.add(new RecipeHolder<>(Supplementaries.res("/safe_display"), recipe));
+        recipes.add(new RecipeHolder<>(Supplementaries.res("safe"), recipe));
 
         return recipes;
     }
@@ -399,7 +394,7 @@ public class SpecialRecipeDisplays {
         Ingredient emptyBoard = Ingredient.of(new ItemStack(ModRegistry.BLACKBOARD_ITEM.get()));
         Ingredient fullBoard = Ingredient.of(blackboard);
         NonNullList<Ingredient> inputs = NonNullList.of(Ingredient.EMPTY, emptyBoard, fullBoard);
-        ResourceLocation id = Supplementaries.res("/blackboard_duplicate_display");
+        ResourceLocation id = Supplementaries.res("blackboard_duplicate");
         ShapelessRecipe recipe = new ShapelessRecipe(group, CraftingBookCategory.BUILDING, blackboard, inputs);
         recipes.add(new RecipeHolder<>(id, recipe));
 
@@ -478,7 +473,7 @@ public class SpecialRecipeDisplays {
             registry.add("soap/clear", SpecialRecipeDisplays::createRemoveTrimRecipe);
             registry.add("present_dye", SpecialRecipeDisplays::createPresentColoringRecipes);
             registry.add("trapped_present", SpecialRecipeDisplays::createTrappedPresentRecipes);
-            registry.add("sus_crafting", SpecialRecipeDisplays::createSusRecipe);
+            registry.add("sus_gravel", SpecialRecipeDisplays::createSusRecipe);
             registry.add("confetti_popper_dye", SpecialRecipeDisplays::createConfettiDye);
 
         } else if (category == RecipeBookCategories.CRAFTING_BUILDING_BLOCKS) {
