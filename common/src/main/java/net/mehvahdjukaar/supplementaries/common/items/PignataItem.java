@@ -50,7 +50,9 @@ public class PignataItem extends Item {
             PignataEntity pignata = type.create(serverLevel, EntityType.createDefaultStackConfig(serverLevel, stack, context.getPlayer()),
                     pos, EntitySpawnReason.SPAWN_ITEM_USE, false, false);
             if (pignata == null) return InteractionResult.FAIL;
-            pignata.snapTo(bottom.x, bottom.y, bottom.z, Mth.wrapDegrees(context.getRotation() + 180), 0);
+            //spawn packet seems to roundi it to a byte, later syncs dont. this is to prevent from visibly turn when it lands
+            float yaw = Mth.unpackDegrees(Mth.packDegrees(context.getRotation() + 180));
+            pignata.snapTo(bottom.x, bottom.y, bottom.z, yaw, 0);
             boolean placedOnFloor = face == Direction.UP;
             if (!placedOnFloor && PignataAnchorBlock.canHangBelow(level, pos.above())) {
                 pignata.hookTo(pos);
