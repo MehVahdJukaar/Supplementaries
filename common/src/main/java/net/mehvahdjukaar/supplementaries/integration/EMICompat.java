@@ -10,6 +10,7 @@ import dev.emi.emi.api.recipe.*;
 import dev.emi.emi.api.stack.Comparison;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.api.widget.SlotWidget;
 import dev.emi.emi.api.widget.TextWidget;
 import dev.emi.emi.api.widget.WidgetHolder;
 import net.mehvahdjukaar.supplementaries.Supplementaries;
@@ -17,6 +18,8 @@ import net.mehvahdjukaar.supplementaries.common.items.crafting.RecipeSpecialDisp
 import net.mehvahdjukaar.supplementaries.common.items.crafting.SpecialRecipeDisplays;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.resources.Identifier;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.Item;
@@ -44,30 +47,42 @@ public class EMICompat implements EmiPlugin {
 
         registry.addRecipe(
                 EmiWorldInteractionRecipe.builder()
-                        .id(Supplementaries.res("tilling/raked_gravel"))
+                        .id(Supplementaries.res("/tilling/raked_gravel"))
                         .leftInput(EmiStack.of(Blocks.GRAVEL))
                         .rightInput(EmiStack.of(Items.IRON_HOE), true)
                         .output(EmiStack.of(ModRegistry.RAKED_GRAVEL.get()))
                         .build()
         );
         registry.addRecipe(new Grind(Items.ENCHANTED_GOLDEN_APPLE, Items.GOLDEN_APPLE,
-                Supplementaries.res("unenchanted_golden_apple")));
+                Supplementaries.res("/unenchanted_golden_apple")));
         registry.addRecipe(new Grind(ModRegistry.BOMB_BLUE_ITEM.get(), ModRegistry.BOMB_ITEM.get(),
-                Supplementaries.res("unenchanted_blue_bomb")));
+                Supplementaries.res("/unenchanted_blue_bomb")));
 
         registry.addRecipe(
                 EmiWorldInteractionRecipe.builder()
-                        .id(Supplementaries.res("ash_burn"))
+                        .id(Supplementaries.res("/ash_burn"))
                         .leftInput(EmiIngredient.of(ItemTags.LOGS_THAT_BURN))
-                        .rightInput(EmiStack.EMPTY, false, slotWidget ->
-                                slotWidget.customBackground(Identifier.parse("textures/block/stone.png"),
-                                        0, 0, 256, 1))
+                        .rightInput(EmiStack.EMPTY, false, slot ->
+                                new FireSlot(slot.getBounds().x(), slot.getBounds().y()))
                         .output(EmiStack.of(ModRegistry.ASH_BLOCK.get()))
                         .build()
         );
 
 
         registry.setDefaultComparison(EmiStack.of(ModRegistry.BAMBOO_SPIKES_TIPPED_ITEM.get()), Comparison.compareComponents());
+    }
+
+    //fire has no item so we draw its sprite
+    private static class FireSlot extends SlotWidget {
+
+        public FireSlot(int x, int y) {
+            super(EmiStack.EMPTY, x, y);
+        }
+
+        @Override
+        public void drawStack(GuiGraphics draw, int mouseX, int mouseY, float delta) {
+            draw.blit(x + 1, y + 1, 0, 16, 16, ModelBakery.FIRE_0.sprite());
+        }
     }
 
     public static class Grind implements EmiRecipe {

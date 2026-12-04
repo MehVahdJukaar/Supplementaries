@@ -62,7 +62,7 @@ public class SpecialRecipeDisplays {
         Ingredient map = Ingredient.of(Items.FILLED_MAP);
 
         List<Ingredient> inputs = List.of(map, weathered.ink);
-        Identifier id = Supplementaries.res("antique_map_create_display");
+        Identifier id = Supplementaries.res("antique_map");
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
                 ItemStackTemplate.fromNonEmptyStack(stack), inputs);
         recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), recipe));
@@ -83,7 +83,7 @@ public class SpecialRecipeDisplays {
         Ingredient book = Ingredient.of(Items.WRITTEN_BOOK);
 
         List<Ingredient> inputs = List.of(book, tattered.requiredInk);
-        Identifier id = Supplementaries.res("/antique_book_create_display");
+        Identifier id = Supplementaries.res("antique_book");
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
                 ItemStackTemplate.fromNonEmptyStack(stack), inputs);
         recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), recipe));
@@ -102,7 +102,7 @@ public class SpecialRecipeDisplays {
         Ingredient arrow = create.targetItem;
         Ingredient rope = create.targetCharge;
         List<Ingredient> inputs = List.of(arrow, rope, rope, rope, rope);
-        Identifier id = Supplementaries.res("/rope_arrow_create_display");
+        Identifier id = Supplementaries.res("rope_arrow_create");
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.EQUIPMENT, group),
                 ItemStackTemplate.fromNonEmptyStack(ropeArrow), inputs);
         recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), recipe));
@@ -122,7 +122,7 @@ public class SpecialRecipeDisplays {
         Ingredient arrow = add.targetItem;
         Ingredient rope = add.targetCharge;
         List<Ingredient> inputs = List.of(rope, rope, rope, rope, arrow, rope, rope, rope, rope);
-        Identifier id = Supplementaries.res("/rope_arrow_add_display");
+        Identifier id = Supplementaries.res("rope_arrow_add");
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.EQUIPMENT, group),
                 ItemStackTemplate.fromNonEmptyStack(ropeArrow), inputs);
         recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), recipe));
@@ -179,7 +179,7 @@ public class SpecialRecipeDisplays {
 
         List<Ingredient> inputs = List.of(ingredients, trapped.tripwire);
 
-        Identifier id = Supplementaries.res("trapped_present_display");
+        Identifier id = Supplementaries.res("trapped_present");
         ShapelessRecipe shapelessRecipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.BUILDING, group),
                 ItemStackTemplate.fromNonEmptyStack(output), inputs);
         recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), shapelessRecipe));
@@ -261,7 +261,7 @@ public class SpecialRecipeDisplays {
         output.set(DataComponents.LORE, new ItemLore(List.of(c)));
 
         List<Ingredient> inputs = List.of(Ingredient.of(Items.SLIME_BALL), lore.requiredIngredient);
-        Identifier id = Supplementaries.res("/item_lore_display");
+        Identifier id = Supplementaries.res("item_lore");
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
                 ItemStackTemplate.fromNonEmptyStack(output), inputs);
         recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), recipe));
@@ -280,7 +280,7 @@ public class SpecialRecipeDisplays {
         input.set(DataComponents.LORE, new ItemLore(List.of(c)));
 
         List<Ingredient> inputs = List.of(Ingredient.of(input.getItem()), clearLore.requiredIngredient);
-        Identifier id = Supplementaries.res("/remove_lore_display");
+        Identifier id = Supplementaries.res("item_lore_clear");
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
                 ItemStackTemplate.fromNonEmptyStack(output), inputs);
         recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), recipe));
@@ -314,10 +314,9 @@ public class SpecialRecipeDisplays {
             }
             ItemStack output = sus.result.create();
             List<Ingredient> inputs = List.of(sus.ingredient, content);
-            Identifier id = Supplementaries.res("/" + Utils.getID(output.getItem()).getPath());
             ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
                     ItemStackTemplate.fromNonEmptyStack(output), inputs);
-            recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), recipe));
+            recipes.add(new RecipeHolder<>(holder.id(), recipe));
         }
         return recipes;
     }
@@ -330,7 +329,7 @@ public class SpecialRecipeDisplays {
         ItemStack ropeArrow = new ItemStack(ModRegistry.BUBBLE_BLOWER.get());
 
         List<Ingredient> inputs = List.of(charge.targetItem, charge.targetCharge);
-        Identifier id = Supplementaries.res("/bubble_blower_charge_display");
+        Identifier id = Supplementaries.res("bubble_blower_charge");
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
                 ItemStackTemplate.fromNonEmptyStack(ropeArrow), inputs);
         recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), recipe));
@@ -351,7 +350,7 @@ public class SpecialRecipeDisplays {
 
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, group),
                 ItemStackTemplate.fromNonEmptyStack(safe), inputs);
-        recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, Supplementaries.res("/safe_display")), recipe));
+        recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, Supplementaries.res("safe")), recipe));
 
         return recipes;
     }
@@ -423,7 +422,7 @@ public class SpecialRecipeDisplays {
         Ingredient emptyBoard = Ingredient.of(ModRegistry.BLACKBOARD_ITEM.get());
         Ingredient fullBoard = Ingredient.of(blackboard.getItem());
         List<Ingredient> inputs = List.of(emptyBoard, fullBoard);
-        Identifier id = Supplementaries.res("/blackboard_duplicate_display");
+        Identifier id = Supplementaries.res("blackboard_duplicate");
         ShapelessRecipe recipe = new ShapelessRecipe(DISPLAY_INFO, new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.BUILDING, group),
                 ItemStackTemplate.fromNonEmptyStack(blackboard), inputs);
         recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), recipe));
