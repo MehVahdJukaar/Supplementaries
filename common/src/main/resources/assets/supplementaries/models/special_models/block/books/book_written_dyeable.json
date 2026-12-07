@@ -1,0 +1,8 @@
+{
+  "parent": "supplementaries:special_models/block/books/book_dyeable",
+  "textures": {
+    "cover": "supplementaries:block/books/book_written_cover",
+    "details": "supplementaries:block/books/book_written_details",
+    "particle": "supplementaries:block/books/book_written_cover"
+  }
+}

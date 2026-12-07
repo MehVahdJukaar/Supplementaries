@@ -218,7 +218,7 @@ public class BookPileBlockTile extends ItemDisplayTile implements IExtraModelDat
             if (looksGood.isEmpty()) {
                 looksGood = possibleTypes;
             }
-            this.type = looksGood.get(rand.nextInt(looksGood.size()));
+            this.type = looksGood.get(rand.nextInt(looksGood.size())).forStack(stack);
         }
 
         @SuppressWarnings("ConstantConditions")
@@ -243,6 +243,10 @@ public class BookPileBlockTile extends ItemDisplayTile implements IExtraModelDat
 
         public ModelResourceLocation getModel() {
             return this.type.model();
+        }
+
+        public int getTintColor() {
+            return this.type.tintColor();
         }
 
     }

@@ -121,11 +121,12 @@ public class BookPileBlockTileRenderer implements BlockEntityRenderer<BookPileBl
         //TODO: swap with java model for correct shading. same for wall lanterns and block animation a good place
         BakedModel model = ClientHelper.getModel(modelManager, b.getModel());
         if (model != null) {
+            int tint = b.getTintColor();
             renderer.renderModel(poseStack.last(),
                     builder,
                     null,
                     model,
-                    1.0F, 1.0F, 1.0F,
+                    (tint >> 16 & 255) / 255f, (tint >> 8 & 255) / 255f, (tint & 255) / 255f,
                     light, overlay);
         } else {
             Supplementaries.error("Book model not found");
