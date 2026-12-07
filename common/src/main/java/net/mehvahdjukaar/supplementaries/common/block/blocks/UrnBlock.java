@@ -242,7 +242,7 @@ public class UrnBlock extends FallingBlock implements EntityBlock, SimpleWaterlo
         super.onProjectileHit(pLevel, pState, pHit, pProjectile);
         BlockPos pos = pHit.getBlockPos();
         //same checks as decorted pots
-        if (pProjectile.mayInteract(pLevel, pos) && pProjectile.mayBreak(pLevel)) {
+        if (pLevel instanceof ServerLevel sl && pProjectile.mayInteract(sl, pos) && pProjectile.mayBreak(sl)) {
             pLevel.destroyBlock(pos, true);
             spawnExtraBrokenParticles(pState, pos, pLevel);
         }

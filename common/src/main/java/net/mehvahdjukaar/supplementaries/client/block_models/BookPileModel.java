@@ -13,14 +13,23 @@ import net.mehvahdjukaar.supplementaries.common.block.tiles.BookPileBlockTile;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class BookPileModel implements CustomBlockModel {
+
+    private static final Direction[] DIRECTIONS_AND_NULL = {Direction.DOWN, Direction.UP, Direction.NORTH,
+            Direction.SOUTH, Direction.WEST, Direction.EAST, null};
 
     @Override
     public void emitQuads(QuadEmitter emitter, @Nullable BlockAndTintGetter level, @Nullable BlockPos pos, @Nullable BlockState state, RandomSource random, ExtraModelData data) {
@@ -32,7 +41,20 @@ public class BookPileModel implements CustomBlockModel {
                         BlockStateModel model = ClientHelper.getStandaloneModel(b.getModel());
                         if (model == null) return;
                         emitter.transform(new Matrix4f(poseStack.last().pose()));
-                        emitter.emitAll(model, null, null, null, random);
+                        List<BlockStateModelPart> parts = new ArrayList<>();
+                        ClientHelper.collectModelParts(model, null, null, null, random, parts);
+                        int tint = b.getTintColor();
+                        for (var part : parts) {
+                            for (Direction d : DIRECTIONS_AND_NULL) {
+                                emitter.cullFace(d);
+                                for (BakedQuad q : part.getQuads(d)) {
+                                    emitter.fromQuad(q);
+                                    if (q.materialInfo().tintIndex() == 0) emitter.color(tint);
+                                    emitter.emit();
+                                }
+                            }
+                        }
+                        emitter.cullFace(null);
                     });
             emitter.transform((Matrix4f) null);
         }

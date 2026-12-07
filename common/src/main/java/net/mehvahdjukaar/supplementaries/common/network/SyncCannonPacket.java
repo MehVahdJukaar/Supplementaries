@@ -47,8 +47,6 @@ public record SyncCannonPacket(
 
         Level level = context.getPlayer().level();
 
-        BlockPos targetPos = this.target.getPos();
-        if (targetPos != null && !level.isLoaded(targetPos)) return;
         BlockEntity be = this.target.findTileOrContainedTile(level);
         if (!(be instanceof CannonBlockTile cannon)) {
             Supplementaries.LOGGER.warn("Cannon not found: {}", this.target);

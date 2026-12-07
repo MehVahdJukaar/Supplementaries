@@ -112,7 +112,7 @@ public abstract class PistonMovingBlockEntityMixin extends BlockEntity implement
         BlockState placed = this.level.getBlockState(this.worldPosition);
         if (placed.is(Blocks.MOVING_PISTON)) return;
         if (placed.isAir()) {
-            if (!this.level.isClientSide) {
+            if (!this.level.isClientSide()) {
                 BlockMovementHelper.dropCarriedContents(this.level, this.worldPosition,
                         ((PistonMovingBlockEntity) (Object) this).getMovedState(), nbt);
             }

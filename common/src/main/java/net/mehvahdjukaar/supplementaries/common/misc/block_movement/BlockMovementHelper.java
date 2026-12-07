@@ -94,7 +94,7 @@ public class BlockMovementHelper {
         if (be == null || !matchesCapturedType(be, nbt)) {
             return;
         }
-        be.loadWithComponents(nbt, level.registryAccess());
+        BlockUtil.loadTileFromNbt(be, nbt, level.registryAccess());
         if (be instanceof Container container) {
             Containers.dropContents(level, pos, container);
         }

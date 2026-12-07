@@ -30,8 +30,6 @@ public record ServerBoundRequestOpenCannonGuiMessage(TileOrEntityTarget target) 
     @Override
     public void handle(Context context) {
         if (context.getPlayer() instanceof ServerPlayer player) {
-            BlockPos targetPos = target.getPos();
-            if (targetPos != null && !player.level().isLoaded(targetPos)) return;
             if (!(target.findTileOrContainedTile(player.level()) instanceof CannonBlockTile cannon)) return;
             if (!cannon.isCloseEnoughToUse(player, BlockPos.containing(cannon.getGlobalPosition(1)))) return;
 

@@ -214,7 +214,7 @@ public class BookPileBlockTile extends ItemDisplayTile implements IExtraModelDat
             if (looksGood.isEmpty()) {
                 looksGood = possibleTypes;
             }
-            this.type = looksGood.get(rand.nextInt(looksGood.size()));
+            this.type = looksGood.get(rand.nextInt(looksGood.size())).forStack(stack);
         }
 
         //TODO: enchanted book redesign colored foil
@@ -228,6 +228,10 @@ public class BookPileBlockTile extends ItemDisplayTile implements IExtraModelDat
 
         public Identifier getModel() {
             return this.type.model();
+        }
+
+        public int getTintColor() {
+            return this.type.tintColor();
         }
 
     }

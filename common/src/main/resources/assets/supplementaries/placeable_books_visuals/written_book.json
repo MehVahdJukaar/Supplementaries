@@ -12,6 +12,36 @@
       }
     },
     {
+      "has_components": [
+        "scholar:book_golden"
+      ],
+      "models": [
+        {
+          "model": "supplementaries:special_models/block/books/book_written_dyeable",
+          "color": "0xffb83c"
+        }
+      ],
+      "required_mods": [
+        "scholar"
+      ]
+    },
+    {
+      "has_components": [
+        "minecraft:dyed_color"
+      ],
+      "models": [
+        {
+          "model": "supplementaries:special_models/block/books/book_written_dyeable",
+          "color": {
+            "dyeable_default": "0x81441f"
+          }
+        }
+      ],
+      "required_mods": [
+        "scholar"
+      ]
+    },
+    {
       "models": [
         {
           "model": "supplementaries:special_models/block/books/book_written",
