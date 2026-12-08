@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "supplementaries:flag",
+      "flag": "lumisene_bottle"
+    }
+  ],
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "type": "neoforge:single",
+      "fluid": "supplementaries:lumisene",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "supplementaries:lumisene_bottle"
+    }
+  ]
+}
