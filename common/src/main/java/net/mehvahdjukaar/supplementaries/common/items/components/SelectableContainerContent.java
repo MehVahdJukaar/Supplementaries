@@ -112,8 +112,11 @@ public abstract class SelectableContainerContent<M extends SelectableContainerCo
     }
 
     public int getBarSize() {
-        return Math.min(1 + 12 * selectedItemCount /
-                (stacks.get(selectedSlot).getMaxStackSize() * getSize()), 13);
+        float filled = 0;
+        for (ItemStack s : stacks) {
+            if (!s.isEmpty()) filled += (float) s.getCount() / s.getMaxStackSize();
+        }
+        return Math.min(1 + (int) (12 * filled / getSize()), 13);
     }
 
     public boolean isEmpty() {
