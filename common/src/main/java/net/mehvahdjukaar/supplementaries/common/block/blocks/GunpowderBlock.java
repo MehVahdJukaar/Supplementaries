@@ -125,8 +125,10 @@ public class GunpowderBlock extends LightUpBlock {
             if (state.hasProperty(BlockStateProperties.LIT)) return state.getValue(BlockStateProperties.LIT);
             return true;
         }
-        if (b instanceof TorchBlock && !(b instanceof RedstoneTorchBlock))
+        if (b instanceof TorchBlock && !(b instanceof RedstoneTorchBlock)) {
+            if (state.hasProperty(BlockStateProperties.LIT)) return state.getValue(BlockStateProperties.LIT);
             return true;
+        }
         return false;
     }
 
