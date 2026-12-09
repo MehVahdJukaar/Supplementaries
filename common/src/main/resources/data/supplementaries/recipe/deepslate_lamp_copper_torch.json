@@ -7,6 +7,12 @@
     {
       "condition": "fabric:mod_loaded",
       "modid": "vanillabackport"
+    },
+    {
+      "condition": "fabric:items_registered",
+      "values": [
+        "minecraft:copper_torch"
+      ]
     }
   ],
   "neoforge:conditions": [
@@ -17,6 +23,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "vanillabackport"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "minecraft:copper_torch"
     }
   ],
   "type": "minecraft:crafting_shaped",

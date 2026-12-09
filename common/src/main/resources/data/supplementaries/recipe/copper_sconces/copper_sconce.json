@@ -7,6 +7,12 @@
     {
       "condition": "supplementaries:flag",
       "flag": "sconce"
+    },
+    {
+      "condition": "fabric:items_registered",
+      "values": [
+        "minecraft:copper_torch"
+      ]
     }
   ],
   "neoforge:conditions": [
@@ -17,6 +23,10 @@
     {
       "type": "supplementaries:flag",
       "flag": "sconce"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "minecraft:copper_torch"
     }
   ],
   "type": "minecraft:crafting_shaped",
