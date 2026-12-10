@@ -23,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class BlockMovementHelper {
 
-    public static boolean isBEMovementIsHandledByUs() {
+    public static boolean isBEMovementHandledByUs() {
         return CommonConfigs.Tweaks.PUSH_BLOCK_ENTITIES.get() && !isBEMovementHandledByQuark();
     }
 
@@ -58,6 +58,14 @@ public class BlockMovementHelper {
             directional = true;
         }
         return directional || SuppPlatformStuff.canStickToEachOther(first, second);
+    }
+
+    public static boolean connectsIndirectly(Level level, BlockPos pos, BlockState state, BlockPos neighborPos, BlockState neighborState) {
+        return CompatHandler.QUARK && QuarkCompat.connectsIndirectly(level, pos, state, neighborPos, neighborState);
+    }
+
+    public static boolean breaksBlockInFront(Level level, BlockPos pos, BlockState state, Direction moveDir, BlockPos moverPos) {
+        return CompatHandler.QUARK && QuarkCompat.breaksBlockInFront(level, pos, state, moveDir, moverPos);
     }
 
     //for our own movers. piston rules plus the blacklist, whatever the push reaction says

@@ -1,13 +1,9 @@
 package net.mehvahdjukaar.supplementaries.integration.platform;
 
-import net.mehvahdjukaar.moonlight.api.block.IBlockHolder;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
-import net.mehvahdjukaar.supplementaries.common.block.blocks.BambooSpikesBlock;
-import net.mehvahdjukaar.supplementaries.common.block.tiles.BambooSpikesBlockTile;
 import net.mehvahdjukaar.supplementaries.common.items.JarItem;
 import net.mehvahdjukaar.supplementaries.common.items.SackItem;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
-import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.mehvahdjukaar.supplementaries.integration.quark.CartographersQuillItem;
 import net.mehvahdjukaar.supplementaries.integration.quark.TaterInAJarBlock;
 import net.mehvahdjukaar.supplementaries.reg.ModComponents;
@@ -28,7 +24,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -46,7 +41,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.quark.addons.oddities.block.be.MagnetizedBlockBlockEntity;
 import org.violetmoon.quark.addons.oddities.block.be.TinyPotatoBlockEntity;
@@ -63,14 +57,14 @@ import org.violetmoon.quark.content.tools.module.SlimeInABucketModule;
 import org.violetmoon.quark.content.tweaks.module.DoubleDoorOpeningModule;
 import org.violetmoon.quark.content.tweaks.module.EnhancedLaddersModule;
 import org.violetmoon.quark.content.tweaks.module.MoreBannerLayersModule;
-import org.violetmoon.zeta.piston.ZetaPistonStructureResolver;
 import org.violetmoon.zeta.advancement.modifier.ASeedyPlaceModifier;
 import org.violetmoon.zeta.advancement.modifier.BalancedDietModifier;
 import org.violetmoon.zeta.advancement.modifier.FuriousCocktailModifier;
 import org.violetmoon.zeta.advancement.modifier.MonsterHunterModifier;
+import org.violetmoon.zeta.api.ICollateralMover;
+import org.violetmoon.zeta.api.IIndirectConnector;
 import org.violetmoon.zeta.piston.ZetaPistonStructureResolver;
 
-import java.util.List;
 import java.util.Set;
 import java.util.function.Supplier;
 
@@ -155,36 +149,32 @@ public class QuarkCompatImpl {
         return MoreBannerLayersModule.getLimit(current);
     }
 
-    public static void tickPiston(Level level, BlockPos pos, BlockState spikes, AABB pistonBB, boolean sameDir, BlockEntity movingTile) {
-        List<Entity> list = level.getEntities(null, pistonBB);
-        for (Entity entity : list) {
-            if (entity instanceof Player player && player.isCreative()) return;
-            if (entity instanceof LivingEntity livingEntity && entity.isAlive()) {
-                AABB entityBB = entity.getBoundingBox();
-                if (pistonBB.intersects(entityBB)) {
-                    //apply potions using quark moving tiles
-                    if (CompatHandler.QUARK) {
-                        //get tile
-                        if (getMovingBlockEntity(pos, spikes, level) instanceof BambooSpikesBlockTile tile) {
-                            //apply effects
-                            if (tile.interactWithEntity(livingEntity, level)) {
-                                //change block state if empty
-                                if (movingTile instanceof IBlockHolder te) {
-                                    //remove last charge and set new blockState
-                                    BlockState state = te.getHeldBlock();
-                                    if (state.getBlock() instanceof BambooSpikesBlock) {
-                                        te.setHeldBlock(state.setValue(BambooSpikesBlock.TIPPED, false));
-                                    }
-                                }
-                            }
-                            //update tile entity in its list
-                            PistonsMoveTileEntitiesModule.setMovingBlockEntityData(level, pos, tile.saveWithFullMetadata(level.registryAccess()));
-                        }
-                    }
-                    entity.hurt(BambooSpikesBlock.getDamageSource(level), sameDir ? 3 : 1);
-                }
+    public static void setMovingBlockEntityData(Level level, BlockPos pos, CompoundTag tag) {
+        PistonsMoveTileEntitiesModule.setMovingBlockEntityData(level, pos, tag);
+    }
+
+    public static boolean connectsIndirectly(Level level, BlockPos pos, BlockState state, BlockPos neighborPos, BlockState neighborState) {
+        if (!ZetaPistonStructureResolver.GlobalSettings.isEnabled()) return false;
+        return connectsTo(level, neighborPos, neighborState, pos, state) || connectsTo(level, pos, state, neighborPos, neighborState);
+    }
+
+    private static boolean connectsTo(Level level, BlockPos pos, BlockState state, BlockPos sourcePos, BlockState sourceState) {
+        for (var p : IIndirectConnector.INDIRECT_STICKY_BLOCKS) {
+            if (p.getLeft().test(state)) {
+                IIndirectConnector c = p.getRight();
+
+                return c.isEnabled() && c.canConnectIndirectly(level, pos, sourcePos, state, sourceState);
             }
         }
+        return false;
+    }
+
+    public static boolean breaksBlockInFront(Level level, BlockPos pos, BlockState state, Direction moveDir, BlockPos moverPos) {
+        if (!ZetaPistonStructureResolver.GlobalSettings.isEnabled()) {
+            return false;
+        }
+        return state.getBlock() instanceof ICollateralMover m && m.isCollateralMover(level, moverPos, moveDir, pos)
+                && m.getCollateralMovement(level, moverPos, moveDir, moveDir, pos) == ICollateralMover.MoveResult.BREAK;
     }
 
     public static BlockEntity getMovingBlockEntity(BlockPos pos, BlockState state, Level level) {

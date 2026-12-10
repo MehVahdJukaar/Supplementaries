@@ -8,12 +8,12 @@ import net.mehvahdjukaar.supplementaries.common.block.blocks.TurnTableBlock;
 import net.mehvahdjukaar.supplementaries.common.inventories.PulleyContainerMenu;
 import net.mehvahdjukaar.supplementaries.common.misc.block_movement.ContinuousPulleyMover;
 import net.mehvahdjukaar.supplementaries.common.misc.block_movement.InstantPulleyMover;
-import net.mehvahdjukaar.supplementaries.common.misc.block_movement.PulleyCooperationData;
+import net.mehvahdjukaar.supplementaries.common.misc.block_movement.PulleyAttemptsTracker;
+import net.mehvahdjukaar.supplementaries.common.misc.block_movement.CooperationTable;
 import net.mehvahdjukaar.supplementaries.common.misc.block_movement.PulleyStructureResolver;
 import net.mehvahdjukaar.supplementaries.common.misc.block_movement.PulleyStructureResolver.RopeColumn;
-import net.mehvahdjukaar.supplementaries.common.network.ClientBoundPulleyAttemptPacket;
+import net.mehvahdjukaar.supplementaries.common.network.ClientBoundCooperatorsPacket;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
-import net.mehvahdjukaar.supplementaries.reg.ModData;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.mehvahdjukaar.supplementaries.reg.ModTags;
 import net.minecraft.core.BlockPos;
@@ -35,7 +35,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 
 public class PulleyBlockTile extends ItemDisplayTile {
@@ -158,19 +160,10 @@ public class PulleyBlockTile extends ItemDisplayTile {
         if (!(level instanceof ServerLevel serverLevel)) return false;
         if (isRopeColumnAnimating()) return false;
 
-        if (CommonConfigs.Redstone.COOPERATIVE_PULLEYS.get()) {
-            registerAttemptSoCooperatorsCanJoin(serverLevel, animationTicks, pushDirection(extending));
-        }
+        PulleyAttemptsTracker.markAttempting(serverLevel, worldPosition, animationTicks, pushDirection(extending));
         serverLevel.blockEvent(worldPosition, getBlockState().getBlock(), MOVE_ROPE_COLUMN_ONE_STEP_EVENT,
                 packEventParam(extending, animationTicks));
         return true;
-    }
-
-    private void registerAttemptSoCooperatorsCanJoin(ServerLevel serverLevel, int animationTicks, Direction pushDir) {
-        long now = serverLevel.getGameTime();
-        ModData.COOPERATIVE_PULLEYS.getData(serverLevel).markAttempting(worldPosition, animationTicks, pushDir, now);
-        NetworkHelper.sendToAllClientPlayersInDefaultRange(serverLevel, worldPosition,
-                new ClientBoundPulleyAttemptPacket(worldPosition, animationTicks, pushDir, now));
     }
 
     private static int packEventParam(boolean extending, int animationTicks) {
@@ -194,45 +187,55 @@ public class PulleyBlockTile extends ItemDisplayTile {
     private boolean resolveAndMoveRopeColumnOnBothSides(boolean extending, int animationTicks) {
         Block ropeBlock = getWoundOrHangingRopeBlock();
         if (ropeBlock == null) return false;
+        if (isRopeColumnAnimating() || !hasRopeOrRoomForOneStep(ropeBlock, extending)) return false;
 
-        long now = level.getGameTime();
-        boolean cooperative = CommonConfigs.Redstone.COOPERATIVE_PULLEYS.get();
-        boolean alreadyMovedByCooperator = cooperative && PulleyCooperationData.wasMovedThisTick(level, worldPosition, now);
-        boolean inputIsDroppedNotFailed = isRopeColumnAnimating() || alreadyMovedByCooperator;
-        if (inputIsDroppedNotFailed) return true;
-        if (!hasRopeOrRoomForOneStep(ropeBlock, extending)) return false;
+        Set<BlockPos> cooperators;
+        if (level instanceof ServerLevel serverLevel) {
+            boolean alreadyMoved = !PulleyAttemptsTracker.isStillAttempting(serverLevel, worldPosition);
+
+            if (alreadyMoved) return false;
+            cooperators = CommonConfigs.Redstone.COOPERATIVE_PULLEYS.get() ?
+                    getCooperatorsReadyToMove(serverLevel, ropeBlock, extending, animationTicks) : Set.of();
+        } else {
+            cooperators = CooperationTable.takeClientCooperators(level, worldPosition);
+            if (cooperators == null) cooperators = Set.of();
+        }
 
         List<RopeColumn> columnsMovingTogether = new ArrayList<>();
         columnsMovingTogether.add(new RopeColumn(worldPosition, ropeBlock, ROPE_HANG_DIRECTION, extending));
-        if (cooperative) addCooperatingRopeColumns(columnsMovingTogether, ropeBlock, extending, animationTicks, now);
+        for (BlockPos cooperatorPos : cooperators) {
+            columnsMovingTogether.add(new RopeColumn(cooperatorPos, ropeBlock, ROPE_HANG_DIRECTION, extending));
+        }
 
         PulleyStructureResolver resolver = new PulleyStructureResolver(level, columnsMovingTogether);
         if (!resolver.resolve() || resolver.hasNothingToMove()) return false;
 
-        if (!level.isClientSide) {
+        if (level instanceof ServerLevel serverLevel) {
             for (BlockPos movingPulleyPos : resolver.getPulleysWhoseColumnMoves()) {
                 if (level.getBlockEntity(movingPulleyPos) instanceof PulleyBlockTile movingPulley) {
                     movingPulley.onRopeColumnStartedMoving(ropeBlock, extending);
                 }
             }
-        }
-        ContinuousPulleyMover.moveOneStep(level, resolver, animationTicks);
-
-        if (cooperative) {
-            for (RopeColumn column : columnsMovingTogether) {
-                PulleyCooperationData.markMovedThisTick(level, column.pulleyPos(), now);
+            PulleyAttemptsTracker.markMoved(serverLevel, worldPosition, cooperators);
+            // before vanilla sends block event, so the client resolves same columns
+            if (!cooperators.isEmpty()) {
+                NetworkHelper.sendToAllClientPlayersInDefaultRange(serverLevel, worldPosition,
+                        new ClientBoundCooperatorsPacket(worldPosition, cooperators));
             }
         }
+        ContinuousPulleyMover.moveOneStep(level, resolver, animationTicks);
         return true;
     }
 
-    private void addCooperatingRopeColumns(List<RopeColumn> columns, Block ropeBlock, boolean extending, int animationTicks, long now) {
-        for (BlockPos cooperatorPos : PulleyCooperationData.getCooperators(level, worldPosition, animationTicks, pushDirection(extending), now)) {
+    private Set<BlockPos> getCooperatorsReadyToMove(ServerLevel serverLevel, Block ropeBlock, boolean extending, int animationTicks) {
+        Set<BlockPos> ready = new HashSet<>();
+        for (BlockPos cooperatorPos : PulleyAttemptsTracker.getCooperators(serverLevel, worldPosition, animationTicks, pushDirection(extending))) {
             if (!level.isLoaded(cooperatorPos)) continue;
             if (level.getBlockEntity(cooperatorPos) instanceof PulleyBlockTile cooperator && cooperator.canMoveTogetherWithColumnOf(ropeBlock, extending)) {
-                columns.add(new RopeColumn(cooperatorPos, ropeBlock, ROPE_HANG_DIRECTION, extending));
+                ready.add(cooperatorPos);
             }
         }
+        return ready;
     }
 
     private boolean canMoveTogetherWithColumnOf(Block otherRopeBlock, boolean extending) {

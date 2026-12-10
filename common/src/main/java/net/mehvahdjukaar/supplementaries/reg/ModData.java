@@ -3,22 +3,14 @@ package net.mehvahdjukaar.supplementaries.reg;
 import net.mehvahdjukaar.moonlight.api.misc.IAttachmentType;
 import net.mehvahdjukaar.moonlight.api.misc.WorldSavedDataType;
 import net.mehvahdjukaar.moonlight.api.platform.RegHelper;
-import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.common.entities.data.LivingEntityTamableAttachment;
 import net.mehvahdjukaar.supplementaries.common.entities.data.SlimedData;
-import net.mehvahdjukaar.supplementaries.common.misc.block_movement.PulleyCooperationData;
 import net.mehvahdjukaar.supplementaries.common.misc.globe.GlobeData;
 import net.minecraft.world.entity.LivingEntity;
 
 import static net.mehvahdjukaar.supplementaries.Supplementaries.res;
 
 public class ModData {
-
-
-    public static final WorldSavedDataType<PulleyCooperationData> COOPERATIVE_PULLEYS = RegHelper.registerWorldSavedData(
-            Supplementaries.res("cooperative_pulleys"),
-            PulleyCooperationData::new, () -> PulleyCooperationData.CODEC, null,
-            true);
 
 
     public static final WorldSavedDataType<GlobeData> GLOBE_DATA = RegHelper.registerWorldSavedData(

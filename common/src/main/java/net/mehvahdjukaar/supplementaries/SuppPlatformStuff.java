@@ -98,22 +98,26 @@ public class SuppPlatformStuff {
         throw new AssertionError();
     }
 
+    //neoforge sticky hooks
+
     @PlatformImpl
     public static boolean canStickTo(BlockState movedState, BlockState blockState) {
         throw new AssertionError();
     }
 
-    // NeoForge goes through IBlockExtension.isStickyBlock so modded sticky blocks work, Fabric falls
-    // back to vanilla's slime-or-honey check
     @PlatformImpl
     public static boolean isSticky(BlockState state) {
         throw new AssertionError();
     }
 
-    // NeoForge does a bidirectional IBlockExtension.canStickTo, Fabric mirrors vanilla's private
-    // canStickToEachOther: honey and slime never stick to each other, otherwise either side sticky wins
+    @Contract
     @PlatformImpl
     public static boolean canStickToEachOther(BlockState a, BlockState b) {
+        throw new AssertionError();
+    }
+
+    @PlatformImpl
+    public static void onDestroyedByPushReaction(BlockState state, Level level, BlockPos pos, Direction pushDir) {
         throw new AssertionError();
     }
 
@@ -177,11 +181,5 @@ public class SuppPlatformStuff {
         throw new AssertionError();
     }
 
-    // mirrors what NeoForge's patched PistonBaseBlock.moveBlocks calls on every block it destroys,
-    // so mods like Quark and Create can react. No-op on Fabric, the hook doesn't exist there
-    @PlatformImpl
-    public static void onDestroyedByPushReaction(BlockState state, Level level, BlockPos pos,
-                                                 Direction pushDir) {
-        throw new AssertionError();
-    }
+
 }

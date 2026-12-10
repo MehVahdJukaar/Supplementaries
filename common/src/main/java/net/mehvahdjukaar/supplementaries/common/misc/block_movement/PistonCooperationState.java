@@ -4,8 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
@@ -58,7 +56,6 @@ public class PistonCooperationState {
         if (!originalResult) return false;
 
         if (this.cooperatingPistons.isEmpty()) return true;
-        if (this.pistonDirection == null) return true;
 
         int distanceToFirstMoved = this.extending ? 1 : 2;
         Set<BlockPos> contributing = new HashSet<>();

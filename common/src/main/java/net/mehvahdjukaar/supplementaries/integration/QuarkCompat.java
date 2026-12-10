@@ -5,6 +5,7 @@ import net.mehvahdjukaar.supplementaries.common.items.JarItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderSet;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
@@ -16,7 +17,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
 
@@ -70,7 +70,21 @@ public class QuarkCompat {
     }
 
     @PlatformImpl
-    public static void tickPiston(Level level, BlockPos pos, BlockState spikes, AABB pistonBB, boolean sameDir, BlockEntity movingTile) {
+    public static void setMovingBlockEntityData(Level level, BlockPos pos, CompoundTag tag) {
+        throw new AssertionError();
+    }
+
+    //chaink links
+    @Contract
+    @PlatformImpl
+    public static boolean connectsIndirectly(Level level, BlockPos pos, BlockState state, BlockPos neighborPos, BlockState neighborState) {
+        throw new AssertionError();
+    }
+
+    //iron rods
+    @Contract
+    @PlatformImpl
+    public static boolean breaksBlockInFront(Level level, BlockPos pos, BlockState state, Direction moveDir, BlockPos moverPos) {
         throw new AssertionError();
     }
 

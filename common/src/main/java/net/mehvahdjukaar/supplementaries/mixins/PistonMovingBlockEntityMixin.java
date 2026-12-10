@@ -1,14 +1,18 @@
 package net.mehvahdjukaar.supplementaries.mixins;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.mehvahdjukaar.supplementaries.common.block.cauldron.MovedFluidFiller;
 import net.mehvahdjukaar.supplementaries.common.misc.block_movement.ICarryingMovingPiston;
 import net.mehvahdjukaar.supplementaries.common.misc.block_movement.BlockMovementHelper;
+import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 
 import net.minecraft.nbt.CompoundTag;
 
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -141,6 +145,13 @@ public abstract class PistonMovingBlockEntityMixin extends BlockEntity implement
         ICarryingMovingPiston carrying = (ICarryingMovingPiston) blockEntity;
         carrying.supp$restoreCarriedBe();
         carrying.supp$applyMovedFluid();
+    }
+
+    //else a moving pulley block that gets finalTicked just vanishes
+    @WrapOperation(method = "finalTick", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/world/level/block/Block;)Z"))
+    private boolean supp$alsoPlaceMovingPulleyBlocks(BlockState state, Block block, Operation<Boolean> original) {
+        return original.call(state, block) || state.is(ModRegistry.MOVING_PULLEY_BLOCK.get());
     }
 
     @Inject(method = "finalTick", at = @At("TAIL"))

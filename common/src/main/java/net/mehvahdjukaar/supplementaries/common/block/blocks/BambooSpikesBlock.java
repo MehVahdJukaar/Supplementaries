@@ -3,6 +3,7 @@ package net.mehvahdjukaar.supplementaries.common.block.blocks;
 import com.google.common.base.Suppliers;
 import com.mojang.authlib.GameProfile;
 import net.mehvahdjukaar.candlelight.api.VirtualOverride;
+import net.mehvahdjukaar.moonlight.api.block.IBlockHolder;
 import net.mehvahdjukaar.moonlight.api.block.IPistonMotionReact;
 import net.mehvahdjukaar.moonlight.api.block.ISoftFluidConsumer;
 import net.mehvahdjukaar.moonlight.api.block.IWashable;
@@ -15,6 +16,7 @@ import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.mehvahdjukaar.moonlight.api.util.math.MthUtils;
 import net.mehvahdjukaar.supplementaries.common.block.ModBlockProperties;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.BambooSpikesBlockTile;
+import net.mehvahdjukaar.supplementaries.common.misc.block_movement.ICarryingMovingPiston;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
 import net.mehvahdjukaar.supplementaries.integration.QuarkCompat;
@@ -24,6 +26,7 @@ import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -256,7 +259,28 @@ public class BambooSpikesBlock extends WaterBlock implements ISoftFluidConsumer,
     @Override
     public void moveTick(Level level, BlockPos pos, BlockState movedState, AABB aabb, PistonMovingBlockEntity tile) {
         boolean sameDir = (movedState.getValue(BambooSpikesBlock.FACING).equals(tile.getDirection()));
-        if (CompatHandler.QUARK) QuarkCompat.tickPiston(level, pos, movedState, aabb, sameDir, tile);
+        for (LivingEntity le : level.getEntitiesOfClass(LivingEntity.class, aabb)) {
+            if (le instanceof Player player && player.isCreative()) continue;
+            if (movedState.getValue(TIPPED)) applyCarriedPotion(level, pos, movedState, le, tile);
+            le.hurt(getDamageSource(level), sameDir ? 3 : 1);
+        }
+    }
+
+    private static void applyCarriedPotion(Level level, BlockPos pos, BlockState movedState, LivingEntity le, PistonMovingBlockEntity tile) {
+        ICarryingMovingPiston carrying = (ICarryingMovingPiston) tile;
+        boolean carriedByUs = carrying.supp$getCarriedBlockEntityNbt() != null;
+
+        BlockEntity be;
+        if (carriedByUs) be = carrying.supp$getOrCreateCachedCarriedBlockEntity();
+        else if (CompatHandler.QUARK) be = QuarkCompat.getMovingBlockEntity(pos, movedState, level);
+        else return;
+        if (!(be instanceof BambooSpikesBlockTile spikes)) return;
+        if (spikes.interactWithEntity(le, level) && tile instanceof IBlockHolder holder) {
+            holder.setHeldBlock(movedState.setValue(TIPPED, false));
+        }
+        CompoundTag tag = spikes.saveWithFullMetadata(level.registryAccess());
+        if (carriedByUs) carrying.supp$setCarriedBlockEntityNbt(tag);
+        else QuarkCompat.setMovingBlockEntityData(level, pos, tag);
     }
 
     public ItemStack getSpikeItem(@Nullable BlockEntity te) {

@@ -38,8 +38,6 @@ import java.util.function.Supplier;
 
 public class MiscUtils {
 
-    public static final Codec<Long> LONG_STRING_CODEC = Codec.STRING.xmap(Long::parseLong, String::valueOf);
-
     public static final Codec<List<Item>> LENIENT_ITEM_OR_ITEM_LIST = CodecUtils.lenientListOrSingleCodec(
             BuiltInRegistries.ITEM.byNameCodec());
     public static final Codec<List<EntityType<?>>> LENIENT_ENTITY_OR_ITEM_LIST = CodecUtils.lenientListOrSingleCodec(
