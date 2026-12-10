@@ -4,66 +4,29 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.piston.PistonBaseBlock;
 import net.minecraft.world.level.block.piston.PistonStructureResolver;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.Set;
 
 public class PistonAttemptsTracker {
 
-    private static final Map<ServerLevel, Map<BlockPos, Attempt>> SERVER_ATTEMPTS = new WeakHashMap<>();
-    private static final Map<BlockPos, ClientCooperation> CLIENT_COOPERATORS_BY_PISTON = new HashMap<>();
+    private static final CooperationTable<Attempt> TABLE = new CooperationTable<>();
 
-    private record Attempt(Direction direction, boolean extending, long tick) {
-
-        //block events run at the end of the tick, or the next one when the update came from a packet
-        private boolean isFresh(long now) {
-            return now - this.tick() <= 1;
-        }
-    }
-
-    private record ClientCooperation(Set<BlockPos> cooperators, long receivedTick) {
+    private record Attempt(Direction direction, boolean extending, long tick) implements CooperationTable.Attempt {
     }
 
     public static void markAttempting(ServerLevel level, BlockPos pos, Direction direction, boolean extending) {
-        long now = level.getGameTime();
-        Map<BlockPos, Attempt> attempts = SERVER_ATTEMPTS.computeIfAbsent(level, l -> new HashMap<>());
-        attempts.values().removeIf(a -> !a.isFresh(now));
-        attempts.put(pos.immutable(), new Attempt(direction, extending, now));
+        TABLE.markAttempting(level, pos, new Attempt(direction, extending, level.getGameTime()));
     }
 
     public static Set<BlockPos> getCooperators(ServerLevel level, BlockPos pistonPos, Direction direction, boolean extending) {
-        Set<BlockPos> cooperators = new HashSet<>();
-        Map<BlockPos, Attempt> attempts = SERVER_ATTEMPTS.get(level);
-        if (attempts == null) return cooperators;
-        long now = level.getGameTime();
-        for (Map.Entry<BlockPos, Attempt> entry : attempts.entrySet()) {
-            Attempt attempt = entry.getValue();
-            BlockPos candidate = entry.getKey();
-            if (!attempt.isFresh(now) || attempt.direction() != direction || attempt.extending() != extending)
-                continue;
-            if (!canReachSameStructure(candidate, pistonPos, direction.getAxis())) continue;
-            if (!isStillAboutToMove(level, candidate, direction, extending)) continue;
-            cooperators.add(candidate);
-        }
-        return cooperators;
-    }
-
-    public static void onClientCooperatorsReceived(Level level, BlockPos pos, Set<BlockPos> cooperators) {
-        long now = level.getGameTime();
-        CLIENT_COOPERATORS_BY_PISTON.values().removeIf(c -> now - c.receivedTick() > 1);
-        CLIENT_COOPERATORS_BY_PISTON.put(pos, new ClientCooperation(cooperators, now));
-    }
-
-    @Nullable
-    public static Set<BlockPos> takeClientCooperators(Level level, BlockPos pos) {
-        ClientCooperation pending = CLIENT_COOPERATORS_BY_PISTON.remove(pos);
-        if (pending == null || level.getGameTime() - pending.receivedTick() > 1) return null;
-        return pending.cooperators();
+        return TABLE.getCooperators(level, (candidate, attempt) -> attempt.direction() == direction
+                && attempt.extending() == extending
+                && canReachSameStructure(candidate, pistonPos, direction.getAxis())
+                && isStillAboutToMove(level, candidate, direction, extending));
     }
 
     private static boolean isStillAboutToMove(ServerLevel level, BlockPos pos, Direction direction, boolean extending) {

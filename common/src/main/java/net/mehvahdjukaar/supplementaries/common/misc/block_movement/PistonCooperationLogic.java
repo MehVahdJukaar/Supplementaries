@@ -1,7 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.misc.block_movement;
 
 import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
-import net.mehvahdjukaar.supplementaries.common.network.ClientBoundPistonCooperatorsPacket;
+import net.mehvahdjukaar.supplementaries.common.network.ClientBoundCooperatorsPacket;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -60,7 +60,7 @@ public class PistonCooperationLogic {
             cooperators = PistonAttemptsTracker.getCooperators(serverLevel, pos, facing, extending);
             if (cooperators.isEmpty()) return false;
         } else {
-            cooperators = PistonAttemptsTracker.takeClientCooperators(level, pos);
+            cooperators = CooperationTable.takeClientCooperators(level, pos);
             if (cooperators == null) return resolveAlone.getAsBoolean();
         }
 
@@ -71,7 +71,7 @@ public class PistonCooperationLogic {
         }
         if (moved && level instanceof ServerLevel serverLevel) {
             NetworkHelper.sendToAllClientPlayersInDefaultRange(serverLevel, pos,
-                    new ClientBoundPistonCooperatorsPacket(pos, cooperators));
+                    new ClientBoundCooperatorsPacket(pos, cooperators));
         }
         return moved;
     }

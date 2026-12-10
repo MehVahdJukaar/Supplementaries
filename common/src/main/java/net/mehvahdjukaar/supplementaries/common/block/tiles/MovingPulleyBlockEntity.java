@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.block.tiles;
 
+import net.mehvahdjukaar.moonlight.api.block.IPistonMotionReact;
+import net.mehvahdjukaar.moonlight.core.misc.IExtendedPistonTile;
 import net.mehvahdjukaar.supplementaries.common.misc.block_movement.ICarryingMovingPiston;
 import net.mehvahdjukaar.supplementaries.common.misc.block_movement.BlockMovementHelper;
 import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
@@ -110,6 +112,7 @@ public class MovingPulleyBlockEntity extends PistonMovingBlockEntity {
                             BlockMovementHelper.restoreBlockEntity(level, pos, be.getMovedState(), carriedNbt);
                         }
                         Block.updateOrDestroy(be.getMovedState(), movedAfter, level, pos, 3);
+                        onLanded(level, pos, be);
                     } else {
                         if (movedAfter.hasProperty(BlockStateProperties.WATERLOGGED)
                                 && movedAfter.getValue(BlockStateProperties.WATERLOGGED)) {
@@ -123,6 +126,7 @@ public class MovingPulleyBlockEntity extends PistonMovingBlockEntity {
                             BlockMovementHelper.restoreBlockEntity(level, pos, movedAfter, carriedNbt);
                         }
                         ((ICarryingMovingPiston) be).supp$applyMovedFluid();
+                        onLanded(level, pos, be);
                     }
                 }
             }
@@ -134,6 +138,14 @@ public class MovingPulleyBlockEntity extends PistonMovingBlockEntity {
             if (be.progress >= 1.0F) {
                 be.progress = 1.0F;
             }
+        }
+        //same as moonlight mixin into vanilla piiston BE
+        ((IExtendedPistonTile) be).moonlight$tickMovedBlock(level, pos);
+    }
+
+    private static void onLanded(Level level, BlockPos pos, MovingPulleyBlockEntity be) {
+        if (be.getMovedState().getBlock() instanceof IPistonMotionReact r) {
+            r.onMoved(level, pos, be.getMovedState(), be.getDirection(), be.isExtending());
         }
     }
 }

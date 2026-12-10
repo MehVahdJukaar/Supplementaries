@@ -32,8 +32,7 @@ public class ModNetwork {
         event.registerClientBound(ClientBoundUpdateCannonBoatPacket.CODEC);
         event.registerClientBound(ClientBoundCannonAnimationPacket.CODEC);
         event.registerClientBound(ClientBoundLaunchCannonRiderPacket.CODEC);
-        event.registerClientBound(ClientBoundPulleyAttemptPacket.CODEC);
-        event.registerClientBound(ClientBoundPistonCooperatorsPacket.CODEC);
+        event.registerClientBound(ClientBoundCooperatorsPacket.CODEC);
 
         event.registerServerBound(ServerBoundSetSpeakerBlockPacket.CODEC);
         event.registerServerBound(ServerBoundSetTextHolderPacket.CODEC);

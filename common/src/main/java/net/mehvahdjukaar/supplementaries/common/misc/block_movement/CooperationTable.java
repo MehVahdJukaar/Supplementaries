@@ -1,69 +1,81 @@
 package net.mehvahdjukaar.supplementaries.common.misc.block_movement;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.*;
 import java.util.function.BiPredicate;
 
 // keeps track of who tried to move on which tick
 public class CooperationTable<A extends CooperationTable.Attempt> {
 
-    private static final int MAX_AGE = 20;
+    //client map
+    private static final Map<BlockPos, ClientCooperation> CLIENT_COOPERATORS_BY_MOVER = new HashMap<>();
 
-    public interface Attempt {
-        long tick();
+    //both for pistons and pulleys
+    private final Map<ServerLevel, Map<BlockPos, A>> attemptsByLevel = new WeakHashMap<>();
 
-        default boolean isStale(long currentTick) {
-            return CooperationTable.isStale(currentTick, tick());
+    //block events run at the end of the tick or the next one when the update came from a packet
+    private boolean isFresh(long tick, long now) {
+        return now - tick <= 1;
+    }
+
+    public void markAttempting(ServerLevel level, BlockPos pos, A attempt) {
+        long now = level.getGameTime();
+        Map<BlockPos, A> attempts = this.attemptsByLevel.computeIfAbsent(level, l -> new HashMap<>());
+        attempts.values().removeIf(a -> !isFresh(a.tick(), now));
+
+        attempts.put(pos.immutable(), attempt);
+    }
+
+    public boolean isAttempting(ServerLevel level, BlockPos pos) {
+        Map<BlockPos, A> attempts = this.attemptsByLevel.get(level);
+        if (attempts == null) {
+            return false;
         }
+        A attempt = attempts.get(pos);
+        return attempt != null && isFresh(attempt.tick(), level.getGameTime());
     }
 
-    private final Map<Long, A> attempts = new ConcurrentHashMap<>();
-    private final Map<Long, Long> movedTickByPos = new ConcurrentHashMap<>();
-
-    public Map<Long, A> attempts() {
-        return this.attempts;
+    public void clearAttempt(ServerLevel level, BlockPos pos) {
+        Map<BlockPos, A> attempts = this.attemptsByLevel.get(level);
+        if (attempts != null) attempts.remove(pos);
     }
 
-    public void markAttempting(BlockPos pos, A attempt) {
-        removeStale(attempt.tick());
-        this.attempts.put(pos.asLong(), attempt);
-    }
-
-    public Set<BlockPos> getCooperators(BlockPos primary, long currentTick, BiPredicate<BlockPos, A> isCooperator) {
+    public Set<BlockPos> getCooperators(ServerLevel level, BiPredicate<BlockPos, A> canJoin) {
         Set<BlockPos> cooperators = new HashSet<>();
-        if (this.attempts.size() <= 1) return cooperators;
-        for (Map.Entry<Long, A> entry : this.attempts.entrySet()) {
+        Map<BlockPos, A> attempts = this.attemptsByLevel.get(level);
+        if (attempts == null) return cooperators;
+        long now = level.getGameTime();
+        for (Map.Entry<BlockPos, A> entry : attempts.entrySet()) {
             A attempt = entry.getValue();
-            if (attempt.isStale(currentTick)) continue;
-            BlockPos candidate = BlockPos.of(entry.getKey());
-            if (candidate.equals(primary)) continue;
-            if (!isCooperator.test(candidate, attempt)) continue;
-            cooperators.add(candidate);
+            if (isFresh(attempt.tick(), now) && canJoin.test(entry.getKey(), attempt)) {
+                cooperators.add(entry.getKey());
+            }
         }
         return cooperators;
     }
 
-    //same tick only. using MAX_AGE here stalls repeated input like crank spam
-    public boolean wasMovedThisTick(BlockPos pos, long currentTick) {
-        Long tick = this.movedTickByPos.get(pos.asLong());
-        return tick != null && tick == currentTick;
+    public static void onClientCooperatorsReceived(Level level, BlockPos pos, Set<BlockPos> cooperators) {
+        long now = level.getGameTime();
+        CLIENT_COOPERATORS_BY_MOVER.values().removeIf(c -> now - c.receivedTick() > 1);
+        CLIENT_COOPERATORS_BY_MOVER.put(pos, new ClientCooperation(cooperators, now));
     }
 
-    public void markMoved(BlockPos pos, long tick) {
-        removeStale(tick);
-        this.movedTickByPos.put(pos.asLong(), tick);
+    @Nullable
+    public static Set<BlockPos> takeClientCooperators(Level level, BlockPos pos) {
+        ClientCooperation pending = CLIENT_COOPERATORS_BY_MOVER.remove(pos);
+        if (pending == null || level.getGameTime() - pending.receivedTick() > 1) return null;
+        return pending.cooperators();
     }
 
-    private void removeStale(long currentTick) {
-        this.attempts.entrySet().removeIf(e -> e.getValue().isStale(currentTick));
-        this.movedTickByPos.entrySet().removeIf(e -> isStale(currentTick, e.getValue()));
+    public interface Attempt {
+        long tick();
     }
 
-    private static boolean isStale(long currentTick, long tick) {
-        return Math.abs(currentTick - tick) > MAX_AGE;
+    private record ClientCooperation(Set<BlockPos> cooperators, long receivedTick) {
     }
+
 }

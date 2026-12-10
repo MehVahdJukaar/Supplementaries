@@ -32,13 +32,13 @@ public class PistonBaseBlockMixin {
             at = @At(value = "INVOKE",
                     target = "Lnet/minecraft/world/level/block/state/BlockState;hasBlockEntity()Z"))
     private static boolean supp$allowBlockEntityPush(BlockState state, Operation<Boolean> original) {
-        if (!BlockMovementHelper.isBEMovementIsHandledByUs()) return original.call(state);
+        if (!BlockMovementHelper.isBEMovementHandledByUs()) return original.call(state);
         if (BlockMovementHelper.isMovementBlacklisted(state)) return original.call(state);
         return false;
     }
 
     @WrapOperation(method = "moveBlocks",
-            at = @At(value = "INVOKE",
+            at = @At(value = "INVOKE", ordinal = 0,
                     target = "Lnet/minecraft/world/level/Level;setBlockEntity(Lnet/minecraft/world/level/block/entity/BlockEntity;)V"))
     private void supp$captureBeForPistonMove(Level level, BlockEntity movingPiston,
                                              Operation<Void> original,
@@ -50,7 +50,7 @@ public class PistonBaseBlockMixin {
                     "Level.setBlockEntity during PistonBaseBlock.moveBlocks. This is not a Supplementaries bug; " +
                     "some other mod is overriding MovingPistonBlock.newMovingBlockEntity and returning null. ");
         }
-        if (!BlockMovementHelper.isBEMovementIsHandledByUs()) {
+        if (!BlockMovementHelper.isBEMovementHandledByUs()) {
             original.call(level, movingPiston);
             return;
         }

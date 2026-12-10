@@ -112,6 +112,11 @@ public final class ContinuousPulleyMover {
             }
         }
 
+        for (BlockPos pos : resolvedStructure.getRopesRemovedWithoutAnimation()) {
+            level.setBlock(pos, level.getFluidState(pos).createLegacyBlock(), 3);
+        }
+
+
         updateNeighboursLikeVanillaPiston(level, slotsNotRefilledByMove, toDestroy, toPush, originalStates);
     }
 

@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.supplementaries.common.misc.block_movement;
 
 import com.google.common.collect.Lists;
+import net.mehvahdjukaar.supplementaries.common.block.blocks.PulleyBlock;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.mehvahdjukaar.supplementaries.reg.ModTags;
 import net.minecraft.core.BlockPos;
@@ -24,7 +25,6 @@ public class PulleyStructureResolver {
 
     private final Level level;
     private final List<RopeColumn> pulleys;
-    private final Set<BlockPos> pulleyPositions;
     private final Direction pushDirection;
     private final boolean extending;
     private final int totalPushLimit;
@@ -36,6 +36,7 @@ public class PulleyStructureResolver {
     private final Set<BlockPos> ropesRetractedIntoPulleys = new HashSet<>();
     private final Set<BlockPos> pulleysWhoseColumnMoves = new HashSet<>();
     private final Map<BlockPos, BlockState> ropesPlacedWithoutAnimation = new HashMap<>();
+    private final Set<BlockPos> ropesRemovedWithoutAnimation = new HashSet<>();
 
     public PulleyStructureResolver(Level level, List<RopeColumn> pulleys) {
         if (pulleys.isEmpty()) throw new IllegalArgumentException("need at least one pulley");
@@ -47,8 +48,6 @@ public class PulleyStructureResolver {
         }
         this.level = level;
         this.pulleys = pulleys;
-        this.pulleyPositions = new HashSet<>();
-        for (RopeColumn p : pulleys) this.pulleyPositions.add(p.pulleyPos());
         this.pushDirection = first.pushDirection();
         this.extending = first.extending();
         this.totalPushLimit = pulleys.size() * CommonConfigs.Redstone.PULLEY_PULL_LIMIT.get();
@@ -69,6 +68,7 @@ public class PulleyStructureResolver {
         ropesRetractedIntoPulleys.clear();
         pulleysWhoseColumnMoves.clear();
         ropesPlacedWithoutAnimation.clear();
+        ropesRemovedWithoutAnimation.clear();
 
         //every rope first otherwise we might count those to the limit
         List<RopeEnd> ropeEnds = new ArrayList<>();
@@ -87,15 +87,13 @@ public class PulleyStructureResolver {
         for (int i = 0; i < toPush.size(); i++) {
             BlockPos pos = toPush.get(i);
             if (ropePositions.contains(pos)) continue;
-            if (BlockMovementHelper.isSticky(level.getBlockState(pos)) && !addBranchingBlocks(pos)) {
-                return false;
-            }
+            if (!addBranchingBlocks(pos)) return false;
         }
         return true;
     }
 
     public boolean hasNothingToMove() {
-        return toPush.isEmpty() && toDestroy.isEmpty() && ropesPlacedWithoutAnimation.isEmpty();
+        return toPush.isEmpty() && toDestroy.isEmpty() && ropesPlacedWithoutAnimation.isEmpty() && ropesRemovedWithoutAnimation.isEmpty();
     }
 
     private record RopeEnd(RopeColumn pulley, BlockPos anchorPos, boolean movedSomeRope) {
@@ -130,12 +128,15 @@ public class PulleyStructureResolver {
         BlockPos anchorPos = end.anchorPos();
         BlockState anchorState = level.getBlockState(anchorPos);
         boolean anchorIsAir = anchorState.isAir();
-        boolean nothingHangsOnRope = anchorIsAir || pulleyPositions.contains(anchorPos);
-        if (nothingHangsOnRope) {
+        boolean onPulley = anchorState.getBlock() instanceof PulleyBlock;
+
+        if (anchorIsAir || onPulley) {
             if (end.movedSomeRope()) {
+                if (extending && onPulley) return false;
                 pulleysWhoseColumnMoves.add(pulley.pulleyPos());
-            } else if (extending && anchorIsAir) {
-                ropesPlacedWithoutAnimation.put(firstSlot, pulley.ropeBlock().defaultBlockState());
+            } else if (anchorIsAir) {
+                if (extending) ropesPlacedWithoutAnimation.put(firstSlot, pulley.ropeBlock().defaultBlockState());
+                else ropesRemovedWithoutAnimation.add(firstSlot);
                 pulleysWhoseColumnMoves.add(pulley.pulleyPos());
             }
             return true;
@@ -159,7 +160,6 @@ public class PulleyStructureResolver {
         if (!isPullable(currentState, this.level, originPos, this.pushDirection, false, approachDir)) {
             return true;
         }
-        if (this.pulleyPositions.contains(originPos)) return true;
         if (this.ropesRetractedIntoPulleys.contains(originPos)) return true;
         if (this.toPush.contains(originPos)) return true;
 
@@ -174,7 +174,6 @@ public class PulleyStructureResolver {
             if (currentState.isAir()
                     || !BlockMovementHelper.canStickToEachOther(prevTrailingState, currentState, this.pushDirection.getOpposite())
                     || !isPullable(currentState, this.level, trailingPos, this.pushDirection, false, this.pushDirection.getOpposite())
-                    || this.pulleyPositions.contains(trailingPos)
                     //else a sticky anchor would drag the rope above it along
                     || this.ropePositions.contains(trailingPos)
                     || this.ropesRetractedIntoPulleys.contains(trailingPos)) {
@@ -203,7 +202,7 @@ public class PulleyStructureResolver {
                 for (int k = 0; k <= collisionIndex + addedToThisLine; k++) {
                     BlockPos mergedPos = this.toPush.get(k);
                     if (this.ropePositions.contains(mergedPos)) continue;
-                    if (BlockMovementHelper.isSticky(this.level.getBlockState(mergedPos)) && !this.addBranchingBlocks(mergedPos)) {
+                    if (!this.addBranchingBlocks(mergedPos)) {
                         return false;
                     }
                 }
@@ -213,10 +212,17 @@ public class PulleyStructureResolver {
             currentState = this.level.getBlockState(forwardPos);
             if (currentState.isAir()) return true;
 
-            if (!isPullable(currentState, this.level, forwardPos, this.pushDirection, true, this.pushDirection)
-                    || this.pulleyPositions.contains(forwardPos)) {
+            if (!isPullable(currentState, this.level, forwardPos, this.pushDirection, true, this.pushDirection)) {
                 return false;
             }
+
+            BlockPos hitterPos = forwardPos.relative(pushDirection.getOpposite());
+            if (BlockMovementHelper.breaksBlockInFront(this.level, hitterPos, this.level.getBlockState(hitterPos),
+                    this.pushDirection, this.pulleys.getFirst().pulleyPos())) {
+                this.toDestroy.add(forwardPos);
+                return true;
+            }
+
 
             if (currentState.getPistonPushReaction() == PushReaction.DESTROY) {
                 this.toDestroy.add(forwardPos);
@@ -243,14 +249,15 @@ public class PulleyStructureResolver {
 
     private boolean addBranchingBlocks(BlockPos fromPos) {
         BlockState fromState = this.level.getBlockState(fromPos);
+        boolean sticky = BlockMovementHelper.isSticky(fromState);
         for (Direction direction : Direction.values()) {
-            if (direction.getAxis() != this.pushDirection.getAxis()) {
-                BlockPos neighborPos = fromPos.relative(direction);
-                BlockState neighborState = this.level.getBlockState(neighborPos);
-                if (BlockMovementHelper.canStickToEachOther(neighborState, fromState, direction.getOpposite())
-                        && !this.addBlockLine(neighborPos, direction)) {
-                    return false;
-                }
+            BlockPos neighborPos = fromPos.relative(direction);
+            BlockState neighborState = this.level.getBlockState(neighborPos);
+            boolean sticks = sticky && (direction.getAxis() != this.pushDirection.getAxis())
+                    && BlockMovementHelper.canStickToEachOther(neighborState, fromState, direction.getOpposite());
+            if ((sticks || BlockMovementHelper.connectsIndirectly(this.level, fromPos, fromState, neighborPos, neighborState))
+                    && !this.addBlockLine(neighborPos, direction)) {
+                return false;
             }
         }
         return true;
@@ -292,11 +299,18 @@ public class PulleyStructureResolver {
         return this.ropesPlacedWithoutAnimation;
     }
 
+    public Set<BlockPos> getRopesRemovedWithoutAnimation() {
+        return this.ropesRemovedWithoutAnimation;
+    }
+
     //piston rules plus the rope blacklist, for stuff like doors whose other half wouldn't follow
     private static boolean isPullable(BlockState state, Level level, BlockPos pos,
                                       Direction movementDirection, boolean allowDestroy,
                                       Direction approachDir) {
         if (state.is(ModTags.ROPE_PUSH_BLACKLIST)) return false;
+        if (state.getBlock() instanceof PulleyBlock) {
+            return false;
+        }
         return BlockMovementHelper.isPushableByOurMovers(state, level, pos, movementDirection,
                 allowDestroy, approachDir);
     }
