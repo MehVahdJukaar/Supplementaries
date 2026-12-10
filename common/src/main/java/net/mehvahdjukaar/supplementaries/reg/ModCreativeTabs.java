@@ -491,9 +491,9 @@ public class ModCreativeTabs {
                 ModConstants.ANTIQUE_INK_NAME,
                 ModRegistry.ANTIQUE_INK);
 
-        adder.after(Items.NETHERITE_INGOT, CreativeModeTabs.INGREDIENTS,
-                ModConstants.ORICHALCUM_NAME,
-                ModRegistry.ORICHALCUM);
+//        adder.after(Items.NETHERITE_INGOT, CreativeModeTabs.INGREDIENTS,
+//                ModConstants.ORICHALCUM_NAME,
+//                ModRegistry.ORICHALCUM);
 
         adder.after(Items.WHEAT, CreativeModeTabs.INGREDIENTS,
                 ModConstants.FLAX_NAME,

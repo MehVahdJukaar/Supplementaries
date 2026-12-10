@@ -151,8 +151,8 @@ public class ModRegistry {
     //antique ink
     public static final Supplier<Item> ANTIQUE_INK = regItem(ANTIQUE_INK_NAME, () -> new AntiqueInkItem(new Item.Properties()));
 
-    public static final Supplier<Item> ORICHALCUM = regItem(ORICHALCUM_NAME, () -> new Item(new Item.Properties()
-            .rarity(Rarity.RARE)));
+//    public static final Supplier<Item> ORICHALCUM = regItem(ORICHALCUM_NAME, () -> new Item(new Item.Properties()
+//            .rarity(Rarity.RARE)));
 
     //wrench
     public static final Supplier<Item> WRENCH = regItem(WRENCH_NAME, () -> new WrenchItem(new Item.Properties()
