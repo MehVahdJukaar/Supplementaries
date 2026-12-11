@@ -17,8 +17,11 @@ public abstract class RedstoneWireBlockMixin {
             at = @At(value = "RETURN"))
     private static boolean supp$connectToRelayer(boolean original, BlockState state, Direction direction) {
         Block block = state.getBlock();
-        if (block instanceof RelayerBlock || block instanceof GrouperBlock) {
+        if (block instanceof RelayerBlock) {
             return state.getValue(RelayerBlock.FACING) == direction;
+        }
+        if (block instanceof GrouperBlock) {
+            return state.getValue(GrouperBlock.FACING) == direction;
         }
         return original;
     }
