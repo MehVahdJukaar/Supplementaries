@@ -1,2 +1,1 @@
-- fixed a couple of open issues
-- some mod compat stuff
+fixed some issues with pulleys and improved piston logic

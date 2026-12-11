@@ -35,6 +35,7 @@ dependencies {
     modImplementation("net.mehvahdjukaar:polytone-neoforge:${polytone_version}")
     modRuntimeOnly("net.mehvahdjukaar:heraldics-neoforge:1.21.1-1.2.2")
     modRuntimeOnly("net.mehvahdjukaar:goated-neoforge:1.21-1.4.4")
+    modRuntimeOnly("net.mehvahdjukaar:smooth_animations-neoforge:1.21.1-1.9.1")
     modRuntimeOnly("maven.modrinth:just-zoom:3.1.0-1.21.1-neoforge")
     modRuntimeOnly("maven.modrinth:konkrete:1.9.9-1.21-neoforge")
     modRuntimeOnly("maven.modrinth:etcetera:2.3.0-1.21.1-neoforge")
