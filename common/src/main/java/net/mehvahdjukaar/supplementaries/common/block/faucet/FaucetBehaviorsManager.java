@@ -133,7 +133,9 @@ public class FaucetBehaviorsManager extends SimpleJsonResourceReloadListener {
         List<DataFluidInteraction> dataFluidInteractions = new ArrayList<>();
         map.forEach((key, json) -> {
             try {
-                var either = codec.parse(ops, json).getOrThrow().orElseThrow();
+                var parsed = codec.parse(ops, json).getOrThrow();
+                if (parsed.isEmpty()) return; //mod not installed
+                var either = parsed.get();
                 if (either.left().isPresent()) {
                     var interaction = either.left().get();
                     dataInteractions.add(interaction);
