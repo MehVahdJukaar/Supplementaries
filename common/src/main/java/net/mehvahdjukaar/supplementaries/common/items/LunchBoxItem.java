@@ -195,9 +195,20 @@ public class LunchBoxItem extends SelectableContainerItem<LunchBaskedContent, Lu
             //assume it will be decremented by at most 1
             //hacks
             ItemStack copy = selected.copyWithCount(1);
+            FoodProperties foodProperties = SuppPlatformStuff.getFoodProperties(selected, livingEntity);
+            Player player = livingEntity instanceof Player p ? p : null;
+            int foodLevelBefore = player != null ? player.getFoodData().getFoodLevel() : 0;
+            float saturationBefore = player != null ? player.getFoodData().getSaturationLevel() : 0F;
             ItemStack result = SuppPlatformStuff.finishUsingItem(copy, level, livingEntity);
-            if (livingEntity instanceof Player p) {
-                maybeAddCooldowns(p, selItem);
+            if (player != null) {
+                maybeAddCooldowns(player, selItem);
+                if (foodProperties != null
+                        && player.getFoodData().getFoodLevel() == foodLevelBefore
+                        && player.getFoodData().getSaturationLevel() == saturationBefore) {
+                    //the selected food's finishUsingItem did not apply its food properties:
+                    //apply them like vanilla eating would.
+                    result = player.eat(level, copy, foodProperties);
+                }
             }
             //livingEntity.releaseUsingItem();
             boolean success = swapWithSelected(livingEntity, result, mutable, selected);
