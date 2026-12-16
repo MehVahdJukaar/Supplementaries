@@ -19,7 +19,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.*;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -112,9 +111,13 @@ public class MiscUtils {
     public static void scheduleTickOverridingExisting(ServerLevel level, BlockPos pos, Block block, int delay) {
         var tick = new ScheduledTick<>(block, pos, level.getGameTime() + (long) delay, level.nextSubTickCount());
 
-        long l = ChunkPos.asLong(tick.pos());
+        var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+        if (chunk == null) {
+            level.scheduleTick(pos, block, delay);
+            return;
+        }
 
-        var container = (LevelChunkTicks<Block>) level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4).getBlockTicks();
+        var container = (LevelChunkTicks<Block>) chunk.getBlockTicks();
         container.removeIf(t -> t.pos().equals(tick.pos()) && t.type() == tick.type());
         container.schedule(tick);
     }
