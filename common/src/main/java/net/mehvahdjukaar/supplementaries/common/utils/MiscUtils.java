@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.ticks.LevelChunkTicks;
 import net.minecraft.world.ticks.ScheduledTick;
 import org.jetbrains.annotations.Nullable;
 
@@ -113,7 +114,7 @@ public class MiscUtils {
 
         long l = ChunkPos.asLong(tick.pos());
 
-        var container = level.getBlockTicks().allContainers.get(l);
+        var container = (LevelChunkTicks<Block>) level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4).getBlockTicks();
         container.removeIf(t -> t.pos().equals(tick.pos()) && t.type() == tick.type());
         container.schedule(tick);
     }
