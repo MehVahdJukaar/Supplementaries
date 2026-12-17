@@ -10,8 +10,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
-import java.util.Collections;
-
 //for etcetera
 class RubberCauldronInteraction implements FaucetTarget.BlState {
 
@@ -26,15 +24,7 @@ class RubberCauldronInteraction implements FaucetTarget.BlState {
             level.setBlockAndUpdate(pos, cauldron.defaultBlockState().setValue(prop, 1));
             return 1;
         }
-        if (state.is(cauldron)) {
-            int l = state.getValue(prop);
-            if (l < Collections.max(prop.getPossibleValues())) {
-                level.setBlockAndUpdate(pos, state.setValue(prop, l + 1));
-                return 1;
-            }
-            return 0;
-        }
-        //meta fluid, only goes in their cauldron
+        //already full (solid is the hardening stage), and rubber only goes in their cauldron
         return 0;
     }
 }
