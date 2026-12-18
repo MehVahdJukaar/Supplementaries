@@ -123,10 +123,11 @@ public abstract class ExplorationMapFunctionMixin extends LootItemConditionalFun
             if (replaceWithQuill) {
                 radius = Math.max(radius, CommonConfigs.Tweaks.QUILL_MIN_SEARCH_RADIUS.get());
             }
-            cir.setReturnValue(AdventurerMapsHandler.createMapOrQuill(context.getLevel(),
+            ItemStack map = AdventurerMapsHandler.createMapOrQuill(context.getLevel(),
                     BlockPos.containing(pos), targets,
                     radius, this.skipKnownStructures, this.zoom, marker,
-                    null, 0, replaceWithQuill));
+                    null, 0, replaceWithQuill);
+            cir.setReturnValue(map.isEmpty() ? stack : map);
         }
     }
 
