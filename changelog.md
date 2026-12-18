@@ -1,1 +1,1 @@
-- fixed a crash with grouper fixes #2228
+minor compat fixes
