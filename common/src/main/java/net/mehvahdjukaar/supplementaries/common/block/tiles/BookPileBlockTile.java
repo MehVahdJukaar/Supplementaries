@@ -9,6 +9,7 @@ import net.mehvahdjukaar.supplementaries.client.ModMaterials;
 import net.mehvahdjukaar.supplementaries.client.SpriteCoordinateUnExpander;
 import net.mehvahdjukaar.supplementaries.common.block.ModBlockProperties;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.BookPileBlock;
+import net.mehvahdjukaar.supplementaries.common.block.blocks.BookPileHorizontalBlock;
 import net.mehvahdjukaar.supplementaries.common.block.placeable_book.BookModelVisuals;
 import net.mehvahdjukaar.supplementaries.common.block.placeable_book.BookType;
 import net.mehvahdjukaar.supplementaries.common.block.placeable_book.PlaceableBookManager;
@@ -27,7 +28,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -44,10 +44,9 @@ public class BookPileBlockTile extends ItemDisplayTile implements IExtraModelDat
     public final boolean horizontal;
     //client only
     public final BooksList booksVisuals = new BooksList();
-    private float enchantPower = 0;
 
     public BookPileBlockTile(BlockPos pos, BlockState state) {
-        this(pos, state, false);
+        this(pos, state, state.getBlock() instanceof BookPileHorizontalBlock);
     }
 
     public BookPileBlockTile(BlockPos pos, BlockState state, boolean horizontal) {
@@ -133,16 +132,6 @@ public class BookPileBlockTile extends ItemDisplayTile implements IExtraModelDat
             this.level.setBlock(this.worldPosition,
                     this.getBlockState().setValue(BookPileBlock.BOOKS, actual), Block.UPDATE_CLIENTS);
         }
-        this.enchantPower = 0;
-        for (int i = 0; i < 4; i++) {
-            ItemStack itemStack = this.getItem(i);
-            if (itemStack.isEmpty()) continue;
-            Item item = itemStack.getItem();
-            BookType type = PlaceableBookManager.get(item, this.horizontal, level.registryAccess());
-            if (type != null) {
-                this.enchantPower += type.enchantPower();
-            }
-        }
     }
 
     private void consolidateBookPile() {
@@ -174,7 +163,14 @@ public class BookPileBlockTile extends ItemDisplayTile implements IExtraModelDat
     }
 
     public float getEnchantPower() {
-        return enchantPower;
+        //not cached: level is still null when the tile loads
+        float power = 0;
+        for (ItemStack stack : this.getItems()) {
+            if (stack.isEmpty()) continue;
+            BookType type = PlaceableBookManager.get(stack.getItem(), this.horizontal, level.registryAccess());
+            if (type != null) power += type.enchantPower();
+        }
+        return power;
     }
 
     @Override

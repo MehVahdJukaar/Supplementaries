@@ -45,6 +45,9 @@ public class HourGlassBlockTile extends ItemDisplayTile {
         }
 
         if (!pLevel.isClientSide) {
+            //not setChanged, the update hook resets progress
+            if (tile.progress != tile.prevProgress) pLevel.blockEntityChanged(pPos);
+
             int p;
             if (dir == Direction.DOWN) {
                 p = 1 + (int) ((1 - tile.progress) * 14f);
@@ -103,11 +106,12 @@ public class HourGlassBlockTile extends ItemDisplayTile {
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        this.progress = tag.getFloat("Progress");
-        this.prevProgress = tag.getFloat("PrevProgress");
         this.cachedTexture = null;
         this.sandData = null;
         super.loadAdditional(tag, registries);
+        //after super, it resets them
+        this.progress = tag.getFloat("Progress");
+        this.prevProgress = tag.getFloat("PrevProgress");
     }
 
     @Override

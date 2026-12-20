@@ -246,9 +246,10 @@ public class JarBlockTile extends ItemDisplayTile implements IMobContainerProvid
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+        //before super, its update needs the fluid
         this.getOrCreateFluidTank(registries).load(tag, registries);
         this.mobContainer.load(tag, registries);
+        super.loadAdditional(tag, registries);
     }
 
     @Override

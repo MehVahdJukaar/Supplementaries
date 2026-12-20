@@ -54,10 +54,14 @@ public class EndermanSkullBlockTile extends SkullBlockEntity {
         } else {
             boolean watched = isBeingWatched(level, pos, state);
 
+            int oldWatchTime = tile.watchTime;
             if (!watched) {
                 tile.watchTime = 0;
             } else {
                 tile.watchTime++;
+            }
+            if (tile.watchTime != oldWatchTime) {
+                level.blockEntityChanged(pos);
             }
             int wantedPower = Mth.clamp((watched ? 1 + (tile.watchTime / CommonConfigs.Redstone.ENDERMAN_HEAD_INCREMENT.get()) : 0), 0, 15);
             if (state.getValue(WATCHED) != watched || state.getValue(EndermanSkullBlock.POWER) != wantedPower) {

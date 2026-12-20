@@ -199,8 +199,8 @@ public class NoticeBoardBlockTile extends ItemDisplayTile implements Nameable, I
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
         this.pageIndex = tag.getInt("PageNumber");
+        super.loadAdditional(tag, registries);
         this.textHolder.load(tag, registries, worldPosition);
     }
 
