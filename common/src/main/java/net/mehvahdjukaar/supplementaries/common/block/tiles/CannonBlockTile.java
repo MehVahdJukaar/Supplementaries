@@ -141,7 +141,7 @@ public class CannonBlockTile extends OpenableContainerBlockTile implements IOneU
             this.fuseTimer -= 1;
             if (this.fuseTimer <= 0) {
                 this.fire();
-                if (this.level != null) {
+                if (this.level != null && isInWorld()) {
                     this.level.blockEntityChanged(this.worldPosition);
                 }
             }
@@ -270,7 +270,8 @@ public class CannonBlockTile extends OpenableContainerBlockTile implements IOneU
 
     @Override
     public void setChanged() {
-        super.setChanged();
+        //boat cannons sit at 0,0,0, nothing to mark there
+        if (isInWorld()) super.setChanged();
         //recomputes it
         maybeRefreshTrajectoryData();
         // push a block update when the gunpowder-loaded state flips so the renderer can swap textures

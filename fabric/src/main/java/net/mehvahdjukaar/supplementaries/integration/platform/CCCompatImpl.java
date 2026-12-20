@@ -57,7 +57,7 @@ public class CCCompatImpl {
             this.tile = tile;
         }
 
-        @LuaFunction
+        @LuaFunction(mainThread = true)
         public void setNarrator(SpeakerBlockTile.Mode mode) {
             tile.setMode(mode);
             tile.setChanged();
@@ -73,7 +73,7 @@ public class CCCompatImpl {
             return tile.getMessage(false).getString();
         }
 
-        @LuaFunction
+        @LuaFunction(mainThread = true)
         public void setMessage(String message) {
             tile.setMessage(Component.literal(message));
             tile.setChanged();
@@ -84,7 +84,7 @@ public class CCCompatImpl {
             return tile.getName().getString();
         }
 
-        @LuaFunction
+        @LuaFunction(mainThread = true)
         public void setName(String name) {
             tile.setCustomName(Component.literal(name));
             tile.setChanged();
@@ -95,13 +95,13 @@ public class CCCompatImpl {
             return tile.getVolume();
         }
 
-        @LuaFunction
+        @LuaFunction(mainThread = true)
         public void setVolume(double volume) {
             tile.setVolume(volume);
             tile.setChanged();
         }
 
-        @LuaFunction
+        @LuaFunction(mainThread = true)
         public void activate() {
             tile.sendMessage();
         }
@@ -157,13 +157,14 @@ public class CCCompatImpl {
             return angles.yaw();
         }
 
-        @LuaFunction
+        @LuaFunction(mainThread = true)
         public void setYaw(double value) {
             Quaternionf orientation = tile.getLocalOrientation(1);
             EntityAngles angles = EntityAngles.fromQuaternion(orientation);
             angles = EntityAngles.of(angles.pitch(), (float) value); //both deg
 
             tile.setLocalOrientation(angles.toQuaternion());
+            tile.setChanged();
             tile.syncToClients(false);
         }
 
@@ -174,7 +175,7 @@ public class CCCompatImpl {
             return angles.pitch();
         }
 
-        @LuaFunction
+        @LuaFunction(mainThread = true)
         public void setPitch(double value) {
             Quaternionf orientation = tile.getLocalOrientation(1);
             EntityAngles angles = EntityAngles.fromQuaternion(orientation);
@@ -182,6 +183,7 @@ public class CCCompatImpl {
 
             tile.setLocalOrientation(angles.toQuaternion());
 
+            tile.setChanged();
             tile.syncToClients(false);
         }
 
@@ -190,14 +192,15 @@ public class CCCompatImpl {
             return tile.getPowerLevel();
         }
 
-        @LuaFunction
+        @LuaFunction(mainThread = true)
         public void setPower(int inPower) {
             byte power = (byte) Math.clamp(inPower, 1, CannonBlockTile.MAX_POWER_LEVEL);
             tile.setFirePower(power);
+            tile.setChanged();
             tile.syncToClients(false);
         }
 
-        @LuaFunction
+        @LuaFunction(mainThread = true)
         public void ignite() {
             tile.ignite(null);
         }

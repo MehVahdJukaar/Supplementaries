@@ -149,6 +149,8 @@ public class SafeBlockTile extends OpenableContainerBlockTile implements IOwnerP
         this.owner = null;
         this.password = null;
         this.setChanged();
+        if (this.level != null)
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_CLIENTS);
     }
 
     @Nullable
