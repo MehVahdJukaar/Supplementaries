@@ -258,10 +258,11 @@ public class JarBlockTile extends ItemDisplayTile implements IMobContainerProvid
 
     @Override
     protected void loadAdditional(ValueInput input) {
-        super.loadAdditional(input);
+        //before super, its update needs the fluid
         //not sure about lookup here
         this.getOrCreateFluidTank(input.lookup()).load(input);
         this.mobContainer.load(input);
+        super.loadAdditional(input);
     }
 
     @Override

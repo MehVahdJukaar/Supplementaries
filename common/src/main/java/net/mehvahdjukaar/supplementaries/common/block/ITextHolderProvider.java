@@ -43,6 +43,10 @@ public interface ITextHolderProvider extends IOneUserInteractable, IWashable, IW
     default boolean tryWash(Level level, BlockPos pos, BlockState state, Vec3 hitVec) {
         if (this.isWaxed()) {
             this.setWaxed(false);
+            if (this instanceof BlockEntity be) {
+                be.setChanged();
+                level.sendBlockUpdated(pos, state, state, 3);
+            }
             return true;
         }
         boolean success = false;

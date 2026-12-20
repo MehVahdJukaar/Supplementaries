@@ -146,6 +146,9 @@ public class CannonBlockTile extends OpenableContainerBlockTile implements IOneU
             this.fuseTimer -= 1;
             if (this.fuseTimer <= 0) {
                 this.fire();
+                if (this.level != null) {
+                    this.level.blockEntityChanged(this.worldPosition);
+                }
             }
         }
     }

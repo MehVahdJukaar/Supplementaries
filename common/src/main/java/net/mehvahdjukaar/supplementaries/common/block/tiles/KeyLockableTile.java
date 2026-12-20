@@ -33,6 +33,7 @@ public class KeyLockableTile extends BlockEntity implements IKeyLockable {
     @Override
     public void clearPassword() {
         this.password = null;
+        this.setChanged();
     }
 
     @Override
@@ -43,6 +44,7 @@ public class KeyLockableTile extends BlockEntity implements IKeyLockable {
     @Override
     public void setPassword(String password) {
         this.password = password;
+        this.setChanged();
     }
 
     //returns true if door has to open

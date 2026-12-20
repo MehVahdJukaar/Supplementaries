@@ -149,6 +149,7 @@ public class SafeBlockTile extends OpenableContainerBlockTile implements IOwnerP
     @Override
     public void setPassword(String password) {
         this.password = password;
+        this.setChanged();
     }
 
     @Override
@@ -156,6 +157,7 @@ public class SafeBlockTile extends OpenableContainerBlockTile implements IOwnerP
         this.ownerName = null;
         this.owner = null;
         this.password = null;
+        this.setChanged();
     }
 
     @Nullable

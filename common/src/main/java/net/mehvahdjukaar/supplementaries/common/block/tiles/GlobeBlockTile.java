@@ -48,6 +48,9 @@ public class GlobeBlockTile extends BlockEntity implements Nameable {
         if (tile.decaySpin()) {
             pLevel.updateNeighbourForOutputSignal(pPos, pState.getBlock());
         }
+        if (tile.yaw != tile.prevYaw) {
+            pLevel.blockEntityChanged(pPos);
+        }
     }
 
     public boolean decaySpin() {

@@ -206,8 +206,8 @@ public class NoticeBoardBlockTile extends ItemDisplayTile implements Nameable, I
 
     @Override
     protected void loadAdditional(ValueInput input) {
-        super.loadAdditional(input);
         this.pageIndex = input.getIntOr("PageNumber", 0);
+        super.loadAdditional(input);
         this.textHolder.load(input, level, worldPosition);
     }
 

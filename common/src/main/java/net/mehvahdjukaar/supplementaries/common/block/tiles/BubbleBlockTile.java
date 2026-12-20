@@ -33,6 +33,7 @@ public class BubbleBlockTile extends BlockEntity {
             int lifetime = CommonConfigs.Tools.BUBBLE_LIFETIME.get();
             if (lifetime == 10000) return;
             tile.age++;
+            pLevel.blockEntityChanged(pPos);
             if ((tile.age + 5) % 20 == 0) {
                 for (Direction d : Direction.values()) {
                     if (tile.level.getBlockState(tile.getBlockPos().relative(d)).is(ModRegistry.SOAP_BLOCK.get())) {
