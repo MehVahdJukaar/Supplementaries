@@ -1,1 +1,1 @@
-minor compat fixes
+- fixes some random issues related to block entity load and saving order

@@ -3,7 +3,6 @@ package net.mehvahdjukaar.supplementaries.common.worldgen;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderSet;
@@ -12,21 +11,19 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.MultifaceBlock;
+import net.minecraft.world.level.block.MultifaceSpreader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 
 import java.util.Collection;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
-import java.util.stream.Stream;
 
 public class BarnaclesMultifaceGrowthFeature extends Feature<BarnaclesMultifaceGrowthFeature.Config> {
 
@@ -35,31 +32,36 @@ public class BarnaclesMultifaceGrowthFeature extends Feature<BarnaclesMultifaceG
     }
 
     public static boolean placeGrowthIfPossible(WorldGenLevel level, BlockPos pos, BlockState state, Config config, RandomSource random, Collection<Direction> directions) {
+        if (config.requiresWater && (state.getFluidState().isEmpty())) return false;
         BlockPos.MutableBlockPos mutableBlockPos = pos.mutable();
-        Iterator<Direction> sides = directions.iterator();
 
-        Direction direction;
-        BlockState blockState;
-        do {
-            if (!sides.hasNext()) {
-                return false;
+        for (Direction direction : directions) {
+            BlockState b = level.getBlockState(mutableBlockPos.setWithOffset(pos, direction));
+            if (cantBePlacedOn(b, config)) continue;
+
+            BlockState blockState2 = config.placeBlock.getStateForPlacement(state, level, pos, direction);
+            if (blockState2 != null) {
+                level.setBlock(pos, blockState2, 3);
+                if (random.nextFloat() < config.chanceOfSpreading) {
+                    spreadFromFace(level, pos, blockState2, direction, config, random);
+                }
+                return true;
             }
-
-            direction = sides.next();
-            blockState = level.getBlockState(mutableBlockPos.setWithOffset(pos, direction));
-        } while (cantBePlacedOn(blockState, config));
-
-        BlockState blockState2 = config.placeBlock.getStateForPlacement(state, level, pos, direction);
-        if (blockState2 == null) {
-            return false;
-        } else {
-            level.setBlock(pos, blockState2, 3);
-            if (random.nextFloat() < config.chanceOfSpreading) {
-                config.placeBlock.getSpreader().spreadFromFaceTowardRandomDirection(blockState2, level, pos,
-                        direction, random, false);
-            }
-            return true;
         }
+        return false;
+    }
+
+    //so spreader handles the blacklist
+    private static boolean spreadFromFace(WorldGenLevel level, BlockPos pos, BlockState state, Direction face, Config config, RandomSource random) {
+        MultifaceSpreader spreader = config.placeBlock.getSpreader();
+        for (Direction dir : Direction.allShuffled(random)) {
+            var target = spreader.getSpreadFromFaceTowardDirection(state, level, pos, face, dir, (l, p, to) ->
+                    spreader.config.canSpreadInto(l, p, to) && !cantBePlacedOn(l.getBlockState(to.pos().relative(to.face())), config));
+            if (target.isPresent()) {
+                return spreader.spreadToFace(level, target.get(), false).isPresent();
+            }
+        }
+        return false;
     }
 
     private static boolean cantBePlacedOn(BlockState state, Config config) {
@@ -70,13 +72,6 @@ public class BarnaclesMultifaceGrowthFeature extends Feature<BarnaclesMultifaceG
         return state.isAir() || state.is(Blocks.WATER);
     }
 
-    private static boolean isCliffFace(BlockPos pos, Level leve, Direction myFace) {
-        if (myFace.getAxis().isVertical()) return false;
-        BlockState onBlock = leve.getBlockState(pos.relative(myFace.getOpposite()));
-
-        return false;
-    }
-
     @Override
     public boolean place(FeaturePlaceContext<Config> context) {
         WorldGenLevel worldGenLevel = context.level();
@@ -85,41 +80,49 @@ public class BarnaclesMultifaceGrowthFeature extends Feature<BarnaclesMultifaceG
         Config config = context.config();
         BlockState startState = worldGenLevel.getBlockState(startPos);
         if (startState.is(config.placeBlock)) {
-            //TODO: change
-            config.placeBlock.getSpreader().spreadFromRandomFaceTowardRandomDirection(
-                    startState, worldGenLevel, startPos, randomSource);
-            return true;
+            for (Direction d : Direction.allShuffled(randomSource)) {
+                if (MultifaceBlock.hasFace(startState, d) && spreadFromFace(worldGenLevel, startPos, startState, d, config, randomSource)) {
+                    return true;
+                }
+            }
+            return false;
         }
         if (!isAirOrWater(startState)) {
             return false;
         } else {
             Collection<Direction> allDirs = config.getShuffledDirections(randomSource);
-            if (placeGrowthIfPossible(worldGenLevel, startPos, worldGenLevel.getBlockState(startPos), config, randomSource, allDirs)) {
+            if (placeGrowthIfPossible(worldGenLevel, startPos, startState, config, randomSource, allDirs)) {
                 return true;
             } else {
                 //we are in air or water but cant attach HERE, we try to find a wall
                 BlockPos.MutableBlockPos mutableBlockPos = startPos.mutable();
-                boolean placed = false;
                 for (Direction direction : allDirs) {
                     mutableBlockPos.set(startPos);
-                    List<Direction> list2 = config.getShuffledDirectionsExcept(randomSource, direction.getOpposite());
+                    BlockState freeState = startState;
 
-                    for (int i = 0; i < config.searchRange; ++i) {
-                        mutableBlockPos.setWithOffset(startPos, direction);
-                        BlockState blockState = worldGenLevel.getBlockState(mutableBlockPos);
-                        if (!isAirOrWater(blockState) && !blockState.is(config.placeBlock)) {
-                            break;
+                    int range;
+                    if (direction.getAxis().isHorizontal()) {
+                        range = Math.min(config.searchRange, 10);
+                    } else {
+                        range = config.searchRange;
+                    }
+
+                    for (int i = 0; i < range; ++i) {
+                        BlockState blockState = worldGenLevel.getBlockState(mutableBlockPos.move(direction));
+                        if (isAirOrWater(blockState) || blockState.is(config.placeBlock)) {
+                            freeState = blockState;
+                            continue;
                         }
 
-                        if (placeGrowthIfPossible(worldGenLevel, mutableBlockPos, blockState, config, randomSource, list2)) {
-                            placed = true;
+                        mutableBlockPos.move(direction.getOpposite());
+                        if (placeGrowthIfPossible(worldGenLevel, mutableBlockPos, freeState, config, randomSource, List.of(direction))) {
                             return true;
-
                         }
+                        break;
                     }
                 }
 
-                return placed;
+                return false;
             }
         }
     }
@@ -162,11 +165,10 @@ public class BarnaclesMultifaceGrowthFeature extends Feature<BarnaclesMultifaceG
             }
         }
 
-        public List<Direction> getShuffledDirectionsExcept(RandomSource random, Direction direction) {
-            return Util.toShuffledList(Stream.of(Direction.values()).filter((direction2) -> direction2 != direction), random);
-        }
-
         public Collection<Direction> getShuffledDirections(RandomSource random) {
+            if (environment == PlacementEnvironment.CLIFFS) {
+                return Direction.Plane.HORIZONTAL.shuffledCopy(random);
+            }
             return Direction.allShuffled(random);
         }
     }

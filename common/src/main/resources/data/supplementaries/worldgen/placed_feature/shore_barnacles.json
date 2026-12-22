@@ -1,5 +1,5 @@
 {
-  "feature": "supplementaries:barnacles_patch",
+  "feature": "supplementaries:shore_barnacles_patch",
   "placement": [
     {
       "type": "minecraft:count",
@@ -10,7 +10,7 @@
       "height": {
         "type": "minecraft:uniform",
         "max_inclusive": {
-          "absolute": 63
+          "absolute": 62
         },
         "min_inclusive": {
           "absolute": 60
@@ -19,6 +19,18 @@
     },
     {
       "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:surface_relative_threshold_filter",
+      "heightmap": "OCEAN_FLOOR",
+      "max_inclusive": 8
+    },
+    {
+      "predicate": {
+        "blocks": "minecraft:water",
+        "type": "minecraft:matching_blocks"
+      },
+      "type": "minecraft:block_predicate_filter"
     },
     {
       "type": "minecraft:biome"

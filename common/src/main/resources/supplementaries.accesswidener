@@ -148,3 +148,4 @@ accessible field net/minecraft/world/level/block/FlowerPotBlock POTTED_BY_CONTEN
 accessible field net/minecraft/world/level/block/ColoredFallingBlock dustColor Lnet/minecraft/util/ColorRGBA;
 accessible method net/minecraft/world/level/Explosion getIndirectSourceEntityInternal (Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/entity/LivingEntity;
 
+accessible field net/minecraft/world/level/block/MultifaceSpreader config Lnet/minecraft/world/level/block/MultifaceSpreader$SpreadConfig;
