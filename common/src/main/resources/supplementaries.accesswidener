@@ -163,3 +163,5 @@ accessible field net/minecraft/client/player/ClientInput moveVector Lnet/minecra
 
 #blackboard pixels, moonlight AW isnt transitive on fabric
 accessible field net/minecraft/client/renderer/texture/SpriteContents originalImage Lcom/mojang/blaze3d/platform/NativeImage;
+
+accessible field net/minecraft/world/level/block/MultifaceSpreader config Lnet/minecraft/world/level/block/MultifaceSpreader$SpreadConfig;

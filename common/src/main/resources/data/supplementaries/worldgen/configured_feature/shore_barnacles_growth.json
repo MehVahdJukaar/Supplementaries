@@ -1,0 +1,10 @@
+{
+  "type": "supplementaries:barnacles_multiface_growth",
+  "config": {
+    "block": "supplementaries:barnacles",
+    "cant_be_placed_on": "#supplementaries:barnacles_blacklist",
+    "chance_of_spreading": 1.0,
+    "placement_environment": "cliffs",
+    "search_range": 5
+  }
+}
