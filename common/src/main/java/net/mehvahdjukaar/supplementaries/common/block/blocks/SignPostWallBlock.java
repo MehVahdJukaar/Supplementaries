@@ -4,6 +4,7 @@ import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.mehvahdjukaar.moonlight.api.block.IPlayerPickBlock;
 import net.mehvahdjukaar.moonlight.api.block.WaterBlock;
 import net.mehvahdjukaar.moonlight.api.util.math.MthUtils;
+import net.mehvahdjukaar.supplementaries.common.block.ModBlockProperties;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.SignPostBlockTile;
 import net.mehvahdjukaar.supplementaries.common.items.SignPostItem;
 import net.minecraft.core.BlockPos;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -42,6 +44,7 @@ import net.minecraft.util.RandomSource;
 public class SignPostWallBlock extends WaterBlock implements IPlayerPickBlock, EntityBlock {
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
+    private static final BooleanProperty MIRROR_TILE = ModBlockProperties.MIRROR_TILE;
 
     protected static final VoxelShape SHAPE_NORTH = Block.box(0.0D, 1.0D, 14.0D, 16.0D, 15.0D, 16.0D);
     protected static final VoxelShape SHAPE_SOUTH = MthUtils.rotateVoxelShape(SHAPE_NORTH, Direction.SOUTH);
@@ -51,12 +54,14 @@ public class SignPostWallBlock extends WaterBlock implements IPlayerPickBlock, E
 
     public SignPostWallBlock(Properties properties) {
         super(properties);
+        this.registerDefaultState(this.defaultBlockState().setValue(MIRROR_TILE, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(FACING);
+        // builder.add(FACING);
+        builder.add(FACING, MIRROR_TILE);
     }
 
     @Override
@@ -167,7 +172,9 @@ public class SignPostWallBlock extends WaterBlock implements IPlayerPickBlock, E
 
     @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
-        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+        if (mirror == Mirror.NONE) return state;
+        return state.setValue(FACING, mirror.mirror(state.getValue(FACING)))
+                .cycle(MIRROR_TILE);
     }
 
     @Override

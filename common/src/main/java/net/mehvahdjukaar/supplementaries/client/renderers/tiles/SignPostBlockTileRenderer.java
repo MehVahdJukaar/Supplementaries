@@ -148,7 +148,7 @@ public class SignPostBlockTileRenderer implements BlockEntityRenderer<SignPostBl
 
         if (signDown.active() && !lod.isPlaneCulled(signDown.getNormal(), offset, 0)) {
             Vector3f normalVector = new Vector3f(1, 0, 0);
-            normalVector.rotateY(signUp.yaw() * Mth.DEG_TO_RAD);
+            normalVector.rotateY(signDown.yaw() * Mth.DEG_TO_RAD);
 
             var textProperties = tile.getTextHolder(1).computeRenderProperties(state.lightCoords, normalVector, lod::isVeryNear);
             //  state.down = new SignText(signDown, tile.getTextHolder(0).getRenderMessages(0, font), textProperties);

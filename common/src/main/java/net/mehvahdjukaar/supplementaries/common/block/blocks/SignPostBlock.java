@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -36,16 +37,18 @@ import java.util.Optional;
 public class SignPostBlock extends FenceMimicBlock implements IPlayerPickBlock, EntityBlock, IRotatable {
 
     private static final EnumProperty<Rotation> ROTATE_TILE = ModBlockProperties.ROTATE_TILE;
+    private static final BooleanProperty MIRROR_TILE = ModBlockProperties.MIRROR_TILE;
 
     public SignPostBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.defaultBlockState().setValue(ROTATE_TILE, Rotation.NONE));
+        this.registerDefaultState(this.defaultBlockState().setValue(ROTATE_TILE, Rotation.NONE)
+                .setValue(MIRROR_TILE, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(ROTATE_TILE);
+        builder.add(ROTATE_TILE, MIRROR_TILE);
     }
 
     @Override
@@ -110,14 +113,16 @@ public class SignPostBlock extends FenceMimicBlock implements IPlayerPickBlock, 
     @Override
     protected BlockState rotate(BlockState state, Rotation rotation) {
         BlockState s = super.rotate(state, rotation);
-        s.setValue(ROTATE_TILE, s.getValue(ROTATE_TILE).getRotated(rotation));
-        return s;
+        return s.setValue(ROTATE_TILE, s.getValue(ROTATE_TILE).getRotated(rotation));
     }
 
-    //nobody uses this anyways we can get away with not having it...saves 4 states
     @Override
     protected BlockState mirror(BlockState state, Mirror mirror) {
-        return super.mirror(state, mirror);
+        if (mirror == Mirror.NONE) return state;
+        int rot = mirror.mirror(state.getValue(ROTATE_TILE).ordinal(), 4);
+        return super.mirror(state, mirror)
+                .setValue(ROTATE_TILE, Rotation.values()[rot])
+                .cycle(MIRROR_TILE);
     }
 
     @VirtualOverride("neoforge")
