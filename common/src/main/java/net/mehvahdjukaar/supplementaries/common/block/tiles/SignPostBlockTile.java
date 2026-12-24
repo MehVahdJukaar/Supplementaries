@@ -12,7 +12,6 @@ import net.mehvahdjukaar.supplementaries.client.screens.SignPostScreen;
 import net.mehvahdjukaar.supplementaries.common.block.ITextHolderProvider;
 import net.mehvahdjukaar.supplementaries.common.block.ModBlockProperties;
 import net.mehvahdjukaar.supplementaries.common.block.TextHolder;
-import net.mehvahdjukaar.supplementaries.common.block.blocks.CannonBlock;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.StickBlock;
 import net.mehvahdjukaar.supplementaries.common.items.SignPostItem;
 import net.mehvahdjukaar.supplementaries.integration.CompatHandler;
@@ -118,6 +117,8 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
         this.framed = tag.getBoolean("Framed");
         this.signUp.load(tag.getCompound("SignUp"), registries, this.worldPosition);
         this.signDown.load(tag.getCompound("SignDown"), registries, this.worldPosition);
+        this.addStructureTransform(signUp);
+        this.addStructureTransform(this.signDown);
         if (tag.contains("Waxed")) {
             this.isWaxed = tag.getBoolean("Waxed");
         }
@@ -126,9 +127,38 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
         }
     }
 
-    //TODO: add this
     private float getStructureYaw() {
-        return this.getBlockState().getValue(CannonBlock.ROTATE_TILE).ordinal() * 90;
+        BlockState state = this.getBlockState();
+        if (!state.hasProperty(ModBlockProperties.ROTATE_TILE)) return 0;
+
+        return -state.getValue(ModBlockProperties.ROTATE_TILE).ordinal() * 90;
+    }
+
+    private void addStructureTransform(Sign sign) {
+        BlockState s = this.getBlockState();
+        boolean mirrored = s.getValue(ModBlockProperties.MIRROR_TILE);
+        if (mirrored) sign.toggleDirection();
+        if (s.hasProperty(HorizontalDirectionalBlock.FACING)) {
+            sign.setYaw(getWallYaw(s));
+        } else {
+            float yaw = mirrored ? 180 - sign.yaw : sign.yaw;
+            sign.setYaw(yaw + this.getStructureYaw());
+        }
+    }
+
+    private CompoundTag saveWithoutStructureTransform(Sign sign, HolderLookup.Provider registries) {
+        CompoundTag tag = sign.save(registries);
+        float yaw = sign.yaw - this.getStructureYaw();
+        if (this.getBlockState().getValue(ModBlockProperties.MIRROR_TILE)) {
+            yaw = 180 - yaw;
+            tag.putBoolean("Left", !sign.left);
+        }
+        tag.putFloat("Yaw", yaw);
+        return tag;
+    }
+
+    private static float getWallYaw(BlockState state) {
+        return 90 - state.getValue(HorizontalDirectionalBlock.FACING).toYRot();
     }
 
     @Override
@@ -152,8 +182,8 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
             tag.remove("Mimic");
         }
         tag.putBoolean("Framed", this.framed);
-        tag.put("SignUp", this.signUp.save(registries));
-        tag.put("SignDown", this.signDown.save(registries));
+        tag.put("SignUp", this.saveWithoutStructureTransform(this.signUp, registries));
+        tag.put("SignDown", this.saveWithoutStructureTransform(this.signDown, registries));
         if (isWaxed) tag.putBoolean("Waxed", isWaxed);
     }
 
@@ -199,7 +229,7 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
             sign.active = true;
             sign.woodType = woodType;
             if (this.getBlockState().hasProperty(HorizontalDirectionalBlock.FACING)) {
-                sign.setYaw(90 - this.getBlockState().getValue(HorizontalDirectionalBlock.FACING).toYRot());
+                sign.setYaw(getWallYaw(this.getBlockState()));
             } else {
                 sign.setYaw(90 + r * -22.5f);
             }
