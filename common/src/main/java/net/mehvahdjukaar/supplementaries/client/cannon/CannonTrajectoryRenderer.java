@@ -10,7 +10,7 @@ import net.mehvahdjukaar.supplementaries.client.ModRenderTypes;
 import net.mehvahdjukaar.supplementaries.common.block.cannon.BallisticTrajectory;
 import net.mehvahdjukaar.supplementaries.common.block.cannon.ShootingMode;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.CannonBlockTile;
-import net.mehvahdjukaar.moonlight.api.integration.SableCompatClient;
+import net.mehvahdjukaar.moonlight.api.integration.SableCompat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -48,7 +48,7 @@ public class CannonTrajectoryRenderer {
         Quaternionf localOrientation = tile.getLocalOrientation(partialTicks);
 
         //gravity is world aligned so the parabola gets drawn in world space, not in the sublevel's tilted one
-        var world = SableCompatClient.projectOutOfSubLevel(tile, localPos, localOrientation, partialTicks);
+        var world = SableCompat.projectOutOfSubLevel(tile, localPos, localOrientation, partialTicks);
         boolean onSubLevel = world.onSubLevel();
         float yaw = EntityAngles.fromQuaternion(world.orientation()).yawRad();
         boolean hitAir = shootingMode == ShootingMode.STRAIGHT || trajectory.miss() ||

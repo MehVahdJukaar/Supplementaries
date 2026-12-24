@@ -71,6 +71,7 @@ public class CannonBlock extends DirectionalBlock implements EntityBlock, ILight
     public static final int MAX_POWER_LEVELS = 4;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public static final EnumProperty<Rotation> ROTATE_TILE = ModBlockProperties.ROTATE_TILE;
+    public static final BooleanProperty MIRROR_TILE = ModBlockProperties.MIRROR_TILE;
     public static final MapCodec<CannonBlock> CODEC = simpleCodec(CannonBlock::new);
     protected static final EnumMap<Direction, VoxelShape> SHAPES = MthUtils.getAllRotatedVoxelShapes(
             Block.box(0.0, 0.0, 0.0, 16.0, 16.0, 2.0));
@@ -80,6 +81,7 @@ public class CannonBlock extends DirectionalBlock implements EntityBlock, ILight
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.UP)
                 .setValue(ROTATE_TILE, Rotation.NONE)
+                .setValue(MIRROR_TILE, false)
                 .setValue(POWERED, false));
     }
 
@@ -106,7 +108,7 @@ public class CannonBlock extends DirectionalBlock implements EntityBlock, ILight
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(FACING, POWERED, ROTATE_TILE);
+        builder.add(FACING, POWERED, ROTATE_TILE, MIRROR_TILE);
     }
 
     @Override
@@ -140,8 +142,11 @@ public class CannonBlock extends DirectionalBlock implements EntityBlock, ILight
 
     @Override
     public BlockState mirror(BlockState state, Mirror mirrorIn) {
-        return state.rotate(mirrorIn.getRotation(state.getValue(FACING)));
-        //  .setValue(ROTATE_TILE, mirrorIn.ro(Rotation.CLOCKWISE_180)); //todo: bug here
+        if (mirrorIn == Mirror.NONE) return state;
+        int rot = mirrorIn.mirror(state.getValue(ROTATE_TILE).ordinal(), 4);
+        return state.setValue(FACING, mirrorIn.mirror(state.getValue(FACING)))
+                .setValue(ROTATE_TILE, Rotation.values()[rot])
+                .cycle(MIRROR_TILE);
     }
 
     @Override

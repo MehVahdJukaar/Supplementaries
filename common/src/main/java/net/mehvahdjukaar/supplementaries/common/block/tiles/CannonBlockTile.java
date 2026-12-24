@@ -690,9 +690,7 @@ public class CannonBlockTile extends OpenableContainerBlockTile implements IOneU
     }
 
     public void setLocalOrientation(Quaternionf localRot) {
-        //remove structure rot
-        Quaternionf structureRot = getStructureAdditionalRotation();
-        Quaternionf cannonRot = structureRot.invert().mul(localRot);
+        Quaternionf cannonRot = removeStructureTransform(this.getBlockState(), localRot);
         //clamp
         this.orientation.orient(this.restraint.clamp(cannonRot));
     }
@@ -705,9 +703,7 @@ public class CannonBlockTile extends OpenableContainerBlockTile implements IOneU
     }
 
     public Quaternionf getLocalOrientation(float partialTicks) {
-        Quaternionf rot = orientation.getRotation(partialTicks);
-        Quaternionf additionalRot = getStructureAdditionalRotation();
-        return additionalRot.mul(rot);
+        return addStructureTransform(this.getBlockState(), orientation.getRotation(partialTicks));
     }
 
     public Quaternionf getWorldOrientation(float partialTicks) {
@@ -718,9 +714,7 @@ public class CannonBlockTile extends OpenableContainerBlockTile implements IOneU
     }
 
     private Quaternionf getWantedLocalRotation() {
-        Quaternionf rot = orientation.getWantedRotation();
-        Quaternionf additionalRot = getStructureAdditionalRotation();
-        return additionalRot.mul(rot);
+        return addStructureTransform(this.getBlockState(), orientation.getWantedRotation());
     }
 
     public void setTrustedInternalAttributes(Quaternionf localRotation, byte firePower,
@@ -734,8 +728,31 @@ public class CannonBlockTile extends OpenableContainerBlockTile implements IOneU
         if (fire) this.ignite(controllingEntity);
     }
 
-    private Quaternionf getStructureAdditionalRotation() {
-        return Axis.YP.rotationDegrees(-this.getBlockState().getValue(CannonBlock.ROTATE_TILE).ordinal() * 90);
+    private static Quaternionf getStructureAdditionalRotation(BlockState state) {
+        return Axis.YP.rotationDegrees(-state.getValue(CannonBlock.ROTATE_TILE).ordinal() * 90);
+    }
+
+    private static Quaternionf addStructureTransform(BlockState state, Quaternionf rot) {
+        Quaternionf q;
+        if (state.getValue(CannonBlock.MIRROR_TILE)) {
+            q = mirrorX(rot);
+        } else {
+            q = new Quaternionf(rot);
+        }
+        return q.premul(getStructureAdditionalRotation(state));
+    }
+
+    private static Quaternionf removeStructureTransform(BlockState state, Quaternionf rot) {
+        Quaternionf q = rot.premul(getStructureAdditionalRotation(state).invert(), new Quaternionf());
+        if (state.getValue(CannonBlock.MIRROR_TILE)) {
+            return mirrorX(q);
+        } else {
+            return q;
+        }
+    }
+
+    private static Quaternionf mirrorX(Quaternionf q) {
+        return new Quaternionf(q.x, -q.y, -q.z, q.w);
     }
 
     public Vector3f getGlobalFacing(float partialTicks) {
@@ -798,8 +815,7 @@ public class CannonBlockTile extends OpenableContainerBlockTile implements IOneU
 
     //needed to persist aim into create contraptions
     public static CompoundTag saveAimInNBT(CompoundTag base, BlockState state, Quaternionf localRot, byte firePower) {
-        Quaternionf additional = Axis.YP.rotationDegrees(-state.getValue(CannonBlock.ROTATE_TILE).ordinal() * 90);
-        Quaternionf rig = localRot.mul(additional.invert(new Quaternionf()), new Quaternionf());
+        Quaternionf rig = removeStructureTransform(state, localRot);
         base.put("orientation", ExtraCodecs.QUATERNIONF.encodeStart(NbtOps.INSTANCE, rig).getOrThrow());
         base.putByte("fire_power", firePower);
         return base;
