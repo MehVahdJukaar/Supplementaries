@@ -8,7 +8,7 @@ import net.mehvahdjukaar.supplementaries.common.block.cannon.CannonUtils;
 import net.mehvahdjukaar.supplementaries.common.block.cannon.ShootingMode;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.CannonBlockTile;
 import net.mehvahdjukaar.supplementaries.common.entities.CannonBoatEntity;
-import net.mehvahdjukaar.supplementaries.integration.SableCompatClient;
+import net.mehvahdjukaar.moonlight.api.integration.SableCompat;
 import net.minecraft.client.Camera;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
@@ -146,7 +146,7 @@ public class CannonController {
             cannon.snapToWantedRotationInstantly();
         }
 
-        Vec3 centerCannonPos = SableCompatClient.projectOutOfSubLevel(cannon,
+        Vec3 centerCannonPos = SableCompat.projectOutOfSubLevel(cannon,
                 firstPerson ? cannon.getMuzzlePosition(partialTick) : cannon.getGlobalPosition(partialTick), partialTick);
 
         Vec3 targetCameraPos = firstPerson ? centerCannonPos : centerCannonPos.add(0, 2, 0);
@@ -178,17 +178,17 @@ public class CannonController {
             Vec3 actualCameraPos = camera.getPosition().add(lookDir2.normalize());
             Vec3 endPos = actualCameraPos.add(lookDir2.scale(maxRange));
 
-            hit = SableCompatClient.clipIncludingSubLevels(level, entity, actualCameraPos, endPos, partialTick);
+            hit = SableCompat.clipIncludingSubLevels(level, entity, actualCameraPos, endPos, partialTick);
 
             //this issolved in world space since sublevels are a thing. so pain
-            Vec3 cannonPos = SableCompatClient.projectOutOfSubLevel(cannon, cannon.getGlobalPosition(partialTick), partialTick);
+            Vec3 cannonPos = SableCompat.projectOutOfSubLevel(cannon, cannon.getGlobalPosition(partialTick), partialTick);
             BallisticTrajectory3D comp = CannonUtils.computeTrajectory(cannon, cannonPos, hit.getLocation(), shootingMode,
                     inside ? BallisticData.PLAYER : cannon.getBallisticData());
 
             if (comp != null) {
                 trajectory = comp.trajectory();
                 Quaternionf aim = EntityAngles.of(trajectory.pitch() * Mth.RAD_TO_DEG, comp.yaw() * Mth.RAD_TO_DEG).toQuaternion();
-                cannon.setWorldOrientation(SableCompatClient.rotateIntoSubLevel(cannon, aim, partialTick));
+                cannon.setWorldOrientation(SableCompat.rotateIntoSubLevel(cannon, aim, partialTick));
                 if (turnedLastTick) cannon.snapToWantedRotationInstantly();
                 turnedLastTick = true;
                 return true;
@@ -253,7 +253,9 @@ public class CannonController {
         if (!isActive()) return false;
 
         if (scrollDelta != 0) {
-            byte newPower = (byte) (1 + Math.floorMod((int) (cannon.getPowerLevel() - 1 + scrollDelta), CannonBlockTile.MAX_POWER_LEVEL));
+            //this can be less than 1 on trackpads even if vanilla counted a full step
+            int steps = scrollDelta > 0 ? Math.max(1, (int) scrollDelta) : Math.min(-1, (int) scrollDelta);
+            byte newPower = (byte) (1 + Math.floorMod(cannon.getPowerLevel() - 1 + steps, CannonBlockTile.MAX_POWER_LEVEL));
             if (newPower != cannon.getPowerLevel()) {
                 cannon.setFirePower(newPower);
                 needsToUpdateServer = true;

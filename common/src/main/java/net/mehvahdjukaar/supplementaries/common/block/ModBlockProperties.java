@@ -62,6 +62,7 @@ public class ModBlockProperties {
     public static final BooleanProperty DYED = BooleanProperty.create("dyed");
     public static final BooleanProperty OPEN_SIDES = BooleanProperty.create("open_sides");
     public static final EnumProperty<Rotation> ROTATE_TILE = EnumProperty.create("rotate_tile", Rotation.class);
+    public static final BooleanProperty MIRROR_TILE = BooleanProperty.create("mirror_tile");
 
     public static final IntegerProperty HOUR = IntegerProperty.create("hour", 0, 23);
     public static final IntegerProperty LIGHT_LEVEL_0_15 = IntegerProperty.create("light_level", 0, 15);
