@@ -253,8 +253,12 @@ public class CannonController {
         if (!isActive()) return false;
 
         if (scrollDelta != 0) {
-            //this can be less than 1 on trackpads even if vanilla counted a full step
-            int steps = scrollDelta > 0 ? Math.max(1, (int) scrollDelta) : Math.min(-1, (int) scrollDelta);
+            int steps;
+            if (scrollDelta > 0) {
+                steps = Math.max(1, (int) scrollDelta);
+            } else {
+                steps = Math.min(-1, (int) scrollDelta);
+            }
             byte newPower = (byte) (1 + Math.floorMod(cannon.getPowerLevel() - 1 + steps, CannonBlockTile.MAX_POWER_LEVEL));
             if (newPower != cannon.getPowerLevel()) {
                 cannon.setFirePower(newPower);
