@@ -1,6 +1,6 @@
 package net.mehvahdjukaar.supplementaries.common.misc.map_data;
 
-import com.google.common.base.Preconditions;
+import io.netty.buffer.ByteBuf;
 import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
 import net.mehvahdjukaar.moonlight.api.map.CustomMapData;
 import net.mehvahdjukaar.moonlight.api.map.MapDataRegistry;
@@ -15,6 +15,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -43,12 +44,6 @@ public class MapTintColorsHandler {
             MapDataRegistry.registerCustomMapSavedData(Supplementaries.res("color_data"), ColorData::new,
                     Patch.STREAM_CODEC);
     protected static final int DITHERING = 1;
-    //probably very dumb idea
-    private static final Map<Block, Integer> BLOCK_IDS_CACHE = new ConcurrentHashMap<>();
-    private static final Map<Integer, Block> IDS_TO_BLOCK_CACHE = new ConcurrentHashMap<>();
-    private static final Map<Holder<Biome>, Integer> BIOME_IDS_CACHE = new ConcurrentHashMap<>();
-    private static final Map<Integer, Holder<Biome>> IDS_TO_BIOME_CACHE = new ConcurrentHashMap<>();
-    // brightness index to block-biome pair mapping to a color
 
     public static void init() {
     }
@@ -77,35 +72,6 @@ public class MapTintColorsHandler {
             return block;
         }
         return null;
-    }
-
-    public static void clearIdCache() {
-        IDS_TO_BLOCK_CACHE.clear();
-        BLOCK_IDS_CACHE.clear();
-        IDS_TO_BIOME_CACHE.clear();
-        BIOME_IDS_CACHE.clear();
-    }
-
-    private static int getBlockId(Block block) {
-        return BLOCK_IDS_CACHE.computeIfAbsent(block, BuiltInRegistries.BLOCK::getId);
-    }
-
-    private static Block getBlockFromId(int id) {
-        return IDS_TO_BLOCK_CACHE.computeIfAbsent(id, BuiltInRegistries.BLOCK::byId);
-    }
-
-    private static int getBiomeId(Holder<Biome> biome, RegistryAccess registryAccess) {
-        return BIOME_IDS_CACHE.computeIfAbsent(biome, r -> {
-            var biomeReg = registryAccess.registryOrThrow(Registries.BIOME);
-            return biomeReg.getId(r.value());
-        });
-    }
-
-    private static Holder<Biome> getBiomeFromId(int id, RegistryAccess registryAccess) {
-        return IDS_TO_BIOME_CACHE.computeIfAbsent(id, r -> {
-            var biomeReg = registryAccess.registryOrThrow(Registries.BIOME);
-            return biomeReg.getHolder(r).orElseThrow();
-        });
     }
 
     public static class Counter implements CustomMapData.DirtyCounter {
@@ -154,17 +120,12 @@ public class MapTintColorsHandler {
     }
 
     public record BlockAndBiome(Block block, Holder<Biome> biome) {
-        public static BlockAndBiome of(Block block, Holder<Biome> biome) {
-            return new BlockAndBiome(block, biome);
-        }
     }
 
     public static class ColorData implements CustomMapData<MapTintColorsHandler.Counter, Patch>, BlockAndTintGetter {
 
         public static final int BIOME_SIZE = 4;
-        public static final String MIN_X = "min_x";
-        public static final String MAX_X = "max_x";
-        public static final String MIN_Z = "min_z";
+
         private final List<Holder<Biome>> biomesIndexesPalette = new ArrayList<>();
         private final List<Block> blockIndexesPalette = new ArrayList<>();
         private byte[][] data = null;
@@ -198,7 +159,7 @@ public class MapTintColorsHandler {
             if (bi >= blockIndexesPalette.size() || bli >= biomesIndexesPalette.size()) {
                 return null;
             }
-            return BlockAndBiome.of(blockIndexesPalette.get(bi), biomesIndexesPalette.get(bli));
+            return new BlockAndBiome(blockIndexesPalette.get(bi), biomesIndexesPalette.get(bli));
         }
 
         protected byte packPaletteIndex(BlockAndBiome entry) {
@@ -210,6 +171,16 @@ public class MapTintColorsHandler {
         protected int paletteIndex(int x, int z) {
             if (data == null || data[x] == null) return 0;
             return Byte.toUnsignedInt(data[x][z]);
+        }
+
+        private byte[] getOrCreateRow(int x) {
+            if (data == null) {
+                data = new byte[128][];
+            }
+            if (data[x] == null) {
+                data[x] = new byte[128];
+            }
+            return data[x];
         }
 
         private void addEntry(MapItemSavedData md, int x, int z, BlockAndBiome entry) {
@@ -240,34 +211,35 @@ public class MapTintColorsHandler {
                 changedBiome = false;
             }
 
-            if (data == null) {
-                data = new byte[128][];
-            }
-            if (data[x] == null) data[x] = new byte[128];
-            data[x][z] = packPaletteIndex(entry); //discard 0 index
+            byte[] row = getOrCreateRow(x);
+            row[z] = packPaletteIndex(entry); //discard 0 index
 
             this.setDirty(md, counter -> counter.markDirty(x, z, changedBiome, changedBlock));
         }
+
+        private void removeEntry(MapItemSavedData md, int x, int z) {
+            if(paletteIndex(x, z) == 0) return;
+            data[x][z] = 0;
+            this.setDirty(md, counter -> counter.markDirty(x, z, false, false));
+            for (byte b : data[x]) {
+                if (b != 0) return;
+            }
+            data[x] = null;
+        }
+
 
         @Override
         public void load(CompoundTag tag, HolderLookup.Provider provider) {
             if (tag.contains("palette")) {
                 CompoundTag t = tag.getCompound("palette");
 
-                int minX = 0;
-                int maxX = 127;
-                int minZ = 0;
-
-                for (int x = minX; x <= maxX; x++) {
-                    byte[] rowData = t.getByteArray("pos_" + x);
-
-                    if (data == null) {
-                        data = new byte[128][];
+                for (int x = 0; x < 128; x++) {
+                    String key = "pos_" + x;
+                    if (t.contains(key)) {
+                        byte[] rowData = t.getByteArray(key);
+                        byte[] row = getOrCreateRow(x);
+                        System.arraycopy(rowData, 0, row, 0, rowData.length);
                     }
-                    if (data[x] == null) {
-                        data[x] = new byte[128];
-                    }
-                    System.arraycopy(rowData, 0, data[x], minZ, rowData.length);
                 }
             }
             if (tag.contains("biomes")) {
@@ -306,12 +278,9 @@ public class MapTintColorsHandler {
             if (data != null) {
                 this.clearUnusedPalette();
                 CompoundTag t = new CompoundTag();
-                for (int x = 0; x <= 127; x++) {
+                for (int x = 0; x < 128; x++) {
                     if (data[x] != null) {
-                        byte[] rowData = new byte[127 - 0 + 1];
-
-                        System.arraycopy(data[x], 0, rowData, 0, rowData.length);
-                        t.putByteArray("pos_" + x, rowData);
+                        t.putByteArray("pos_" + x, data[x].clone());
                     }
                 }
                 tag.put("palette", t);
@@ -349,19 +318,13 @@ public class MapTintColorsHandler {
 
         @Override
         public Patch createUpdatePatch(Counter dc) {
-            int minX = dc.minDirtyX;
-            int maxX = dc.maxDirtyX;
             int minZ = dc.minDirtyZ;
-            int maxZ = dc.maxDirtyZ;
-            boolean pos = dc.posDirty;
-            boolean block = dc.blockDirty;
-            boolean biome = dc.biomesDirty;
             Int2ObjectArrayMap<byte[]> positions = null;
 
-            if (pos && data != null && ((minX != maxX) || (minZ != maxZ))) {
+            if (dc.posDirty && data != null) {
                 positions = new Int2ObjectArrayMap<>();
-                for (int x = minX; x <= maxX; x++) {
-                    byte[] rowData = new byte[maxZ - minZ + 1];
+                for (int x = dc.minDirtyX; x <= dc.maxDirtyX; x++) {
+                    byte[] rowData = new byte[dc.maxDirtyZ - minZ + 1];
                     //we need to send a contiguous array
                     if (data[x] != null) {
                         System.arraycopy(data[x], minZ, rowData, 0, rowData.length);
@@ -369,32 +332,18 @@ public class MapTintColorsHandler {
                     positions.put(x, rowData);
                 }
             }
-            return new Patch(minX, maxX, minZ, Optional.ofNullable(positions),
-                    biome ? Optional.of(biomesIndexesPalette) : Optional.empty(),
-                    block ? Optional.of(blockIndexesPalette) : Optional.empty());
-
+            return new Patch(minZ, Optional.ofNullable(positions),
+                    dc.biomesDirty ? Optional.of(List.copyOf(biomesIndexesPalette)) : Optional.empty(),
+                    dc.blockDirty ? Optional.of(List.copyOf(blockIndexesPalette)) : Optional.empty());
         }
 
         @Override
         public void applyUpdatePatch(Patch patch) {
             if (patch.positions.isPresent()) {
-                var positions = patch.positions.get();
-
-                int minX = patch.minX;
-                int maxX = patch.maxX;
-                int minZ = patch.minZ;
-
-                for (int x = minX; x <= maxX; x++) {
-
-                    if (data == null) {
-                        data = new byte[128][];
-                    }
-                    if (data[x] == null) {
-                        data[x] = new byte[128];
-                    }
-
-                    byte[] rowData = positions.get(x);
-                    System.arraycopy(Preconditions.checkNotNull(rowData), 0, data[x], minZ, rowData.length);
+                for (var e : patch.positions.get().int2ObjectEntrySet()) {
+                    byte[] rowData = e.getValue();
+                    byte[] row = getOrCreateRow(e.getIntKey());
+                    System.arraycopy(rowData, 0, row, patch.minZ, rowData.length) ;
                 }
             }
             if (patch.biomes.isPresent()) {
@@ -427,29 +376,23 @@ public class MapTintColorsHandler {
             return new Counter();
         }
 
-        public void markColored(int x, int z, Block block, Level level, BlockPos pos, MapItemSavedData data) {
+        public void markColored(int x, int z, Block block, Level level, BlockPos pos, MapItemSavedData md) {
             Block simplifiedBlock = getSimilarColoredBlock(block);
-            if (simplifiedBlock != null) {
-                boolean odd = x % 2 == 0 ^ z % 2 == 1;
-                pos = pos.offset((odd ? DITHERING : -DITHERING), 0, (odd ? DITHERING : -DITHERING));
-                //dither biomes
-                Holder<Biome> biome = level.getBiome(pos);
-                BlockAndBiome pair = BlockAndBiome.of(simplifiedBlock, biome);
-                if (!Objects.equals(this.getEntry(x, z), pair)) {
-                    this.addEntry(data, x, z, pair);
-                }
-            } else {
-                //remove unneded stufff
-                if (this.data != null && this.data[x] != null && this.data[x][z] != 0) {
-                    this.data[x][z] = 0;
-                    this.setDirty(data, counter -> counter.markDirty(x, z, false, false));
-                    for (var b : this.data[x]) {
-                        if (b != 0) return;
-                    }
-                    this.data[x] = null;
-                }
-                //TODO: clear biomes and blocks when they arent used anymore
+            if (simplifiedBlock == null) {
+                this.removeEntry(md, x, z);
+                return;
             }
+            //dither biomes
+            Holder<Biome> biome = level.getBiome(ditherPos(pos, x, z));
+            BlockAndBiome entry = new BlockAndBiome(simplifiedBlock, biome);
+            if (!entry.equals(this.getEntry(x, z))) {
+                this.addEntry(md, x, z, entry);
+            }
+        }
+
+        private static BlockPos ditherPos(BlockPos pos, int x, int z) {
+            int offset = (x + z) % 2 == 0 ? DITHERING : -DITHERING;
+            return pos.offset(offset, 0, offset);
         }
 
         @Nullable
@@ -496,12 +439,9 @@ public class MapTintColorsHandler {
                 if (pos == null || colorResolver == null) {
                     throw new IllegalStateException("Block position of Color resolvers were null. How? " + pos + colorResolver);
                 }
-                int x = pos.getX();
-                int z = pos.getZ();
                 Biome b = lastEntryHack.biome.value();
-                boolean odd = x % 2 == 0 ^ z % 2 == 1;
                 //used for position blend. not color blend. used for stuff like swamp
-                pos = pos.offset((odd ? DITHERING : -DITHERING), 0, (odd ? DITHERING : -DITHERING));
+                pos = ditherPos(pos, pos.getX(), pos.getZ());
                 return colorResolver.getColor(b, pos.getX() + 0.5, pos.getZ() + 0.5);
             }
             return 0;
@@ -516,93 +456,19 @@ public class MapTintColorsHandler {
     }
 
 
-    public record Patch(int minX, int maxX, int minZ, Optional<Int2ObjectArrayMap<byte[]>> positions,
+    public record Patch(int minZ, Optional<Int2ObjectArrayMap<byte[]>> positions,
                         Optional<List<Holder<Biome>>> biomes, Optional<List<Block>> blocks) {
 
-        public static final StreamCodec<RegistryFriendlyByteBuf, Patch> STREAM_CODEC = new StreamCodec<>() {
-            @Override
-            public Patch decode(RegistryFriendlyByteBuf buf) {
-                int minX = 0;
-                int maxX = 0;
-                int minZ = 0;
-                boolean hasPositions = buf.readBoolean();
-                Int2ObjectArrayMap<byte[]> positions = null;
-                if (hasPositions) {
-                    minX = buf.readInt();
-                    maxX = buf.readInt();
-                    minZ = buf.readInt();
-                    int size = buf.readVarInt();
-                    positions = new Int2ObjectArrayMap<>(size);
-                    for (int i = 0; i < size; i++) {
-                        int x = buf.readVarInt();
-                        byte[] rowData = buf.readByteArray();
-                        positions.put(x, rowData);
-                    }
-                }
+        private static final StreamCodec<ByteBuf, Int2ObjectArrayMap<byte[]>> POSITIONS_CODEC = ByteBufCodecs.map(
+                Int2ObjectArrayMap::new, ByteBufCodecs.VAR_INT, ByteBufCodecs.BYTE_ARRAY);
 
-                boolean hasBiomes = buf.readBoolean();
-                List<Holder<Biome>> biomes = null;
-                if (hasBiomes) {
-                    int size = buf.readVarInt();
-                    biomes = new ArrayList<>(size);
-                    for (int i = 0; i < size; i++) {
-                        int id = buf.readVarInt();
-                        biomes.add(getBiomeFromId(id, buf.registryAccess()));
-                    }
-                }
-
-                boolean hasBlocks = buf.readBoolean();
-                List<Block> blocks = null;
-                if (hasBlocks) {
-                    int size = buf.readVarInt();
-                    blocks = new ArrayList<>(size);
-                    for (int i = 0; i < size; i++) {
-                        int id = buf.readVarInt();
-                        blocks.add(getBlockFromId(id));
-                    }
-                }
-                return new Patch(minX, maxX, minZ, Optional.ofNullable(positions),
-                        Optional.ofNullable(biomes), Optional.ofNullable(blocks));
-
-            }
-
-            @Override
-            public void encode(RegistryFriendlyByteBuf buf, Patch patch) {
-                if (patch.positions.isPresent()) {
-                    buf.writeBoolean(true);
-                    buf.writeInt(patch.minX);
-                    buf.writeInt(patch.maxX);
-                    buf.writeInt(patch.minZ);
-                    Int2ObjectArrayMap<byte[]> positions = patch.positions.get();
-                    buf.writeVarInt(positions.size());
-                    for (var entry : positions.int2ObjectEntrySet()) {
-                        buf.writeVarInt(entry.getIntKey());
-                        byte[] rowData = entry.getValue();
-                        buf.writeByteArray(rowData);
-                    }
-                } else buf.writeBoolean(false);
-
-                if (patch.biomes.isPresent()) {
-                    buf.writeBoolean(true);
-                    List<Holder<Biome>> biomes = patch.biomes.get();
-                    buf.writeVarInt(biomes.size());
-                    for (var biome : biomes) {
-                        int id = getBiomeId(biome, buf.registryAccess());
-                        buf.writeVarInt(id);
-                    }
-                } else buf.writeBoolean(false);
-
-                if (patch.blocks.isPresent()) {
-                    buf.writeBoolean(true);
-                    List<Block> blocks = patch.blocks.get();
-                    buf.writeVarInt(blocks.size());
-                    for (var block : blocks) {
-                        int id = getBlockId(block);
-                        buf.writeVarInt(id);
-                    }
-                } else buf.writeBoolean(false);
-            }
-        };
+        public static final StreamCodec<RegistryFriendlyByteBuf, Patch> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Patch::minZ,
+                ByteBufCodecs.optional(POSITIONS_CODEC), Patch::positions,
+                ByteBufCodecs.optional(ByteBufCodecs.holderRegistry(Registries.BIOME).apply(ByteBufCodecs.list())), Patch::biomes,
+                ByteBufCodecs.optional(ByteBufCodecs.registry(Registries.BLOCK).apply(ByteBufCodecs.list())), Patch::blocks,
+                Patch::new
+        );
     }
 
 }
