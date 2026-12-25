@@ -143,7 +143,7 @@ public class SignPostBlock extends FenceMimicBlock implements EntityBlock, IRota
                 if (tile.rotateSign(true, angle, false)) success = true;
                 if (tile.rotateSign(false, angle, false)) success = true;
             } else {
-                boolean up = hit.y % ((int) hit.y) > 0.5d;
+                boolean up = tile.getClickedSignIndex(hit);
                 if (tile.rotateSign(up, angle, true)) success = true;
                 else if (tile.rotateSign(!up, angle, true)) success = true;
             }
