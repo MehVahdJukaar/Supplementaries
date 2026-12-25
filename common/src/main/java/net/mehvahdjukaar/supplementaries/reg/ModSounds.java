@@ -91,7 +91,6 @@ public class ModSounds {
     public static final RegSupplier<SoundEvent> PLUNDERER_HURT = regSound("entity.plunderer.hurt");
     public static final RegSupplier<SoundEvent> PLUNDERER_DEATH = regSound("entity.plunderer.death");
     public static final RegSupplier<SoundEvent> PLUNDERER_CELEBRATE = regSound("entity.plunderer.celebrate");
-    public static final RegSupplier<SoundEvent> PLUNDERER_CANNON_USE = regSound("entity.plunderer.cannon_use");
     public static final RegSupplier<SoundEvent> PARROT_IMITATE_PLUNDERER = regSound("entity.parrot.imitate.plunderer");
     public static final HolderRef<JukeboxSong> PANCAKE_MUSIC_JUKEBOX = HolderRef.of(Supplementaries.res("pancake"),
             Registries.JUKEBOX_SONG);

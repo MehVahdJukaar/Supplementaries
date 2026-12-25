@@ -1236,7 +1236,7 @@ public class CommonConfigs {
                     .feature(ModConstants.DRAGON_PATTERN_NAME);
 
             builder.push("ai_tweaks");
-            USE_CANNON_BOAT = builder.comment("Allows pillagers to use cannon boats. Add more entities to the 'supplementaries:can_use_cannon_boat' tag to allow them to use cannon boats as well")
+            USE_CANNON_BOAT = builder.comment("Allows pillagers to use cannon boats. Add more entities to the 'supplementaries:can_use_cannon_boats' tag to allow them to use cannon boats as well")
                     .define("pillagers_use_cannon_boats", true);
             DISMOUNT_BOAT = builder.comment("Allows mobs (like raiders and endermen) to dismount from boats when on land. Add more entities to the 'supplementaries:can_dismount_boats' tag to allow them to dismount as well")
                     .define("smart_boat_dismount", true);
