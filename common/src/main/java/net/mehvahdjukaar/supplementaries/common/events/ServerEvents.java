@@ -23,7 +23,6 @@ import net.mehvahdjukaar.supplementaries.common.events.overrides.InteractEventsH
 import net.mehvahdjukaar.supplementaries.common.items.*;
 import net.mehvahdjukaar.supplementaries.common.items.crafting.WeatheredMapRecipe;
 import net.mehvahdjukaar.supplementaries.common.misc.map_data.MapLightHandler;
-import net.mehvahdjukaar.supplementaries.common.misc.map_data.MapTintColorsHandler;
 import net.mehvahdjukaar.supplementaries.common.misc.mob_container.CapturedMobHandler;
 import net.mehvahdjukaar.supplementaries.common.network.SyncEquippedQuiverPacket;
 import net.mehvahdjukaar.supplementaries.common.utils.IQuiverPlayer;
@@ -169,7 +168,6 @@ public class ServerEvents {
         WeatheredMapRecipe.onWorldUnload();
         RoadSignStructure.clearCache();
         EndermanSkullBlockTile.clearCache();
-        MapTintColorsHandler.clearIdCache();
     }
 
     @EventCalled

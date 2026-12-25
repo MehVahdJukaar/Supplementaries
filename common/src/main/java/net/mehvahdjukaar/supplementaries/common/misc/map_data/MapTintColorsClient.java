@@ -176,12 +176,9 @@ public class MapTintColorsClient {
                 if (pos == null || colorResolver == null) {
                     throw new IllegalStateException("Block position of Color resolvers were null. How? " + pos + colorResolver);
                 }
-                int x = pos.getX();
-                int z = pos.getZ();
                 Biome b = data.lastEntryHack.biome().value();
-                boolean odd = x % 2 == 0 ^ z % 2 == 1;
                 //used for position blend. not color blend. used for stuff like swamp
-                pos = pos.offset((odd ? MapTintColorsHandler.DITHERING : -MapTintColorsHandler.DITHERING), 0, (odd ? MapTintColorsHandler.DITHERING : -MapTintColorsHandler.DITHERING));
+                pos = MapTintColorsHandler.ColorData.ditherPos(pos, pos.getX(), pos.getZ());
                 return colorResolver.getColor(b, pos.getX() + 0.5, pos.getZ() + 0.5);
             }
             return 0;
