@@ -516,15 +516,6 @@ public class GunpowderBlock extends LightUpBlock {
         }
     }
 
-    //TODO: this is not working
-    @Override
-    public void fallOn(Level world, BlockState state, BlockPos pos, Entity entity, double height) {
-        super.fallOn(world, state, pos, entity, height);
-        if (height > 1) {
-            this.tryExtinguish(entity, world.getBlockState(pos), pos, world);
-        }
-    }
-
     //----- light up block ------
 
 

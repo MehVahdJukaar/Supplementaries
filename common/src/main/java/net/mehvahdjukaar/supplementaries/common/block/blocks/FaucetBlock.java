@@ -102,7 +102,7 @@ public class FaucetBlock extends WaterBlock implements EntityBlock {
         float f = enabled ? 1F : 1.2F;
         level.playSound(null, pos, ModSounds.FAUCET.get(), SoundSource.BLOCKS, 1F, f);
 
-        level.gameEvent(player, enabled ? GameEvent.BLOCK_ACTIVATE : GameEvent.BLOCK_DEACTIVATE, pos);
+        level.gameEvent(player, enabled ? GameEvent.BLOCK_DEACTIVATE : GameEvent.BLOCK_ACTIVATE, pos);
         this.updateBlock(state, level, pos, true);
         return InteractionResult.SUCCESS;
     }
@@ -170,8 +170,15 @@ public class FaucetBlock extends WaterBlock implements EntityBlock {
             world.setBlock(pos, state.setValue(POWERED, isPowered).setValue(ENABLED, toggle ^ state.getValue(ENABLED)), 2);
         }
 
+        if (world.isClientSide()) {
+            return;
+        }
         boolean hasWater = updateTileFluidAndReturnIfHasWater(state, pos, world);
-        if (hasWater != state.getValue(HAS_WATER)) world.setBlockAndUpdate(pos, state.setValue(HAS_WATER, hasWater));
+        //power and light could have changed above
+        BlockState newState = world.getBlockState(pos);
+        if (newState.is(this) && hasWater != newState.getValue(HAS_WATER)) {
+            world.setBlockAndUpdate(pos, newState.setValue(HAS_WATER, hasWater));
+        }
     }
 
     public boolean isOpen(BlockState state) {
