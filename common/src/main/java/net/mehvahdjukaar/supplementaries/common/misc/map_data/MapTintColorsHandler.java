@@ -20,6 +20,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.VegetationBlock;
@@ -118,11 +119,16 @@ public class MapTintColorsHandler {
 
     public static class ColorData implements CustomMapData<MapTintColorsHandler.Counter, Patch> {
 
-        public static final int BIOME_SIZE = 4;
+        private static final int BLOCK_BITS = 4;
+        private static final int BLOCK_MASK = (1 << BLOCK_BITS) - 1;
+        private static final int MAX_BLOCKS = 16;
+        private static final int MAX_BIOMES = 15;
+        private static final int SKIPPED_PIXELS_PER_CLEANUP = 1024;
 
         private final List<Holder<Biome>> biomesIndexesPalette = new ArrayList<>();
         private final List<Block> blockIndexesPalette = new ArrayList<>();
         private byte[][] data = null;
+        private int skippedEntries = 0;
 
         //client local values. one per instnace.
         BlockAndBiome lastEntryHack;
@@ -134,32 +140,27 @@ public class MapTintColorsHandler {
 
         @Nullable
         protected BlockAndBiome getEntry(int x, int z) {
-            if (data == null) return null;
             if (x < 0 || x >= 128 || z < 0 || z >= 128) {
                 return null; //error
             }
-            if (data[x] != null) {
-                int paletteIndex = paletteIndex(x, z); //treated as unsigned
-                return unpackPaletteIndex(paletteIndex);
-            }
-            return null;
+            return unpackPaletteIndex(paletteIndex(x, z));
         }
 
         private @Nullable BlockAndBiome unpackPaletteIndex(int packed) {
             if (packed == 0) return null;
             packed -= 1; //discard 0 index
-            int bi = packed & ((1 << BIOME_SIZE) - 1);
-            int bli = packed >> BIOME_SIZE;
-            if (bi >= blockIndexesPalette.size() || bli >= biomesIndexesPalette.size()) {
+            int blockIndex = packed & BLOCK_MASK;
+            int biomeIndex = packed >> BLOCK_BITS;
+            if (blockIndex >= blockIndexesPalette.size() || biomeIndex >= biomesIndexesPalette.size()) {
                 return null;
             }
-            return new BlockAndBiome(blockIndexesPalette.get(bi), biomesIndexesPalette.get(bli));
+            return new BlockAndBiome(blockIndexesPalette.get(blockIndex), biomesIndexesPalette.get(biomeIndex));
         }
 
         protected byte packPaletteIndex(BlockAndBiome entry) {
             int blockIndex = blockIndexesPalette.indexOf(entry.block);
             int biomeIndex = biomesIndexesPalette.indexOf(entry.biome);
-            return (byte) (((blockIndex & ((1 << BIOME_SIZE) - 1)) | (biomeIndex << BIOME_SIZE)) + 1);
+            return (byte) ((blockIndex | (biomeIndex << BLOCK_BITS)) + 1);
         }
 
         protected int paletteIndex(int x, int z) {
@@ -177,37 +178,34 @@ public class MapTintColorsHandler {
             return data[x];
         }
 
-        private void addEntry(MapItemSavedData md, int x, int z, BlockAndBiome entry) {
+        private boolean hasPaletteSpaceFor(BlockAndBiome entry) {
+            return (blockIndexesPalette.size() < MAX_BLOCKS || blockIndexesPalette.contains(entry.block)) &&
+                    (biomesIndexesPalette.size() < MAX_BIOMES || biomesIndexesPalette.contains(entry.biome));
+        }
 
-            boolean changedBiome;
-            boolean changedBlock;
-            Block block = entry.block;
-            if (!blockIndexesPalette.contains(block)) {
-                if (blockIndexesPalette.size() >= 16) {
-                    //TODO: add counter and recompute every now and then when this exceeds
+        private void addEntry(MapItemSavedData md, int x, int z, BlockAndBiome entry) {
+            if (!hasPaletteSpaceFor(entry)) {
+                //onnly rescan every 1024 failed
+                if (skippedEntries++ % SKIPPED_PIXELS_PER_CLEANUP != 0) {
                     return;
-                    //cant store biomes anymore... oh well
                 }
-                blockIndexesPalette.add(block);
-                changedBlock = true;
-            } else {
-                changedBlock = false;
+                this.clearUnusedPalette(md);
+                if (!hasPaletteSpaceFor(entry)) {
+                    return;
+                }
             }
-            Holder<Biome> biome = entry.biome;
-            if (!biomesIndexesPalette.contains(biome)) {
-                if (biomesIndexesPalette.size() >= 16) {
-                    return;
-                    //cant store biomes anymore... oh well
-                }
-                biomesIndexesPalette.add(biome);
-                changedBiome = true;
-            } else {
-                changedBiome = false;
+
+            boolean changedBlock = !blockIndexesPalette.contains(entry.block);
+            if (changedBlock) {
+                blockIndexesPalette.add(entry.block);
+            }
+            boolean changedBiome = !biomesIndexesPalette.contains(entry.biome);
+            if (changedBiome) {
+                biomesIndexesPalette.add(entry.biome);
             }
 
             byte[] row = getOrCreateRow(x);
-            row[z] = packPaletteIndex(entry); //discard 0 index
-
+            row[z] = packPaletteIndex(entry);
             this.setDirty(md, counter -> counter.markDirty(x, z, changedBiome, changedBlock));
         }
 
@@ -245,9 +243,9 @@ public class MapTintColorsHandler {
                     String id = c.getStringOr("id", "");
                     try {
                         ResourceKey<Biome> resourceKey = ResourceKey.create(Registries.BIOME, Identifier.parse(id));
-                        provider.lookupOrThrow(Registries.BIOME).get(
-                                        resourceKey)
-                                .ifPresent(b -> biomesIndexesPalette.add(i, b));
+                        var biomeReg = provider.lookupOrThrow(Registries.BIOME);
+                        biomesIndexesPalette.add(i, biomeReg.get(resourceKey)
+                                .orElseGet(() -> biomeReg.getOrThrow(Biomes.PLAINS)));
                     } catch (Exception error) {
                         Supplementaries.LOGGER.error("Error loading biome palette index {} with id {}", i, id, error);
                         Supplementaries.error();
@@ -270,7 +268,6 @@ public class MapTintColorsHandler {
         public void save(CompoundTag tag, HolderLookup.Provider registries) {
             // save all
             if (data != null) {
-                this.clearUnusedPalette();
                 CompoundTag t = new CompoundTag();
                 for (int x = 0; x < 128; x++) {
                     if (data[x] != null) {
@@ -304,10 +301,34 @@ public class MapTintColorsHandler {
 
         }
 
-        private void clearUnusedPalette() {
-            //iterate over all the bytes, unpack them and find all used blocks and biomes. if we have more biome indexes and block indexes than what we use we need to remove those and then update the index list and update all entries that use those now shifted ids
+        private void clearUnusedPalette(MapItemSavedData md) {
+            BlockAndBiome[][] entries = new BlockAndBiome[128][128];
+            Set<Block> usedBlocks = new HashSet<>();
+            Set<Holder<Biome>> usedBiomes = new HashSet<>();
+            for (int x = 0; x < 128; x++) {
+                for (int z = 0; z < 128; z++) {
+                    BlockAndBiome e = this.getEntry(x, z);
+                    if (e == null) continue;
+                    entries[x][z] = e;
+                    usedBlocks.add(e.block);
+                    usedBiomes.add(e.biome);
+                }
+            }
+            boolean changed = blockIndexesPalette.retainAll(usedBlocks);
+            changed |= biomesIndexesPalette.retainAll(usedBiomes);
+            if (!changed) return;
 
-            //TODO: implement this this
+            for (int x = 0; x < 128; x++) {
+                for (int z = 0; z < 128; z++) {
+                    if (entries[x][z] != null) {
+                        data[x][z] = packPaletteIndex(entries[x][z]);
+                    }
+                }
+            }
+            this.setDirty(md, counter -> {
+                counter.markDirty(0, 0, true, true);
+                counter.markDirty(127, 127, true, true);
+            });
         }
 
         @Override

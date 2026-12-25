@@ -20,7 +20,7 @@ public class MapLightClient {
     // Call to set lightmap. Has to be 16x16
     public static void setLightMap(@Nullable NativeImage map) {
         if (map != null) {
-            Preconditions.checkArgument(map.getWidth() != 16 || map.getHeight() != 6, "Lightmap must be 16x16");
+            Preconditions.checkArgument(map.getWidth() == 16 && map.getHeight() == 16, "Lightmap must be 16x16");
         }
         lightMap = map;
     }
@@ -34,7 +34,9 @@ public class MapLightClient {
 
     public static void processTexture(MapLightHandler.LightData data,
                                       NativeImage texture, int startX, int startY, ResourceKey<Level> levelKey) {
-        if (lightMap == null) return;
+        if (!(lightMap instanceof NativeImage lightImage)) {
+            return;
+        }
         int minL = LIGHT_PER_WORLD.getOrDefault(levelKey, 0);
         for (int x = 0; x < 128; ++x) {
             for (int z = 0; z < 128; ++z) {
@@ -50,13 +52,9 @@ public class MapLightClient {
 
                 int skyLight = 15 - skyDarkness;
 
-                var lightColor = new RGBColor(((NativeImage) lightMap).getPixelABGR(blockLight, skyLight));
-                float intensity = 1;
+                var lightColor = new RGBColor(lightImage.getPixelABGR(blockLight, skyLight));
                 int newColor = new RGBColor(originalColor).multiply(
-                        (lightColor.red() * intensity),
-                        (lightColor.green() * intensity),
-                        (lightColor.green() * intensity),
-                        1).toInt();
+                        lightColor.red(), lightColor.green(), lightColor.blue(), 1).toInt();
 
                 texture.setPixelABGR(pX, pY, newColor);
             }

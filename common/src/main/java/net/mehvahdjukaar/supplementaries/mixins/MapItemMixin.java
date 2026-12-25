@@ -143,7 +143,6 @@ public abstract class MapItemMixin {
             }
         }
         if (lightMap.get() != null) {
-            if (lightMap.get() == null) lightMap.set(new HashMap<>());
             var l = lightMap.get().get(new Vector2i(x, z));
             if (l != null) {
                 int blockLight = (int) l.stream().mapToDouble(v -> v.x).average().orElse(0);
