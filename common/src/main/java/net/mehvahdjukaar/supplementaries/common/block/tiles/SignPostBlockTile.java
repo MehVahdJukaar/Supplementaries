@@ -184,14 +184,14 @@ public class SignPostBlockTile extends MimicBlockTile implements ITextHolderProv
         output.putBoolean("Framed", this.framed);
         this.saveWithoutStructureTransform(this.signUp, output.child("SignUp"));
         this.saveWithoutStructureTransform(this.signDown, output.child("SignDown"));
-        if (isWaxed) output.putBoolean("Waxed", isWaxed);
+        if (isWaxed) output.putBoolean("Waxed", true);
     }
 
     public boolean rotateSign(boolean up, float angle, boolean constrainAngle) {
         if (up && this.signUp.active) {
             this.signUp.rotateBy(angle, constrainAngle);
             return true;
-        } else if (this.signDown.active) {
+        } else if (!up && this.signDown.active) {
             this.signDown.rotateBy(angle, constrainAngle);
             return true;
         }
