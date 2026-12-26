@@ -244,7 +244,7 @@ public class ModBlockProperties {
             else if (item.is(Items.COCOA_BEANS) && BuiltInRegistries.ITEM.getTag(ModTags.CHOCOLATE_BARS).isEmpty()) {
                 t = CHOCOLATE;
             } else if (item.is(ModTags.CHOCOLATE_BARS)) t = CHOCOLATE;
-            else t = NONE;
+            else return Pair.of(NONE, Items.AIR);
             return Pair.of(t, ForgeHelper.getCraftingRemainingItem(item).map(ItemStack::getItem)
                     .orElse(Items.AIR));
         }

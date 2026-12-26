@@ -22,6 +22,11 @@ public abstract class AbstractPresentBlockTile extends OpenableContainerBlockTil
 
     public abstract InteractionResult interact(Level level, BlockPos pos, BlockState state, Player player);
 
+    //for jade
+    public boolean canSeeContents(Player player) {
+        return this.canOpen(player);
+    }
+
     @Override
     protected void updateBlockState(BlockState state, boolean b) {
     }

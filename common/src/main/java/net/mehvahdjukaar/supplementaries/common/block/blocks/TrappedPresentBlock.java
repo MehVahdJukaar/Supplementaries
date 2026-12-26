@@ -4,6 +4,7 @@ package net.mehvahdjukaar.supplementaries.common.block.blocks;
 import net.mehvahdjukaar.moonlight.api.block.ILightable;
 import net.mehvahdjukaar.moonlight.api.client.util.ParticleUtil;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.TrappedPresentBlockTile;
+import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -41,6 +42,11 @@ public class TrappedPresentBlock extends AbstractPresentBlock implements ILighta
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(FACING, ON_COOLDOWN);
+    }
+
+    public BlockState getDisguisedState(BlockState state) {
+        if (!state.getValue(PACKED)) return state;
+        return ModRegistry.PRESENTS.get(this.getColor()).get().withPropertiesOf(state);
     }
 
     @Nullable

@@ -87,6 +87,8 @@ public class CompatHandler {
     public static final boolean ARCHITECTS_PALETTE = isLoaded("architects_palette");
     public static final boolean OPTIFINE;
     public static final boolean SHULKER_BOX_TOOLTIP = isLoaded("shulkerboxtooltip");
+    public static final boolean THE_ONE_PROBE = isLoaded("theoneprobe");
+
 
     static {
         boolean of = false;
@@ -121,6 +123,7 @@ public class CompatHandler {
         if (COMPUTERCRAFT) CCCompat.setup();
         if (SOUL_FIRED) SoulFiredCompat.setup();
         if (SHULKER_BOX_TOOLTIP) ShulkerBoxTooltipCompat.setup();
+        if (THE_ONE_PROBE) TheOneProbeCompat.setup();
     }
 
     public static void initOptionalRegistries() {
