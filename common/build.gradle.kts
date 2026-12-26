@@ -37,6 +37,8 @@ dependencies {
     modCompileOnly("dev.emi:emi-xplat-mojmap:${emi_version}")
     modImplementation("curse.maven:jei-238222:7420587")
     modCompileOnly("curse.maven:jade-324717:7545219")
+    modCompileOnly("maven.modrinth:wthit:1MZXi2LH")
+    modCompileOnly("maven.modrinth:the-one-probe:CvWuH0At")
     modCompileOnly("curse.maven:roughly-enough-items-310111:6199140")
     modCompileOnly("curse.maven:the-twilight-forest-227639:7797302")
     modCompileOnly("curse.maven:environmental-388992:7122147")

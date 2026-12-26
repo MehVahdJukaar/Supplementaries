@@ -39,6 +39,8 @@ dependencies {
     modCompileOnly("curse.maven:roughly-enough-items-310111:6199139")
     modCompileOnly("curse.maven:roughly-enough-items-310111:6199140")
     modCompileOnly("curse.maven:jade-324717:7545228")
+    modCompileOnly("maven.modrinth:wthit:tXthPZH8")
+    modCompileOnly("maven.modrinth:the-one-probe:AdVVS8vQ")
     modCompileOnly("dev.emi:trinkets:${trinkets_version}")
     modCompileOnly("curse.maven:curios-309927:4581099")
     modCompileOnly("curse.maven:exposure-871755:8223556")

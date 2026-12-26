@@ -39,6 +39,7 @@ subprojects {
     //mixin overwrite tags
     tasks.withType<Javadoc> {
         (options as StandardJavadocDocletOptions).tags("reason:a:Reason:", "date:a:Date:", "Date:a:Date:")
+        (options as StandardJavadocDocletOptions).addBooleanOption("Xdoclint:all,-missing", true)
     }
 
     upload {
