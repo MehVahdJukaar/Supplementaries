@@ -45,6 +45,8 @@ dependencies {
     modCompileOnly("dev.emi:emi-neoforge:${emi_version}")
     modCompileOnly("curse.maven:jei-238222:9729608")
     modCompileOnly("curse.maven:jade-324717:9156414")
+    modCompileOnly("maven.modrinth:wthit:86roxNra")
+    modCompileOnly("maven.modrinth:the-one-probe:r7RdOIpr")
     modCompileOnly("curse.maven:roughly-enough-items-310111:8271478")
     modCompileOnly("curse.maven:the-twilight-forest-227639:9556075")
     modCompileOnly("curse.maven:environmental-388992:7122147")

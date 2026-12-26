@@ -42,6 +42,8 @@ dependencies {
     modCompileOnly("curse.maven:roughly-enough-items-310111:8271478")
     modImplementation("curse.maven:farmers-delight-refabricated-993166:9311935")
     modCompileOnly("curse.maven:jade-324717:8856979")
+    modCompileOnly("maven.modrinth:wthit:XqSFBb4k")
+    modCompileOnly("maven.modrinth:the-one-probe:mTmwzFRX")
     modCompileOnly("dev.emi:trinkets:${trinkets_version}")
     modCompileOnly("curse.maven:curios-309927:4581099")
     modCompileOnly("curse.maven:exposure-871755:8223556")
