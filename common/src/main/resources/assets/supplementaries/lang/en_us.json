@@ -516,6 +516,7 @@
   "commands.supplementaries.configs": "Install Configured to access configs",
   "commands.supplementaries.cage": "Added %s to temporary Cage and Jars catchable list",
   "commands.supplementaries.configs_reloaded": "Supplementaries Configs reloaded!",
+  "commands.supplementaries.configs_reload_failed": "Failed to reload Supplementaries Configs, check the log",
   "commands.supplementaries.globe_changed": "Globe seed changed",
   "commands.supplementaries.globe_reset": "Globe seed reset",
   "commands.supplementaries.record.start": "Noteblocks recording started",

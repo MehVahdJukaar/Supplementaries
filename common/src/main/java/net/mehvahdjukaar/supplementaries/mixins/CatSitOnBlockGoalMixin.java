@@ -8,6 +8,7 @@ import net.minecraft.world.entity.ai.goal.CatSitOnBlockGoal;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.pathfinder.Path;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -32,16 +33,38 @@ public abstract class CatSitOnBlockGoalMixin extends MoveToBlockGoal {
             info.setReturnValue(true);
         }
     }
+    //TODO: these arent safe
 
     @Override
     public double acceptedDistance() {
         return this.supplementaries$doormat ? 0.8 : super.acceptedDistance();
     }
 
-    //TODO: check
     @Override
     protected BlockPos getMoveToTarget() {
-        return this.supplementaries$doormat ? this.blockPos : this.blockPos;
+        return this.supplementaries$doormat ? this.blockPos : super.getMoveToTarget();
+    }
+
+
+    //cuz default path stops 1 block short
+    @Override
+    protected void moveMobToBlock() {
+        if (this.supplementaries$doormat) {
+            Path path = this.mob.getNavigation().createPath(this.blockPos, 0);
+            this.mob.getNavigation().moveTo(path, this.speedModifier);
+        } else {
+            super.moveMobToBlock();
+        }
+    }
+
+    @Override
+    public boolean shouldRecalculatePath() {
+        boolean recalculate = super.shouldRecalculatePath();
+        if (!this.supplementaries$doormat) return recalculate;
+        if (recalculate) {
+            this.moveMobToBlock();
+        }
+        return false;
     }
 
 }
