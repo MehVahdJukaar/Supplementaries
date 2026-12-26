@@ -127,6 +127,12 @@ public class PresentBlockTile extends AbstractPresentBlockTile {
     }
 
     @Override
+    public boolean canSeeContents(Player player) {
+        if (!super.canSeeContents(player)) return false;
+        return !this.isPacked() || this.sender.equalsIgnoreCase(player.getName().getString());
+    }
+
+    @Override
     public InteractionResult interact(Level level, BlockPos pos, BlockState state, Player player) {
         if (this.isUnused()) {
             if (this.canOpen(player)) {

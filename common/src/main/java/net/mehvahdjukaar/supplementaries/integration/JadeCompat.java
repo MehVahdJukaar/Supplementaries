@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.supplementaries.integration;
 
 import net.mehvahdjukaar.supplementaries.Supplementaries;
+import net.mehvahdjukaar.supplementaries.common.block.blocks.TrappedPresentBlock;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.AbstractPresentBlockTile;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.SafeBlockTile;
 import net.mehvahdjukaar.supplementaries.common.entities.HatStandEntity;
@@ -9,7 +10,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
-import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import snownee.jade.addon.universal.ItemStorageProvider;
 import snownee.jade.api.*;
@@ -34,6 +35,17 @@ public class JadeCompat implements IWailaPlugin {
         registration.registerItemStorageClient(new HideItemsProvider<>(Supplementaries.res("present")));
         registration.registerItemStorageClient(new HideItemsProvider<>(Supplementaries.res("safe")));
         registration.registerEntityComponent(new HatStandProvider(Supplementaries.res("hat_stand")), HatStandEntity.class);
+        registration.addRayTraceCallback((hit, accessor, original) -> {
+            if (accessor instanceof BlockAccessor ba && ba.getBlock() instanceof TrappedPresentBlock b) {
+                BlockState disguise = b.getDisguisedState(ba.getBlockState());
+                if (disguise != ba.getBlockState()) {
+                    //icon is picked from the tile so state alone isnt enough
+                    return registration.blockAccessor().from(ba).blockState(disguise)
+                            .serversideRep(disguise.getBlock().asItem().getDefaultInstance()).build();
+                }
+            }
+            return accessor;
+        });
     }
 
     public record HideItemsProvider<T extends BaseContainerBlockEntity>(Identifier id) implements
@@ -47,12 +59,10 @@ public class JadeCompat implements IWailaPlugin {
         @Override
         public @Nullable List<ViewGroup<ItemStack>> getGroups(Accessor<?> accessor) {
             var te = accessor.getTarget();
-            if (te instanceof SafeBlockTile || te instanceof AbstractPresentBlockTile) {
-                Player player = accessor.getPlayer();
-                RandomizableContainerBlockEntity tile = (RandomizableContainerBlockEntity) te;
-                if (tile.canOpen(player)) {
-                    return ItemStorageProvider.Extension.INSTANCE.getGroups(accessor);
-                }
+            Player player = accessor.getPlayer();
+            if ((te instanceof SafeBlockTile safe && safe.canOpen(player)) ||
+                    (te instanceof AbstractPresentBlockTile present && present.canSeeContents(player))) {
+                return ItemStorageProvider.Extension.INSTANCE.getGroups(accessor);
             }
             return List.of();
         }

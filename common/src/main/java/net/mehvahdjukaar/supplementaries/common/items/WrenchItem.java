@@ -33,7 +33,6 @@ public class WrenchItem extends Item {
         super(pProperties);
     }
 
-    //TODO: fix server side
     public static void playTurningEffects(BlockPos pos, boolean shiftDown, Direction dir, Level level, Player player) {
         if (!level.isClientSide()) {
             if (dir == Direction.DOWN) {
@@ -108,8 +107,7 @@ public class WrenchItem extends Item {
             entity.setYRot(entity.getYRot() + inc);
 
             Level level = player.level();
-            if (level.isClientSide())
-                playTurningEffects(entity.getOnPos().above(), shiftDown, Direction.UP, level, player);
+            playTurningEffects(entity.getOnPos().above(), shiftDown, Direction.UP, level, player);
 
             stack.hurtAndBreak(1, player, pUsedHand.asEquipmentSlot());
             return InteractionResult.SUCCESS;

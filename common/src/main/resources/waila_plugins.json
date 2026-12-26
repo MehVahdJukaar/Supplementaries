@@ -1,0 +1,10 @@
+{
+  "supplementaries:wthit": {
+    "entrypoints": {
+      "common": "net.mehvahdjukaar.supplementaries.integration.WthitCompat",
+      "client": "net.mehvahdjukaar.supplementaries.integration.WthitClientCompat"
+    },
+    "side": "*",
+    "required": []
+  }
+}

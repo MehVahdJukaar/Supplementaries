@@ -273,7 +273,7 @@ public class ServerEvents {
             if (takeArrow(itemEntity, player, stack)) {
                 SuppPlatformStuff.fireItemPickupPost(player, itemEntity, old);
                 player.onItemPickup(itemEntity);
-                player.awardStat(Stats.ITEM_PICKED_UP.get(stack.getItem()), old.getCount() - stack.getCount());
+                player.awardStat(Stats.ITEM_PICKED_UP.get(old.getItem()), old.getCount() - stack.getCount());
                 return true;
             }
         }
