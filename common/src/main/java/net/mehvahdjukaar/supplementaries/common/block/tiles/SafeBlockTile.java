@@ -227,7 +227,7 @@ public class SafeBlockTile extends OpenableContainerBlockTile implements IOwnerP
         } else this.owner = null;
         if (tag.contains("OwnerName")) {
             this.ownerName = tag.getString("OwnerName");
-        } else this.owner = null;
+        } else this.ownerName = null;
         if (tag.contains("Password")) {
             this.password = tag.getString("Password");
         } else this.password = null;
