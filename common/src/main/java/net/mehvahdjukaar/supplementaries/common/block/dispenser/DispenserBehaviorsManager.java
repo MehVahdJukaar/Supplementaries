@@ -159,7 +159,7 @@ public class DispenserBehaviorsManager {
                     }
                 } catch (Exception e) {
                     Supplementaries.error();
-                    Supplementaries.LOGGER.warn("Error white registering dispenser behavior for item {}: {}", i, e);
+                    Supplementaries.LOGGER.warn("Error while registering dispenser behavior for item {}: {}", i, e);
                 }
             }
         }

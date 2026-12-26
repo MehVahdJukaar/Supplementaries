@@ -3,7 +3,6 @@ package net.mehvahdjukaar.supplementaries.common.items.components;
 import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
-import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.moonlight.api.platform.ForgeHelper;
 import net.mehvahdjukaar.moonlight.api.util.math.colors.RGBColor;
 import net.mehvahdjukaar.supplementaries.client.renderers.color.ColorHelper;
@@ -45,9 +44,6 @@ public class ConfettiColors implements TooltipProvider {
     static {
         for (DyeColor dye : DyeColor.values()) {
             int rgb = dyeToRGB(dye);
-            if (rgb == -1) {
-                Supplementaries.LOGGER.warn("Dye color {} produced diffuse color -1 (white), this should never happen", dye);
-            }
             COLOR_TO_DIFFUSE.put(dye, rgb);
             // first dye wins on collision instead of crashing (values are not guaranteed unique)
             DIFFUSE_TO_COLOR.putIfAbsent(rgb, dye);
