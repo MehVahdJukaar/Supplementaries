@@ -102,8 +102,8 @@ public class ModRegistry {
 
 
     //red merchant
-    //public static final Supplier<Item> RED_MERCHANT_SPAWN_EGG_ITEM = regItem(RED_MERCHANT_NAME + "_spawn_egg", () ->
-    //        PlatHelper.newSpawnEgg(ModEntities.RED_MERCHANT, 0x7A090F, 0xF4f1e0, new Item.Properties()));
+    public static final Supplier<Item> RED_MERCHANT_SPAWN_EGG_ITEM = regItem(RED_MERCHANT_NAME + "_spawn_egg", p ->
+            PlatHelper.newSpawnEgg(ModEntities.RED_MERCHANT, 0x7A090F, 0xF4f1e0, p));
 
     public static final Supplier<Item> PLUNDERER_SPAWN_EGG_ITEM = regItem(PLUNDERER_NAME + "_spawn_egg", p ->
             PlatHelper.newSpawnEgg(ModEntities.PLUNDERER, 0x6b5745, 0xe89e64, p));

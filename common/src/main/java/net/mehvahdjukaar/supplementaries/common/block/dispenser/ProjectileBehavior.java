@@ -29,7 +29,7 @@ abstract class ProjectileBehavior extends DispenserHelper.AdditionalDispenserBeh
         BlockPos frontPos = source.pos().relative(direction);
         //this will make it so stuff can only shoot when no collision block is in front so we can run other behaviors too
         if (!world.getBlockState(frontPos).getCollisionShape(world, frontPos).isEmpty()) {
-            return ItemStackResult.fail(stack);
+            return ItemStackResult.pass(stack);
         }
         Projectile projectileEntity = this.getProjectileEntity(source, dispensePosition, stack);
         projectileEntity.shoot(direction.getStepX(), direction.getStepY() + 0.1F, direction.getStepZ(), this.getProjectileVelocity(), this.getProjectileInaccuracy());

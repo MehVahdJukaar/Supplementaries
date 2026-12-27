@@ -73,9 +73,9 @@ public class BlackboardBlockTile extends BlockEntity implements
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        var parsed = input.read(BlackboardData.MAP_CODEC);
-        if (parsed.isPresent()) {
-            this.data = parsed.get();
+        boolean hasData = input.read("values", Codec.PASSTHROUGH).isPresent();
+        if (hasData) {
+            input.read(BlackboardData.MAP_CODEC).ifPresent(d -> this.data = d);
         } else {
             long[] packed = input.read("Pixels", Codec.LONG_STREAM).map(LongStream::toArray).orElse(null); //old logic
             boolean waxed = input.getBooleanOr("Waxed", false);

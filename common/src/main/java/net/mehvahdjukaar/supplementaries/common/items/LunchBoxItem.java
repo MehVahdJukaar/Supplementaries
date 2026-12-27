@@ -149,6 +149,11 @@ public class LunchBoxItem extends SelectableContainerItem<LunchBaskedContent, Lu
         return true;
     }
 
+    @Override
+    public boolean canDestroyBlock(ItemStack stack, BlockState state, Level level, BlockPos pos, LivingEntity user) {
+        return false;
+    }
+
     @VirtualOverride("neoforge")
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return false;

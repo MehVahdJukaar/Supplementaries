@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -12,12 +13,12 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 
 import java.util.Optional;
 
-public record DataItemInteraction(RuleTest target, ItemStack stack,
+public record DataItemInteraction(RuleTest target, ItemStackTemplate stack,
                                   Optional<BlockState> output) implements FaucetItemSource {
 
     public static final Codec<DataItemInteraction> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             RuleTest.CODEC.fieldOf("target").forGetter(DataItemInteraction::target),
-            ItemStack.CODEC.fieldOf("item").forGetter(DataItemInteraction::stack),
+            ItemStackTemplate.CODEC.fieldOf("item").forGetter(DataItemInteraction::stack),
             BlockState.CODEC.optionalFieldOf("replace_with").forGetter(DataItemInteraction::output)
     ).apply(instance, DataItemInteraction::new));
 
@@ -25,7 +26,7 @@ public record DataItemInteraction(RuleTest target, ItemStack stack,
     public ItemStack tryExtractItem(Level level, BlockPos pos, BlockState state, Direction direction, BlockEntity tile) {
         if (target.test(state, level.getRandom())) {
             output.ifPresent(s -> level.setBlock(pos, s, 3));
-            return stack.copy();
+            return stack.create();
         }
         return ItemStack.EMPTY;
     }

@@ -283,7 +283,9 @@ public class MobContainer {
     }
 
     public void load(ValueInput input) {
-        input.read(MobData.CODEC).ifPresent(this::setData);
+        //like this since reading the map codec logs an error when empty
+        input.read("MobHolder", MobData.Bucket.CODEC).ifPresent(this::setData);
+        input.read("BucketHolder", MobData.Entity.CODEC).ifPresent(this::setData);
     }
 
     public CompoundTag saveToTag(CompoundTag tag, HolderLookup.Provider registries) {

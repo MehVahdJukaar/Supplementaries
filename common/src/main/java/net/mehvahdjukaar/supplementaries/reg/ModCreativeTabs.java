@@ -497,9 +497,9 @@ public class ModCreativeTabs {
                 ModConstants.ASH_NAME,
                 ModRegistry.ASH_BLOCK);
 
-        // add(e, CreativeModeTabs.SPAWN_EGGS,
-        //        ModConstants.RED_MERCHANT_NAME,
-        //        ModRegistry.RED_MERCHANT_SPAWN_EGG_ITEM);
+        adder.after(Items.RAVAGER_SPAWN_EGG, CreativeModeTabs.SPAWN_EGGS,
+                ModConstants.RED_MERCHANT_NAME,
+                ModRegistry.RED_MERCHANT_SPAWN_EGG_ITEM);
 
         adder.after(Items.PILLAGER_SPAWN_EGG, CreativeModeTabs.SPAWN_EGGS,
                 ModConstants.PLUNDERER_NAME,
