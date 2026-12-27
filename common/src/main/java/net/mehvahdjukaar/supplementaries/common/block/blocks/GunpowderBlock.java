@@ -486,7 +486,7 @@ public class GunpowderBlock extends LightUpBlock {
             if (!level.isClientSide()) {
                 ((Level) level).blockEvent(pos, this, LIGHT_UP_EVENT, 0);
             }
-            setLitUp(state, level, pos, true);
+            setLitUp(state, level, pos, null, true);
             level.playSound(null, pos, ModSounds.GUNPOWDER_IGNITE.get(), SoundSource.BLOCKS, 2.0f,
                     1.9f + level.getRandom().nextFloat() * 0.1f);
         }
@@ -531,7 +531,7 @@ public class GunpowderBlock extends LightUpBlock {
     }
 
     @Override
-    public void setLitUp(BlockState state, LevelAccessor world, BlockPos pos, boolean lit) {
+    public void setLitUp(BlockState state, LevelAccessor world, BlockPos pos, @Nullable Entity entity, boolean lit) {
         world.setBlock(pos, state.setValue(BURNING, lit ? 1 : 0), 3);
     }
 

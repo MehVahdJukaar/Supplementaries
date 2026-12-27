@@ -26,6 +26,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.TraceableEntity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -242,7 +243,7 @@ public class CannonBlock extends DirectionalBlock implements EntityBlock, ILight
     public void setLitUp(BlockState blockState, LevelAccessor levelAccessor, BlockPos blockPos,
                          @Nullable Entity igniter, boolean on) {
         if (levelAccessor.getBlockEntity(blockPos) instanceof CannonBlockTile tile) {
-            tile.ignite(igniter);
+            tile.ignite(igniter instanceof TraceableEntity te ? te.getOwner() : igniter);
         }
     }
 

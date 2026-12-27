@@ -1,1 +1,3 @@
-- ported all remaining 1.21.1 recent changes
+- ported more recent 1.21.1 fixes
+- fixed minor 26.1.2 issues
+- added red merchant spawn egg
