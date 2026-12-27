@@ -102,7 +102,7 @@ public class BookPileBlockTile extends ItemDisplayTile implements IExtraModelDat
             this.setItems(NonNullList.withSize(4, ItemStack.EMPTY));
         }
         super.applyImplicitComponents(componentInput);
-        this.setItems(itemsCopy);
+        if (itemsCopy != null) this.setItems(itemsCopy);
     }
 
     @Override

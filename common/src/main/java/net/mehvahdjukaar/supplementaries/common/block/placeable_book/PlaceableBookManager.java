@@ -10,7 +10,6 @@ import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.common.events.overrides.SuppAdditionalPlacement;
 import net.mehvahdjukaar.supplementaries.common.network.ClientBoundFinalizeBookDataPacket;
 import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
-import net.mehvahdjukaar.supplementaries.reg.ModRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
@@ -31,8 +30,8 @@ public class PlaceableBookManager {
     private static final SidedInstance<Multimap<Item, BookType>> ITEMS_TO_BOOKS = SidedInstance.of(
             PlaceableBookManager::populateData); //populate here
     private static final Set<Item> ITEMS_WITH_PLACEMENTS = new HashSet<>();
-    private static SuppAdditionalPlacement horizontalPlacement;
-    private static SuppAdditionalPlacement verticalPlacement;
+    private static BookPlacement horizontalPlacement;
+    private static BookPlacement verticalPlacement;
 
 
     public static void init() {
@@ -40,8 +39,8 @@ public class PlaceableBookManager {
     }
 
     public static void setup() {
-        horizontalPlacement = new SuppAdditionalPlacement(ModRegistry.BOOK_PILE_H.get());
-        verticalPlacement = new SuppAdditionalPlacement(ModRegistry.BOOK_PILE.get());
+        horizontalPlacement = new BookPlacement(true);
+        verticalPlacement = new BookPlacement(false);
     }
 
     public static HolderLookup.RegistryLookup<BookType> getRegistry(HolderLookup.Provider ra) {
@@ -81,10 +80,13 @@ public class PlaceableBookManager {
 
     @Nullable
     public static BookType get(Item item, boolean horizontal, HolderLookup.Provider ra) {
+        BookType other = null;
         for (var entry : ITEMS_TO_BOOKS.get(ra).get(item)) {
-            if (entry.isHorizontal() == horizontal || CommonConfigs.Tweaks.MIXED_BOOKS.get()) {
-                return entry;
-            }
+            if (entry.isHorizontal() == horizontal) return entry;
+            other = entry;
+        }
+        if (CommonConfigs.Tweaks.MIXED_BOOKS.get()) {
+            return other;
         }
         return null;
     }
