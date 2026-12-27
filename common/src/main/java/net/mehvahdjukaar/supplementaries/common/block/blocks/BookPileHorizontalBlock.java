@@ -91,7 +91,7 @@ public class BookPileHorizontalBlock extends BookPileBlock {
     protected int getBookIndex(BlockState state, BlockPos pos, Vec3 location) {
         Direction dir = state.getValue(FACING);
         double dist = dir.getAxis() == Direction.Axis.Z ? location.x - pos.getX() : location.z - pos.getZ();
-        if (dir == Direction.NORTH || dir == Direction.EAST) {
+        if (dir == Direction.SOUTH || dir == Direction.WEST) {
             dist = 1 - dist;
         }
         dist = dist - (1 - getVoxelShape(state, false).bounds().getXsize()) / 2f;

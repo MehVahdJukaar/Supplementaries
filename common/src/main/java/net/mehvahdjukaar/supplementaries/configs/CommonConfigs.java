@@ -1309,7 +1309,7 @@ public class CommonConfigs {
 
             builder.icon("minecraft:enchanted_book").push("placeable_books");
             PLACEABLE_BOOKS = builder.comment("Allow books and enchanted books to be placed on the ground").mainFeature();
-            MIXED_BOOKS = builder.comment("Allow all books to be placed both vertically and horizontally")
+            MIXED_BOOKS = builder.comment("Allow all books to be placed both vertically and horizontally. Look down to lay them flat")
                     .define("mixed_books", false);
             builder.pop();
 

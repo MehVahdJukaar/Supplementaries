@@ -122,7 +122,7 @@ public class BookPileBlock extends WaterBlock implements IPlayerPickBlock, Entit
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         if (level.getBlockEntity(pos) instanceof BookPileBlockTile tile) {
-            tile.getItem(state.getValue(BOOKS) - 1);
+            return tile.getItem(state.getValue(BOOKS) - 1);
         }
         return Items.BOOK.getDefaultInstance();
     }
@@ -204,7 +204,7 @@ public class BookPileBlock extends WaterBlock implements IPlayerPickBlock, Entit
     }
 
     protected int getBookIndex(BlockState state, BlockPos pos, Vec3 location) {
-        double f = 5 * (location.y - pos.getY()) / SHAPE_4.bounds().maxY;
+        double f = 4 * (location.y - pos.getY()) / SHAPE_4.bounds().maxY;
         return Mth.clamp((int) f, 0, state.getValue(BOOKS) - 1);
     }
 
