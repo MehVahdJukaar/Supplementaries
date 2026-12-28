@@ -46,7 +46,7 @@ public class RoadSignStructure extends Structure {
                     DimensionPadding.CODEC.optionalFieldOf("dimension_padding", JigsawStructure.DEFAULT_DIMENSION_PADDING).forGetter(structure -> structure.dimensionPadding),
                     LiquidSettings.CODEC.optionalFieldOf("liquid_settings", JigsawStructure.DEFAULT_LIQUID_SETTINGS).forGetter(structure -> structure.liquidSettings)
             ).apply(instance, RoadSignStructure::new));
-    private static final Set<Holder<Biome>> VALID_BIOMES = new WeakHashSet<>();
+    private static volatile Set<Holder<Biome>> validBiomes = Set.of();
     private final Holder<StructureTemplatePool> startPool;
     private final Optional<Identifier> startJigsawName;
     private final int minY;
@@ -99,13 +99,16 @@ public class RoadSignStructure extends Structure {
     }
 
     public static void recomputeValidStructureCache(RegistryAccess access) {
+        //worldgen threads might be reading the old one
+        Set<Holder<Biome>> biomes = new WeakHashSet<>();
         for (var s : access.lookupOrThrow(Registries.STRUCTURE).getTagOrEmpty(ModTags.ROAD_SIGN_DESTINATIONS)) {
-            VALID_BIOMES.addAll(s.value().biomes().stream().toList());
+            biomes.addAll(s.value().biomes().stream().toList());
         }
+        validBiomes = biomes;
     }
 
     public static void clearCache() {
-        VALID_BIOMES.clear();
+        validBiomes = Set.of();
     }
 
     @Override
@@ -157,7 +160,7 @@ public class RoadSignStructure extends Structure {
 
         boolean hasVillages = false;
 
-        for (var v : VALID_BIOMES) {
+        for (var v : validBiomes) {
             if (biomes.contains(v)) {
                 hasVillages = true;
                 break;
