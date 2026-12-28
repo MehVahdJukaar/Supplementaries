@@ -7,6 +7,7 @@ import net.mehvahdjukaar.supplementaries.Supplementaries;
 import net.mehvahdjukaar.supplementaries.api.ICatchableMob;
 import net.mehvahdjukaar.supplementaries.common.block.IAntiquable;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.SackBlockTile;
+import net.mehvahdjukaar.supplementaries.common.items.SackItem;
 import net.mehvahdjukaar.supplementaries.common.items.SelectableContainerItem;
 import net.mehvahdjukaar.supplementaries.common.items.components.SelectableContainerContent;
 import net.mehvahdjukaar.supplementaries.common.utils.MiscUtils;
@@ -141,13 +142,16 @@ public class CapabilityHandler {
             return null;
         }, ModRegistry.LUNCH_BASKET_ITEM.get(), ModRegistry.QUIVER_ITEM.get());
 
+        Item[] sacks = BuiltInRegistries.ITEM.stream()
+                .filter(SackItem.class::isInstance)
+                .toArray(Item[]::new);
         event.registerItem(Capabilities.Item.ITEM, (stack, access) ->
                 new ItemAccessItemHandler(access, DataComponents.CONTAINER, SackBlockTile.getUnlockedSlots()) {
                     @Override
                     public boolean isValid(int index, ItemResource resource) {
                         return super.isValid(index, resource) && MiscUtils.isAllowedInShulker(resource.toStack(), null);
                     }
-                }, ModRegistry.SACK_ITEM.get());
+                }, sacks);
     }
 
     private static final class SelectableContainerItemHandler<C extends SelectableContainerContent<M>, M extends SelectableContainerContent.Mut<C>>
