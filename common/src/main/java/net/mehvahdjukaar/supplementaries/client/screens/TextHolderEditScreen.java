@@ -145,7 +145,7 @@ public abstract class TextHolderEditScreen<T extends BlockEntity & ITextHolderPr
                 },
                 TextFieldHelper.createClipboardGetter(this.minecraft),
                 TextFieldHelper.createClipboardSetter(this.minecraft),
-                (s) -> this.minecraft.font.width(s) <= tile.getTextHolder(textHolderIndex).getMaxLineVisualWidth()
+                (s) -> tile.getTextHolder(textHolderIndex).canFitInLine(s, this.minecraft.font)
         );
     }
 }

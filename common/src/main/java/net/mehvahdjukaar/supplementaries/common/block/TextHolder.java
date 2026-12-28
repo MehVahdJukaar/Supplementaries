@@ -55,6 +55,7 @@ public class TextHolder implements IAntiquable {
     private static final Int2ObjectArrayMap<Codec<Component[]>> CODEC_CACHE = new Int2ObjectArrayMap<>();
     private final int lines;
     private final int maxWidth;
+    private final Style baseStyle;
     //text
     private final Component[] messages;
     private final Component[] filteredMessages;
@@ -64,9 +65,15 @@ public class TextHolder implements IAntiquable {
     private DyeColor color = DyeColor.BLACK;
     private boolean hasGlowingText = false;
     private boolean hasAntiqueInk = false;
+
     public TextHolder(int size, int maxWidth) {
+        this(size, maxWidth, Style.EMPTY);
+    }
+
+    public TextHolder(int size, int maxWidth, Style baseStyle) {
         this.lines = size;
         this.maxWidth = maxWidth;
+        this.baseStyle = baseStyle;
         this.renderMessages = new FormattedCharSequence[size];
         this.messages = new Component[size];
         this.filteredMessages = new Component[size];
@@ -261,7 +268,7 @@ public class TextHolder implements IAntiquable {
     //Todo chang and flatten when editing
     public boolean hasEditableText(boolean filtering) {
         return Arrays.stream(this.getMessages(filtering))
-                .allMatch((component) -> component.equals(CommonComponents.EMPTY) || component.getContents() instanceof PlainTextContents.LiteralContents);
+                .allMatch((component) -> component.equals(CommonComponents.EMPTY) || component.getContents() instanceof PlainTextContents);
     }
 
     public boolean executeClickCommandsIfPresent(Player player, Level level, BlockPos pos) {
@@ -319,10 +326,22 @@ public class TextHolder implements IAntiquable {
         }
         boolean filtered = Minecraft.getInstance().isTextFilteringEnabled();
         if ((this.renderMessages[line] == null) || this.renderMessagedFiltered != filtered) {
-            List<FormattedCharSequence> list = font.split(this.getMessage(line, filtered), this.getMaxLineVisualWidth());
+            Component message = this.getMessage(line, filtered);
+            Style style = message.getStyle().applyTo(this.getRenderStyle());
+            //wide lines get shrunk when drawn this only cuts absurd ones
+            List<FormattedCharSequence> list = font.split(message.copy().setStyle(style), this.getMaxLineVisualWidth() * 2);
             this.renderMessages[line] = list.isEmpty() ? FormattedCharSequence.EMPTY : list.getFirst();
         }
         return this.renderMessages[line];
+    }
+
+    private Style getRenderStyle() {
+        return this.hasAntiqueInk ? Style.EMPTY.withFont(new FontDescription.Resource(ModTextures.ANTIQUABLE_FONT)) : this.baseStyle;
+    }
+
+    @ClientOnly
+    public boolean canFitInLine(String text, Font font) {
+        return font.width(Component.literal(text).setStyle(this.getRenderStyle())) <= this.getMaxLineVisualWidth();
     }
 
     @ClientOnly

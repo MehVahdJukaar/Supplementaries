@@ -9,6 +9,7 @@ import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
 import net.mehvahdjukaar.moonlight.api.client.util.TextUtil;
 import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
+import net.mehvahdjukaar.supplementaries.client.TextUtils;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.SignPostBlockTile;
 import net.mehvahdjukaar.supplementaries.reg.ClientRegistry;
 import net.minecraft.client.gui.Font;
@@ -44,7 +45,7 @@ public class SignPostBlockTileRenderer implements BlockEntityRenderer<SignPostBl
         }
     }
 
-    public record SignText(SignPostBlockTile.Sign sign, FormattedCharSequence text,
+    public record SignText(SignPostBlockTile.Sign sign, FormattedCharSequence text, int maxWidth,
                            TextUtil.RenderProperties properties) {
     }
 
@@ -143,7 +144,8 @@ public class SignPostBlockTileRenderer implements BlockEntityRenderer<SignPostBl
             var v = new Vector3f(1, 0, 0);
             v.rotateY(signUp.yaw() * Mth.DEG_TO_RAD);
             var textProperties = tile.getTextHolder(0).computeRenderProperties(state.lightCoords, v, lod::isVeryNear);
-            state.up = new SignText(signUp, tile.getTextHolder(0).getRenderMessages(0, font), textProperties);
+            state.up = new SignText(signUp, tile.getTextHolder(0).getRenderMessages(0, font),
+                    tile.getTextHolder(0).getMaxLineVisualWidth(), textProperties);
         }
 
         if (signDown.active() && !lod.isPlaneCulled(signDown.getNormal(), offset, 0)) {
@@ -152,7 +154,8 @@ public class SignPostBlockTileRenderer implements BlockEntityRenderer<SignPostBl
 
             var textProperties = tile.getTextHolder(1).computeRenderProperties(state.lightCoords, normalVector, lod::isVeryNear);
             //  state.down = new SignText(signDown, tile.getTextHolder(0).getRenderMessages(0, font), textProperties);
-            state.down = new SignText(signDown, tile.getTextHolder(1).getRenderMessages(0, font), textProperties);
+            state.down = new SignText(signDown, tile.getTextHolder(1).getRenderMessages(0, font),
+                    tile.getTextHolder(1).getMaxLineVisualWidth(), textProperties);
         }
     }
 
@@ -183,7 +186,7 @@ public class SignPostBlockTileRenderer implements BlockEntityRenderer<SignPostBl
         matrixStackIn.translate(-0.03125 * o, 0.28125, zOffset + 0.005);
         matrixStackIn.scale(0.010416667F, -0.010416667F, 0.010416667F);
 
-        TextUtil.submitLine(text.text, font, -4, matrixStackIn, collector, text.properties);
+        TextUtils.submitTextLine(text.text, text.maxWidth, -4, font, matrixStackIn, collector, text.properties);
         matrixStackIn.popPose();
 
     }

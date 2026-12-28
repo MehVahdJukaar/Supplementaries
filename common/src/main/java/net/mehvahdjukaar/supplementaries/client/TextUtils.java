@@ -116,10 +116,24 @@ public class TextUtils {
     public static void submitTextHolderLines(TextHolder textHolder, int ySeparation, Font font, PoseStack poseStack, SubmitNodeCollector collector,
                                              TextUtil.RenderProperties properties) {
         for (int i = 0; i < textHolder.size(); i++) {
-            TextUtil.submitLine(textHolder.getRenderMessages(i, font), font, ySeparation * i, poseStack, collector, properties);
+            submitTextLine(textHolder.getRenderMessages(i, font), textHolder.getMaxLineVisualWidth(), ySeparation * i,
+                    font, poseStack, collector, properties);
         }
 
 
+    }
+
+    public static void submitTextLine(FormattedCharSequence text, int maxWidth, float yOffset,
+                                      Font font, PoseStack poseStack, SubmitNodeCollector collector,
+                                      TextUtil.RenderProperties properties) {
+
+        float scale = Math.min(1, maxWidth / (float) font.width(text));
+
+        poseStack.pushPose();
+        poseStack.translate(0, yOffset + 4, 0);
+        poseStack.scale(scale, scale, 1);
+        TextUtil.submitLine(text, font, -4, poseStack, collector, properties);
+        poseStack.popPose();
     }
 
     public static void submitSignText(SignText signText, Font font, PoseStack poseStack,
