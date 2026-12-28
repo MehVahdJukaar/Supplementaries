@@ -70,7 +70,6 @@ public final class ModConstants {
     public static final String BAMBOO_SPIKES_NAME = "bamboo_spikes";
     public static final String TIPPED_SPIKES_NAME = "bamboo_spikes_tipped";
     public static final String GOBLET_NAME = "goblet";
-    public static final String HOURGLASS_NAME = "hourglass";
     public static final String DOORMAT_NAME = "doormat";
     public static final String MAGMA_CREAM_BLOCK_NAME = "magma_cream_block";
     public static final String RAKED_GRAVEL_NAME = "raked_gravel";

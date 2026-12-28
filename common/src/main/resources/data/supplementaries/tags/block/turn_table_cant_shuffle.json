@@ -15,21 +15,6 @@
           "flag": "cannon"
         }
       ]
-    },
-    {
-      "id": "supplementaries:hourglass",
-      "fabric:load_conditions": [
-        {
-          "condition": "supplementaries:flag",
-          "flag": "hourglass"
-        }
-      ],
-      "neoforge:conditions": [
-        {
-          "type": "supplementaries:flag",
-          "flag": "hourglass"
-        }
-      ]
     }
   ]
 }

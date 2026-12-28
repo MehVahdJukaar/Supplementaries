@@ -724,7 +724,6 @@ public class CommonConfigs {
         public static final Supplier<Integer> FLAMMABLE_FROM_LUMISENE;
         public static final Supplier<Boolean> PRESENT_ENABLED;
         public static final Supplier<Boolean> TRAPPED_PRESENT_ENABLED;
-        public static final Supplier<Boolean> HOURGLASS_ENABLED;
         public static final Supplier<Boolean> CANNON_ENABLED;
         public static final Supplier<Boolean> CANNON_BOAT_ENABLED;
         public static final Supplier<Double> CANNON_BOAT_RECOIL;
@@ -934,7 +933,6 @@ public class CommonConfigs {
             builder.pop();
 
             FODDER_ENABLED = builder.feature(ModConstants.FODDER_NAME);
-            HOURGLASS_ENABLED = builder.feature(ModConstants.HOURGLASS_NAME);
 
             builder.pop();
         }

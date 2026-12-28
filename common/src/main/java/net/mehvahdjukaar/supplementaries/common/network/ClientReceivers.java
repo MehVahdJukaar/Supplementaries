@@ -12,7 +12,6 @@ import net.mehvahdjukaar.supplementaries.client.screens.widgets.PlayerSuggestion
 import net.mehvahdjukaar.supplementaries.common.block.blocks.FlintBlock;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.MovingSlidyBlock;
 import net.mehvahdjukaar.supplementaries.common.block.cannon.CannonUtils;
-import net.mehvahdjukaar.supplementaries.common.block.hourglass.HourglassTimesManager;
 import net.mehvahdjukaar.supplementaries.common.block.placeable_book.PlaceableBookManager;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.CannonBlockTile;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.MovingSlidyBlockEntity;
@@ -316,14 +315,6 @@ public class ClientReceivers {
                 // dont you ask me why this is here. it makes the animation smooth. no clue why needed
                 //be.addOffset(-(float) (double) CommonConfigs.Building.SLIDY_BLOCK_SPEED.get());
             }
-        });
-    }
-
-    public static void handleSyncHourglassData(ClientBoundSendHourglassDataPacket packet) {
-        withLevelDo(l -> {
-            HourglassTimesManager.getInstance(l)
-                    .setData(packet.hourglassTimes);
-            Supplementaries.LOGGER.info("Synced Hourglass data");
         });
     }
 

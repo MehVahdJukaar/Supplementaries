@@ -130,7 +130,6 @@ public class CreateCompat {
                     var obj = new ItemDisplayDisplaySource();
                     DisplaySource.BY_BLOCK_ENTITY.register(ModRegistry.PEDESTAL_TILE.get(), List.of(obj));
                     DisplaySource.BY_BLOCK_ENTITY.register(ModRegistry.STATUE_TILE.get(), List.of(obj));
-                    DisplaySource.BY_BLOCK_ENTITY.register(ModRegistry.HOURGLASS_TILE.get(), List.of(obj));
                     return obj;
                 },
                 CreateRegistries.DISPLAY_SOURCE);
@@ -160,7 +159,6 @@ public class CreateCompat {
     public static void registerExtraMovementBehaviours() {
         try {
             MovementBehaviour.REGISTRY.register(ModRegistry.BAMBOO_SPIKES.get(), new BambooSpikesBehavior());
-            MovementBehaviour.REGISTRY.register(ModRegistry.HOURGLASS.get(), new HourglassBehavior());
             MovementBehaviour.REGISTRY.register(ModRegistry.FLINT_BLOCK.get(), new FlintBlockBehavior());
         } catch (Exception e) {
             Supplementaries.LOGGER.warn("failed to register supplementaries create behaviors: {}", String.valueOf(e));

@@ -142,10 +142,6 @@ public class ModCreativeTabs {
                 ModRegistry.GLOBE);
 
         adder.after(Items.CAULDRON, CreativeModeTabs.FUNCTIONAL_BLOCKS,
-                ModConstants.HOURGLASS_NAME,
-                ModRegistry.HOURGLASS);
-
-        adder.after(Items.CAULDRON, CreativeModeTabs.FUNCTIONAL_BLOCKS,
                 ModConstants.JAR_NAME,
                 ModRegistry.JAR);
 

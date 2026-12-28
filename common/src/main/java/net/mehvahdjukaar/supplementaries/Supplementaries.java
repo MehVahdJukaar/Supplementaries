@@ -7,7 +7,6 @@ import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.platform.RegHelper;
 import net.mehvahdjukaar.supplementaries.common.block.dispenser.DispenserBehaviorsManager;
 import net.mehvahdjukaar.supplementaries.common.block.faucet.FaucetBehaviorsManager;
-import net.mehvahdjukaar.supplementaries.common.block.hourglass.HourglassTimesManager;
 import net.mehvahdjukaar.supplementaries.common.block.placeable_book.PlaceableBookManager;
 import net.mehvahdjukaar.supplementaries.common.events.ServerEvents;
 import net.mehvahdjukaar.supplementaries.common.events.overrides.InteractEventsHandler;
@@ -87,7 +86,6 @@ public class Supplementaries {
         RegHelper.registerDynamicResourceProvider(new ModServerDynamicResources());
 
         PlatHelper.addServerReloadListener(SongsManager::new, res("flute_songs"));
-        PlatHelper.addServerReloadListener(HourglassTimesManager::new, res("hourglass_data"));
         PlatHelper.addServerReloadListener(FaucetBehaviorsManager::new, res("faucet_interactions"));
         PlatHelper.addServerReloadListener(CapturedMobHandler::new, res("catchable_mobs_properties"));
 

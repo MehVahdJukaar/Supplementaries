@@ -497,16 +497,6 @@ public class ModRegistry {
             GOBLET_NAME, () -> PlatHelper.newBlockEntityType(
                     GobletBlockTile::new, GOBLET.get()));
 
-    //hourglass
-    public static final Supplier<Block> HOURGLASS = regWithHintItem(HOURGLASS_NAME, "message.supplementaries.hourglass", p -> new HourGlassBlock(p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.GOLD_BLOCK)
-                    .sound(SoundType.METAL)
-                    .strength(2, 4)
-            .requiresCorrectToolForDrops());
-
-    public static final Supplier<BlockEntityType<HourGlassBlockTile>> HOURGLASS_TILE = regTile(
-            HOURGLASS_NAME, () -> PlatHelper.newBlockEntityType(
-                    HourGlassBlockTile::new, HOURGLASS.get()));
-
     //doormat
     public static final Supplier<Block> DOORMAT = regWithItem(DOORMAT_NAME, p -> new DoormatBlock(p), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_CARPET)
                     .mapColor(MapColor.WOOD)

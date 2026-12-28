@@ -2,21 +2,6 @@
   "replace": false,
   "values": [
     {
-      "id": "supplementaries:hourglass",
-      "fabric:load_conditions": [
-        {
-          "condition": "supplementaries:flag",
-          "flag": "hourglass"
-        }
-      ],
-      "neoforge:conditions": [
-        {
-          "type": "supplementaries:flag",
-          "flag": "hourglass"
-        }
-      ]
-    },
-    {
       "id": "supplementaries:gold_bars",
       "fabric:load_conditions": [
         {

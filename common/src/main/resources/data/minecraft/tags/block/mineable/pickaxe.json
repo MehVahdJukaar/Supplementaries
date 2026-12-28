@@ -572,21 +572,6 @@
       ]
     },
     {
-      "id": "supplementaries:hourglass",
-      "fabric:load_conditions": [
-        {
-          "condition": "supplementaries:flag",
-          "flag": "hourglass"
-        }
-      ],
-      "neoforge:conditions": [
-        {
-          "type": "supplementaries:flag",
-          "flag": "hourglass"
-        }
-      ]
-    },
-    {
       "id": "supplementaries:goblet",
       "fabric:load_conditions": [
         {
@@ -598,21 +583,6 @@
         {
           "type": "supplementaries:flag",
           "flag": "goblet"
-        }
-      ]
-    },
-    {
-      "id": "supplementaries:hourglass",
-      "fabric:load_conditions": [
-        {
-          "condition": "supplementaries:flag",
-          "flag": "hourglass"
-        }
-      ],
-      "neoforge:conditions": [
-        {
-          "type": "supplementaries:flag",
-          "flag": "hourglass"
         }
       ]
     },

@@ -386,7 +386,6 @@ public class ClientRegistry {
         event.register(ModRegistry.FLAG_TILE.get(), FlagBlockTileRenderer::new);
         event.register(ModRegistry.CAGE_TILE.get(), CageBlockTileRenderer::new);
         event.register(ModRegistry.GLOBE_TILE.get(), GlobeBlockTileRenderer::new);
-        event.register(ModRegistry.HOURGLASS_TILE.get(), HourGlassBlockTileRenderer::new);
         event.register(ModRegistry.BLACKBOARD_TILE.get(), BlackboardBlockTileRenderer::new);
         event.register(ModRegistry.STATUE_TILE.get(), StatueBlockTileRenderer::new);
         event.register(ModRegistry.BOOK_PILE_TILE.get(), BookPileBlockTileRenderer::new);

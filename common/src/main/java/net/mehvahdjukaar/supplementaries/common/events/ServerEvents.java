@@ -13,7 +13,6 @@ import net.mehvahdjukaar.supplementaries.client.renderers.entities.funny.PickleD
 import net.mehvahdjukaar.supplementaries.common.block.IRopeConnection;
 import net.mehvahdjukaar.supplementaries.common.block.blocks.AshLayerBlock;
 import net.mehvahdjukaar.supplementaries.common.block.faucet.FaucetBehaviorsManager;
-import net.mehvahdjukaar.supplementaries.common.block.hourglass.HourglassTimesManager;
 import net.mehvahdjukaar.supplementaries.common.block.placeable_book.PlaceableBookManager;
 import net.mehvahdjukaar.supplementaries.common.block.tiles.EndermanSkullBlockTile;
 import net.mehvahdjukaar.supplementaries.common.entities.PearlMarker;
@@ -182,7 +181,6 @@ public class ServerEvents {
     @EventCalled
     public static void onDataSyncToPlayer(ServerPlayer player, boolean joined) {
         CapturedMobHandler.sendDataToClient(player);
-        HourglassTimesManager.sendDataToClient(player);
         MapLightHandler.sendDataToClient(player);
         PlaceableBookManager.onDataSync(player, joined);
     }

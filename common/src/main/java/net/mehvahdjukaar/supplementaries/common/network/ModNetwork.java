@@ -17,7 +17,6 @@ public class ModNetwork {
         event.registerClientBound(ClientBoundSendKnockbackPacket.CODEC);
         event.registerClientBound(ClientBoundSyncAntiqueInk.CODEC);
         event.registerClientBound(ClientBoundSetSlidingBlockEntityPacket.CODEC);
-        event.registerClientBound(ClientBoundSendHourglassDataPacket.CODEC);
         event.registerClientBound(ClientBoundSendCapturedMobsPacket.CODEC);
         event.registerClientBound(ClientBoundFinalizeBookDataPacket.CODEC);
         event.registerClientBound(ClientBoundDisplayClockTimePacket.CODEC);
