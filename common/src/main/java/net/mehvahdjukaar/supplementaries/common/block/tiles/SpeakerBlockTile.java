@@ -146,7 +146,7 @@ public class SpeakerBlockTile extends BlockEntity implements Nameable, IOneUserI
     public void sendMessage() {
         BlockState state = this.getBlockState();
 
-        if (level instanceof ServerLevel server && !this.message.equals("")) {
+        if (level instanceof ServerLevel server && !this.message.getString().isEmpty()) {
             // particle
             BlockPos pos = this.getBlockPos();
             level.blockEvent(pos, this.getBlockState().getBlock(), SpeakerBlock.SPEAK_EVENT, 0);

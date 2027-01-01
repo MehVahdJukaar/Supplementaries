@@ -102,7 +102,8 @@ public class SpeakerBlock extends Block implements EntityBlock {
                 // can I emit sound?
                 Direction facing = state.getValue(FACING);
                 if (pow && world.isEmptyBlock(pos.relative(facing))) {
-                    if (world.getBlockEntity(pos) instanceof SpeakerBlockTile tile) {
+                    if (world.getBlockEntity(pos) instanceof SpeakerBlockTile tile &&
+                            !tile.getMessage(false).getString().isEmpty()) {
                         tile.sendMessage();
                         world.gameEvent(null, GameEvent.INSTRUMENT_PLAY, pos);
                     }

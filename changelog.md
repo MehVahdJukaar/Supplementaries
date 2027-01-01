@@ -1,3 +1,2 @@
 - ported more recent 1.21.1 fixes
-- fixed minor 26.1.2 issues
-- added red merchant spawn egg
+- moved hourglass to supp2
